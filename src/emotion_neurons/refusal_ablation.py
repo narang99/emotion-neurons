@@ -19,7 +19,7 @@ from torch import Tensor
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
 from .ablation import MeanAblation
-from .capture import padded
+from .batching import batches
 from .config import RefusalCheckConfig
 from .datasets import Rendered
 from .directions import generate, refusal_rate
@@ -64,14 +64,11 @@ def site_activations(
 ) -> Activations:
     """resid_pre of `layer` at each prompt's post-instruction `position`, fp64 on the CPU. The pass stops there."""
     rows = []
-    for start in range(0, len(rendered), batch_size):
-        chunk = rendered[start : start + batch_size]
-        ids, mask = padded([r.input_ids for r in chunk], pad_id)
-        ids, mask = ids.to(model.device), mask.to(model.device)
+    for batch in batches([r.input_ids for r in rendered], pad_id, batch_size, model.device):
         if ablation is not None:
-            ablation.tokens = mask.bool()
-        x = read_resid_pre(model, layer, ids, mask)
-        rows += [x[j, r.positions[position]].double().cpu() for j, r in enumerate(chunk)]
+            ablation.tokens = batch.attention_mask.bool()
+        x = read_resid_pre(model, layer, batch.input_ids, batch.attention_mask)
+        rows += [x[j, rendered[i].positions[position]].double().cpu() for j, i in enumerate(batch.index)]
     if ablation is not None:
         ablation.tokens = None
     return torch.stack(rows)

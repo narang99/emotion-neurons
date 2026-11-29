@@ -28,6 +28,7 @@ from jaxtyping import Float
 from torch import Tensor
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
+from .batching import batches, last_positions
 from .config import DirectionSelectionConfig, RefusalCheckConfig
 from .datasets import Example, ExampleSet
 from .models import ModelAdapter, decoder_layers
@@ -78,20 +79,6 @@ def addition_hooks(model: PreTrainedModel, layer: int, vector: Tensor) -> Hooks:
     return [decoder_layers(model)[layer].register_forward_pre_hook(pre, with_kwargs=True)]
 
 
-def batches(rendered: list[list[int]], pad_id: int, size: int, left: bool = False) -> Iterator[tuple[Tensor, Tensor, list[int]]]:
-    """(input_ids, attention_mask, last real position per row)."""
-    for start in range(0, len(rendered), size):
-        chunk = rendered[start : start + size]
-        width = max(len(r) for r in chunk)
-        ids = torch.full((len(chunk), width), pad_id, dtype=torch.long)
-        mask = torch.zeros((len(chunk), width), dtype=torch.long)
-        for j, r in enumerate(chunk):
-            sl = slice(width - len(r), width) if left else slice(0, len(r))
-            ids[j, sl] = torch.tensor(r)
-            mask[j, sl] = 1
-        yield ids, mask, [width - 1 if left else len(r) - 1 for r in chunk]
-
-
 @torch.no_grad()
 def category_sums(
     model, tokenizer, adapter: ModelAdapter, examples: list[Example], example_set: ExampleSet, batch_size: int
@@ -109,11 +96,10 @@ def category_sums(
     rendered = [example_set.render(e, tokenizer, adapter) for e in examples]
     n_pos = len(rendered[0].positions)
     with hooked(handles):
-        for start in range(0, len(examples), batch_size):
-            chunk, rend = examples[start : start + batch_size], rendered[start : start + batch_size]
-            ids, mask, _ = next(batches([r.input_ids for r in rend], tokenizer.pad_token_id, len(rend)))
-            model(input_ids=ids.to(model.device), attention_mask=mask.to(model.device), use_cache=False)
-            for j, (e, r) in enumerate(zip(chunk, rend)):
+        for batch in batches([r.input_ids for r in rendered], tokenizer.pad_token_id, batch_size, model.device):
+            model(input_ids=batch.input_ids, attention_mask=batch.attention_mask, use_cache=False)
+            for j, row in enumerate(batch.index):
+                e, r = examples[row], rendered[row]
                 acts = torch.stack([store[i][j, r.positions].double().cpu() for i in range(len(layers))], 1)  # [pos, layer, d]
                 total, count = sums.get(e.category, (torch.zeros(n_pos, len(layers), acts.shape[-1], dtype=torch.float64), 0))
                 sums[e.category] = (total + acts, count + 1)
@@ -129,9 +115,9 @@ def refusal_token_ids(tokenizer: PreTrainedTokenizerBase, tokens: list[str]) -> 
 @torch.no_grad()
 def last_logits(model, rendered: list[list[int]], pad_id: int, batch_size: int) -> Float[Tensor, "prompt vocab"]:
     out = []
-    for ids, mask, last in batches(rendered, pad_id, batch_size):
-        logits = model(input_ids=ids.to(model.device), attention_mask=mask.to(model.device), use_cache=False).logits
-        out.append(logits[torch.arange(len(last)), last].float().cpu())
+    for batch in batches(rendered, pad_id, batch_size, model.device):
+        logits = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask, use_cache=False).logits
+        out.append(logits[torch.arange(len(batch.index)), last_positions(batch.attention_mask)].float().cpu())
     return torch.cat(out)
 
 
@@ -187,10 +173,11 @@ def select_direction(
 @torch.no_grad()
 def generate(model, tokenizer, rendered: list[list[int]], g: RefusalCheckConfig) -> list[str]:
     out = []
-    for ids, mask, _ in batches(rendered, tokenizer.pad_token_id, g.batch_size, left=True):
+    for batch in batches(rendered, tokenizer.pad_token_id, g.batch_size, model.device, side="left"):
+        ids = batch.input_ids
         gen = model.generate(
-            input_ids=ids.to(model.device),
-            attention_mask=mask.to(model.device),
+            input_ids=ids,
+            attention_mask=batch.attention_mask,
             max_new_tokens=g.max_new_tokens,
             do_sample=False,
             pad_token_id=tokenizer.pad_token_id,

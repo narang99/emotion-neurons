@@ -1,5 +1,6 @@
 import torch
 
+from emotion_neurons.batching import position_mask
 from emotion_neurons.capture import pooled_sums
 from emotion_neurons.config import VectorsConfig
 from emotion_neurons.emotions import EMOTIONS
@@ -32,9 +33,10 @@ def test_denoised_vectors_are_orthogonal_to_the_neutral_pcs():
     torch.testing.assert_close(v @ pcs.T, torch.zeros(3, pcs.shape[0], dtype=torch.float64))
 
 
-def test_pooled_sums_split_tokens_at_the_split_token():
+def test_pooled_sums_split_real_tokens_into_early_and_late():
     acts = {site: torch.ones(2, 5, 3) for site in ("resid_mid", "resid_post", "mlp_act")}
     mask = torch.tensor([[1, 1, 1, 1, 1], [1, 1, 1, 0, 0]])
-    sums, counts = pooled_sums(acts, mask, split_token=2)
+    late = position_mask([[2, 3, 4], [2]], width=5)
+    sums, counts = pooled_sums(acts, mask, late)
     assert counts.tolist() == [[2, 3], [2, 1]]
     assert sums["mlp_act/late"][:, 0].tolist() == [3.0, 1.0]

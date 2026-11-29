@@ -25,7 +25,7 @@ from safetensors.torch import load_file, save_file
 from torch import Tensor
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
-from .capture import padded
+from .batching import batches
 from .config import ExtractionRunConfig
 from .datasets import InstructionSet
 from .emotions import EMOTIONS
@@ -86,17 +86,16 @@ def story_token_scores(
     saved = load_file(str(cfg.result_dir / "vectors.safetensors"))
     vectors = saved[f"{site}/mean/denoised"].double().to(model.device)
     stories = [s for s in load_stories(cfg.stories) if s.heldout]
+    encoded = [tokenizer(s.text)["input_ids"] for s in stories]
     texts, rows, start = [], [], 0
-    for b in range(0, len(stories), tokens.batch_size):
-        batch = stories[b : b + tokens.batch_size]
-        encoded = [tokenizer(s.text)["input_ids"] for s in batch]
-        ids, mask = padded(encoded, tokenizer.pad_token_id)
-        x = site_activations(model, cfg.emotion_vectors.extract.layer, ids.to(model.device), mask.to(model.device), site).double()
-        for j, (story, story_ids) in enumerate(zip(batch, encoded)):
+    for batch in batches(encoded, tokenizer.pad_token_id, tokens.batch_size, model.device):
+        x = site_activations(model, cfg.emotion_vectors.extract.layer, batch.input_ids, batch.attention_mask, site).double()
+        for j, i in enumerate(batch.index):
+            story, story_ids = stories[i], encoded[i]
             rows.append(emotion_cosines(x[j, : len(story_ids)], vectors).float().cpu())
             texts.append(TokenText(id=story.id, label=story.emotion, tokens=token_strings(tokenizer, story_ids), start=start))
             start += len(story_ids)
-        print(f"[tokens] {min(b + tokens.batch_size, len(stories))} of {len(stories)} stories", flush=True)
+        print(f"[tokens] {batch.index[-1] + 1} of {len(stories)} stories", flush=True)
     return ScoreIndex(probes=list(EMOTIONS), texts=texts), torch.cat(rows)
 
 
@@ -124,11 +123,10 @@ def direction_token_scores(
             prompt = instructions.render(example, tokenizer, adapter).input_ids
             items.append((example, prompt, prompt + tokenizer(reply, add_special_tokens=False)["input_ids"]))
     texts, rows, start = [], [], 0
-    for b in range(0, len(items), tokens.batch_size):
-        batch = items[b : b + tokens.batch_size]
-        ids, mask = padded([full for _, _, full in batch], tokenizer.pad_token_id)
-        x = read_resid_pre(model, choice["layer"], ids.to(model.device), mask.to(model.device)).double()
-        for j, (example, prompt, full) in enumerate(batch):
+    for batch in batches([full for _, _, full in items], tokenizer.pad_token_id, tokens.batch_size, model.device):
+        x = read_resid_pre(model, choice["layer"], batch.input_ids, batch.attention_mask).double()
+        for j, i in enumerate(batch.index):
+            example, prompt, full = items[i]
             rows.append((x[j, : len(full)] @ unit)[:, None].float().cpu())
             texts.append(
                 TokenText(
@@ -136,7 +134,7 @@ def direction_token_scores(
                 )
             )
             start += len(full)
-        print(f"[tokens] {min(b + tokens.batch_size, len(items))} of {len(items)} prompts", flush=True)
+        print(f"[tokens] {batch.index[-1] + 1} of {len(items)} prompts", flush=True)
     return ScoreIndex(probes=["projection"], texts=texts), torch.cat(rows)
 
 

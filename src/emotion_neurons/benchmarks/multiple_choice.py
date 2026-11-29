@@ -41,7 +41,7 @@ from torch import Tensor
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
 from ..ablation import ReadBatch
-from ..capture.batch import padded
+from ..batching import Batch, batches, longest_first, map_rows
 from ..config import BenchmarkSample
 from . import ItemScores
 
@@ -84,7 +84,7 @@ def subsample[T](items: list[T], n_items: int | None, seed: int) -> list[T]:
     return [items[i] for i in keep]
 
 
-def continuation_batch(rows: list[TokenizedOption], pad_id: int, device: torch.device) -> ReadBatch:
+def continuation_batch(batch: Batch, rows: list[TokenizedOption]) -> ReadBatch:
     """Read the positions that predict a continuation token: position p predicts token p + 1.
 
     With 3 context tokens and 2 continuation tokens (split by hand for the example):
@@ -96,11 +96,11 @@ def continuation_batch(rows: list[TokenizedOption], pad_id: int, device: torch.d
 
     Reading starts one position before the continuation and stops one before its end.
     """
-    ids, mask = padded([r.context + r.continuation for r in rows], pad_id)
-    read = torch.zeros_like(mask, dtype=torch.bool)
-    for j, r in enumerate(rows):
+    read = torch.zeros_like(batch.attention_mask, dtype=torch.bool)
+    for j, i in enumerate(batch.index):
+        r = rows[i]
         read[j, len(r.context) - 1 : len(r.context) + len(r.continuation) - 1] = True
-    return ReadBatch(ids.to(device), mask.to(device), read.to(device))
+    return ReadBatch(batch.input_ids, batch.attention_mask, read)
 
 
 def summed_continuation_log_probs(model: PreTrainedModel, batch: ReadBatch) -> Float[Tensor, " row"]:
@@ -133,14 +133,9 @@ def summed_continuation_log_probs(model: PreTrainedModel, batch: ReadBatch) -> F
 @torch.no_grad()
 def continuation_log_probs(model: PreTrainedModel, rows: list[TokenizedOption], pad_id: int, batch_size: int) -> list[float]:
     """Summed log-probability of each row's continuation. Rows are batched longest first, to waste little padding."""
-    order = sorted(range(len(rows)), key=lambda i: -len(rows[i].context) - len(rows[i].continuation))
-    scores = [0.0] * len(rows)
-    for start in range(0, len(order), batch_size):
-        chunk = order[start : start + batch_size]
-        batch = continuation_batch([rows[i] for i in chunk], pad_id, model.device)
-        for i, score in zip(chunk, summed_continuation_log_probs(model, batch).tolist()):
-            scores[i] = score
-    return scores
+    tokens = [r.context + r.continuation for r in rows]
+    batched = batches(tokens, pad_id, batch_size, model.device, order=longest_first(tokens))
+    return map_rows(batched, lambda batch: summed_continuation_log_probs(model, continuation_batch(batch, rows)).tolist())
 
 
 def argmax(values: list[float]) -> int:
