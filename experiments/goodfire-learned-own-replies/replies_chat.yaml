@@ -1,0 +1,10 @@
+# The first user turn of 1000 UltraChat test_sft conversations of at most 512 prompt tokens (the general text reads train_sft), in the chat template, with the intact model's greedy reply.
+#   python scripts/generate_replies.py --config experiments/goodfire-learned-own-replies/replies_chat.yaml   # GPU, H200
+run_id: replies_chat
+results_dir: experiments/goodfire-learned-own-replies
+runs_dir: runs/goodfire-learned-own-replies
+model:
+  family: qwen1
+  name: Qwen/Qwen-7B-Chat
+  revision: 93a65d34827a3cc269b727e67004743b723e2f83
+task: {kind: chat, path: HuggingFaceH4/ultrachat_200k, split: test_sft, n_items: 1000, max_prompt_tokens: 512, max_new_tokens: 256, batch_size: 8}
