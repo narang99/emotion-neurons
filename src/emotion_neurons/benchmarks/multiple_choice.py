@@ -104,12 +104,30 @@ def continuation_batch(rows: list[TokenizedOption], pad_id: int, device: torch.d
 
 
 def summed_continuation_log_probs(model: PreTrainedModel, batch: ReadBatch) -> Float[Tensor, " row"]:
+    """Per row: the sum of the log-probabilities of its continuation's tokens.
+
+    Two options of one question. The token split and the numbers are made up.
+
+        position      0      1        2        3        4
+        row 0         What   causes   sound?   vib      rations
+        row 1         What   causes   sound?   pitch    <pad>
+
+        read, row 0   -      -        yes      yes      -
+        read, row 1   -      -        yes      -        -
+
+    - `next_tokens` is the input shifted left, so each position holds the token it should predict.
+      - Row 0 reads `vib` and `rations`. Row 1 reads `pitch`.
+    - Each read position gives a log-probability for its next token, say -4 and -1 for row 0, and -6 for row 1.
+    - The result is one sum per row: `[-5, -6]`.
+    - `log_softmax` runs only on the read positions. On the whole batch it would take much more memory.
+    """
     logits = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask, use_cache=False).logits
-    log_probs = logits[batch.read].float().log_softmax(-1)
-    targets = batch.input_ids.roll(-1, dims=1)[batch.read]
-    token_log_probs = log_probs.gather(-1, targets[:, None])[:, 0]
-    row_of_token = torch.arange(len(batch.read), device=batch.read.device)[:, None].expand_as(batch.read)[batch.read]
-    return torch.zeros(len(batch.read), device=logits.device).index_add_(0, row_of_token, token_log_probs)
+    next_tokens = batch.input_ids.roll(-1, dims=1)
+    sums = []
+    for row_logits, row_next_tokens, read in zip(logits, next_tokens, batch.read):
+        log_probs = row_logits[read].float().log_softmax(-1)
+        sums.append(log_probs.gather(-1, row_next_tokens[read][:, None]).sum())
+    return torch.stack(sums)
 
 
 @torch.no_grad()
