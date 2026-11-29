@@ -24,9 +24,10 @@ All with the poles, start band (p5/p95) and median of `goodfire-learned-threshol
 |---|---|---|---|
 | A: batch order | 24 to 31 | seeds 0, 1, 2, 3, 4 | batch order; seed 0 is the existing `train_k24_lambda2` |
 | B: text | 24 to 31 | slices at 105k, 305k, 505k | the training windows; 105k is the existing `train_k24_lambda2` |
-| C: depth | 0 to 31 | seeds 0, 1, 2 | batch order; seed 0 is the existing `train_k0_lambda2` |
+| C: batch order, all layers | 0 to 31 | seeds 0, 1, 2 | batch order; seed 0 is the existing `train_k0_lambda2` |
+| D: text, all layers | 0 to 31 | slices at 105k, 305k, 505k | the training windows; 105k is the existing `train_k0_lambda2` |
 
-- 8 new training runs, about 2 to 3 minutes each on the H200. Each is scored on the held-out text (`scripts/ablation.py`).
+- 10 new training runs (A 4, B 2, C 2, D 2), about 2 to 3 minutes each on the H200. Each is scored on the held-out text (`scripts/ablation.py`).
 
 ## Measures
 
