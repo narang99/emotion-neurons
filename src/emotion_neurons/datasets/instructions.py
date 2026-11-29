@@ -7,6 +7,8 @@
   the template that follows the user's message (Qwen-1: <|im_end|> \\n <|im_start|> assistant \\n).
   - Their count comes from the template itself (`post_instruction_length`), not a fixed number, so another model
     family (e.g. Qwen3 with its empty think block) gets its own positions.
+  - `instruction_positions` adds the last tokens of the instruction before them, so position -6 is the instruction's
+    last token. These tokens are different words in each prompt; a direction there is a mean at an offset from the end.
 """
 
 import json
@@ -76,5 +78,5 @@ class InstructionSet:
 
     def render(self, example: Example, tokenizer: PreTrainedTokenizerBase, adapter: ModelAdapter) -> Rendered:
         ids = tokenizer(adapter.chat_prompt(tokenizer, example.text), add_special_tokens=False)["input_ids"]
-        k = post_instruction_length(tokenizer, adapter)
+        k = post_instruction_length(tokenizer, adapter) + self.cfg.instruction_positions
         return Rendered(input_ids=ids, positions=list(range(len(ids) - k, len(ids))))
