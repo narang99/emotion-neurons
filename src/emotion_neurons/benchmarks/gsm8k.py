@@ -34,6 +34,7 @@ from jaxtyping import Int
 from torch import Tensor
 from transformers import PreTrainedModel, PreTrainedTokenizerBase, StoppingCriteria, StoppingCriteriaList
 
+from ..batching import Batch, batches, longest_first, map_rows
 from ..config import Gsm8k
 from . import ItemScores
 from .multiple_choice import encode, subsample
@@ -91,16 +92,6 @@ def few_shot_prefix(train: list[dict], shots: int, seed: int) -> str:
     return "".join(f"Question: {e['question']}\nAnswer: {e['answer']}\n\n" for e in examples)
 
 
-def left_padded(rows: list[list[int]], pad_id: int) -> tuple[Int[Tensor, "batch seq"], Int[Tensor, "batch seq"]]:
-    width = max(len(r) for r in rows)
-    ids = torch.full((len(rows), width), pad_id, dtype=torch.long)
-    mask = torch.zeros((len(rows), width), dtype=torch.long)
-    for j, r in enumerate(rows):
-        ids[j, width - len(r) :] = torch.tensor(r)
-        mask[j, width - len(r) :] = 1
-    return ids, mask
-
-
 class StopOnStrings(StoppingCriteria):
     """Per row: done once the tail of its generated text holds a stop string.
 
@@ -129,23 +120,26 @@ def greedy_replies(
     model: PreTrainedModel, tokenizer: PreTrainedTokenizerBase, prompts: list[list[int]], max_new_tokens: int, batch_size: int
 ) -> list[str]:
     """Rows are batched longest first; replies come back in prompt order, cut at the first stop string."""
-    order = sorted(range(len(prompts)), key=lambda i: -len(prompts[i]))
-    replies = [""] * len(prompts)
-    for start in range(0, len(order), batch_size):
-        chunk = order[start : start + batch_size]
-        ids, mask = left_padded([prompts[i] for i in chunk], tokenizer.pad_token_id)
-        out = model.generate(
-            input_ids=ids.to(model.device),
-            attention_mask=mask.to(model.device),
-            max_new_tokens=max_new_tokens,
-            do_sample=False,
-            pad_token_id=tokenizer.pad_token_id,
-            eos_token_id=end_token_ids(tokenizer),
-            stopping_criteria=StoppingCriteriaList([StopOnStrings(tokenizer, ids.shape[1])]),
-        )
-        for i, row in zip(chunk, out[:, ids.shape[1] :]):
-            kept = [t for t in row.tolist() if t not in end_token_ids(tokenizer)]
-            replies[i] = cut_at_stop(tokenizer.decode(kept))
+    batched = batches(prompts, tokenizer.pad_token_id, batch_size, model.device, side="left", order=longest_first(prompts))
+    return map_rows(batched, lambda batch: batch_replies(model, tokenizer, batch, max_new_tokens))
+
+
+def batch_replies(model: PreTrainedModel, tokenizer: PreTrainedTokenizerBase, batch: Batch, max_new_tokens: int) -> list[str]:
+    """Greedy replies of one left-padded batch, without end tokens and cut at the first stop string."""
+    width = batch.input_ids.shape[1]
+    out = model.generate(
+        input_ids=batch.input_ids,
+        attention_mask=batch.attention_mask,
+        max_new_tokens=max_new_tokens,
+        do_sample=False,
+        pad_token_id=tokenizer.pad_token_id,
+        eos_token_id=end_token_ids(tokenizer),
+        stopping_criteria=StoppingCriteriaList([StopOnStrings(tokenizer, width)]),
+    )
+    replies = []
+    for row in out[:, width:]:
+        kept = [t for t in row.tolist() if t not in end_token_ids(tokenizer)]
+        replies.append(cut_at_stop(tokenizer.decode(kept)))
     return replies
 
 

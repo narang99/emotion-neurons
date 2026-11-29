@@ -13,16 +13,21 @@
 """
 
 import json
+import math
 import subprocess
 import time
+from collections.abc import Iterator
 from functools import cached_property
 
 import torch
+from jaxtyping import Float, Int
 from safetensors.torch import save_file
+from torch import Tensor
 from tqdm import tqdm
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
-from ..capture import late_means, padded, pooled_position_sums, position_mask
+from ..batching import Batch, batches, chunks, longest_first, position_mask
+from ..capture import late_means, pooled_sums
 from ..config import EmotionVectorsExtraction, ExtractionRunConfig
 from ..datasets import Rendered, example_set
 from ..emotions import EMOTIONS, SITES
@@ -33,23 +38,35 @@ from ..token_scores import save_token_scores, story_token_scores
 from ..vectors import RECIPES, EmotionVectors
 from ..vectors.checks import heldout_accuracy
 
+BatchSums = dict[str, Float[Tensor, "batch dim"]]
+StorySums = dict[str, Float[Tensor, "story dim"]]
+"""fp32 sums keyed `<site>/<early|late>`."""
+StoryCounts = Int[Tensor, "story 2"]
+"""Tokens per story in each range (early, late)."""
+
 
 def git_commit() -> str:
     return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip() or "unknown"
 
 
-def batch_sums(model, layer: int, batch: list[Rendered], pad_id: int):
-    ids, mask = padded([r.input_ids for r in batch], pad_id)
-    late = position_mask([r.positions for r in batch], ids.shape[1])
-    ids, mask, late = ids.to(model.device), mask.to(model.device), late.to(model.device)
-    return pooled_position_sums(read_layer(model, layer, ids, mask), mask, late)
+def batch_sums(
+    model: PreTrainedModel, layer: int, batch: Batch, rendered: list[Rendered]
+) -> tuple[BatchSums, Int[Tensor, "batch 2"]]:
+    late = position_mask([rendered[i].positions for i in batch.index], batch.input_ids.shape[1])
+    acts = read_layer(model, layer, batch.input_ids, batch.attention_mask)
+    return pooled_sums(acts, batch.attention_mask, late.to(batch.attention_mask.device))
+
+
+def story_batches(
+    model: PreTrainedModel, pad_id: int, rendered: list[Rendered], batch_size: int, order: list[int]
+) -> Iterator[Batch]:
+    return batches([r.input_ids for r in rendered], pad_id, batch_size, model.device, order=order)
 
 
 def pad_tokens_per_story(lengths: list[int], order: list[int], batch_size: int) -> dict[int, int]:
     """Pad tokens each story gets: its batch's longest story minus its own length. Batches follow `order`."""
     pad = {}
-    for start in range(0, len(order), batch_size):
-        batch = order[start : start + batch_size]
+    for batch in chunks(order, batch_size):
         longest = max(lengths[i] for i in batch)
         pad.update({i: longest - lengths[i] for i in batch})
     return pad
@@ -61,7 +78,7 @@ def padding_check(model, pad_id: int, cfg: ExtractionRunConfig, stories, rendere
     pad = pad_tokens_per_story([len(r.input_ids) for r in rendered], order, extract.batch_size)
     i = max(pad, key=pad.get)
     print(f"[padding check] {stories[i].id} had {pad[i]} pad tokens in its batch")
-    alone, c = batch_sums(model, extract.layer, [rendered[i]], pad_id)
+    alone, c = batch_sums(model, extract.layer, next(story_batches(model, pad_id, rendered, 1, [i])), rendered)
     assert torch.equal(c.cpu()[0], counts[i]), "token counts differ alone vs batched"
     for site, v in alone.items():
         rel = ((v.cpu()[0] - sums[site][i]).norm() / sums[site][i].norm()).item()
@@ -77,17 +94,19 @@ def token_lengths(rendered: list[Rendered], cfg: ExtractionRunConfig) -> list[in
     return lengths
 
 
-def extract_all(model, pad_id: int, cfg: ExtractionRunConfig, rendered: list[Rendered], order: list[int]):
-    """Pooled sums for every story, batched in `order`. Returns `sums` per site and `counts` [story, 2]."""
+def extract_all(
+    model: PreTrainedModel, pad_id: int, cfg: ExtractionRunConfig, rendered: list[Rendered], order: list[int]
+) -> tuple[StorySums, StoryCounts]:
+    """Pooled sums for every story, batched in `order`."""
     extract = cfg.emotion_vectors.extract
-    sums: dict[str, torch.Tensor] = {}
+    sums: StorySums = {}
     counts = torch.zeros(len(rendered), 2, dtype=torch.int64)
-    for start in tqdm(range(0, len(order), extract.batch_size), desc="extract"):
-        idx = order[start : start + extract.batch_size]
-        out, c = batch_sums(model, extract.layer, [rendered[i] for i in idx], pad_id)
+    batched = story_batches(model, pad_id, rendered, extract.batch_size, order)
+    for batch in tqdm(batched, total=math.ceil(len(order) / extract.batch_size), desc="extract"):
+        out, c = batch_sums(model, extract.layer, batch, rendered)
         for site, v in out.items():
-            sums.setdefault(site, torch.zeros(len(rendered), v.shape[1], dtype=torch.float32))[idx] = v.cpu()
-        counts[idx] = c.cpu()
+            sums.setdefault(site, torch.zeros(len(rendered), v.shape[1], dtype=torch.float32))[batch.index] = v.cpu()
+        counts[batch.index] = c.cpu()
     return sums, counts
 
 
@@ -152,7 +171,7 @@ class EmotionVectorsMethod:
 
         rendered = [examples_of.render(e, tokenizer, self.adapter) for e in examples]
         lengths = token_lengths(rendered, self.cfg)
-        order = sorted(range(len(stories)), key=lambda i: -lengths[i])  # similar lengths share a batch
+        order = longest_first([r.input_ids for r in rendered])
         sums, counts = extract_all(model, tokenizer.pad_token_id, self.cfg, rendered, order)
         print(f"[extract] done, {time.time() - t0:.0f}s")
 

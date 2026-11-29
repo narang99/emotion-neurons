@@ -28,7 +28,7 @@ from safetensors.torch import load_file
 from torch import Tensor
 from transformers import PreTrainedModel
 
-from .capture.batch import padded, position_mask
+from .batching import batches, position_mask
 from .config import AllPositions, MlpWriter, PositionsConfig, SkipFirst, Writer
 from .models import ModelAdapter, writer_projection
 from .models.qwen3 import hooks
@@ -66,7 +66,7 @@ def random_mask_like(mask: NeuronMask) -> NeuronMask:
 
 
 def ablated_positions(positions: PositionsConfig, seq: int, device: torch.device) -> Bool[Tensor, " seq"]:
-    """Rows are right padded (`capture.batch.padded`), so index i is the i-th token of every row."""
+    """Rows are right padded (`batching.batches`), so index i is the i-th token of every row."""
     match positions:
         case AllPositions():
             return torch.ones(seq, dtype=torch.bool, device=device)
@@ -176,21 +176,19 @@ def text_batches(
     windows: list[list[int]], pad_id: int, batch_size: int, skip_first: int, device: str | torch.device
 ) -> Iterator[ReadBatch]:
     """Every position from `skip_first` on that has a real next token."""
-    for start in range(0, len(windows), batch_size):
-        ids, mask = padded(windows[start : start + batch_size], pad_id)
-        read = torch.zeros_like(mask, dtype=torch.bool)
-        read[:, :-1] = mask[:, 1:].bool()
+    for batch in batches(windows, pad_id, batch_size, device):
+        read = torch.zeros_like(batch.attention_mask, dtype=torch.bool)
+        read[:, :-1] = batch.attention_mask[:, 1:].bool()
         read[:, :skip_first] = False
-        yield ReadBatch(ids.to(device), mask.to(device), read.to(device))
+        yield ReadBatch(batch.input_ids, batch.attention_mask, read)
 
 
 def prompt_batches(
     rows: list[list[int]], positions: list[list[int]], pad_id: int, batch_size: int, device: str | torch.device
 ) -> Iterator[ReadBatch]:
-    for start in range(0, len(rows), batch_size):
-        ids, mask = padded(rows[start : start + batch_size], pad_id)
-        read = position_mask(positions[start : start + batch_size], ids.shape[1])
-        yield ReadBatch(ids.to(device), mask.to(device), read.to(device))
+    for batch in batches(rows, pad_id, batch_size, device):
+        read = position_mask([positions[i] for i in batch.index], batch.input_ids.shape[1])
+        yield ReadBatch(batch.input_ids, batch.attention_mask, read.to(device))
 
 
 def next_token_log_probs(model: PreTrainedModel, batch: ReadBatch) -> Float[Tensor, "position vocab"]:

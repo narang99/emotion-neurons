@@ -19,6 +19,7 @@ from jaxtyping import Float, Int
 from torch import Tensor
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
+from .batching import batches
 from .config import AllTokensMean, BandMean, PolesConfig, TextSample, Writer
 from .models import ModelAdapter, writer_projection
 from .models.qwen3 import StopForward, forward_until_stop, hooks
@@ -35,16 +36,6 @@ def collect_windows(cfg: TextSample, tokenizer: PreTrainedTokenizerBase) -> list
         windows += [w for _, w in corpus_windows(corpus, tokenizer, cfg.window, cfg.min_window, cfg.seed)]
         print(f"[corpus] {corpus.name}: {len(windows) - start} windows, {sum(len(w) for w in windows[start:])} tokens")
     return windows
-
-
-def padded_batch(windows: list[list[int]], pad_id: int) -> tuple[Int[Tensor, "batch seq"], Int[Tensor, "batch seq"]]:
-    longest = max(len(w) for w in windows)
-    ids = torch.full((len(windows), longest), pad_id, dtype=torch.long)
-    mask = torch.zeros((len(windows), longest), dtype=torch.long)
-    for j, w in enumerate(windows):
-        ids[j, : len(w)] = torch.tensor(w)
-        mask[j, : len(w)] = 1
-    return ids, mask
 
 
 def read_neurons(
@@ -78,10 +69,9 @@ def layer_activations(
 ) -> Float[Tensor, "token neuron"]:
     """All units of one layer at every kept token, in fp16 on the CPU (210k x 12288 is about 5 GB)."""
     rows = []
-    for start in range(0, len(windows), cfg.batch_size):
-        ids, mask = padded_batch(windows[start : start + cfg.batch_size], pad_id)
-        a = read_neurons(model, adapter, writer, layer, ids.to(model.device), mask.to(model.device))
-        keep = mask.bool().to(a.device)
+    for batch in batches(windows, pad_id, cfg.batch_size, model.device):
+        a = read_neurons(model, adapter, writer, layer, batch.input_ids, batch.attention_mask)
+        keep = batch.attention_mask.bool().to(a.device)
         keep[:, : cfg.skip_first] = False
         rows.append(a[keep].half().cpu())
     return torch.cat(rows)

@@ -18,47 +18,23 @@ from ..emotions import HOOKED_SITES, RANGES, Site
 StoryMeans = dict[Site, Float[Tensor, "story dim"]]
 
 
-def range_masks(
-    attention_mask: Int[Tensor, "batch seq"], late: Bool[Tensor, "batch seq"]
-) -> dict[str, Bool[Tensor, "batch seq"]]:
-    real = attention_mask.bool()
-    return {"early": real & ~late, "late": real & late}
-
-
-def split_masks(attention_mask: Int[Tensor, "batch seq"], split_token: int) -> dict[str, Bool[Tensor, "batch seq"]]:
-    positions = torch.arange(attention_mask.shape[1], device=attention_mask.device)
-    return range_masks(attention_mask, (positions >= split_token).expand_as(attention_mask))
-
-
 def pooled_sums(
-    acts: dict[Site, Float[Tensor, "batch seq dim"]], attention_mask: Int[Tensor, "batch seq"], split_token: int
-) -> tuple[dict[str, Float[Tensor, "batch dim"]], Int[Tensor, "batch 2"]]:
-    """fp32 sums per site and range, and the token count per range."""
-    return pooled_range_sums(acts, split_masks(attention_mask, split_token))
-
-
-def pooled_position_sums(
     acts: dict[Site, Float[Tensor, "batch seq dim"]], attention_mask: Int[Tensor, "batch seq"], late: Bool[Tensor, "batch seq"]
 ) -> tuple[dict[str, Float[Tensor, "batch dim"]], Int[Tensor, "batch 2"]]:
-    """As `pooled_sums`, with the late range given per row (an example set's `Rendered.positions`)."""
-    return pooled_range_sums(acts, range_masks(attention_mask, late))
+    """fp32 sums per site and range, and the token count per range (early, late).
 
-
-def pooled_range_sums(
-    acts: dict[Site, Float[Tensor, "batch seq dim"]], masks: dict[str, Bool[Tensor, "batch seq"]]
-) -> tuple[dict[str, Float[Tensor, "batch dim"]], Int[Tensor, "batch 2"]]:
-    counts = torch.stack([masks[r].sum(1) for r in RANGES], 1)
-    return sums_per_site_and_range(acts, masks), counts
-
-
-def sums_per_site_and_range(
-    acts: dict[Site, Float[Tensor, "batch seq dim"]], masks: dict[str, Bool[Tensor, "batch seq"]]
-) -> dict[str, Float[Tensor, "batch dim"]]:
-    sums = {}
-    for site in HOOKED_SITES:
-        for name, mask in masks.items():
-            sums[f"{site}/{name}"] = einsum(acts[site].float(), mask.float(), "batch seq dim, batch seq -> batch dim")
-    return sums
+    - `late` marks each row's late positions (an example set's `Rendered.positions`).
+    - Early is every other real token. Padding is in neither range.
+    """
+    real = attention_mask.bool()
+    ranges = {"early": real & ~late, "late": real & late}
+    sums = {
+        f"{site}/{name}": einsum(acts[site].float(), mask.float(), "batch seq dim, batch seq -> batch dim")
+        for site in HOOKED_SITES
+        for name, mask in ranges.items()
+    }
+    counts = torch.stack([ranges[name].sum(1) for name in RANGES], 1)
+    return sums, counts
 
 
 def late_means(run_dir: Path) -> StoryMeans:
