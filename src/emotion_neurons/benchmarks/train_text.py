@@ -8,7 +8,11 @@
 - One item is one text: the prompt exactly as `sources` builds it, then the correct continuation.
   - Multiple choice: the context of the correct option, then its continuation.
   - GSM8K: `Question: ...\\nAnswer: <worked solution with #### N>`, the format of its shots.
-- Texts are shuffled with a seed and taken until a token budget per benchmark is reached.
+- Items are shuffled with a seed, joined with a blank line between them, and cut into windows, until a token budget
+  per benchmark is reached.
+  - Why joined: most items are one short sentence (WinoGrande, ARC), under the minimum window of general text.
+    Cut one by one, those were dropped, so the fit saw too few of them, and only the longest.
+  - The joined stream reads like a few-shot prompt. A window never mixes two benchmarks.
 """
 
 import random
@@ -94,9 +98,23 @@ def texts_for(name: str) -> list[str]:
     raise ValueError(f"no train text for {name}")
 
 
+SEPARATOR = "\n\n"
+
+
 def cut(ids: list[int], window: int, min_window: int) -> list[list[int]]:
     """Windows of at most `window` tokens, as general text is cut (`texts.corpus_windows`)."""
     return [ids[s : s + window] for s in range(0, len(ids), window) if len(ids[s : s + window]) >= min_window]
+
+
+def joined_ids(texts: list[str], tokenizer: PreTrainedTokenizerBase, budget: int) -> list[int]:
+    """The token ids of `texts` joined by `SEPARATOR`, taking whole texts until `budget` tokens."""
+    separator = tokenizer(SEPARATOR, add_special_tokens=False)["input_ids"]
+    ids: list[int] = []
+    for text in texts:
+        if len(ids) >= budget:
+            break
+        ids += (separator if ids else []) + tokenizer(text, add_special_tokens=False)["input_ids"]
+    return ids
 
 
 def benchmark_windows(cfg: BenchmarkText, tokenizer: PreTrainedTokenizerBase, window: int, min_window: int) -> list[list[int]]:
@@ -104,12 +122,7 @@ def benchmark_windows(cfg: BenchmarkText, tokenizer: PreTrainedTokenizerBase, wi
     for name, budget in cfg.tokens.items():
         texts = texts_for(name)
         random.Random(cfg.seed).shuffle(texts)
-        taken, start = 0, len(windows)
-        for text in texts:
-            if taken >= budget:
-                break
-            for w in cut(tokenizer(text, add_special_tokens=False)["input_ids"], window, min_window):
-                windows.append(w)
-                taken += len(w)
-        print(f"[benchmark text] {name}: {len(windows) - start} windows, {taken} tokens", flush=True)
+        ours = cut(joined_ids(texts, tokenizer, budget), window, min_window)
+        windows += ours
+        print(f"[benchmark text] {name}: {len(ours)} windows, {sum(len(w) for w in ours)} tokens", flush=True)
     return windows
