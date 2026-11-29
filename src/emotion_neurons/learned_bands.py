@@ -181,13 +181,17 @@ def train(
                 Step(
                     step=len(steps),
                     positions=int(batch.read.sum()),
-                    kl=float(kl),
-                    active_share=float(share),
-                    loss=float(loss),
+                    kl=kl.item(),
+                    active_share=share.item(),
+                    loss=loss.item(),
                 )
             )
             if steps[-1].step % cfg.log_every == 0:
-                print(f"[train] epoch {epoch} step {steps[-1].step}: kl {kl:.4f}, active {share:.4f}, loss {loss:.4f}")
+                step = steps[-1]
+                print(
+                    f"[train] epoch {epoch} step {step.step}: kl {step.kl:.4f}, active {step.active_share:.4f}, loss {step.loss:.4f}",
+                    flush=True,  # long runs log to a file; without a flush nothing shows until the run ends
+                )
     return steps
 
 
