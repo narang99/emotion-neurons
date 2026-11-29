@@ -401,6 +401,9 @@ class AblationRunConfig(RunConfig):
     mask_seed: int = Field(0, description="seed of the random control's neuron draws")
 
 
+LrSchedule = Literal["constant", "linear", "cosine"]
+
+
 class BandTraining(Section):
     """Gradient descent on the band thresholds of layers `start` to `stop` (exclusive) (`learned_bands`)."""
 
@@ -410,6 +413,7 @@ class BandTraining(Section):
     eps: float = Field(0.05, gt=0, description="width of the gradient kernel at a threshold, in units of the start band width")
     lr: float = Field(0.01, gt=0, description="Adam step on the thresholds, in units of the start band width")
     epochs: int = 1
+    schedule: LrSchedule = Field("constant", description="how lr changes over the run (`learned_bands.lr_factor`)")
     log_every: int = 10
 
     def layers(self, n_layers: int) -> list[int]:
