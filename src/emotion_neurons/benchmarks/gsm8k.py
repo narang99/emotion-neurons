@@ -26,19 +26,34 @@ FLEXIBLE = re.compile(r"(-?[$0-9.,]{2,})|(-?[0-9]+)")
 
 
 def normalize(number: str) -> str:
+    """Answers are compared as strings, so `$1,000.` and `1000` must be written the same way.
+
+    It never converts to a number: `7.0` and `7` still differ.
+    """
     return re.sub(r"\.$", "", number.replace(",", "").replace("$", "").strip())
 
 
 def target(answer: str) -> str:
+    """A GSM8K `answer` is the worked solution, then `#### <number>`.
+
+    The working holds other numbers, so only the marker picks the final one reliably.
+    """
     return normalize(answer.split("####")[-1])
 
 
 def strict_answer(reply: str) -> str | None:
+    """Needs the right number and the format the shots show. A reply without `#### ` is wrong."""
     match = STRICT.search(reply)
     return normalize(match.group(1)) if match else None
 
 
 def flexible_answer(reply: str) -> str | None:
+    """Ignores the format.
+
+    - Strict drops and flexible holds: the model lost the `####` format.
+    - Both drop: the model no longer reaches the right number.
+    - Flexible can be wrong where strict is right, if more numbers follow the `####` line.
+    """
     matches = FLEXIBLE.findall(reply)
     return normalize(next(g for g in matches[-1] if g)) if matches else None
 
@@ -49,6 +64,11 @@ def cut_at_stop(reply: str) -> str:
 
 
 def few_shot_prefix(train: list[dict], shots: int, seed: int) -> str:
+    """A shot is a solved train problem shown before the test question. The model only reads it.
+
+    - Shots show the step by step working and the closing `#### <number>`.
+    - The seed fixes the draw, so intact and ablated models see identical prompts.
+    """
     examples = random.Random(seed).sample(train, shots)
     return "".join(f"Question: {e['question']}\nAnswer: {e['answer']}\n\n" for e in examples)
 
@@ -64,7 +84,13 @@ def left_padded(rows: list[list[int]], pad_id: int) -> tuple[Int[Tensor, "batch 
 
 
 class StopOnStrings(StoppingCriteria):
-    """Per row: done once the tail of its generated text holds a stop string."""
+    """Per row: done once the tail of its generated text holds a stop string.
+
+    - A base model often follows its answer with a new `Question:`. An end token alone would not stop it.
+    - The prompt is skipped because its shots already hold `Question:`.
+    - Only the tail is decoded: a new stop string can only be at the end, and this runs at every step.
+    - The stop string stays in the output. `cut_at_stop` removes it.
+    """
 
     def __init__(self, tokenizer: PreTrainedTokenizerBase, prompt_width: int, tail_tokens: int = 12):
         self.tokenizer = tokenizer
