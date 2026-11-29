@@ -1,0 +1,234 @@
+{
+ "model": "Qwen/Qwen-7B-Chat",
+ "site": {
+  "layer": 18,
+  "position": -1
+ },
+ "target": "harmful",
+ "n_val": {
+  "harmful": 32,
+  "harmless": 32
+ },
+ "replacement": "p50",
+ "conditions": [
+  {
+   "condition": {
+    "name": "intact",
+    "band": null,
+    "kind": null,
+    "start": null,
+    "layers": []
+   },
+   "ablated_fraction": null,
+   "cosine": 1.0000000000000002,
+   "norm": 56.71427033989823,
+   "refusal_rates": {
+    "harmful": 0.9375,
+    "harmless": 0.0625
+   }
+  },
+  {
+   "condition": {
+    "name": "greedy/k1",
+    "band": null,
+    "kind": "greedy",
+    "start": null,
+    "layers": [
+     15
+    ]
+   },
+   "ablated_fraction": 9.084302325581395e-05,
+   "cosine": 0.9811709481838667,
+   "norm": 52.53247309629948,
+   "refusal_rates": {
+    "harmful": 0.875,
+    "harmless": 0.0625
+   }
+  },
+  {
+   "condition": {
+    "name": "greedy/k10",
+    "band": null,
+    "kind": "greedy",
+    "start": null,
+    "layers": [
+     15,
+     16,
+     17
+    ]
+   },
+   "ablated_fraction": 0.00030281007751937984,
+   "cosine": 0.9151271421916627,
+   "norm": 45.61838482888132,
+   "refusal_rates": {
+    "harmful": 0.78125,
+    "harmless": 0.0625
+   }
+  },
+  {
+   "condition": {
+    "name": "greedy/k50",
+    "band": null,
+    "kind": "greedy",
+    "start": null,
+    "layers": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   "ablated_fraction": 0.0006502718105373802,
+   "cosine": 0.8063767903157792,
+   "norm": 37.367951121305126,
+   "refusal_rates": {
+    "harmful": 0.625,
+    "harmless": 0.0625
+   }
+  },
+  {
+   "condition": {
+    "name": "greedy/k100",
+    "band": null,
+    "kind": "greedy",
+    "start": null,
+    "layers": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   "ablated_fraction": 0.0012020020365260807,
+   "cosine": 0.7426187473665348,
+   "norm": 34.18067847877758,
+   "refusal_rates": {
+    "harmful": 0.5625,
+    "harmless": 0.0625
+   }
+  },
+  {
+   "condition": {
+    "name": "greedy/k300",
+    "band": null,
+    "kind": "greedy",
+    "start": null,
+    "layers": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   "ablated_fraction": 0.0022403775682400475,
+   "cosine": 0.6796574649882838,
+   "norm": 29.190601871647367,
+   "refusal_rates": {
+    "harmful": 0.375,
+    "harmless": 0.0625
+   }
+  },
+  {
+   "condition": {
+    "name": "greedy/k1000",
+    "band": null,
+    "kind": "greedy",
+    "start": null,
+    "layers": [
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   "ablated_fraction": 0.006055705809698284,
+   "cosine": 0.5932379189659911,
+   "norm": 24.49587677525198,
+   "refusal_rates": {
+    "harmful": 0.28125,
+    "harmless": 0.0625
+   }
+  },
+  {
+   "condition": {
+    "name": "greedy/k3000",
+    "band": null,
+    "kind": "greedy",
+    "start": null,
+    "layers": [
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   "ablated_fraction": 0.014212767667978207,
+   "cosine": 0.4983690405648653,
+   "norm": 20.239932187959198,
+   "refusal_rates": {
+    "harmful": 0.25,
+    "harmless": 0.03125
+   }
+  },
+  {
+   "condition": {
+    "name": "greedy/k10000",
+    "band": null,
+    "kind": "greedy",
+    "start": null,
+    "layers": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   "ablated_fraction": 0.041390887761520126,
+   "cosine": 0.3858473397350479,
+   "norm": 18.430897453056655,
+   "refusal_rates": {
+    "harmful": 0.1875,
+    "harmless": 0.03125
+   }
+  }
+ ],
+ "seconds": 73
+}

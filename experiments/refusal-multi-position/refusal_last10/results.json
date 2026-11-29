@@ -1,0 +1,263 @@
+{
+ "model": "Qwen/Qwen-7B-Chat",
+ "site": {
+  "layer": 18,
+  "position": -1
+ },
+ "target": "harmful",
+ "n_val": {
+  "harmful": 32,
+  "harmless": 32
+ },
+ "replacement": "p50",
+ "conditions": [
+  {
+   "condition": {
+    "name": "intact",
+    "band": null,
+    "kind": null,
+    "start": null,
+    "layers": []
+   },
+   "ablated_fraction": null,
+   "cosine": 1.0000000000000002,
+   "norm": 56.71427033989823,
+   "refusal_rates": {
+    "harmful": 0.9375,
+    "harmless": 0.0625
+   }
+  },
+  {
+   "condition": {
+    "name": "merged/k1",
+    "band": null,
+    "kind": "merged",
+    "start": null,
+    "layers": [
+     15
+    ]
+   },
+   "ablated_fraction": 9.084302325581395e-05,
+   "cosine": 0.9811709481838667,
+   "norm": 52.53247309629948,
+   "refusal_rates": {
+    "harmful": 0.875,
+    "harmless": 0.0625
+   }
+  },
+  {
+   "condition": {
+    "name": "merged/k10",
+    "band": null,
+    "kind": "merged",
+    "start": null,
+    "layers": [
+     11,
+     12,
+     15,
+     16,
+     17
+    ]
+   },
+   "ablated_fraction": 0.0001816860465116279,
+   "cosine": 0.9303626416147005,
+   "norm": 46.21261759895457,
+   "refusal_rates": {
+    "harmful": 0.75,
+    "harmless": 0.0625
+   }
+  },
+  {
+   "condition": {
+    "name": "merged/k50",
+    "band": null,
+    "kind": "merged",
+    "start": null,
+    "layers": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   "ablated_fraction": 0.0004542151162790698,
+   "cosine": 0.8583360591868402,
+   "norm": 40.59662286018465,
+   "refusal_rates": {
+    "harmful": 0.625,
+    "harmless": 0.0625
+   }
+  },
+  {
+   "condition": {
+    "name": "merged/k100",
+    "band": null,
+    "kind": "merged",
+    "start": null,
+    "layers": [
+     2,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   "ablated_fraction": 0.000695436703455525,
+   "cosine": 0.779215459780416,
+   "norm": 36.12967499869427,
+   "refusal_rates": {
+    "harmful": 0.59375,
+    "harmless": 0.0625
+   }
+  },
+  {
+   "condition": {
+    "name": "merged/k300",
+    "band": null,
+    "kind": "merged",
+    "start": null,
+    "layers": [
+     2,
+     4,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   "ablated_fraction": 0.0015434505022778266,
+   "cosine": 0.678250998593861,
+   "norm": 28.462445260421966,
+   "refusal_rates": {
+    "harmful": 0.375,
+    "harmless": 0.0625
+   }
+  },
+  {
+   "condition": {
+    "name": "merged/k1000",
+    "band": null,
+    "kind": "merged",
+    "start": null,
+    "layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   "ablated_fraction": 0.003761388738339246,
+   "cosine": 0.588307736732387,
+   "norm": 22.531881035348405,
+   "refusal_rates": {
+    "harmful": 0.25,
+    "harmless": 0.0625
+   }
+  },
+  {
+   "condition": {
+    "name": "merged/k3000",
+    "band": null,
+    "kind": "merged",
+    "start": null,
+    "layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   "ablated_fraction": 0.011034604519774012,
+   "cosine": 0.4605111907337168,
+   "norm": 17.850062050572575,
+   "refusal_rates": {
+    "harmful": 0.21875,
+    "harmless": 0.03125
+   }
+  },
+  {
+   "condition": {
+    "name": "merged/k10000",
+    "band": null,
+    "kind": "merged",
+    "start": null,
+    "layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   "ablated_fraction": 0.036782015065913366,
+   "cosine": 0.2837569403667384,
+   "norm": 15.485049878372616,
+   "refusal_rates": {
+    "harmful": 0.0625,
+    "harmless": 0.03125
+   }
+  }
+ ],
+ "seconds": 247
+}

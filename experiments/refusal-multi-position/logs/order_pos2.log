@@ -1,0 +1,12 @@
+[capture] 256 train, 64 val prompts | 11s
+[greedy] 10000 neurons | 28s
+[greedy probe 0] rebuilt 0.000, cosine 1.000, val accuracy 1.000
+[greedy probe 1] rebuilt 0.071, cosine 0.989, val accuracy 1.000
+[greedy probe 10] rebuilt 0.286, cosine 0.928, val accuracy 1.000
+[greedy probe 50] rebuilt 0.469, cosine 0.831, val accuracy 1.000
+[greedy probe 100] rebuilt 0.547, cosine 0.774, val accuracy 1.000
+[greedy probe 300] rebuilt 0.676, cosine 0.686, val accuracy 1.000
+[greedy probe 1000] rebuilt 0.826, cosine 0.589, val accuracy 1.000
+[greedy probe 3000] rebuilt 0.947, cosine 0.496, val accuracy 1.000
+[greedy probe 10000] rebuilt 0.999, cosine 0.310, val accuracy 1.000
+[saved] experiments/refusal-multi-position/order_pos2/results.json, orders.safetensors | 29s
