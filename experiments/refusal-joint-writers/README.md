@@ -24,6 +24,7 @@ python scripts/poles.py --config experiments/goodfire-median/poles_qwen1.yaml
 python scripts/poles.py --config experiments/refusal-joint-writers/poles_qwen1_attn.yaml
 python scripts/direction_sets.py --config experiments/refusal-joint-writers/joint_order.yaml
 python scripts/refusal_set_ablation.py --config experiments/refusal-joint-writers/refusal_set_joint.yaml
+uv run --no-project --with matplotlib python experiments/refusal-joint-writers/plot_jpeg.py  # refusal_harmful.jpg, CPU
 ```
 
 - On the local H200: attention poles 135s, MLP poles 426s, joint order 98s, ablation sweep 270s.

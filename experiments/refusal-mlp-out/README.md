@@ -19,6 +19,7 @@ On a Colab L4, 90s.
 
 ```
 python scripts/direction_sets.py --config experiments/refusal-mlp-out/refusal_mlp_out.yaml   # GPU, L4
+uv run --no-project --with matplotlib python experiments/refusal-mlp-out/plot_jpeg.py  # removal and keep JPEGs, CPU
 ```
 
 - `refusal_mlp_out/results.json`: greedy set sizes, top 100 neurons, the random-direction accuracies, every curve.
