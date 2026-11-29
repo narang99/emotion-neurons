@@ -420,6 +420,15 @@ class BandTraining(Section):
         return list(range(self.start, n_layers if self.stop is None else self.stop))
 
 
+class BenchmarkText(Section):
+    """Benchmark train-split text added to the training text of a band fit (`benchmarks.train_text`)."""
+
+    tokens: dict[Literal["mmlu", "arc_easy", "arc_challenge", "hellaswag", "winogrande", "gsm8k"], int] = Field(
+        description="token budget per benchmark"
+    )
+    seed: int = Field(0, description="seed of the shuffle that picks the items")
+
+
 class BandTrainingRunConfig(RunConfig):
     """Band thresholds per neuron, trained against the KL to the intact model and the active share (`learned_bands`)."""
 
@@ -429,6 +438,7 @@ class BandTrainingRunConfig(RunConfig):
     replacement: str = Field("p50", description="the stored tensor that in-band values get; it stays fixed")
     text: TextSample = Field(description="training text; skip the poles and the held-out windows with `skip_tokens`")
     training: BandTraining
+    benchmark_text: BenchmarkText | None = Field(None, description="benchmark text added to `text`, None for general text only")
     seed: int = Field(0, description="seed of the batch order")
 
 
