@@ -31,7 +31,7 @@ from pydantic import BaseModel
 from torch import Tensor
 from transformers import PreTrainedModel
 
-from .capture import padded
+from .batching import padded
 from .config import GreedyOrder, NeuronOrder, RandomOrder
 from .datasets import Rendered
 from .models import ModelAdapter, read_resid_pre
