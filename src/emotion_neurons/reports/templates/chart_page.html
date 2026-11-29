@@ -1,0 +1,18 @@
+{# A self-contained page of charts. Unlike base.html, each chart report brings its own stylesheet. #}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ report.title }}</title>
+<style>
+{% block style %}{% endblock %}
+</style>
+</head>
+<body>
+<main{% block main_class %}{% endblock %}>
+{% block body %}{% endblock %}
+</main>
+{% block script %}{% endblock %}
+</body>
+</html>
