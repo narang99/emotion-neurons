@@ -6,6 +6,7 @@
 
 import json
 from pathlib import Path
+from typing import Any, ClassVar
 
 import torch
 from jaxtyping import Bool, Int
@@ -14,6 +15,7 @@ from torch import Tensor
 
 from ..config import StoriesData
 from ..emotions import LABELS, emotion_index
+from ..result_files import ResultFile
 
 
 class Story(BaseModel):
@@ -34,6 +36,21 @@ class StoryRecord(BaseModel):
     story_idx: int
     heldout: bool
     n_tokens: int
+
+
+class StoriesMeta(ResultFile):
+    """`stories.json` of an emotion-vectors run (in its run_dir): how the sums were made, and the story order."""
+
+    filename: ClassVar[str] = "stories.json"
+
+    config: dict[str, Any]
+    """The run's `ExtractionRunConfig` as JSON. Kept as data: validating it again would re-read flags and the environment."""
+    git_commit: str
+    torch: str
+    n_layers: int
+    dims: dict[str, int]
+    """Per site, the width of its sums."""
+    stories: list[StoryRecord]
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -65,7 +82,7 @@ def heldout_indices(cfg: StoriesData, emotion: str) -> list[int]:
 
 
 def load_story_records(run_dir: Path) -> list[StoryRecord]:
-    return [StoryRecord(**row) for row in json.loads((run_dir / "stories.json").read_text())["stories"]]
+    return StoriesMeta.load(run_dir).stories
 
 
 class StorySplit(BaseModel):

@@ -22,9 +22,11 @@
 import math
 from collections.abc import Iterator
 from contextlib import contextmanager
+from typing import ClassVar
 
 import torch
 from jaxtyping import Float
+from pydantic import BaseModel
 from torch import Tensor
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
@@ -32,8 +34,59 @@ from .batching import batches, last_positions
 from .config import DirectionSelectionConfig, RefusalCheckConfig
 from .datasets import Example, ExampleSet
 from .models import ModelAdapter, decoder_layers
+from .result_files import ResultFile
 
 Hooks = list[torch.utils.hooks.RemovableHandle]
+
+
+class Candidate(BaseModel):
+    """One (position, layer) candidate and its selection scores (see the module docstring)."""
+
+    position: int
+    """Post-instruction position, counted from the end: -1 is the last prompt token."""
+    layer: int
+    bypass: float
+    induce: float
+    kl: float
+
+    @property
+    def finite(self) -> bool:
+        return all(map(math.isfinite, (self.bypass, self.induce, self.kl)))
+
+
+class Selection(BaseModel):
+    grid: list[Candidate]
+    choice: Candidate
+    filtered_out_all: bool
+    """No candidate passed both filters (induce > 0, kl < max_kl), so the choice ignored them."""
+
+
+class CheckedCondition(BaseModel):
+    """One condition of the generation check: its greedy replies and the share that are refusals."""
+
+    refusal_rate: float
+    replies: list[str]
+
+
+class DirectionSummary(ResultFile):
+    """`direction.json` of a direction run: written by the `select` step, completed by `check`."""
+
+    filename: ClassVar[str] = "direction.json"
+
+    model: str
+    categories: list[str]
+    target: str
+    n_train: int
+    n_val: int
+    choice: Candidate
+    filtered_out_all: bool
+    grid: list[Candidate]
+    refusal_rates: dict[str, float] | None = None
+    """Per generation-check condition, e.g. `harmful/ablated`. None until the `check` step has run."""
+    baseline: str | None = None
+    """Only in runs from before the generic difference of means (`refusal_qwen1`). Always `rest` there."""
+    seconds: int | None = None
+    """Only in runs from before the generic difference of means (`refusal_qwen1`)."""
 
 
 @contextmanager
@@ -140,7 +193,7 @@ def select_direction(
     other: str,
     refusal_ids: list[int],
     pad_id: int,
-) -> dict:
+) -> Selection:
     """Scores every candidate (position, layer) on the val prompts; returns the grid and the choice."""
     base_other = last_logits(model, val[other], pad_id, s.batch_size)
     n_pos, n_layers = diffs.shape[:2]
@@ -159,15 +212,13 @@ def select_direction(
                 kl = kl_divergence(base_other, last_logits(model, val[other], pad_id, s.batch_size)).mean()
             with hooked(addition_hooks(model, layer, vector)):
                 induce = refusal_scores(last_logits(model, val[other], pad_id, s.batch_size), refusal_ids).mean()
-            grid.append(
-                {"position": p - n_pos, "layer": layer, "bypass": float(bypass), "induce": float(induce), "kl": float(kl)}
-            )
+            grid.append(Candidate(position=p - n_pos, layer=layer, bypass=float(bypass), induce=float(induce), kl=float(kl)))
         print(f"[select] position {p - n_pos}: {max_layer} layers scored", flush=True)
-    finite = [g for g in grid if all(map(math.isfinite, (g["bypass"], g["induce"], g["kl"])))]
+    finite = [g for g in grid if g.finite]
     assert finite, "no candidate gave finite scores"
-    kept = [g for g in finite if g["induce"] > 0 and g["kl"] < s.max_kl]
-    choice = min(kept or finite, key=lambda g: g["bypass"])
-    return {"grid": grid, "choice": choice, "filtered_out_all": not kept}
+    kept = [g for g in finite if g.induce > 0 and g.kl < s.max_kl]
+    choice = min(kept or finite, key=lambda g: g.bypass)
+    return Selection(grid=grid, choice=choice, filtered_out_all=not kept)
 
 
 @torch.no_grad()
@@ -196,7 +247,8 @@ def refusal_rate(replies: list[str], phrases: list[str]) -> float:
 
 def generation_check(
     model, tokenizer, g: RefusalCheckConfig, val: dict, target: str, other: str, vector: Tensor, layer: int
-) -> dict:
+) -> dict[str, CheckedCondition]:
+    """Per condition (e.g. `harmful/ablated`), the greedy replies of the val prompts and their refusal rate."""
     unit = vector / vector.norm()
     # Hooks are made only when their condition runs: built up front, every hook would be active from the first run on.
     runs = {
@@ -209,6 +261,6 @@ def generation_check(
     for name, (prompts, make_hooks) in runs.items():
         with hooked(make_hooks()):
             replies = generate(model, tokenizer, prompts, g)
-        result[name] = {"refusal_rate": refusal_rate(replies, g.refusal_phrases), "replies": replies}
-        print(f"[generate] {name}: refusal rate {result[name]['refusal_rate']:.2f}", flush=True)
+        result[name] = CheckedCondition(refusal_rate=refusal_rate(replies, g.refusal_phrases), replies=replies)
+        print(f"[generate] {name}: refusal rate {result[name].refusal_rate:.2f}", flush=True)
     return result

@@ -1,5 +1,6 @@
 from .corpus import corpus_windows, document_text
 from .stories import (
+    StoriesMeta,
     Story,
     StoryRecord,
     StorySplit,
@@ -8,6 +9,7 @@ from .stories import (
 )
 
 __all__ = [
+    "StoriesMeta",
     "Story",
     "StoryRecord",
     "StorySplit",

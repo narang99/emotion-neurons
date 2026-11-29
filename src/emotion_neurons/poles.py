@@ -14,19 +14,39 @@
   - `PolesConfig.mean` chooses it: over all kept tokens, or over the values strictly inside a band of quantiles.
 """
 
+from typing import ClassVar
+
 import torch
 from jaxtyping import Float, Int
 from torch import Tensor
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
 from .batching import batches
-from .config import AllTokensMean, BandMean, PolesConfig, TextSample, Writer
+from .config import AllTokensMean, BandMean, MeanConfig, MlpWriter, PolesConfig, TextSample, Writer
 from .models import ModelAdapter, writer_projection
 from .models.qwen3 import StopForward, forward_until_stop, hooks
+from .result_files import ResultFile
 from .texts import corpus_windows
 
 NEURON_CHUNK = 256
 """Neurons sorted at once on the GPU; 512 warned of memory on an L4."""
+
+
+class PolesMeta(ResultFile):
+    """`meta.json` of scripts/poles.py, next to its `thresholds.safetensors`."""
+
+    filename: ClassVar[str] = "meta.json"
+
+    model: str
+    layers: list[int]
+    writer: Writer = MlpWriter()
+    """Absent from runs before `goodfire-attention-writers`, which always read MLP neurons."""
+    tokens: int
+    """Tokens per layer that the quantiles are over."""
+    quantiles: dict[str, float]
+    """Tensor name to quantile, e.g. `p3` to 0.03."""
+    mean: MeanConfig | None = None
+    """How `mean` was taken. Absent from runs before `goodfire-band-mean`, which stored no mean."""
 
 
 def collect_windows(cfg: TextSample, tokenizer: PreTrainedTokenizerBase) -> list[list[int]]:

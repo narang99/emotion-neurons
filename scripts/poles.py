@@ -5,10 +5,9 @@ over general text, and means. GPU.
 
 - See `emotion_neurons.poles`. A token of neuron n is at its low pole if `a_n <= p3`, at its high pole if `a_n >= p97`.
 - Writes results/<run_id>/thresholds.safetensors: each quantile (e.g. `p3`) and `mean` as [layer, neuron], fp32,
-  `layers` [layer] with the layer numbers of the rows; and `meta.json`.
+  `layers` [layer] with the layer numbers of the rows; and `meta.json` (`PolesMeta`).
 """
 
-import json
 import sys
 import time
 
@@ -17,7 +16,7 @@ from safetensors.torch import save_file
 
 from emotion_neurons.config import PolesRunConfig, load_run_config
 from emotion_neurons.models import adapter_for
-from emotion_neurons.poles import collect_windows, layer_activations, neuron_means, quantiles_per_neuron
+from emotion_neurons.poles import PolesMeta, collect_windows, layer_activations, neuron_means, quantiles_per_neuron
 
 torch.set_grad_enabled(False)
 
@@ -48,15 +47,14 @@ def main():
     tensors = {name: torch.stack(rows).contiguous() for name, rows in per_layer.items()}
     tensors["layers"] = torch.tensor(cfg.layers)
     save_file(tensors, str(cfg.result_dir / "thresholds.safetensors"))
-    meta = {
-        "model": cfg.model.name,
-        "layers": cfg.layers,
-        "writer": cfg.writer.model_dump(),
-        "tokens": tokens,
-        "quantiles": dict(zip(names, cfg.poles.quantiles)),
-        "mean": cfg.poles.mean.model_dump(),
-    }
-    (cfg.result_dir / "meta.json").write_text(json.dumps(meta, indent=1))
+    PolesMeta(
+        model=cfg.model.name,
+        layers=cfg.layers,
+        writer=cfg.writer,
+        tokens=tokens,
+        quantiles=dict(zip(names, cfg.poles.quantiles)),
+        mean=cfg.poles.mean,
+    ).save(cfg.result_dir)
     print(f"[saved] {cfg.result_dir}/thresholds.safetensors")
     print(f"[total] {time.time() - t0:.0f}s")
 

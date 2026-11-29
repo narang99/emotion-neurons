@@ -6,16 +6,16 @@ intact model. GPU.
 - See `emotion_neurons.ablation`. Needs a poles.py run of the same model, for every ablated layer.
 - Text: held-out general text, loss and KL at every position. Prompts (optional): KL at the post-instruction
   positions of the val split, per category.
-- Writes results/<run_id>/ablation.json: one `AblationResult` per configured ablation.
+- Writes results/<run_id>/ablation.json (`AblationFile`): one `AblationResult` per configured ablation.
 """
 
-import json
 import sys
 import time
 
 import torch
 
 from emotion_neurons.ablation import (
+    AblationFile,
     MeanAblation,
     ablation_result,
     compare,
@@ -64,17 +64,15 @@ def main():
                 r.prompts[category] = prompt_kl(t)
                 print(f"[prompts] {r.name} {category}: KL {r.prompts[category].kl_per_position:.4f}")
 
-    cfg.result_dir.mkdir(parents=True, exist_ok=True)
-    out = {
-        "model": cfg.model.name,
-        "thresholds": str(cfg.thresholds),
-        "band": [cfg.low, cfg.high],
-        "replacement": cfg.replacement,
-        "writer": cfg.writer.model_dump(),
-        "ablations": [r.model_dump() for r in results],
-    }
-    (cfg.result_dir / "ablation.json").write_text(json.dumps(out, indent=1))
-    print(f"[saved] {cfg.result_dir}/ablation.json")
+    out = AblationFile(
+        model=cfg.model.name,
+        thresholds=str(cfg.thresholds),
+        band=(cfg.low, cfg.high),
+        replacement=cfg.replacement,
+        writer=cfg.writer,
+        ablations=results,
+    )
+    print(f"[saved] {out.save(cfg.result_dir)}")
     print(f"[total] {time.time() - t0:.0f}s")
 
 

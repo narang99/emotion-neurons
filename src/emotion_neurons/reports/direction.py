@@ -15,17 +15,9 @@ from pydantic import BaseModel
 
 from ..config import ExtractionRunConfig
 from ..datasets import InstructionSet
-from ..directions import is_refusal
+from ..directions import Candidate, DirectionSummary, is_refusal
 from ..token_scores import load_token_scores
 from .token_views import TokenView, prompt_views
-
-
-class Choice(BaseModel):
-    position: int
-    layer: int
-    bypass: float
-    induce: float
-    kl: float
 
 
 class Condition(BaseModel):
@@ -54,7 +46,7 @@ class DirectionReport(BaseModel):
     n_train: int
     n_val: int
     max_kl: float
-    choice: Choice
+    choice: Candidate
     filtered_out_all: bool
     conditions: list[Condition]
     replies: list[ReplyGroup]
@@ -83,14 +75,15 @@ def reply_groups(cfg: ExtractionRunConfig, replies: dict[str, list[str]]) -> lis
     return groups
 
 
-def conditions(summary: dict, target: str, other: str) -> list[Condition]:
+def conditions(summary: DirectionSummary, target: str, other: str) -> list[Condition]:
+    assert summary.refusal_rates is not None, "no refusal rates: run the check step first"
     described = {
         f"{target}/plain": f"{target} prompts, no change",
         f"{target}/ablated": f"{target} prompts, direction ablated at every layer",
         f"{other}/plain": f"{other} prompts, no change",
         f"{other}/added": f"{other} prompts, direction added at its layer",
     }
-    return [Condition(name=k, description=described[k], refusal_rate=v) for k, v in summary["refusal_rates"].items()]
+    return [Condition(name=k, description=described[k], refusal_rate=v) for k, v in summary.refusal_rates.items()]
 
 
 def token_views(cfg: ExtractionRunConfig) -> list[TokenView]:
@@ -101,7 +94,7 @@ def token_views(cfg: ExtractionRunConfig) -> list[TokenView]:
 
 
 def build_direction_report(cfg: ExtractionRunConfig) -> DirectionReport:
-    summary = json.loads((cfg.result_dir / "direction.json").read_text())
+    summary = DirectionSummary.load(cfg.result_dir)
     replies = json.loads((cfg.result_dir / "replies.json").read_text())
     target, max_kl = cfg.direction.target, cfg.direction.selection.max_kl
     other = next(c for c in cfg.instructions.categories if c != target)
@@ -111,11 +104,11 @@ def build_direction_report(cfg: ExtractionRunConfig) -> DirectionReport:
         run_id=cfg.run_id,
         target=target,
         other=other,
-        n_train=summary["n_train"],
-        n_val=summary["n_val"],
+        n_train=summary.n_train,
+        n_val=summary.n_val,
         max_kl=max_kl,
-        choice=Choice(**summary["choice"]),
-        filtered_out_all=summary["filtered_out_all"],
+        choice=summary.choice,
+        filtered_out_all=summary.filtered_out_all,
         conditions=conditions(summary, target, other),
         replies=reply_groups(cfg, replies),
         token_views=token_views(cfg),

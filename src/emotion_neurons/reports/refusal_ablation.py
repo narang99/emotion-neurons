@@ -12,7 +12,7 @@ from typing import Callable
 
 from pydantic import BaseModel
 
-from ..refusal_ablation import ConditionResult, SplitHalfFloor
+from ..refusal_ablation import ConditionResult, RefusalAblationResults
 from . import line_chart as lc
 
 FRAME = lc.Frame(width=720, height=280, left=56, right=150, top=16, bottom=40)
@@ -21,28 +21,6 @@ RATE_AXIS = lc.YAxis(bottom=0.0, top=1.0, step=0.25)
 
 Series = dict[tuple[str, str], lc.Points]
 """(band, kind) to its points, in increasing k."""
-
-
-class Site(BaseModel):
-    layer: int
-    position: int
-
-
-class RefusalAblationResults(BaseModel):
-    """The parts of `results.json` (`scripts/refusal_ablation.py`) that the report reads."""
-
-    site: Site
-    split_half_floor: SplitHalfFloor
-    conditions: list[ConditionResult]
-
-    @property
-    def intact(self) -> ConditionResult:
-        return next(c for c in self.conditions if c.condition.name == "intact")
-
-    @property
-    def last_layer(self) -> int:
-        """Conditions ablate layers k to the one before the site."""
-        return self.site.layer - 1
 
 
 class RefusalChart(BaseModel):
@@ -109,9 +87,9 @@ def refusal_chart(
     return RefusalChart(chart=chart, hover=json.dumps(hover), starts=starts)
 
 
-def build_refusal_ablation_report(results_path: Path, model_label: str) -> RefusalAblationReport:
+def build_refusal_ablation_report(result_dir: Path, model_label: str) -> RefusalAblationReport:
     """`model_label` names the model in the title, e.g. "Qwen-1 7B Chat"."""
-    r = RefusalAblationResults.model_validate_json(results_path.read_text())
+    r = RefusalAblationResults.load(result_dir)
     last, conditions, floor, intact = r.last_layer, r.conditions, r.split_half_floor, r.intact.refusal_rates
     charts = [
         refusal_chart(

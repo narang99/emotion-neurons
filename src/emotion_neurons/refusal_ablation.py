@@ -11,6 +11,8 @@
 - Cosine floor: directions from two random halves of the intact model's train prompts, over several splits.
 """
 
+from typing import ClassVar
+
 import torch
 import torch.nn.functional as F
 from jaxtyping import Float
@@ -24,6 +26,7 @@ from .config import RefusalCheckConfig
 from .datasets import Rendered
 from .directions import generate, refusal_rate
 from .models import ModelAdapter, read_resid_pre
+from .result_files import ResultFile
 from .vectors import diff_of_means
 
 Activations = Float[Tensor, "prompt d_model"]
@@ -50,6 +53,36 @@ class SplitHalfFloor(BaseModel):
     cosines: list[float]
     mean: float
     min: float
+
+
+class Site(BaseModel):
+    layer: int
+    position: int
+
+
+class RefusalAblationResults(ResultFile):
+    """`results.json` of scripts/refusal_ablation.py: the floor, the intact direction and one record per condition."""
+
+    filename: ClassVar[str] = "results.json"
+
+    model: str
+    site: Site
+    target: str
+    n_train: dict[str, int]
+    n_val: dict[str, int]
+    split_half_floor: SplitHalfFloor
+    reference_cosine: float | None
+    """The intact direction's cosine with the config's `reference` direction, if one was given."""
+    conditions: list[ConditionResult]
+
+    @property
+    def intact(self) -> ConditionResult:
+        return next(c for c in self.conditions if c.condition.name == "intact")
+
+    @property
+    def last_layer(self) -> int:
+        """Conditions ablate layers k to the one before the site."""
+        return self.site.layer - 1
 
 
 @torch.no_grad()

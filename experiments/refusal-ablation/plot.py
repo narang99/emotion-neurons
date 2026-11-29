@@ -14,12 +14,12 @@ from pathlib import Path
 from emotion_neurons.reports import build_refusal_ablation_report, write_report
 
 HERE = Path(__file__).parent
-RESULTS = HERE / "refusal_ablation" / "results.json"
+RUN = HERE / "refusal_ablation"
 MODEL_LABEL = "Qwen-1 7B Chat"
 
 
 def main():
-    report = build_refusal_ablation_report(RESULTS, MODEL_LABEL)
+    report = build_refusal_ablation_report(RUN, MODEL_LABEL)
     print(f"[saved] {write_report('refusal_ablation.html', report, HERE / 'report.html')}")
 
 

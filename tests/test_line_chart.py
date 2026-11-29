@@ -63,7 +63,7 @@ REPORTS = {
     ),
     "refusal-ablation": lambda: (
         "refusal_ablation.html",
-        build_refusal_ablation_report(EXPERIMENTS / "refusal-ablation/refusal_ablation/results.json", "Qwen-1 7B Chat"),
+        build_refusal_ablation_report(EXPERIMENTS / "refusal-ablation/refusal_ablation", "Qwen-1 7B Chat"),
     ),
     "goodfire-benchmarks/qwen1": lambda: (
         "benchmarks.html",

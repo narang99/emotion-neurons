@@ -16,7 +16,7 @@ from typing import NamedTuple
 
 from pydantic import BaseModel
 
-from ..ablation import AblationResult
+from ..ablation import AblationFile, AblationResult
 from . import line_chart as lc
 
 FRAME = lc.Frame(width=720, height=280, left=56, right=72, top=16, bottom=40)
@@ -38,11 +38,6 @@ METRICS = [
     Metric("Loss change (nats)", "loss_change", with_random=False),
     Metric("KL per position, held-out text", "kl_per_position", with_random=True),
 ]
-
-
-class AblationFile(BaseModel):
-    model: str
-    ablations: list[AblationResult]
 
 
 class Sweep(NamedTuple):
@@ -84,13 +79,9 @@ class LayerSweepReport(BaseModel):
     rows: list[TableRow]
 
 
-def load_ablation_file(run: Path) -> AblationFile:
-    return AblationFile.model_validate_json((run / "ablation.json").read_text())
-
-
 def load_sweep(runs: list[Path]) -> Sweep:
     """The band rows of all `runs` sorted by k, which must start at 0 with no k twice, and the first random control."""
-    ablations = [a for run in runs for a in load_ablation_file(run).ablations]
+    ablations = [a for run in runs for a in AblationFile.load(run).ablations]
     bands = sorted((a for a in ablations if a.name.startswith("band")), key=lambda a: a.layers[0])
     random = next(a for a in ablations if a.name.startswith("random"))
     sweep = Sweep(bands, random)

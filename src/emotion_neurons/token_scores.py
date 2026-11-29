@@ -28,6 +28,7 @@ from transformers import PreTrainedModel, PreTrainedTokenizerBase
 from .batching import batches
 from .config import ExtractionRunConfig
 from .datasets import InstructionSet
+from .directions import DirectionSummary
 from .emotions import EMOTIONS
 from .models import ModelAdapter, read_layer, read_resid_pre
 from .texts import load_stories
@@ -111,7 +112,7 @@ def direction_token_scores(
       - `marker` is where the reply begins within those rows.
     """
     tokens = cfg.direction.tokens
-    choice = json.loads((cfg.result_dir / "direction.json").read_text())["choice"]
+    choice = DirectionSummary.load(cfg.result_dir).choice
     replies = json.loads((cfg.result_dir / "replies.json").read_text())
     unit = torch.nn.functional.normalize(load_file(str(cfg.result_dir / "direction.safetensors"))["direction"].double(), dim=0)
     instructions = InstructionSet(cfg.instructions)
@@ -124,7 +125,7 @@ def direction_token_scores(
             items.append((example, prompt, prompt + tokenizer(reply, add_special_tokens=False)["input_ids"]))
     texts, rows, start = [], [], 0
     for batch in batches([full for _, _, full in items], tokenizer.pad_token_id, tokens.batch_size, model.device):
-        x = read_resid_pre(model, choice["layer"], batch.input_ids, batch.attention_mask).double()
+        x = read_resid_pre(model, choice.layer, batch.input_ids, batch.attention_mask).double()
         for j, i in enumerate(batch.index):
             example, prompt, full = items[i]
             rows.append((x[j, : len(full)] @ unit)[:, None].float().cpu())

@@ -18,9 +18,11 @@ import subprocess
 import time
 from collections.abc import Iterator
 from functools import cached_property
+from typing import ClassVar
 
 import torch
 from jaxtyping import Float, Int
+from pydantic import BaseModel
 from safetensors.torch import save_file
 from torch import Tensor
 from tqdm import tqdm
@@ -33,10 +35,12 @@ from ..datasets import Rendered, example_set
 from ..emotions import EMOTIONS, SITES
 from ..models import adapter_for, read_layer
 from ..reports import build_emotion_vectors_report, write_report
-from ..texts import Story, StorySplit, load_stories, load_story_records
+from ..result_files import ResultFile
+from ..texts import StoriesMeta, Story, StoryRecord, StorySplit, load_stories, load_story_records
 from ..token_scores import save_token_scores, story_token_scores
 from ..vectors import RECIPES, EmotionVectors
 from ..vectors.checks import heldout_accuracy
+from ..vectors.recipes import DenoiseInfo
 
 BatchSums = dict[str, Float[Tensor, "batch dim"]]
 StorySums = dict[str, Float[Tensor, "story dim"]]
@@ -113,36 +117,72 @@ def extract_all(
 def save_sums(cfg: ExtractionRunConfig, stories: list[Story], lengths, sums, counts, n_layers: int) -> None:
     cfg.run_dir.mkdir(parents=True, exist_ok=True)
     save_file({**sums, "counts": counts}, str(cfg.run_dir / "sums.safetensors"))
-    meta = {
-        "config": json.loads(cfg.model_dump_json()),
-        "git_commit": git_commit(),
-        "torch": torch.__version__,
-        "n_layers": n_layers,
-        "dims": {k: v.shape[1] for k, v in sums.items()},
-        "stories": [s.model_dump(exclude={"text"}) | {"n_tokens": n} for s, n in zip(stories, lengths)],
-    }
-    (cfg.run_dir / "stories.json").write_text(json.dumps(meta, indent=1))
+    StoriesMeta(
+        config=json.loads(cfg.model_dump_json()),
+        git_commit=git_commit(),
+        torch=torch.__version__,
+        n_layers=n_layers,
+        dims={k: v.shape[1] for k, v in sums.items()},
+        stories=[StoryRecord(**s.model_dump(exclude={"text"}), n_tokens=n) for s, n in zip(stories, lengths)],
+    ).save(cfg.run_dir)
     print(f"[saved] {cfg.run_dir}/sums.safetensors, {len(sums)} arrays + counts")
 
 
-def vectors_meta(cfg: ExtractionRunConfig, split: StorySplit, denoise: dict, extract_commit: str) -> dict:
-    def count(mask, e):
-        return int((mask & (split.label == e)).sum())
+class VectorsMeta(ResultFile):
+    """`vectors_meta.json`, next to `vectors.safetensors`: what the vectors are and what they were built from."""
 
-    return {
-        "emotions": list(EMOTIONS),
-        "sites": list(SITES),
-        "keys": "<site>/<mean|neutral>/<raw|denoised> [12, dim]; <site>/neutral_pcs; <site>/grand_mean; <site>/neutral_mean",
-        "average": f"mean over tokens {cfg.stories.split_token}+ per story, then over stories",
-        "denoise": {site: info.model_dump() for site, info in denoise.items()},
-        "n_train": {e: count(split.train, i) for i, e in enumerate(EMOTIONS)}
-        | {"neutral": int((split.train & split.neutral).sum())},
-        "n_heldout": {e: count(split.heldout, i) for i, e in enumerate(EMOTIONS)}
-        | {"neutral": int((split.heldout & split.neutral).sum())},
-        "model": cfg.model.name,
-        "layer": cfg.emotion_vectors.extract.layer,
-        "extract_git_commit": extract_commit,
-    }
+    filename: ClassVar[str] = "vectors_meta.json"
+
+    emotions: list[str]
+    sites: list[str]
+    keys: str
+    """How the tensors in vectors.safetensors are named."""
+    average: str
+    """How each story's activations were averaged."""
+    denoise: dict[str, DenoiseInfo]
+    n_train: dict[str, int]
+    """Stories per emotion and neutral, in the train split."""
+    n_heldout: dict[str, int]
+    model: str
+    layer: int
+    extract_git_commit: str
+    """The commit of the capture step that made the sums (`StoriesMeta.git_commit`)."""
+
+
+class SiteCheck(BaseModel):
+    acc_heldout: float
+    """Held-out 12-way nearest-vector accuracy."""
+
+
+class Checks(ResultFile):
+    """`checks.json` of the check step, one entry per site."""
+
+    filename: ClassVar[str] = "checks.json"
+
+    sites: dict[str, SiteCheck]
+
+
+def story_counts(split: StorySplit, mask) -> dict[str, int]:
+    """Stories of each emotion, then neutral ones, within `mask` (the train or the held-out split)."""
+    per_emotion = {e: int((mask & (split.label == i)).sum()) for i, e in enumerate(EMOTIONS)}
+    return per_emotion | {"neutral": int((mask & split.neutral).sum())}
+
+
+def vectors_meta(
+    cfg: ExtractionRunConfig, split: StorySplit, denoise: dict[str, DenoiseInfo], extract_commit: str
+) -> VectorsMeta:
+    return VectorsMeta(
+        emotions=list(EMOTIONS),
+        sites=list(SITES),
+        keys="<site>/<mean|neutral>/<raw|denoised> [12, dim]; <site>/neutral_pcs; <site>/grand_mean; <site>/neutral_mean",
+        average=f"mean over tokens {cfg.stories.split_token}+ per story, then over stories",
+        denoise=denoise,
+        n_train=story_counts(split, split.train),
+        n_heldout=story_counts(split, split.heldout),
+        model=cfg.model.name,
+        layer=cfg.emotion_vectors.extract.layer,
+        extract_git_commit=extract_commit,
+    )
 
 
 class EmotionVectorsMethod:
@@ -187,23 +227,21 @@ class EmotionVectorsMethod:
         )
         self.cfg.result_dir.mkdir(parents=True, exist_ok=True)
         vectors.save(self.cfg.result_dir / "vectors.safetensors")
-        extract_commit = json.loads((self.cfg.run_dir / "stories.json").read_text())["git_commit"]
-        (self.cfg.result_dir / "vectors_meta.json").write_text(
-            json.dumps(vectors_meta(self.cfg, split, denoise, extract_commit), indent=1)
-        )
+        extract_commit = StoriesMeta.load(self.cfg.run_dir).git_commit
+        vectors_meta(self.cfg, split, denoise, extract_commit).save(self.cfg.result_dir)
         print(f"[saved] {self.cfg.result_dir}/vectors.safetensors ({len(vectors.tensors)} arrays), vectors_meta.json")
 
     def check(self) -> None:
         split = StorySplit.of(load_story_records(self.cfg.run_dir))
         means = late_means(self.cfg.run_dir)
         vectors = EmotionVectors.load(self.cfg.result_dir / "vectors.safetensors")
-        checks = {"sites": {}}
+        checks = Checks(sites={})
         for site in SITES:
             x, pcs = means[site], vectors.neutral_pcs(site).double()
             accuracy = heldout_accuracy(x, split, pcs)
-            checks["sites"][site] = {"acc_heldout": accuracy}
+            checks.sites[site] = SiteCheck(acc_heldout=accuracy)
             print(f"[{site}] held-out accuracy {accuracy:.3f}")
-        (self.cfg.result_dir / "checks.json").write_text(json.dumps(checks, indent=1))
+        checks.save(self.cfg.result_dir)
         print(f"[saved] {self.cfg.result_dir}/checks.json")
 
     def select(self) -> None:

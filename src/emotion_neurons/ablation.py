@@ -18,7 +18,7 @@
 from collections.abc import Iterator
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
-from typing import Literal, NamedTuple
+from typing import ClassVar, Literal, NamedTuple
 
 import torch
 import torch.nn.functional as F
@@ -32,6 +32,7 @@ from .batching import batches, position_mask
 from .config import AllPositions, MlpWriter, PositionsConfig, SkipFirst, Writer
 from .models import ModelAdapter, writer_projection
 from .models.qwen3 import hooks
+from .result_files import ResultFile
 
 Neurons = Float[Tensor, "batch seq neuron"]
 NeuronMask = Bool[Tensor, "batch seq neuron"]
@@ -247,6 +248,22 @@ class AblationResult(BaseModel):
     kl_total: float
     kl_per_position: float
     prompts: dict[str, PromptKL] = {}
+
+
+class AblationFile(ResultFile):
+    """`ablation.json` of scripts/ablation.py: the run's settings and one result per configured ablation."""
+
+    filename: ClassVar[str] = "ablation.json"
+
+    model: str
+    thresholds: str
+    """The poles file, as the path the run was given."""
+    band: tuple[str, str]
+    replacement: str = "mean"
+    """Absent from runs before `goodfire-median`, which always used the band mean."""
+    writer: Writer = MlpWriter()
+    """Absent from runs before `goodfire-attention-writers`, which always ablated MLP neurons."""
+    ablations: list[AblationResult]
 
 
 def ablation_result(name: str, ablation: MeanAblation, fractions: dict[int, float], text: Totals) -> AblationResult:

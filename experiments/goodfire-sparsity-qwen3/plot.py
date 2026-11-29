@@ -10,8 +10,9 @@
 
 from pathlib import Path
 
+from emotion_neurons.ablation import AblationFile
 from emotion_neurons.reports import build_layer_sweep_report, write_report
-from emotion_neurons.reports.layer_sweep import load_ablation_file, load_sweep
+from emotion_neurons.reports.layer_sweep import load_sweep
 
 HERE = Path(__file__).parent
 SERIES = {
@@ -22,7 +23,7 @@ SERIES = {
 
 def title() -> str:
     runs = SERIES["p3 / p97"]
-    model = load_ablation_file(runs[0]).model
+    model = AblationFile.load(runs[0]).model
     return f"Goodfire sparsity on {model}: mean ablation of layers k to {load_sweep(runs).last_layer}"
 
 

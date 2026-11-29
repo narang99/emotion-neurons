@@ -21,7 +21,7 @@ from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
 from ..config import DirectionExtraction, ExtractionRunConfig
 from ..datasets import example_set, input_ids_per_category, render_split
-from ..directions import category_sums, generation_check, refusal_token_ids, select_direction
+from ..directions import DirectionSummary, category_sums, generation_check, refusal_token_ids, select_direction
 from ..models import ModelAdapter, adapter_for
 from ..reports import build_direction_report, write_report
 from ..token_scores import direction_token_scores, save_token_scores
@@ -85,41 +85,37 @@ class DirectionMethod:
         refusal_ids = refusal_token_ids(tokenizer, s.refusal_tokens)
         val = val_prompts(self.cfg, tokenizer, self.adapter)
         selection = select_direction(model, s, diffs, val, target, other, refusal_ids, tokenizer.pad_token_id)
-        choice = selection["choice"]
-        vector = diffs[choice["position"], choice["layer"]].to(model.dtype)
-        print(
-            f"[select] chose position {choice['position']}, layer {choice['layer']}: {choice} | {time.time() - t0:.0f}s",
-            flush=True,
-        )
+        choice = selection.choice
+        vector = diffs[choice.position, choice.layer].to(model.dtype)
+        print(f"[select] chose position {choice.position}, layer {choice.layer}: {choice} | {time.time() - t0:.0f}s", flush=True)
 
         save_file({**tensors, "direction": vector.float().cpu().contiguous()}, str(self.cfg.result_dir / "direction.safetensors"))
         data = self.cfg.instructions
-        summary = {
-            "model": self.cfg.model.name,
-            "categories": list(data.categories),
-            "target": self.cfg.direction.target,
-            "n_train": data.n_train,
-            "n_val": data.n_val,
-            "choice": choice,
-            "filtered_out_all": selection["filtered_out_all"],
-            "grid": selection["grid"],
-        }
-        (self.cfg.result_dir / "direction.json").write_text(json.dumps(summary, indent=1))
-        print(f"[saved] {self.cfg.result_dir}/direction.json", flush=True)
+        summary = DirectionSummary(
+            model=self.cfg.model.name,
+            categories=list(data.categories),
+            target=self.cfg.direction.target,
+            n_train=data.n_train,
+            n_val=data.n_val,
+            choice=choice,
+            filtered_out_all=selection.filtered_out_all,
+            grid=selection.grid,
+        )
+        print(f"[saved] {summary.save(self.cfg.result_dir)}", flush=True)
 
     def check(self) -> None:
         model, tokenizer = self.loaded
-        summary = json.loads((self.cfg.result_dir / "direction.json").read_text())
+        summary = DirectionSummary.load(self.cfg.result_dir)
         vector = load_file(str(self.cfg.result_dir / "direction.safetensors"))["direction"].to(model.device, model.dtype)
         target, other = target_and_other(self.cfg)
         val = val_prompts(self.cfg, tokenizer, self.adapter)
         result = generation_check(
-            model, tokenizer, self.cfg.direction.refusal_check, val, target, other, vector, summary["choice"]["layer"]
+            model, tokenizer, self.cfg.direction.refusal_check, val, target, other, vector, summary.choice.layer
         )
-        summary["refusal_rates"] = {k: v["refusal_rate"] for k, v in result.items()}
-        (self.cfg.result_dir / "direction.json").write_text(json.dumps(summary, indent=1))
-        (self.cfg.result_dir / "replies.json").write_text(json.dumps({k: v["replies"] for k, v in result.items()}, indent=1))
-        print(f"[saved] {self.cfg.result_dir}/replies.json, refusal rates {summary['refusal_rates']}", flush=True)
+        summary.refusal_rates = {k: v.refusal_rate for k, v in result.items()}
+        summary.save(self.cfg.result_dir)
+        (self.cfg.result_dir / "replies.json").write_text(json.dumps({k: v.replies for k, v in result.items()}, indent=1))
+        print(f"[saved] {self.cfg.result_dir}/replies.json, refusal rates {summary.refusal_rates}", flush=True)
 
     def tokens(self) -> None:
         index, scores = direction_token_scores(self.cfg, *self.loaded, self.adapter)

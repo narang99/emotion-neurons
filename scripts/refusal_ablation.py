@@ -5,7 +5,8 @@
 - See `emotion_neurons.refusal_ablation`. Needs poles.py runs of the same model for every band.
 - Writes to results/<run_id>/ (the config's results_dir):
   - directions.safetensors: `<condition>/<category>_mean` and `<condition>/direction`, fp32 [d_model];
-  - results.json: the split-half floor, the intact direction's cosine with `reference`, one record per condition;
+  - results.json (`RefusalAblationResults`): the split-half floor, the intact direction's cosine with `reference`,
+    one record per condition;
   - replies.json: the val replies per condition and category.
 """
 
@@ -22,6 +23,8 @@ from emotion_neurons.datasets import example_set, input_ids_per_category, render
 from emotion_neurons.models import adapter_for
 from emotion_neurons.refusal_ablation import (
     Condition,
+    RefusalAblationResults,
+    Site,
     condition_result,
     cosine,
     run_condition,
@@ -79,17 +82,16 @@ def main():
 
     cfg.result_dir.mkdir(parents=True, exist_ok=True)
     save_file({k: v.float().contiguous() for k, v in tensors.items()}, str(cfg.result_dir / "directions.safetensors"))
-    out = {
-        "model": cfg.model.name,
-        "site": {"layer": cfg.layer, "position": cfg.position},
-        "target": cfg.target,
-        "n_train": {c: len(r) for c, r in train.items()},
-        "n_val": {c: len(r) for c, r in val.items()},
-        "split_half_floor": floor.model_dump(),
-        "reference_cosine": reference,
-        "conditions": [r.model_dump() for r in results],
-    }
-    (cfg.result_dir / "results.json").write_text(json.dumps(out, indent=1))
+    RefusalAblationResults(
+        model=cfg.model.name,
+        site=Site(layer=cfg.layer, position=cfg.position),
+        target=cfg.target,
+        n_train={c: len(r) for c, r in train.items()},
+        n_val={c: len(r) for c, r in val.items()},
+        split_half_floor=floor,
+        reference_cosine=reference,
+        conditions=results,
+    ).save(cfg.result_dir)
     (cfg.result_dir / "replies.json").write_text(json.dumps(replies, indent=1))
     print(f"[saved] {cfg.result_dir}/directions.safetensors, results.json, replies.json")
     print(f"[total] {time.time() - t0:.0f}s")
