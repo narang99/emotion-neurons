@@ -5,13 +5,16 @@
 
 ## Run
 
-On a GPU with at least 40 GB (both sides run in fp32, about 31 GB of weights). The weights download once to the HF cache.
+On a GPU. bf16 (the default, as the experiments load it) needs 16 GB, so an L4 works. `--dtype float32` needs 40 GB.
+The weights download once to the HF cache.
 
 ```
 uv run --project tests/integration/qwen1 python tests/integration/qwen1/original.py runs/qwen1_load
 python tests/integration/qwen1/converted.py runs/qwen1_load
 pytest -s tests/integration/test_qwen1_load.py
 ```
+
+- `converted.py` reads the dtype from the original's file, so both sides always run in the same one.
 
 - `original.py` runs in its own environment (`pyproject.toml` here): transformers 4.40.2, torch 2.3.1, python 3.11.
   - Qwen-1's remote code does not run on transformers 5. The project needs >=4.51, so the two cannot be one dependency group.
@@ -27,4 +30,6 @@ pytest -s tests/integration/test_qwen1_load.py
 ## Checks
 
 - Our tokenizer and `chat_prompt` give the same token ids as Qwen-1's own `make_context`.
-- Per kept position: the same top-1 token, KL(original || converted) below 1e-5, logits within 1e-2.
+- The next-token distributions match, with a bar per dtype (`BARS` in the test):
+  - fp32: the same top-1 everywhere, KL(original || converted) below 1e-5, logits within 1e-2;
+  - bf16: top-1 agreement at least 98%, mean KL below 5e-3, max KL below 0.1. Set before the first run.

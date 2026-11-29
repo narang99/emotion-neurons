@@ -2,12 +2,15 @@
 
 - The logits come from two GPU runs (tests/integration/qwen1/README.md):
   - original.py, in an old-transformers environment;
-  - converted.py, in the project environment, on the same token ids.
+  - converted.py, in the project environment, on the same token ids and in the same dtype.
 - Skipped unless both files are in $QWEN1_LOAD_DIR (default runs/qwen1_load).
 - Checks, per input:
   - our tokenizer and chat format give Qwen-1's own token ids;
-  - the next-token distributions match: KL(original || converted) and the top-1 token;
-  - the logits match within fp32 noise. The two sides use different attention kernels, so not bit for bit.
+  - the next-token distributions match: KL(original || converted) and the top-1 token.
+- The two sides use different attention kernels, so the bar depends on the dtype both ran in (`BARS`).
+  - fp32: near-exact logits and the same top-1 everywhere.
+  - bf16: rounding moves near-ties, so a share of top-1 agreement, a mean KL and a looser max KL.
+  - The bf16 bar was set before the first bf16 run, on 2026-11-29.
 """
 
 import os
@@ -15,21 +18,41 @@ from pathlib import Path
 
 import pytest
 import torch
+from pydantic import BaseModel
+from safetensors import safe_open
 from safetensors.torch import load_file
 
 RUN = Path(os.environ.get("QWEN1_LOAD_DIR", "runs/qwen1_load"))
-MAX_KL = 1e-5
-MAX_LOGIT_DIFF = 1e-2
+FILES = [RUN / "original.safetensors", RUN / "converted.safetensors"]
+
+
+class Bar(BaseModel):
+    min_top1_agreement: float
+    max_mean_kl: float
+    max_kl: float
+    max_logit_diff: float | None
+    """None: not checked."""
+
+
+BARS = {
+    "float32": Bar(min_top1_agreement=1.0, max_mean_kl=1e-6, max_kl=1e-5, max_logit_diff=1e-2),
+    "bfloat16": Bar(min_top1_agreement=0.98, max_mean_kl=5e-3, max_kl=0.1, max_logit_diff=None),
+}
 
 pytestmark = pytest.mark.skipif(
-    not (RUN / "original.safetensors").exists() or not (RUN / "converted.safetensors").exists(),
+    not all(f.exists() for f in FILES),
     reason=f"no saved logits in {RUN}: run tests/integration/qwen1/original.py and converted.py on a GPU",
 )
 
 
+def dtype_of(path: Path) -> str:
+    with safe_open(str(path), "pt") as f:
+        return f.metadata()["dtype"]
+
+
 @pytest.fixture(scope="module")
 def runs() -> tuple[dict[str, torch.Tensor], dict[str, torch.Tensor]]:
-    return load_file(str(RUN / "original.safetensors")), load_file(str(RUN / "converted.safetensors"))
+    return load_file(str(FILES[0])), load_file(str(FILES[1]))
 
 
 def inputs(original: dict[str, torch.Tensor]) -> list[int]:
@@ -42,6 +65,10 @@ def kl_per_position(original: torch.Tensor, converted: torch.Tensor) -> torch.Te
     return (p.exp() * (p - q)).sum(-1)
 
 
+def test_both_sides_ran_in_the_same_dtype():
+    assert dtype_of(FILES[0]) == dtype_of(FILES[1])
+
+
 def test_our_tokenizer_and_chat_format_give_qwen1s_own_ids(runs):
     original, converted = runs
     for i in inputs(original):
@@ -50,11 +77,18 @@ def test_our_tokenizer_and_chat_format_give_qwen1s_own_ids(runs):
 
 def test_the_converted_model_gives_the_original_distributions(runs):
     original, converted = runs
+    bar = BARS[dtype_of(FILES[0])]
     for i in inputs(original):
         a, b = original[f"logits.{i}"], converted[f"logits.{i}"]
         kl = kl_per_position(a, b)
+        agreement = (a.argmax(-1) == b.argmax(-1)).double().mean().item()
         diff = (a - b).abs().max().item()
-        print(f"input {i}: {len(a)} positions, max KL {kl.max():.2e}, max |logit diff| {diff:.2e}")
-        assert torch.equal(a.argmax(-1), b.argmax(-1)), f"input {i}: top-1 token differs"
-        assert kl.max() < MAX_KL, f"input {i}: KL {kl.max():.2e}"
-        assert diff < MAX_LOGIT_DIFF, f"input {i}: logits differ by {diff:.2e}"
+        print(
+            f"input {i}: {len(a)} positions, top-1 agreement {agreement:.3f}, "
+            f"KL mean {kl.mean():.2e} max {kl.max():.2e}, max |logit diff| {diff:.2e}"
+        )
+        assert agreement >= bar.min_top1_agreement, f"input {i}: top-1 agreement {agreement:.3f}"
+        assert kl.mean() < bar.max_mean_kl, f"input {i}: mean KL {kl.mean():.2e}"
+        assert kl.max() < bar.max_kl, f"input {i}: max KL {kl.max():.2e}"
+        if bar.max_logit_diff is not None:
+            assert diff < bar.max_logit_diff, f"input {i}: logits differ by {diff:.2e}"

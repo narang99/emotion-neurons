@@ -1,8 +1,8 @@
-"""Logits of Qwen-7B-Chat from its own 2023 model code, for test_qwen1_load.py. GPU, fp32 (about 31 GB).
+"""Logits of Qwen-7B-Chat from its own 2023 model code, for test_qwen1_load.py. GPU, 16 GB in bf16, 31 GB in fp32.
 
 It needs an old transformers, so it runs in its own environment (pyproject.toml next to this script):
 
-    uv run --project tests/integration/qwen1 python tests/integration/qwen1/original.py runs/qwen1_load
+    uv run --project tests/integration/qwen1 python tests/integration/qwen1/original.py runs/qwen1_load [--dtype float32]
 
 - Inputs come from inputs.json:
   - each instruction in Qwen-1's chat format, made by Qwen-1's own `make_context` (qwen_generation_utils);
@@ -11,11 +11,12 @@ It needs an old transformers, so it runs in its own environment (pyproject.toml 
 - Saves <out>/original.safetensors, per input i:
   - `ids.i`: the token ids. The converted side runs on these same ids;
   - `positions.i`: the positions kept. Every position of a short input, every 16th of a long one, and the last;
-  - `logits.i`: fp32 logits at those positions, over the full vocabulary.
+  - `logits.i`: logits at those positions, over the full vocabulary, saved as fp32.
+  - metadata `dtype`: the dtype the model ran in.
 """
 
+import argparse
 import json
-import sys
 from pathlib import Path
 
 import torch
@@ -48,17 +49,25 @@ def all_ids(tokenizer) -> list[list[int]]:
     ]
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("out", type=Path)
+    parser.add_argument("--dtype", choices=["bfloat16", "float32"], default="bfloat16")
+    return parser.parse_args()
+
+
 def main():
-    out = Path(sys.argv[1])
+    args = parse_args()
+    out, dtype = args.out, getattr(torch, args.dtype)
     repo, revision = INPUTS["repo"], INPUTS["revision"]
     tokenizer = AutoTokenizer.from_pretrained(repo, revision=revision, trust_remote_code=True)
     model = AutoModelForCausalLM.from_pretrained(
         repo,
         revision=revision,
         trust_remote_code=True,
-        torch_dtype=torch.float32,
-        fp32=True,
-        bf16=False,
+        torch_dtype=dtype,
+        fp32=dtype == torch.float32,
+        bf16=dtype == torch.bfloat16,
         fp16=False,
         use_flash_attn=False,
         device_map="cuda",
@@ -76,7 +85,7 @@ def main():
         }
         print(f"[input {i}] {len(ids)} tokens, {len(positions)} positions kept", flush=True)
     out.mkdir(parents=True, exist_ok=True)
-    save_file(tensors, str(out / "original.safetensors"))
+    save_file(tensors, str(out / "original.safetensors"), metadata={"dtype": args.dtype})
     print(f"[saved] {out / 'original.safetensors'}")
 
 
