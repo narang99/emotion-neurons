@@ -4,6 +4,30 @@
   - Most benchmarks share the context and vary the continuation; WinoGrande varies the context instead.
 - `acc`: the option with the highest summed log-probability is the answer.
 - `acc_norm`: the same, divided by the continuation's length in characters (lm-eval's byte-length normalization).
+
+Context and continuation:
+
+- The context is the text the model is given. The continuation is the text whose probability is scored.
+- Nothing is generated. The model only says how likely it finds each continuation after its context.
+- What the two hold depends on the benchmark. `sources.py` shows a real item of each.
+  - MMLU: the context ends in `Answer:`. The continuation is a letter, ` A` to ` D`.
+  - ARC: the context ends in `Answer:`. The continuation is the choice's text.
+  - HellaSwag: the context is the start of a story. The continuation is one possible ending.
+  - WinoGrande: the context is the sentence up to the blank, with an option filled in.
+    The continuation is the rest of the sentence, the same for both options.
+
+Scoring example for the ARC question `What causes sound?`. The log-probabilities are made up.
+
+    continuation     summed log-prob   characters   per character
+    " sunlight"            -9.0             9           -1.00
+    " vibrations"         -10.0            11           -0.91   <- correct
+    " x-rays"             -12.0             7           -1.71
+    " pitch"              -11.0             6           -1.83
+
+- `acc` takes the highest sum (closest to 0): ` sunlight`, so the item is wrong.
+- `acc_norm` takes the highest per character value: ` vibrations`, so the item is right.
+- A longer continuation sums more negative numbers. Dividing by its length corrects for that.
+- WinoGrande reports only `acc`. Its two continuations are equal, so dividing would change nothing.
 """
 
 import random
@@ -23,11 +47,15 @@ from . import ItemScores
 
 
 class Option(NamedTuple):
+    """One candidate answer, as text. ARC: `("Question: What causes sound?\\nAnswer:", " vibrations")`."""
+
     context: str
     continuation: str
 
 
 class MCItem(BaseModel):
+    """One question. `answer` is the index of the correct option."""
+
     options: list[Option]
     answer: int
 
@@ -57,7 +85,17 @@ def subsample[T](items: list[T], n_items: int | None, seed: int) -> list[T]:
 
 
 def continuation_batch(rows: list[TokenizedOption], pad_id: int, device: torch.device) -> ReadBatch:
-    """Read the positions that predict a continuation token: position p predicts token p + 1."""
+    """Read the positions that predict a continuation token: position p predicts token p + 1.
+
+    With 3 context tokens and 2 continuation tokens (split by hand for the example):
+
+        position   0         1        2         3        4
+        token      What      causes   sound?    vib      rations
+        read                          yes       yes
+        predicts                      vib       rations
+
+    Reading starts one position before the continuation and stops one before its end.
+    """
     ids, mask = padded([r.context + r.continuation for r in rows], pad_id)
     read = torch.zeros_like(mask, dtype=torch.bool)
     for j, r in enumerate(rows):

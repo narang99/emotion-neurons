@@ -6,6 +6,24 @@
 - `strict`: the number after `#### `. `flexible`: the last number in the reply.
   - Both ignore commas, dollar signs and a trailing full stop, in the reply and in the target.
 - Batches are left padded for generation; position ids follow the attention mask, so padding does not shift a row.
+
+Example prompt, with one shot to keep it short. A run with `shots=5` shows five.
+Both problems are real. The shot is not necessarily one the seed draws.
+
+    Question: What is fifteen more than a quarter of 48?
+    Answer: A quarter of 48 is 48/4=<<48/4=12>>12.
+    The number is 12+15=<<12+15=27>>27.
+    #### 27
+
+    Question: Janet’s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?
+    Answer:
+
+The model writes the rest. A correct reply could look like this (written by hand, not model output):
+
+    She sells 16 - 3 - 4 = 9 eggs. She makes 9 * 2 = 18 dollars.
+    #### 18
+
+The target is `18`.
 """
 
 import random
