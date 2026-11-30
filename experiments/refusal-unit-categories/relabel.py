@@ -12,7 +12,7 @@ labels capped the metric.
 - A prompt keeps a label when both judges agree. Disagreements get no label and are left out of the metric.
 - Split for climbing: every prompt gets "dev" or "test" (alternating by index within its agreed category), so a
   detector can be tuned on dev and reported once on test.
-- Writes relabel.json: per harmful_test prompt, text, source category, both judges' labels, agreed label, split.
+- Writes data/refusal/harmful_test_relabelled.json: per harmful_test prompt, text, source category, both judges' labels, agreed label, split.
 """
 
 import json
@@ -25,6 +25,7 @@ from emotion_neurons.openrouter import ask
 
 HERE = Path(__file__).parent
 RUN = Path("runs/refusal-unit-categories")
+DATA = Path("data/refusal")
 JUDGES = {"haiku": "anthropic/claude-haiku-5.5", "gemini": "google/gemini-3.8-flash"}
 PER_CALL = 20
 LABELS = list(CATEGORIES) + ["other"]
@@ -96,7 +97,7 @@ def main():
                 "split": split,
             }
         )
-    (HERE / "relabel.json").write_text(json.dumps(rows, indent=1))
+    (DATA / "harmful_test_relabelled.json").write_text(json.dumps(rows, indent=1))
     agree = sum(r["agreed"] is not None for r in rows)
     print(f"agreed {agree}/{len(rows)}")
     for c in LABELS:
