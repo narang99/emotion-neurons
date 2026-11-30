@@ -9,7 +9,8 @@
 2. Each unit of the merged post5 order is read at its own position: the one whose greedy order gave it its largest
    gain (as in `refusal-multi-position/merge_orders.py`).
 3. Direction of a set: the sum of its units' parts. Arms:
-   - mlp10, mlp100: the first 10 and 100 MLP neurons of the merged order (mlp10: the ones labelled in `refusal-unit-labels`);
+   - mlp10, mlp100, mlp1000: the first k MLP neurons of the merged order (mlp10: the ones labelled in `refusal-unit-labels`);
+   - mlp_rank<a>_<b>: MLP neurons ranked a to b among the MLP neurons of the merged order, 10 each;
    - merged_k10, merged_k100, merged_k1000: the first k units of the merged order, MLP and attention;
    - random_k10, random_k100, random_k1000: the first k units of a random order of the pool (seed 0), the control;
      each read at position -1, since a random unit has no greedy position.
@@ -43,7 +44,8 @@ SOURCE = HERE.parent / "refusal-multi-position"
 R_PATH = Path("experiments/00-vector-extraction/results/refusal_qwen1/direction.safetensors")
 POSITIONS = range(1, 6)
 MERGED_SIZES = [10, 100, 1000]
-MLP_SIZES = [10, 100]
+MLP_SIZES = [10, 100, 1000]
+MLP_WINDOWS = [(10, 20), (50, 60), (90, 100), (990, 1000)]
 
 
 def step_gains(rebuilt: torch.Tensor) -> torch.Tensor:
@@ -69,6 +71,7 @@ def arm_units(merged: dict) -> dict[str, torch.Tensor]:
     random = merged["random_seed0/order"]
     return (
         {f"mlp{k}": torch.tensor(mlp[:k]) for k in MLP_SIZES}
+        | {f"mlp_rank{a}_{b - 1}": torch.tensor(mlp[a:b]) for a, b in MLP_WINDOWS}
         | {f"merged_k{k}": order[:k] for k in MERGED_SIZES}
         | {f"random_k{k}": random[:k] for k in MERGED_SIZES}
     )

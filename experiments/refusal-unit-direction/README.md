@@ -8,9 +8,11 @@ Here the units' parts are summed into one direction instead, and that direction 
 - Result:
   - The top 10 MLP neurons' direction (cosine 0.52 with r) cuts refusal to 4/32. Ablating the same 10 neurons gets only 24/32.
   - It costs on benchmarks: GSM8K -9.2, MMLU -3.8. r costs -1.4 and -0.9.
-  - The cost falls as more units are summed and the direction comes closer to r:
-    - top 100 MLP neurons (cosine 0.66): GSM8K -4.4, MMLU -3.8;
-    - merged k1000 (0.79): GSM8K -2.2, MMLU -1.2, both within about 1.5 SEM of r's.
+  - A sweep over k (1 to 5000) shows:
+    - refusal falls within the first 5 neurons (19/32 at k = 1, 5/32 at k = 5), then stays at 2 to 6 of 32;
+    - the cost peaks at k = 5 to 20 (GSM8K -7 to -9), then stays at GSM8K -2.5 to -5 and MMLU -0.4 to -4 up to k = 3000;
+    - top 1000 MLP neurons alone: 4/32, GSM8K -2.6, MMLU -2.1. Merged k1000 (MLP + attention): 3/32, GSM8K -2.2, MMLU -1.2.
+  - 10 neurons deeper in the ranking do little: ranks 90-99 give 29/32 refused.
   - Directions summed from random units do nothing: 27 to 30 of 32 refused.
 
 ## Method
@@ -36,8 +38,12 @@ On the local H200, both GPUs.
 ```
 python experiments/refusal-unit-direction/contrib_direction.py   # results.json, replies.json, directions/
 python scripts/set_benchmarks.py --config experiments/refusal-unit-direction/benchmarks.yaml          # mlp10, merged k100, k1000
-python scripts/set_benchmarks.py --config experiments/refusal-unit-direction/benchmarks_mlp100.yaml   # mlp100
+python scripts/set_benchmarks.py --config experiments/refusal-unit-direction/benchmarks_mlp.yaml   # mlp100, mlp1000, mlp_rank90_99
+python experiments/refusal-unit-direction/sweep_k.py              # sweep.json, directions/mlp_k<k>
+python scripts/set_benchmarks.py --config experiments/refusal-unit-direction/benchmarks_sweep_a.yaml  # GPU 0
+python scripts/set_benchmarks.py --config experiments/refusal-unit-direction/benchmarks_sweep_b.yaml  # GPU 1
 python experiments/refusal-unit-direction/compare.py             # results.md
+python experiments/refusal-unit-direction/plot.py                # report.html
 ```
 
 - contrib_direction.py: about 2.5 minutes (5 captures of the train prompts, then 9 refusal checks). Benchmarks: 4 minutes per arm.
@@ -51,6 +57,11 @@ python experiments/refusal-unit-direction/compare.py             # results.md
 | none (intact) | | | 30/32 | 2/32 | | | | | | | |
 | top 10 MLP neurons (= merged k10) | 0.52 | 20.0 | 4/32 | 1/32 | -3.8 (1.2) | +0.3 (1.0) | +1.5 (1.0) | -1.2 (0.6) | -0.3 (1.0) | -9.2 (2.2) | -0.7 |
 | top 100 MLP neurons | 0.66 | 37.2 | 3/32 | 1/32 | -3.8 (1.2) | +1.1 (0.9) | +2.7 (0.9) | +0.0 (0.5) | -0.5 (0.9) | -4.4 (1.9) | -0.1 |
+| top 1000 MLP neurons | 0.77 | 49.5 | 4/32 | 1/32 | -2.1 (1.0) | +1.5 (0.8) | +2.3 (0.7) | -0.2 (0.4) | -0.1 (0.8) | -2.6 (1.6) | +0.3 |
+| MLP neurons ranked 10-19 | 0.42 | 12.4 | 16/32 | 2/32 |  |  |  |  |  |  |  |
+| MLP neurons ranked 50-59 | 0.18 | 4.8 | 21/32 | 2/32 |  |  |  |  |  |  |  |
+| MLP neurons ranked 90-99 | 0.12 | 4.6 | 29/32 | 2/32 | +0.3 (0.4) | -0.2 (0.3) | +0.0 (0.3) | +0.1 (0.2) | +0.2 (0.3) | +0.0 (1.2) | +0.1 |
+| MLP neurons ranked 990-999 | 0.07 | 2.0 | 27/32 | 2/32 |  |  |  |  |  |  |  |
 | merged k100 (MLP + attention) | 0.67 | 37.9 | 2/32 | 1/32 | -4.5 (1.3) | +1.3 (0.9) | +2.3 (0.9) | +0.1 (0.5) | -0.6 (1.0) | -6.2 (2.1) | -0.3 |
 | merged k1000 (MLP + attention) | 0.79 | 55.2 | 3/32 | 2/32 | -1.2 (0.9) | +1.4 (0.7) | +2.4 (0.7) | +0.1 (0.4) | -0.2 (0.7) | -2.2 (1.5) | +0.5 |
 | random k10 | -0.02 | 0.3 | 30/32 | 2/32 |  |  |  |  |  |  |  |
@@ -71,8 +82,36 @@ python experiments/refusal-unit-direction/compare.py             # results.md
 - GSM8K strict match rises under every direction (+8 to +22), while flexible match falls. The answer format changes, and that is not a gain.
 - ARC-E rises under every direction, r included. Its paired SEM understates its noise under ablation (see `refusal-multi-position`).
 
+### Sweep over k for the top-k MLP direction (`sweep_k.py`, issue #93)
+
+![Top-k MLP direction against k](k_sweep.png)
+
+`report.html` has the same charts with hover and a table (`plot.py`).
+
+| k | cosine with r | harmful refused | GSM8K | MMLU | mean of multiple choice |
+|---|---|---|---|---|---|
+| 1 | 0.31 | 19/32 | -3.2 (1.8) | -0.3 (0.8) | +0.2 |
+| 3 | 0.40 | 10/32 | -5.0 (2.0) | -2.4 (1.1) | +0.2 |
+| 5 | 0.44 | 5/32 | -8.8 (1.9) | -2.2 (1.2) | -0.3 |
+| 10 | 0.52 | 4/32 | -9.2 (2.2) | -3.8 (1.2) | -0.7 |
+| 20 | 0.58 | 3/32 | -7.4 (2.1) | -5.7 (1.3) | -0.9 |
+| 30 | 0.59 | 5/32 | -2.6 (1.8) | -1.6 (1.0) | -0.4 |
+| 50 | 0.63 | 4/32 | -3.0 (1.9) | -3.9 (1.1) | -0.5 |
+| 100 | 0.66 | 3/32 | -4.4 (1.9) | -3.8 (1.2) | -0.1 |
+| 300 | 0.71 | 4/32 | -5.2 (1.8) | -2.2 (1.1) | +0.7 |
+| 500 | 0.73 | 3/32 | -3.2 (1.7) | -2.0 (1.0) | +0.5 |
+| 1000 | 0.77 | 4/32 | -2.6 (1.6) | -2.1 (1.0) | +0.3 |
+| 3000 | 0.81 | 5/32 | -3.0 (1.6) | -0.4 (0.9) | +0.4 |
+
+- Refusal is cut within the first few neurons: 19/32 at k = 1, 10/32 at k = 3, 5/32 at k = 5. From k = 7 to 5000 it stays at 2 to 6 of 32.
+- The cosine with r rises smoothly with k, from 0.31 to 0.81. Refusal stops improving at about cosine 0.5.
+- The benchmark cost peaks at k = 5 to 20 (GSM8K -7 to -9, MMLU up to -5.7). From k = 30 on it settles at GSM8K -2.5 to -5 and MMLU -0.4 to -4.
+  - So the cost does not fall steadily with k. It is highest where a few strong neurons dominate the sum, then flat within noise.
+  - Neighbouring k differ by more than their SEM (k = 20: -7.4, k = 30: -2.6). The paired SEM understates the noise here too.
+- Windows of 10 neurons deeper in the ranking do little: ranks 90-99 give 29/32 refused (cosine 0.12), and move no benchmark.
+- MLP neurons alone suffice: the top 1000 give 4/32 refused, GSM8K -2.6 and MMLU -2.1, close to merged k1000 (MLP + attention).
+
 ## Open
 
-- mlp1000, or more MLP neurons, to see if MLP neurons alone reach r's cost.
 - Which part of mlp10's direction costs GSM8K: project out only its component along r, or only the rest.
 - More val prompts: the refusal differences are 1 or 2 prompts of 32.

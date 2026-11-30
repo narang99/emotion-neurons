@@ -16,6 +16,11 @@ N = 32
 ARMS = {
     "mlp10": ("top 10 MLP neurons (= merged k10)", HERE / "benchmarks" / "arms" / "mlp10.json"),
     "mlp100": ("top 100 MLP neurons", HERE / "benchmarks" / "arms" / "mlp100.json"),
+    "mlp1000": ("top 1000 MLP neurons", HERE / "benchmarks" / "arms" / "mlp1000.json"),
+    "mlp_rank10_19": ("MLP neurons ranked 10-19", None),
+    "mlp_rank50_59": ("MLP neurons ranked 50-59", None),
+    "mlp_rank90_99": ("MLP neurons ranked 90-99", HERE / "benchmarks" / "arms" / "mlp_rank90_99.json"),
+    "mlp_rank990_999": ("MLP neurons ranked 990-999", None),
     "merged_k100": ("merged k100 (MLP + attention)", HERE / "benchmarks" / "arms" / "merged_k100.json"),
     "merged_k1000": ("merged k1000 (MLP + attention)", HERE / "benchmarks" / "arms" / "merged_k1000.json"),
     "random_k10": ("random k10", None),

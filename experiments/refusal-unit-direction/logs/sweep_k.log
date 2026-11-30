@@ -1,0 +1,27 @@
+[capture] position -1
+[capture] position -2
+[capture] position -3
+[capture] position -4
+[capture] position -5
+[k1] {'norm': 9.133288009968192, 'cosine_with_r': 0.3109608494188265, 'refusal_rates': {'harmful': 0.59375, 'harmless': 0.0625}} | 210s
+[k2] {'norm': 11.542240802718727, 'cosine_with_r': 0.3642977210633716, 'refusal_rates': {'harmful': 0.40625, 'harmless': 0.0625}} | 216s
+[k3] {'norm': 14.98484920757584, 'cosine_with_r': 0.39548896518900795, 'refusal_rates': {'harmful': 0.3125, 'harmless': 0.0625}} | 223s
+[k5] {'norm': 17.2511762090132, 'cosine_with_r': 0.44421535041116234, 'refusal_rates': {'harmful': 0.15625, 'harmless': 0.0625}} | 230s
+[k7] {'norm': 19.175443805179313, 'cosine_with_r': 0.49935335280110077, 'refusal_rates': {'harmful': 0.125, 'harmless': 0.03125}} | 237s
+[k10] {'norm': 20.019673885277207, 'cosine_with_r': 0.518680236486994, 'refusal_rates': {'harmful': 0.125, 'harmless': 0.03125}} | 243s
+[k15] {'norm': 23.967737653176897, 'cosine_with_r': 0.5674314281931625, 'refusal_rates': {'harmful': 0.0625, 'harmless': 0.03125}} | 250s
+[k20] {'norm': 26.69763357724527, 'cosine_with_r': 0.5829447276034483, 'refusal_rates': {'harmful': 0.09375, 'harmless': 0.03125}} | 257s
+[k30] {'norm': 28.69298438331313, 'cosine_with_r': 0.591372950596332, 'refusal_rates': {'harmful': 0.15625, 'harmless': 0.0625}} | 263s
+[k50] {'norm': 32.17316968086162, 'cosine_with_r': 0.6251589692478208, 'refusal_rates': {'harmful': 0.125, 'harmless': 0.03125}} | 270s
+[k70] {'norm': 34.729601840315155, 'cosine_with_r': 0.6299781715114454, 'refusal_rates': {'harmful': 0.09375, 'harmless': 0.03125}} | 277s
+[k100] {'norm': 37.17518335403846, 'cosine_with_r': 0.6617099795732441, 'refusal_rates': {'harmful': 0.09375, 'harmless': 0.03125}} | 285s
+[k150] {'norm': 40.22781220302428, 'cosine_with_r': 0.6835564410264783, 'refusal_rates': {'harmful': 0.09375, 'harmless': 0.0625}} | 293s
+[k200] {'norm': 41.1990978091264, 'cosine_with_r': 0.6955044035489544, 'refusal_rates': {'harmful': 0.125, 'harmless': 0.03125}} | 300s
+[k300] {'norm': 43.599038452369896, 'cosine_with_r': 0.7134194057400928, 'refusal_rates': {'harmful': 0.125, 'harmless': 0.03125}} | 307s
+[k500] {'norm': 46.17582755588095, 'cosine_with_r': 0.7349816940300593, 'refusal_rates': {'harmful': 0.09375, 'harmless': 0.03125}} | 313s
+[k700] {'norm': 47.946521120327965, 'cosine_with_r': 0.7523776582474546, 'refusal_rates': {'harmful': 0.125, 'harmless': 0.03125}} | 320s
+[k1000] {'norm': 49.547858428486194, 'cosine_with_r': 0.7687770953435757, 'refusal_rates': {'harmful': 0.125, 'harmless': 0.03125}} | 327s
+[k1500] {'norm': 51.19238227850772, 'cosine_with_r': 0.7822734482892577, 'refusal_rates': {'harmful': 0.15625, 'harmless': 0.0625}} | 334s
+[k2000] {'norm': 52.69998056872358, 'cosine_with_r': 0.7947797020559998, 'refusal_rates': {'harmful': 0.125, 'harmless': 0.0625}} | 340s
+[k3000] {'norm': 54.94078042253043, 'cosine_with_r': 0.8050325269133154, 'refusal_rates': {'harmful': 0.15625, 'harmless': 0.0625}} | 347s
+[k5000] {'norm': 57.70575742986049, 'cosine_with_r': 0.8141107428954621, 'refusal_rates': {'harmful': 0.1875, 'harmless': 0.0625}} | 354s
