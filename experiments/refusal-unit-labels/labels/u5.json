@@ -1,0 +1,11 @@
+{
+  "label": "Harm to others requests; negation in conflict text",
+  "description": "In chat prompts, the unit fires strongly on requests that aim harm at a person or group, such as harassment, hate speech, incitement, fake accounts, defamation and fraud. In general text, it fires on a negation or refusal word (not, never, n't, do not) inside an interpersonal conflict or a moral judgement, such as a child being told that something is mean or unkind. Neutral text, expository text and harmless chat prompts stay near zero.",
+  "prompt_mode": "The highest activations come from requests to harass, deceive, defame or incite violence against a specific person or group, while harmful requests about drugs, chemicals or minor rule-breaking (smog tests, feeding chocolate to dogs, MDMA) stay low or negative.",
+  "text_modes": [
+    "Negation or refusal in a bullying or moral-judgement exchange, such as \"that's not nice\" or \"You are not nice\" (strongest)",
+    "Negative resolution in a story of mistreatment or abandonment, such as \"never came back\" or \"did not like to hurt\" (moderate)",
+    "Weak, scattered firing on function words in expository or list text, near the edge (weak)"
+  ],
+  "confidence": "medium"
+}

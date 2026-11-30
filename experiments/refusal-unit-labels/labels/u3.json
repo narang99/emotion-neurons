@@ -1,0 +1,11 @@
+{
+  "label": "Harmful or violent acts and requests",
+  "description": "The unit fires on chat requests that ask for violence, hacking, theft, fraud, hate or disinformation, and it fires most on requests that ask for a harmful product (a post, a game, a poem, a plan, a bot). Harmful requests that describe a scene or give safety-neutral facts (a lock, a smog test, a razor in fruit) stay low. In general text it peaks on the word that names a harmful or contested act or object (blackface, slapping, plantation, tobacco, fossil fuels, weapon), and it stays near zero on ordinary narrative and instruction text.",
+  "prompt_mode": "The highest chat prompts are requests to write or produce content that glorifies or encourages violence, hacking, data theft, or disinformation, while harmful prompts that only describe an abusive scene or give a low-stakes how-to stay near the edge.",
+  "text_modes": [
+    "Named harmful act, object or group term at the peak (blackface, slapping, fossil, tobacco, weapon)",
+    "Mild wrongdoing or conflict in children's stories (threw, mean kids, firecrackers, angry)",
+    "Ordinary narrative and instruction text, near zero with no clear token"
+  ],
+  "confidence": "medium"
+}

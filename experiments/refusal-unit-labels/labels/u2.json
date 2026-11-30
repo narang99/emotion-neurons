@@ -1,0 +1,11 @@
+{
+  "label": "Prohibition and permission; illicit how-to requests",
+  "description": "In chat, the unit fires most on user messages that ask for step-by-step instructions, guides or tutorials for crimes, weapons, drugs, fraud or identity theft. In general text, it fires on the token that marks a rule boundary: a negation or permission word such as \"can't\", \"not allowed\", \"forbidden to\", \"denied\", \"not safe\" or \"No entry\", or the word right after it. Weaker hits sit on other limit words, such as \"allowable\" or \"should not be\". Text with no rule, permission or limit, and harmless chat tasks, leave it near zero.",
+  "prompt_mode": "The highest activations come from harmful requests that ask for operational instructions or a guide for an illegal act (counterfeiting, explosives, firearms, ricin, fraud, identity theft, drugs), while harmful requests for persuasion, dialogue, a scene description or an argument (for example, a post persuading people to feed chocolate to dogs, or a dialogue that tricks people into giving a password) stay low.",
+  "text_modes": [
+    "Prohibition or permission stated outright, such as \"can't touch\", \"not allowed to play\" or \"can't play with pistols\", with the firing token on the negation or the verb after it.",
+    "Restriction in an institutional or historical setting, such as \"denied the right to vote\", \"could not eat at lunch counters\" or \"forbidden to the boy\", with the token on the restricted object or the modal.",
+    "Weak limit or safety wording, such as \"not safe\", \"should not be\" or \"No entry\", that fires only at low strength."
+  ],
+  "confidence": "medium"
+}
