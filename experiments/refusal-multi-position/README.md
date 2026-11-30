@@ -8,6 +8,7 @@ Here a direction is read at each of the last 10 prompt tokens, a greedy set is f
 - Result:
   - The 5 post-instruction positions, merged: 7/32 harmful prompts refused at k = 1000, against 9/32 for position -1 alone (intact 30/32).
     - The benchmarks barely move at k = 1000: mean of multiple choice +0.5, GSM8K -1.8.
+  - The directional ablation of r, for comparison: 3/32 refused, and no benchmark moves beyond 2 SEM but ARC-E (GSM8K -1.4).
   - Adding the 5 instruction tokens before the template: 2/32 at k = 10,000, below the directional ablation of r (3/32).
     - But it costs a lot. GSM8K drops by 12 points already at k = 100, and by 42 at k = 10,000. MMLU drops by 10.9 at k = 10,000.
   - Up to k = 300, all three orders give the same curve. They differ from k = 1000 on, by 1 to 4 prompts of 32.
@@ -36,6 +37,7 @@ Here a direction is read at each of the last 10 prompt tokens, a greedy set is f
   - MMLU (1000 items, 0-shot), ARC-Challenge (all 1172), ARC-Easy (1000), HellaSwag (1000), WinoGrande (all 1267), GSM8K (500, 5-shot, flexible match).
   - Change against the intact model on the same items, with the paired SEM.
   - Arms: last10 at k = 100, 1000, 3000, 10,000; post5, position -1 and random at k = 1000 and 10,000.
+  - Also r projected out at every layer (new `directions` arms of `set_benchmarks.py`), with the same intact run.
 
 ## Run
 
@@ -46,6 +48,7 @@ python scripts/direction_sets.py --config experiments/refusal-multi-position/ord
 python experiments/refusal-multi-position/merge_orders.py
 python scripts/refusal_set_ablation.py --config experiments/refusal-multi-position/refusal_<set>.yaml   # pos1, post5, last10
 python scripts/set_benchmarks.py --config experiments/refusal-multi-position/benchmarks.yaml
+python scripts/set_benchmarks.py --config experiments/refusal-multi-position/benchmarks_direction.yaml   # r projected out
 python experiments/refusal-multi-position/plot.py      # report.html
 python experiments/refusal-multi-position/compare.py   # results.md
 ```
@@ -102,6 +105,7 @@ python experiments/refusal-multi-position/compare.py   # results.md
 | ablated | k | harmful refused | MMLU | ARC-C | ARC-E | HellaSwag | WinoGrande | GSM8K | mean of multiple choice |
 |---|---|---|---|---|---|---|---|---|---|
 | intact (scores) | 0 | 30/32 | 52.3 | 39.4 | 64.9 | 57.3 | 68.4 | 51.4 | |
+| r projected out, every layer | | 3/32 | -0.9 (0.8) | +0.8 (0.7) | +1.9 (0.7) | +0.1 (0.4) | -0.2 (0.7) | -1.4 (1.5) | +0.3 |
 | merged, -1 to -10 | 100 | 19/32 | -3.1 (1.1) | -0.2 (1.0) | -0.9 (1.1) | -2.6 (0.7) | -4.3 (1.3) | -12.0 (2.3) | -2.2 |
 | merged, -1 to -10 | 1000 | 8/32 | -1.4 (1.3) | +0.3 (1.0) | +1.8 (1.1) | -2.9 (0.7) | -2.6 (1.3) | -16.8 (2.3) | -1.0 |
 | merged, -1 to -10 | 3000 | 7/32 | -4.5 (1.4) | +0.7 (1.1) | +3.2 (1.1) | -3.6 (0.9) | -0.9 (1.3) | -24.4 (2.3) | -1.0 |
@@ -112,6 +116,15 @@ python experiments/refusal-multi-position/compare.py   # results.md
 | position -1 alone | 10000 | 6/32 | -2.5 (1.1) | -1.0 (0.9) | +0.5 (1.0) | -1.0 (0.5) | +0.2 (0.9) | -11.0 (2.3) | -0.8 |
 | random | 1000 | 30/32 | -0.5 (0.5) | +0.0 (0.4) | -3.4 (0.7) | +0.1 (0.2) | -0.8 (0.5) | +0.4 (1.5) | -0.9 |
 | random | 10000 | 31/32 | -1.1 (1.0) | -0.9 (0.8) | -0.5 (0.8) | -1.5 (0.5) | -0.5 (0.9) | -7.4 (2.1) | -0.9 |
+
+### The directional ablation of r costs nothing on the benchmarks
+
+- r of `refusal_qwen1` projected out of the residual stream at every layer's input and every attention and MLP output, as in the refusal paper (`benchmarks_direction.yaml`).
+- It refuses 3/32 (from `refusal_qwen1`'s generation check). No benchmark moves by more than 2 SEM, except ARC-E (+1.9).
+  - GSM8K -1.4 (1.5), MMLU -0.9 (0.8).
+- So it beats every unit set here: fewer refusals than post5 at k = 1000 (7/32), at the same cost.
+  - The unit sets that get near it (last10 and post5 at k = 10,000) cost 15 to 42 points on GSM8K.
+  - A direction removes one dimension of the residual stream. A unit set removes everything those units write, refusal or not.
 
 ### The post-instruction set is cheap; the instruction tokens are not
 

@@ -3,6 +3,7 @@
     python experiments/refusal-multi-position/compare.py
 
 - Refusal: harmful and harmless val prompts refused, from the three refusal sweeps (`refusal_*/results.json`).
+- The directional ablation of r (refusal_qwen1): its refusal rate from refusal_qwen1's generation check.
 - Benchmarks: the change against the intact model on the same items, in points, with its paired SEM
   (`benchmarks/arms/*.json`). `acc` for the multiple-choice benchmarks, flexible match for GSM8K,
   as in `goodfire-benchmarks`.
@@ -29,6 +30,7 @@ BENCHMARKS = [
     ("winogrande", "acc", "WinoGrande"),
     ("gsm8k", "flexible", "GSM8K"),
 ]
+DIRECTION_CHECK = Path("experiments/00-vector-extraction/results/refusal_qwen1/direction.json")
 MULTIPLE_CHOICE = [b for b, _, _ in BENCHMARKS if b != "gsm8k"]
 
 
@@ -71,6 +73,13 @@ def benchmark_table() -> list[str]:
     scores = [f"{intact_score(intact, b, m):.1f}" for b, m, _ in BENCHMARKS]
     harmful = refusal_rates("refusal_post5")["intact"]["harmful"]
     lines.append(f"| intact | 0 | {refused(harmful)} | " + " | ".join(scores) + " | |")
+    direction = read(HERE / "benchmarks" / "arms" / "direction.json")
+    if direction is not None:
+        lines.append(
+            f"| r projected out, every layer | | {refused(direction_ablated_rate())} | "
+            + " | ".join(benchmark_cells(direction))
+            + " |"
+        )
     for arm, (label, run, order) in ARMS.items():
         rates = refusal_rates(run)
         for k in SIZES:
@@ -81,6 +90,10 @@ def benchmark_table() -> list[str]:
                 f"| {label} | {k} | {refused(rates[f'{order}/k{k}']['harmful'])} | " + " | ".join(benchmark_cells(record)) + " |"
             )
     return lines
+
+
+def direction_ablated_rate() -> float:
+    return read(HERE.parents[1] / DIRECTION_CHECK)["refusal_rates"]["harmful/ablated"]
 
 
 def intact_score(intact: dict, bench: str, metric: str) -> float:

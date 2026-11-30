@@ -1,0 +1,24 @@
+# Benchmarks of Qwen-1 7B Chat with the refusal direction of refusal_qwen1 (layer 18 input, last post-instruction
+# token) projected out at every layer: the directional ablation of the refusal paper. Same items as benchmarks.yaml,
+# so its intact.json is reused (copied into this run's folder).
+#   python scripts/set_benchmarks.py --config experiments/refusal-multi-position/benchmarks_direction.yaml   # GPU, H200
+run_id: benchmarks
+results_dir: experiments/refusal-multi-position
+model:
+  family: qwen1
+  name: Qwen/Qwen-7B-Chat
+  revision: 93a65d34827a3cc269b727e67004743b723e2f83
+means:
+  mlp: experiments/goodfire-median/poles_qwen1/thresholds.safetensors
+  attn: experiments/refusal-joint-writers/poles_qwen1_attn/thresholds.safetensors
+  value: p50
+arms: {}
+directions:
+  direction: experiments/00-vector-extraction/results/refusal_qwen1/direction.safetensors
+benchmarks:
+  - {kind: mmlu, shots: 0, n_items: 1000, batch_size: 64}
+  - {kind: arc, subset: challenge, batch_size: 64}
+  - {kind: arc, subset: easy, n_items: 1000, batch_size: 64}
+  - {kind: hellaswag, n_items: 1000, batch_size: 64}
+  - {kind: winogrande, batch_size: 64}
+  - {kind: gsm8k, shots: 5, n_items: 500, max_new_tokens: 256, batch_size: 32}

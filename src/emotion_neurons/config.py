@@ -562,6 +562,10 @@ class SetBenchmarkRunConfig(RunConfig):
     benchmarks: list[BenchmarkConfig]
     means: ReplacementConfig = Field(description="the values that replace each ablated unit; `attn` for a pool with attention")
     arms: dict[str, SetArm] = Field(description="arm name -> order; one arm per size, named `<name>_k<size>`")
+    directions: dict[str, Path] = Field(
+        default_factory=dict,
+        description="arm name -> a direction.safetensors (`direction` key), projected out at every layer (directions.py)",
+    )
 
 
 class GreedyOrder(Section):
