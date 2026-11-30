@@ -28,6 +28,7 @@ A first look, not a proof: is a neuron's importance for refusal related to how f
 ```
 python experiments/refusal-unit-percentiles/read_percentiles.py   # neurons.safetensors; runs/refusal-unit-percentiles/
 python experiments/refusal-unit-percentiles/analyze.py            # neurons.json, results.md
+python experiments/refusal-unit-percentiles/plot.py               # report.html (thresholds.png, depth_bands.png are screenshots)
 ```
 
 ## Results
@@ -58,6 +59,20 @@ Spearman correlation of pole depth with importance:
 - The top 10, one by one (`analyze.py` prints them): 9 of 10 sit at percentile 0.00-0.17 or 97.6-100.00 on harmful prompts.
   - Rank 0 (L15 n7782): Δā -8.16, harmful at percentile 0.00, harmless at 10.8.
   - Rank 7 (L15 n8354) is the shallowest: p97.6.
+
+### Which depth threshold picks refusal neurons
+
+![Neurons passing each threshold](thresholds.png)
+
+- The random line is a false-positive rate: how often a neuron unrelated to refusal reaches the threshold on harmful prompts.
+  - p99: 381 of the top 1000 pass, 9 of 1000 random (0.9%). p97: 524 against 37 (3.7%).
+- "harmless < p95" also keeps the harmless median out of the pole. At p99, 294 of the 381 pass.
+
+![Median share of r by depth band](depth_bands.png)
+
+- Per neuron, the share of r is flat from p0 to p99 (median 0.0004 to 0.0005). It rises at p99 (0.0007) and jumps above p99.9 (0.0018).
+  - So the p97-p99 band carries no more of r per neuron than neurons on the wrong side of their median.
+- Together with `refusal-unit-labels` (Haiku labels predict text above p99 at 78%, p97-p99 at 54%), this sets p99 as the threshold for `refusal-unit-categories`.
 
 ## Open
 
