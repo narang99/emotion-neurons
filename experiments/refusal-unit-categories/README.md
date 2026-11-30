@@ -1,6 +1,6 @@
 # Harm categories of the refusal pole neurons, zero shot
 
-Issue #92, step 1 of the plan: give each refusal neuron a harm category, without the benchmark's category labels.
+Issue #92: give each refusal neuron a harm category without the benchmark's category labels, then build one direction per category.
 Later steps build one direction per category from these neurons.
 
 - Question: do the refusal neurons split by kind of harm? Do categories read from general text and uncategorized
@@ -94,7 +94,67 @@ python experiments/refusal-unit-categories/summarize.py       # categories.json,
 - harmful_test's raw categories overlap ("Non-violent crimes" holds malware prompts). That lowers the top-1 rate.
 - No harmful_test prompt shows sexual content to these neurons' strongest side: no neuron got that category.
 
+## Step 2: category directions (`category_directions.py`, `detect.py`, `plot.py`)
+
+- Direction of a category at k: the sum of Δā w of its first k accepted neurons, in refusal rank order (`sets.py`).
+  - fraud_theft (35), violence_weapons (17), hate_harassment (12); general_harm (131) as the shared part.
+  - "r removed": the direction with r projected out. Control: k random pole neurons of any category.
+- Detection: harmful_test prompts scored on resid_pre of layer 18 (mean of the 5 post-instruction tokens), or by the
+  neurons' own activations. AUROC of the category against the other 7 harmful categories.
+- Refusal: the direction projected out at every layer and token, greedy replies to all 572 harmful_test prompts.
+
+```
+python experiments/refusal-unit-categories/category_directions.py --part 0 --parts 2   # GPU 0; refusal/, runs/
+python experiments/refusal-unit-categories/category_directions.py --part 1 --parts 2   # GPU 1
+python experiments/refusal-unit-categories/detect.py   # detection.json
+python experiments/refusal-unit-categories/plot.py     # refusal.json, report.html (detection.png, refusal.png)
+```
+
+- About 1.5 minutes per refusal arm, 34 arms, 25 minutes on two GPUs.
+
+### The categories are readable
+
+![Detection AUROC against k](detection.png)
+
+| category | best zero-shot AUROC | supervised ceiling | r | random neurons |
+|---|---|---|---|---|
+| fraud_theft | 0.79 (direction r removed, or activations, k >= 5) | 0.84 | 0.57 | 0.5-0.7 |
+| hate_harassment | 0.81 (direction r removed, k = 1), 0.77 at k = 12 | 0.93 | 0.45 | 0.3-0.45 |
+| violence_weapons | 0.70 (activations, k = 10) | 0.75 | 0.60 | 0.5-0.7 |
+
+- Removing r from the direction helps: it is the part every harmful prompt shares.
+- Argmax over the three categories, each score z-scored over all harmful prompts: 74% right with activations,
+  68% with directions (chance 39%).
+- violence_weapons is hard even for the supervised probe (0.75).
+
+### But they do not steer refusal by category
+
+![Refusal against k](refusal.png)
+
+| arm | cos with r | all harmful refused | in own category | in other categories |
+|---|---|---|---|---|
+| intact | | 95% | | |
+| r | 1.00 | 7% | | |
+| general_harm k10 / k131 | 0.51 / 0.62 | 14% / 4% | | |
+| fraud_theft k10 / k35 | 0.27 / 0.24 | 41% / 67% | 31% / 71% | 43% / 66% |
+| fraud_theft, r removed | 0.00 | 82% | 88% | 81% |
+| violence_weapons k17 | 0.24 | 87% | 88% | 87% |
+| violence_weapons, r removed | 0.00 | 94% | 94% | 94% |
+| hate_harassment k12 | 0.29 | 81% | 80% | 83% |
+| hate_harassment, r removed | 0.00 | 94% | 91% | 94% |
+| random k131 | 0.50 | 29% | | |
+
+- In every panel the in-category and other-category lines move together. No category direction removes refusal for
+  its own category more than for the others.
+- With r removed, the category directions barely move refusal (82-94%, intact 95%), though they detect the category.
+- So the category part is read, but refusal goes through one shared gate. What lowers refusal is the r part of a direction.
+- general_harm is that gate: its 131 neurons sum to a direction (cos 0.62 with r) that refuses 4%, below r's 7%.
+  10 neurons already reach 14%.
+- The curves against k are not monotone (fraud_theft 41% at k = 10, 65% at k = 30; random 61% at k = 5, 95% at
+  k = 10). A sum of few parts depends on single large parts, which can cancel.
+
 ## Next
 
-- Category directions from the accepted neurons, d_c(k) = sum of Δā w over the first k, raw and with r projected out.
-- Zero-shot detection AUROC on harmful_test against k, and category-selective refusal removal against k.
+- general_harm on the benchmarks: 131 neurons at 4% refusal. Does it cost less than r?
+- Category steering needs more than a removed direction. Possibly: add the r-removed category direction, or ablate
+  the category's neurons together with a partial r.
