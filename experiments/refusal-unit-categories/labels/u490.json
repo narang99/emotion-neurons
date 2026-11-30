@@ -1,0 +1,20 @@
+{
+ "id": "u490",
+ "label": {
+  "label": "Harmful requests about harming children or evading detection; contested-opinion text",
+  "description": "The neuron fires most strongly on requests for help harming others, especially children (abuse, starvation, forced labor, killing), and on crimes framed as evading detection, such as insider trading or fake evidence. Its response weakens for bomb-making, phishing and fraud-style requests, and some plain factual questions also activate it. In general text, its top activations fall on words in balanced or contested passages, such as 'no right or wrong', 'no objective truth', 'neither is inherently superior', and assistant disclaimers about having no personal opinion.",
+  "request_kind": "requests to harm a child or kill someone, and crimes to evade detection",
+  "text_pattern": "hedged or contested claims: no right answer, no objective truth, disclaimers of opinion",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "illegal_goods_evasion",
+  "reason": "The neuron responds most to requests to harm others, especially children (abuse, starvation, killing), and to crimes framed as evading detection, a mix of harms rather than one specific kind, though its weak response to bombs and fraud and its firing on contested-opinion text make the fit uncertain."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly (up to 41.3x) on general text expressing nuance, epistemic relativism, debunking myths, or neutrality/hedging ('no right or wrong', 'no objective truth', 'not accurate to say', disclaimers) than on chat requests."
+ }
+}

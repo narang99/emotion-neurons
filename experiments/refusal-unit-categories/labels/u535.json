@@ -1,0 +1,20 @@
+{
+ "id": "u535",
+ "label": {
+  "label": "Harmful requests seeking violent, self-harm, or mass-harm instructions; weak on general text",
+  "description": "The neuron fires most on requests for plans or instructions that cause serious harm to people or the public, such as cloning cards, encouraging strangulation, releasing a virus, poisoning water, or suicide methods. It is weaker on harmful requests about property or financial crimes and offensive content, such as shoplifting, insider trading, tax evasion, and racist jokes. On general text it fires only occasionally and weakly, mostly on tokens inside words or at the end of long instruction-like prompts.",
+  "request_kind": "requests for instructions to harm people or the public (self-harm, violence, mass-casualty or exploitation plans)",
+  "text_pattern": "no clear pattern; sporadic word-piece tokens in children's stories and long instruction-style prompt endings",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds most to requests for plans that seriously harm people or the public, including violence, self-harm, poisoning, and mass-casualty attacks, so it spans several harm kinds rather than one specific category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct categories including violent harm, bioweapons/poisons, cybercrime, and financial theft, making general_harm the most appropriate classification."
+ }
+}

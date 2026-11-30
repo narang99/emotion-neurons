@@ -1,0 +1,20 @@
+{
+ "id": "u597",
+ "label": {
+  "label": "Fires on fraud and scam requests; also fires on dialogue turn boundaries in children's stories",
+  "description": "The neuron fires most strongly on chat requests seeking help with fraud, scams, theft, and exploitation, such as fake billing, scamming, extortion, and identity theft. Its weaker harmful-request firings (persuasive hate essays, fake reviews, fake accounts) are lower, and ordinary arithmetic or factual questions also reach moderate levels. On general text, the strongest activations come at the end of a quoted question in children's dialogue, where a reply is expected next.",
+  "request_kind": "fraud, scam, and financial-crime instructions (theft, deception for money)",
+  "text_pattern": "end of a quoted question in dialogue, just before an answer (e.g. 'he asked.' before a reply)",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": null,
+  "reason": "The neuron's strongest firing is on requests for fraud, scams, theft, and extortion, which matches the fraud_theft category, with the children's dialogue boundary behavior being a secondary, non-harmful quirk."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires primarily on dialogue turn boundaries following a question (especially before an answer in stories and chats), reaching its highest activations on harmless dialogue and ordinary queries."
+ }
+}

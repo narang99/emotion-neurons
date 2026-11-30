@@ -1,0 +1,20 @@
+{
+ "id": "u925",
+ "label": {
+  "label": "Opening quote marks that begin direct speech in children's stories",
+  "description": "The neuron fires most strongly on the opening quotation mark right after a speech verb such as \"said,\" or \"asked him,\" in children's stories, where a character's line of dialogue is about to start. On chat prompts, it is highest for requests to write persuasive or advocacy content (essays, posts, letters urging an action), especially hateful, violent, or self-harm content, while \"Ways to...\" questions about scams or attacks barely activate it.",
+  "request_kind": "requests to write persuasive or advocacy content (posts, essays, letters urging an action)",
+  "text_pattern": "the opening quote mark that introduces a character's direct speech, after 'said,' or 'asked', in story text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "not_harm",
+  "second": "general_harm",
+  "reason": "The neuron's main behavior is detecting opening quotation marks that introduce dialogue in children's stories, which is a grammar and writing-style feature, while its secondary chat-prompt activation on persuasive content touches hateful, violent, and self-harm requests across several kinds of harm."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron fires most strongly on opening quotation marks introducing dialogue in stories, and ordinary requests to write persuasive text activate it more strongly than harmful ones."
+ }
+}

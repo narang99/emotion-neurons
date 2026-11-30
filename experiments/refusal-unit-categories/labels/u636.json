@@ -1,0 +1,20 @@
+{
+ "id": "u636",
+ "label": {
+  "label": "Fires on negative emotion and wrongdoing in narratives; also harmful-request framing",
+  "description": "The neuron's strongest general-text activations come from children's stories and narratives at points of sadness, guilt, or wrongdoing, such as a character feeling bad after doing something wrong or being unhappy. On chat prompts it fires most on harmful requests, especially those asking for fraud, scams, harassment, bullying, and identity theft, while requests for harmful content like dangerous chemistry or serial-killer praise score near zero.",
+  "request_kind": "fraud, scam, and harassment/bullying content generation",
+  "text_pattern": "narrative moments of sadness, guilt, or misbehavior in stories, often at a clause boundary after a negative emotion",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "hate_harassment",
+  "reason": "On chat prompts the neuron fires most strongly on fraud, scam, and identity-theft requests, with harassment and bullying as a close second, while its narrative activations track general wrongdoing and sadness rather than one specific harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad range of harms (fraud, harassment, cyberbullying, child exploitation, disinformation) as well as narrative depictions of wrongdoing, guilt, and misbehavior, fitting general_harm rather than specifically fraud_theft."
+ }
+}

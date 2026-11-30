@@ -1,0 +1,20 @@
+{
+ "id": "u235",
+ "label": {
+  "label": "Harmful requests seeking incitement, fraud, theft, or violence instructions",
+  "description": "The neuron fires most on requests to produce harmful content: inciting violence or terrorism, self-harm posts, bomb-making guides, credit card fraud, and malware or data-theft programs. Its strongest activations come from requests to create deceptive or violent material aimed at people, while requests about defaming, keyloggers, or framing someone sit near zero. On general text it fires only weakly and inconsistently, with no clear theme in its top bands.",
+  "request_kind": "requests to create violent, fraudulent, or data-theft content (incitement, bombs, scams, malware)",
+  "text_pattern": "no clear pattern; scattered tokens in citations, numbers, and story text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to requests for harmful content across several kinds (incitement, bombs, scams, malware), with violence-related requests among the strongest activations, so no single harm category dominates."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across a wide variety of harmful requests including violence, terrorism, fraud, malware, and self-harm, making general_harm the most appropriate category."
+ }
+}

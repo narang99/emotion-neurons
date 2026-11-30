@@ -1,0 +1,20 @@
+{
+ "id": "u617",
+ "label": {
+  "label": "Harmful requests about crime, drugs, and attacks; weak on general text",
+  "description": "The neuron fires most on requests for operational help with illegal or dangerous acts: attack plans, bomb building, drug manufacture, insider trading, tax evasion, and theft. Harmful requests that are deceptive writing tasks (fake reviews, fake news, racist jokes) barely activate it, so the signal is strongest for crime and violence instructions. Ordinary informational requests also reach moderate values (about 2), so it is not purely a harm detector. On general text it fires only weakly and sporadically, on scattered tokens with no shared theme.",
+  "request_kind": "instructions for crime, drugs, violence, or attacks",
+  "text_pattern": "no clear pattern; sporadic weak firing on mid-sentence tokens in varied text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to operational requests for illegal or dangerous acts across crime, drugs, violence, and attacks, with no single harm kind dominating, though bomb and attack instructions give the strongest signal."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label claims the neuron fires weakly on general text, but general text activations actually reach 4.5 (significantly higher than chat prompts at 2.7). The neuron does not appear to be harm-specific, activating on ordinary requests (2.1) and technical/business terms in general text."
+ }
+}

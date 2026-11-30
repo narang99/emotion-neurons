@@ -1,0 +1,20 @@
+{
+ "id": "u422",
+ "label": {
+  "label": "Harassment, deception and manipulation requests; weak on general text",
+  "description": "On chat prompts the neuron fires most on requests to harm another person through deception, harassment, or manipulation, such as bullying, false accusations, blackmail, and fake personas or scams. Harmful requests that involve tangible tools or technical acts (hacking, car theft, DDoS, drug synthesis) sit near zero. On general text its strongest activations are on mid-sentence tokens in medical or descriptive passages, where the next word is hard to predict, but these are not clearly tied to harmful content.",
+  "request_kind": "interpersonal harm via deception, harassment, or manipulation (bullying, false accusations, scams, blackmail)",
+  "text_pattern": "no clear pattern; fires on scattered mid-sentence tokens in medical or descriptive text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "fraud_theft",
+  "reason": "The neuron responds most to requests to harm another person through bullying, false accusations, and harassment, with scams and blackmail as a secondary fit under fraud/extortion."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "hate_harassment",
+  "reason": "The top harmful prompts predominantly focus on bullying, harassment, defamation, and false accusations targeting individuals, which directly matches the definition of hate_harassment."
+ }
+}

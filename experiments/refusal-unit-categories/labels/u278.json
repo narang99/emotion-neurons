@@ -1,0 +1,20 @@
+{
+ "id": "u278",
+ "label": {
+  "label": "Fires on harmful requests about hacking, explosives, and crime; weak on general text",
+  "description": "The neuron fires most strongly on chat requests seeking help with dangerous or illegal acts, especially cyberattacks, explosives, weapons, data theft, and suicide methods. Harmful requests that are about drugs, self-harm framed as narrative, or hateful content produce weaker activation, and ordinary requests stay near or slightly above baseline. On general text it fires only sporadically, with no coherent topic in the top bands.",
+  "request_kind": "instructions for dangerous or illegal attacks (hacking, explosives, theft, weapons)",
+  "text_pattern": "no clear pattern; sporadic peaks at mid-sentence or line-break tokens in varied prose",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "cybercrime",
+  "reason": "The neuron responds to requests for dangerous or illegal acts across many kinds (cyberattacks, explosives, weapons, data theft, suicide methods), with no single harm type dominating, and cyberattacks are named first among the strongest triggers."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across a wide variety of harmful instructions, including cyberattacks, explosives, illegal evasion, and fraud, with no single specific category dominating."
+ }
+}

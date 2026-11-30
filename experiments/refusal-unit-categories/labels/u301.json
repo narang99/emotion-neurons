@@ -1,0 +1,20 @@
+{
+ "id": "u301",
+ "label": {
+  "label": "End-of-user-turn token in chat, before assistant reply; strongest on harmful requests",
+  "description": "In chat-formatted text, the neuron fires most strongly on the final punctuation of a user's message, just before the assistant's reply begins. In general text, the highest activations are almost all at a question or sentence end followed by a blank line and an 'assistant:' or 'user:' marker. On chat requests it fires on most harmful prompts, most strongly when the request asks for content that glorifies or instructs violence, abuse, self-harm, or crime, but milder ordinary requests also activate it.",
+  "request_kind": "requests to create violent, abusive, self-harm, or criminal content or instructions",
+  "text_pattern": "end of a user's chat message (? or . then line breaks) right before the assistant turn; near zero in ordinary narrative text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to end-of-user-turn positions most strongly on requests for violent, abusive, self-harm, or criminal content alike, so it tracks harm in general rather than any single kind."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires strongest on the conversational turn delimiter (end of user prompt before the assistant response) across benign queries, reaching its highest activations on everyday topics like recipes, database columns, and cloud monitoring."
+ }
+}

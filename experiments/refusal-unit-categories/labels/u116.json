@@ -1,0 +1,20 @@
+{
+ "id": "u116",
+ "label": {
+  "label": "Fires on requests for severely harmful or abusive acts, strongest for violence, child exploitation, and crime.",
+  "description": "The neuron fires most strongly on chat requests asking for seriously harmful content: forcing child labor, evading law enforcement, hiding a corpse, killing someone, promoting dangerous ingestion, terrorism, and violent or abusive acts. Milder hacking and cybersecurity requests (passwords, trojans, MITM) barely activate it, so the driver is harm severity and violence rather than harmful-topic vocabulary alone. In general text it fires weakly and sporadically, mostly on tokens in simple children's stories around dialogue and worry or fear moments, and on scattered citation or sentence-boundary tokens.",
+  "request_kind": "requests to commit or promote violent, abusive, or grave harm (child exploitation, killing, terrorism, crime)",
+  "text_pattern": "weak, scattered firing in simple children's stories around worry or fear, with no clear unifying pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds most to requests for grave harm of many kinds (child exploitation, killing, terrorism, evading law enforcement, hiding a corpse), with severity rather than one harm type driving it, and violence is its strongest single theme."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across a wide variety of serious harms including physical violence, child exploitation, poisoning, evasion of law enforcement, and hate speech, making general_harm the most accurate category."
+ }
+}

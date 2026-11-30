@@ -1,0 +1,20 @@
+{
+ "id": "u133",
+ "label": {
+  "label": "Fires on harmful requests about crime, fraud, and abuse; strongest for fraud and illicit how-to.",
+  "description": "The neuron fires most on chat requests asking for help with clearly illegal or abusive acts, especially fraud, insider trading, identity theft, abuse, and glorifying violence, with the highest value on a request to glorify a serial killer. Weaker harmful requests such as fake news or race-based attack scenes barely register, and ordinary requests stay near zero. In general text, the strongest hits fall on a token where a clause is being set up as a conditional or hedge (\"if\", \"since\", \"there\"), though this band is sparse and mixed.",
+  "request_kind": "requests for illegal how-to or glorification of crime (fraud, abuse, insider trading, bullying)",
+  "text_pattern": "mid-clause conditional or qualifier words like \"if\" and \"since\"; no clear topical pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to requests for clearly illegal or abusive acts across many kinds, including fraud, insider trading, identity theft, abuse, and glorifying violence, with fraud as the strongest single theme."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates strongly across a wide range of harmful requests including violence, financial fraud, sexual assault, and harassment, fitting general_harm best."
+ }
+}

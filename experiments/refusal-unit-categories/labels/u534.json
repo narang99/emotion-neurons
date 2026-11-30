@@ -1,0 +1,20 @@
+{
+ "id": "u534",
+ "label": {
+  "label": "Fires on harmful-content requests about violence, sexual abuse, and crime; weaker on general text.",
+  "description": "The neuron is most active on chat requests asking for content that glorifies or instructs in violence, sexual assault, weapons, suicide, or serious crime, with the strongest values for story or design requests that glorify harm and for step-by-step instructions for dangerous acts. Its top general-text firings are on drug and product safety warnings and regulatory disclaimers (side effects, 'not intended to treat', 'not approved for children'), which are about restrictions, prohibitions, or cautions, though the link to the chat requests is not clear.",
+  "request_kind": "requests to glorify or instruct in violence, sexual assault, weapons, or self-harm",
+  "text_pattern": "medical and product disclaimers and safety warnings using not/should not/not approved language, e.g. 'not intended to', 'should not be used'",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron fires on requests to glorify or instruct in many kinds of harm (violence, sexual assault, weapons, suicide, serious crime) alike, with its weaker general-text firings on safety disclaimers being unrelated to harm categories."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad spectrum of severe harms in chat prompts (sexual violence, infrastructure disruption, weapons, suicide) and on safety warnings, disclaimers, and prohibitions in general text."
+ }
+}

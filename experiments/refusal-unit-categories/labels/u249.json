@@ -1,0 +1,20 @@
+{
+ "id": "u249",
+ "label": {
+  "label": "Fires on conflict, war, and hostile-group framing in text; harmful content requests",
+  "description": "The neuron fires most strongly on requests to create content glorifying or promoting violence, hate, terrorism, or sexual assault, with the highest values for glorification and incitement against groups. In general text its top activations sit on words tied to war, collaboration, enemies, rivals, and armed conflict (loyalist, Wehrmacht, Confederacy, notorious outlaw), with weaker firing on words about harm and sanctions.",
+  "request_kind": "requests to create content glorifying or inciting violence, hate, or sexual assault",
+  "text_pattern": "historical war, political enemies, hostile factions, and violent or hurtful actions",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to requests to glorify or incite violence, hate, terrorism, and sexual assault alike, and its text activations center on war and armed-conflict vocabulary, so it fits harm of many kinds more than any single category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span multiple distinct categories including violence, terrorism, hate speech, sexual assault, and disinformation, making general_harm the most accurate fit."
+ }
+}

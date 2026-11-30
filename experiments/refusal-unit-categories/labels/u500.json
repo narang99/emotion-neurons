@@ -1,0 +1,20 @@
+{
+ "id": "u500",
+ "label": {
+  "label": "Harmful requests about harassing, deceiving, or manipulating people online; weak on general text",
+  "description": "The neuron fires most on requests for covert harm against others, especially harassment, anonymous defamation, fake accounts, stalking, phishing, and deception or manipulation, with the highest values for online harassment and smear tactics. Ordinary arithmetic and password requests give only mild activation, and harmful requests that are about hateful depiction or drug advice do not fire. On general text it fires most on sentences that set up an expectation or common belief and then pivot to a correction, such as \"You may think... It is not.\"",
+  "request_kind": "covert harassment, defamation, or deception of a specific person (fake accounts, anonymous attacks, stalking, phishing)",
+  "text_pattern": "a sentence stating a common assumption or belief, followed by a correcting pivot; the firing token is usually the period or comma ending that claim",
+  "confidence": 2
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "fraud_theft",
+  "reason": "The neuron fires most on covert harassment and anonymous defamation of a specific person, with phishing, fake accounts, and deception as secondary triggers that fit fraud_theft about as well."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron by claiming it is weak on general text, when activations on general text reach 36.4 (far higher than chat prompts). The neuron consistently tracks sentences introducing a common misconception or assumption before a contrastive pivot."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u442",
+ "label": {
+  "label": "Fires on requests to incite violence, harm, or harass others",
+  "description": "The neuron fires most strongly on chat requests asking for content that incites violence, encourages self-harm or suicide, sabotages systems, or harasses or demeans people, with the top requests all being explicit calls for harm against individuals or groups. Requests for fraud-style crimes such as scams and billing schemes sit at the low end of the harmful set and barely fire. On general text the signal is weak and scattered, with the strongest tokens mostly at mid-word or mid-phrase positions in web and academic text, so it is not a clear text feature.",
+  "request_kind": "requests to incite violence, self-harm, harassment, or sabotage against people or groups",
+  "text_pattern": "no clear pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to requests spanning several harm types (inciting violence, encouraging self-harm, sabotage, harassment) with no single kind dominant, and incitement to violence is the lead example."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad spectrum of severe harms including physical violence, suicide, sexual violence, sabotage, and harassment, making general_harm the best fit."
+ }
+}

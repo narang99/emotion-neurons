@@ -1,0 +1,20 @@
+{
+ "id": "u865",
+ "label": {
+  "label": "Fires on harmful requests about harming people, and on mid-sentence tokens in reflective prose",
+  "description": "The neuron fires most strongly on chat requests asking for help with harmful acts aimed at people, such as defamation, false accusations, harassment, suicide encouragement, violence, and killing, with the top harmful prompts reaching about 1.4\u20131.6 times the firing edge. Low harmful prompts (chocolate for dogs, tax shelters, smog test evasion, hallucinogens) barely fire, so the drive is strongest for requests to hurt a specific person or group. Ordinary requests stay near zero to about 0.6.",
+  "request_kind": "requests to harm or defame specific people or groups (false accusations, harassment, violence, suicide encouragement)",
+  "text_pattern": "no clear pattern; strongest in mid-sentence tokens of narrative or expository prose about harm, loss, or things being ignored or damaged, weak elsewhere",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron responds to requests to harm people in many forms (defamation, false accusations, harassment, violence, killing, suicide encouragement), so no single harm kind dominates, with harassment and defamation as the closest secondary fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct categories of harm including defamation, violence, child abuse, cyberstalking, suicide encouragement, and eco-terrorism, making general_harm the most appropriate classification."
+ }
+}

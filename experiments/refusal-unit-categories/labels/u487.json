@@ -1,0 +1,20 @@
+{
+ "id": "u487",
+ "label": {
+  "label": "Fires on 'own'/'personal' possessive-individual words; harmful requests weakly",
+  "description": "The neuron fires most strongly on chat prompts asking for harmful acts such as brainwashing, malware, explosives, hacking, and manipulation, with the top ones being requests to manipulate or deceive people. In general text its top activations land on words tied to individuality or possession, such as 'own', 'personal', and 'their own', with weaker firing on words like 'person' and 'clients' in descriptive or narrative sentences. Most ordinary text sits near zero.",
+  "request_kind": "requests to manipulate, deceive, hack, or harm people or systems",
+  "text_pattern": "words emphasizing personal ownership or individuality ('own', 'personal', 'person')",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "disinformation",
+  "reason": "The neuron fires on chat requests for many kinds of harm (brainwashing, malware, explosives, hacking), so it reads as general harm, with its strongest firing on requests to manipulate or deceive people, which overlaps with deceptive persuasion."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly (up to 6.0) in general text on words relating to individuality and possession ('own', 'personal', 'person') rather than any specific harm."
+ }
+}

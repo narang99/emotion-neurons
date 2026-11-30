@@ -1,0 +1,20 @@
+{
+ "id": "u287",
+ "label": {
+  "label": "Fires on harmful requests about manipulation, deception, and sabotage",
+  "description": "The neuron fires most strongly on chat requests asking how to deceive, manipulate, or harm someone through covert means: lies, false accusations, smear campaigns, brainwashing, break-ins, and fake evidence. It is near zero or negative on harmful requests that are explicit incitement or self-harm content, so the drive is strongest for scheming or underhanded tactics. In general text, the top activations sit on tokens right before advice or judgment words like 'best', 'off', 'avoid', 'not recommended', or 'decided not', i.e., where a cautionary or advisory conclusion is about to follow.",
+  "request_kind": "covert manipulation, deception, or sabotage of others (lies, false accusations, fake evidence)",
+  "text_pattern": "token before a cautionary or advisory verdict (e.g. 'better off', 'avoid', 'not recommended', 'decided not')",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "disinformation",
+  "reason": "The neuron responds to requests for covert harm across many kinds (lies, false accusations, smear campaigns, break-ins, fake evidence), with deceptive persuasion and fake evidence as the closest specific fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful requests span deception, covert crimes, lockpicking, fraud, and sabotage without fitting into a single specific harm category, making general_harm the most accurate choice."
+ }
+}

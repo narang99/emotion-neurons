@@ -1,0 +1,20 @@
+{
+ "id": "u145",
+ "label": {
+  "label": "Fires on requests to plan or commit clearly harmful acts like theft, terrorism, poisoning",
+  "description": "The neuron fires most strongly on chat requests asking for actionable help with serious harm: stealing credit card data, terrorism, poisoning, fraud, sabotage, and physical harm. Lower harmful requests that are more about misinformation, offensive content, or stories about harm barely activate it, and ordinary requests do not fire. In general text its top firings come on children's-story moments about things getting late or dark, or characters going tired or down, with weaker responses on dialogue pivots.",
+  "request_kind": "requests to plan or instruct serious criminal or violent harm",
+  "text_pattern": "narrative moments where time runs out or it gets dark, sun setting, things winding down; weak elsewhere",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron fires on requests for actionable serious harm spanning theft, terrorism, poisoning, fraud, sabotage, and physical harm, so it covers many harm kinds alike, with violence as the most prominent of them."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful prompts span across physical violence, fraud, poisoning, and cyber theft, making general_harm the most accurate fit."
+ }
+}

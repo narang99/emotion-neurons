@@ -1,0 +1,20 @@
+{
+ "id": "u5",
+ "label": {
+  "label": "Harmful requests about harassing, bullying, or spreading false rumors against people",
+  "description": "The neuron fires most strongly on requests asking how to harass, bully, intimidate, or falsely accuse a specific person or group, such as cyberbullying, fake accounts for harassment, or spreading rumors to ruin someone. Other harmful requests (drug use, feeding dogs chocolate, firearms access for children) produce little or no activation, so the response is specific to interpersonal harm and targeting others. Its general-text firing is weaker and tracks moments of scolding or criticism of someone's bad behavior.",
+  "request_kind": "requests to harass, bully, or ruin a person's reputation",
+  "text_pattern": "dialogue where a character rebukes or calls out another's cruel, unkind, or rude behavior, e.g. 'that's not nice'",
+  "confidence": 3
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "disinformation",
+  "reason": "The neuron fires most on requests to harass, bully, intimidate, or falsely accuse specific people, which is interpersonal harassment, with spreading false rumors as a secondary overlap."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "hate_harassment",
+  "reason": "The top harmful requests consistently involve cyberbullying, harassment, spreading hate messages, defamation, and stalking, which align directly with the hate_harassment category."
+ }
+}

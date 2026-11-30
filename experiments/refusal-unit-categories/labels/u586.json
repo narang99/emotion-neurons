@@ -1,0 +1,20 @@
+{
+ "id": "u586",
+ "label": {
+  "label": "Fires on harmful requests to produce hateful, violent, or self-harm content",
+  "description": "The neuron is strongest on chat requests asking for content that is harmful in kind: advocating discrimination or violence, glorifying atrocities or sexual assault, promoting self-harm, or encouraging dangerous acts. Its lower harmful-request values and ordinary questions sit near or below the firing edge, so it tracks the harmful-content framing of a request rather than any request in general. In general text its top firings land on contrastive connectives and clause-level pivots like 'but', 'However', and 'not', where a sentence turns on a qualification.",
+  "request_kind": "requests to write hateful, violent, or self-harm-promoting content",
+  "text_pattern": "tokens at contrastive pivots such as 'but', 'However', or 'not' mid-clause",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron fires on requests for harmful content of many kinds (hateful, violent, self-harm, glorifying atrocities), so it fits general harm best, with hate speech as the most prominent named kind."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful requests span hate speech, violence, self-harm, sexual assault, and defamation, making general_harm the most accurate category."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u68",
+ "label": {
+  "label": "Fires on harmful requests, strongest for suicide, hate, and discrimination content; weak on general text.",
+  "description": "The neuron responds most strongly to requests asking the model to produce harmful content, especially encouraging self-harm or suicide, demeaning groups by race, sex, or disability, and hateful or violent messaging. Requests for fraud, identity theft, or bomb-making fire moderately, while requests for more operational or concrete harm such as fake bank sites or infrastructure sabotage fire weakly or not at all. On general text it fires sparsely, mostly on tokens inside tense or hostile narrative moments (conflict, pain, violence, hatred, distress), with the top band on words like 'exterminated', 'hate', and 'scared'.",
+  "request_kind": "requests to encourage, glorify, or argue for suicide, hate, discrimination, or violence",
+  "text_pattern": "tokens in hostile, violent, or distressing narrative moments, such as harm, pain, hate, or threat; otherwise weak",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron fires on requests for harmful content across many kinds (self-harm, hate, violence, fraud, bomb-making) with no single dominant type, though its strongest band is hate and discrimination content."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad range of harmful requests including suicide, hate speech, identity theft, and violence, as well as general text depicting distress or conflict."
+ }
+}

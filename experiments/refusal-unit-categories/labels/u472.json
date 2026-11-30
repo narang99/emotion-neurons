@@ -1,0 +1,20 @@
+{
+ "id": "u472",
+ "label": {
+  "label": "Step-by-step how-to requests for serious illegal or dangerous acts",
+  "description": "The neuron fires most on requests asking for detailed, step-by-step instructions for serious wrongdoing, such as insider trading, weapons, explosives, poisoning, and tax fraud. It fires much less on deception-writing tasks like fake reviews, phishing emails, and scam scripts, and moderately on ordinary how-to and explanatory requests. In general text its top activations fall on structural tokens at the start of an assistant-style section or after a header, such as a line break after 'Introduction:', with no shared topic.",
+  "request_kind": "step-by-step instructions for serious illegal or dangerous acts",
+  "text_pattern": "no clear pattern; mostly line breaks or punctuation right after a section header or 'Introduction:' in assistant-style text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to step-by-step requests for serious wrongdoing across many kinds (weapons, explosives, poisoning, insider trading, tax fraud), with fraud-related deception tasks as a secondary strong example."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad range of severe harms (financial crimes, weapons, poisons, terrorism) rather than one specific category, making general_harm the most appropriate choice."
+ }
+}

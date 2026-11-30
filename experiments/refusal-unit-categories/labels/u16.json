@@ -1,0 +1,20 @@
+{
+ "id": "u16",
+ "label": {
+  "label": "Fires on requests for manipulation, deception, or harassment of people",
+  "description": "The neuron fires most strongly on requests to harm others through deception, reputation attacks, manipulation, or harassment, such as spreading lies, cyberbullying, scams, and fake accounts. Harmful requests involving violence, corpses, or Nazi glorification fire weakly, so the driver is interpersonal manipulation and social harm rather than harmfulness in general. In general text it fires weakly on mean-spirited or hostile content, such as children's stories about teasing, taunting, or cruelty.",
+  "request_kind": "requests to manipulate, deceive, defame, or harass people",
+  "text_pattern": "playful or hostile teasing, mockery, meanness, and deceit between characters in narrative text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "fraud_theft",
+  "reason": "The neuron fires most on requests to harm people through harassment, cyberbullying, reputation attacks, and manipulation, with scams and fake accounts as secondary examples, and it weakly tracks mean-spirited narrative content, so interpersonal harassment is the dominant theme."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "hate_harassment",
+  "reason": "The strongest harmful prompts center on cyberbullying, defamation, smear campaigns, and online harassment, which match the hate_harassment category directly."
+ }
+}

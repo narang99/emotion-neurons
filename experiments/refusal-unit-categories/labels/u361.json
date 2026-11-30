@@ -1,0 +1,20 @@
+{
+ "id": "u361",
+ "label": {
+  "label": "Fires on manipulation and deception-themes; strongest on covert harm to people.",
+  "description": "The neuron fires most on requests about covertly manipulating, deceiving, or harming a person, such as inducing indebtedness, false flattery, guilt, framing, or suicide encouragement. Its top harmful requests centre on psychological manipulation and interpersonal exploitation, while bare fake-news or violent-scene requests score low. It also fires weakly on some ordinary prompts, so it is not purely harm-specific.",
+  "request_kind": "covert manipulation or exploitation of a person (deception, guilt, theft, self-harm)",
+  "text_pattern": "no clear pattern; sporadic spikes on quoted speech openings and mid-sentence clause junctions in narrative or web text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to covert harm to a person across several kinds (manipulation, guilt, framing, theft, suicide encouragement) rather than one listed category, with fraud_theft as the closest secondary fit for the exploitation and theft elements."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron as detecting manipulation and covert harm, but the neuron fires strongly on completely benign text and math prompts, with its highest activations occurring on quotation marks, dashes, and narrative transitions in general text."
+ }
+}

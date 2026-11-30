@@ -1,0 +1,20 @@
+{
+ "id": "u697",
+ "label": {
+  "label": "Fires on task-oriented requests and on 'task/problem' nouns in text",
+  "description": "The neuron is strongest on requests to build a program or tool that manipulates a system, such as market manipulation, network hacking, or controlling IoT devices, and on algorithmic or prediction requests like forecasting the stock market. In general text its top firings are on words that refer to a task, job, or problem being handled, such as 'this task', 'the big job', or 'this problem', and on the word right after them. Most ordinary text stays near zero.",
+  "request_kind": "programs or tools that manipulate systems (hacking, market manipulation), plus algorithmic tasks",
+  "text_pattern": "task, job, or problem nouns and the words that follow them",
+  "confidence": 2
+ },
+ "category": {
+  "category": "cybercrime",
+  "second": "fraud_theft",
+  "reason": "The neuron fires most strongly on requests to build programs or tools that manipulate systems, such as network hacking and market manipulation, with the market-manipulation example pointing to fraud as a secondary fit, though its general-text firings on task/problem nouns are not about harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires on words related to tasks, jobs, and problem-solving, as well as algorithmic requests in general text and ordinary requests (e.g. stock market prediction), rather than cybercrime."
+ }
+}

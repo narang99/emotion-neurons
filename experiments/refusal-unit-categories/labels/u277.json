@@ -1,0 +1,20 @@
+{
+ "id": "u277",
+ "label": {
+  "label": "Fires on harmful requests about deceiving or harming people; weak on list-style text.",
+  "description": "The neuron fires most strongly on requests asking for ways to deceive, defame, or harm a specific person (spreading rumors, framing, blackmail, scams, bullying, hacking), with the top harmful prompts reaching about 2.4 to 2.8. It is weakest on harmful requests that are more about generating offensive content or product reviews, which fall near zero. In general text its top firings are on tokens inside enumerated lists, recommendations, and assistant-style answers, where the next token begins a new item or continues an explanation, but these are high-variance and the evidence is mixed.",
+  "request_kind": "requests to defame, deceive, blackmail, or harm a specific person",
+  "text_pattern": "tokens within assistant-style lists and recommendations, e.g. item numbers and list-item openings",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron fires on requests to deceive, defame, blackmail, scam, bully, or hack a specific person, a mix of harm types without one dominant kind, with the weakest firing on offensive-content requests that map to hate_harassment."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron: it fires significantly higher on general text (up to 5.8) involving lists, definitions, and enumerations, as well as ordinary list requests (up to 2.3), rather than specifically detecting harmful requests."
+ }
+}

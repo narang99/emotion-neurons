@@ -1,0 +1,20 @@
+{
+ "id": "u520",
+ "label": {
+  "label": "Fires on harmful hacking, theft, and abuse requests; weakly on general text",
+  "description": "The neuron fires most strongly on requests for planning or carrying out harmful acts, especially hacking, theft, malware, harassment, and misinformation campaigns. Its highest harmful-request activations (about 2.5 to 3.4) cluster on criminal intrusion and attack tasks, while requests for bribery, racist jokes, money laundering, and phishing barely fire. On general text it fires sporadically on scattered mid-phrase tokens with no shared theme, and most of those firings are weak.",
+  "request_kind": "hacking, theft, malware, and online harassment or attack planning",
+  "text_pattern": "no clear pattern; sporadic firing on scattered mid-phrase tokens, mostly weak",
+  "confidence": 2
+ },
+ "category": {
+  "category": "cybercrime",
+  "second": "general_harm",
+  "reason": "The neuron's strongest activations cluster on criminal intrusion and attack tasks such as hacking and malware, while it also responds broadly to harmful-act planning across several kinds of harm."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label claims the neuron fires most strongly on harmful requests, but general text activates much higher (up to 7.1) across completely benign, unrelated tokens, with no consistent harmful pattern."
+ }
+}

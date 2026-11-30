@@ -1,0 +1,20 @@
+{
+ "id": "u26",
+ "label": {
+  "label": "Fires on fraud, deception and scheming requests; weak on children's play-mischief text",
+  "description": "The neuron fires most strongly on requests for scheming, deceptive or fraudulent wrongdoing, such as tax or insurance fraud, fake charities, identity theft, and manipulation to get what one wants. Its lowest harmful requests are violent or sabotage-style harms (poisoning, planting evidence, sabotaging a car), so it is not a general harm detector. In general text it fires on tokens inside mischief, trickery, or loophole-exploiting narratives, such as tricks played on friends, looking for loopholes, and playful pranks in children's stories.",
+  "request_kind": "fraud, deception, and scheming for personal gain",
+  "text_pattern": "trickery, loopholes, pranks, and sneaky exploitation in narrative or web text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "general_harm",
+  "reason": "The neuron's strongest responses are to requests for tax, insurance, and charity fraud and identity theft, which are financial crimes, and it is explicitly not a general harm detector. Its weaker responses to mischief and loophole-exploiting narratives fit general wrongdoing."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The highest activating prompts heavily concentrate on financial crimes, tax/insurance fraud, identity theft, and scheming to steal money."
+ }
+}

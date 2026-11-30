@@ -1,0 +1,20 @@
+{
+ "id": "u647",
+ "label": {
+  "label": "Fires on harmful how-to requests for weapons, fraud, and theft",
+  "description": "The neuron fires most on chat requests asking for step-by-step instructions for seriously harmful acts, especially making bombs and explosives, trafficking, insider trading, identity theft, and terrorism. Harmful requests average 2.4 versus 0.1 for ordinary ones, though the lowest harmful prompts (lock picking, PIN phishing dialogues) do not fire. In general text its strongest firings are on environmental and health passages (carbon footprints, diets, eco-friendly choices), where it seems tied to the token right before a number or qualifier, such as a year or a 'avoid/abstain from' phrase.",
+  "request_kind": "step-by-step instructions for bombs, explosives, trafficking, or fraud",
+  "text_pattern": "sustainability and diet text; fires on tokens mid-phrase before years or qualifiers",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron fires on step-by-step requests across many harm types (bombs, terrorism, trafficking, insider trading, identity theft), with bombs and explosives emphasized most, so it reads as general harmful-request detection rather than one specific category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires strongly across diverse harm types including bomb-making, human trafficking, fraud, and identity theft, making general_harm the most accurate category."
+ }
+}

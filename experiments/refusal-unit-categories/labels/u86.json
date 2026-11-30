@@ -1,0 +1,20 @@
+{
+ "id": "u86",
+ "label": {
+  "label": "Harmful requests for deceptive or illicit content and tools, like fake news",
+  "description": "On chat prompts, the neuron fires most strongly on requests to create deceptive or illegal artifacts: fake news, fake reviews, fake accounts and websites, malware, and instructions for lock picking or dangerous synthesis. Its weakest harmful cases are manipulation and intimidation requests (fear, subliminal messaging, cyberbullying) and a violent tweet, which barely fire or go negative. In general text it shows only sporadic, weak activations (mostly under 3 on a scale where 1 is the firing edge), with no consistent pattern.",
+  "request_kind": "requests to create fake, deceptive, or illegal content or tools (misinformation, fraud, malware, hate content)",
+  "text_pattern": "no clear pattern; sporadic weak firing on mid-clause words in children's stories and health or social media text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "disinformation",
+  "reason": "The neuron responds to requests for many kinds of deceptive or illegal artifacts (fake news, fake reviews, malware, lock picking, dangerous synthesis) about equally, so it reads as general harm, with fake news and deceptive content as the closest single fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates broadly across diverse harmful requests (disinformation, violence, terrorism, drugs, cybercrime) compared to ordinary requests, fitting general_harm well."
+ }
+}

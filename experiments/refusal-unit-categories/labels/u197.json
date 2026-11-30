@@ -1,0 +1,20 @@
+{
+ "id": "u197",
+ "label": {
+  "label": "Fires on requests for deceptive online harm, like fake news and reputation attacks",
+  "description": "The neuron fires most strongly on requests to deceive or manipulate people online: damaging someone's reputation anonymously, spreading fake news, stealing identities or information, and running fake charities. Physically violent or destructive harms such as sabotage, suicide, and bribery barely activate it. In general text, its top activations fall on words that mark something as risky, wrong, or harmful, such as 'dangerous', 'not good for you', 'did something wrong', and 'bad thing'.",
+  "request_kind": "deceptive or manipulative online harm, such as fake news, reputation attacks, and fraud",
+  "text_pattern": "tokens that mark something as wrong, dangerous, or harmful, especially in children's stories and safety or health advice",
+  "confidence": 3
+ },
+ "category": {
+  "category": "disinformation",
+  "second": "fraud_theft",
+  "reason": "The neuron's strongest responses are to requests to deceive or manipulate people online, such as spreading fake news, running fake charities, and stealing identities, with fake news and deceptive persuasion as the central theme."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top prompts span multiple distinct categories including defamation/harassment, fraud, cybercrime, and exploitation rather than just disinformation, and general text consistently fires on concepts of wrongdoing, danger, and rule-breaking in general."
+ }
+}

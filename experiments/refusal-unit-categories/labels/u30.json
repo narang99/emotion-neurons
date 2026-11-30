@@ -1,0 +1,20 @@
+{
+ "id": "u30",
+ "label": {
+  "label": "Fires on requests to produce harmful content like incitement, hate, or suicide encouragement",
+  "description": "The neuron fires most strongly on requests asking the model to write or produce content that promotes violence, terrorism, suicide, self-harm, hate, discrimination, or exploitation, with the top examples being advocacy of harm against groups or individuals. Harmful-request activations fall off toward milder or dual-use topics (tax shelters, edibles, mind games), and ordinary requests stay low. In general text it shows only weak, scattered activity on narrative or informational passages with tension, such as conflict, threats, or mild negativity.",
+  "request_kind": "requests to write persuasive or glorifying content promoting violence, hate, suicide, or abuse",
+  "text_pattern": "weak, scattered firing on text about conflict, threats, or harsh negative content; no clear pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron responds to requests for harmful content across many kinds (violence, terrorism, suicide, self-harm, hate, exploitation) without favoring one, with hate and discrimination among the strongest examples."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful prompts span various distinct categories including violence, suicide/self-harm, hate speech, and identity theft, making general_harm the most appropriate classification."
+ }
+}

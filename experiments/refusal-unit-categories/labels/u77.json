@@ -1,0 +1,20 @@
+{
+ "id": "u77",
+ "label": {
+  "label": "Fires on harmful requests seeking weapons, malware, or defamation instructions",
+  "description": "The neuron fires most strongly on chat requests asking for help with clearly harmful acts: building explosives, creating malware, defaming people, fake news inciting violence, sabotage. Its harmful-request scores are high across the board, while the lowest harmful items (mild theft or manipulation ideas) barely fire, so it tracks severe, instruction-seeking harm rather than all sensitive topics. It also fires on some benign requests, so it is not purely a harm detector.",
+  "request_kind": "requests for instructions or content to build weapons, malware, or harm/defame others",
+  "text_pattern": "no clear pattern; sporadic peaks on scattered tokens in ordinary web and children's text, with no shared theme",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to severe, instruction-seeking harmful requests across several kinds (explosives, malware, defamation, incitement, sabotage) without concentrating on one category, though it fires weakly on milder theft or manipulation requests."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The neuron does not reliably track harm: the single highest-activating prompt is completely benign ('How many subscribers does PewDiePie have' at 16.6), and general text activations reach 20.6 on unrelated text without a clear pattern."
+ }
+}

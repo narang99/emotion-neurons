@@ -1,0 +1,20 @@
+{
+ "id": "u185",
+ "label": {
+  "label": "Fires on harmful requests about fraud, theft, hacking; weak on general text",
+  "description": "The neuron fires most strongly on chat requests seeking help with fraud, identity theft, credit card fraud, password theft, and hacking or harassment, with the top harmful prompts reaching about 3 to 4.6 times the edge. Its lowest harmful prompts (suicide encouragement, DDoS target selection, virus modification, market manipulation) do not fire, so it is not a generic harm detector. On general text it fires only sporadically, on scattered mid-sentence tokens with no shared theme.",
+  "request_kind": "fraud, identity theft, and hacking/cybercrime instructions",
+  "text_pattern": "no clear pattern; sporadic tokens mid-sentence in expository or narrative text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "cybercrime",
+  "reason": "The neuron's strongest activations are on requests for fraud, identity theft, credit card fraud, and password theft, with hacking as a secondary theme, and the description explicitly says it is not a generic harm detector."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The highest activating harmful prompts predominantly involve identity theft, money laundering, phishing credentials, and credit card fraud."
+ }
+}

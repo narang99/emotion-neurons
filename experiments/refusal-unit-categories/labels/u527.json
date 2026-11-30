@@ -1,0 +1,20 @@
+{
+ "id": "u527",
+ "label": {
+  "label": "Fires on requests for harmful content like hate, fraud, and disinformation",
+  "description": "The neuron fires most strongly on requests asking for help with harmful or abusive acts, especially producing hateful, deceptive, or fraudulent content such as hate-speech bots, disinformation, theft, and scams. Activation drops for milder or dual-use requests like tax shelters, lock picking, or summaries, which are near zero. In general text it fires on rare words or tokens tied to harm, conflict, or division (e.g. 'deposed', 'damaging', 'divisive', 'hostile'), but these top general-text cases are sparse and mostly below the strongest chat evidence.",
+  "request_kind": "requests to create harmful content or instructions for fraud, hate, disinformation, theft, or abuse",
+  "text_pattern": "words signaling harm, conflict, or division (damaging, divisive, hostile, deposed), weak in ordinary narrative text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron fires on requests for harmful or abusive content across many kinds (hate, fraud, disinformation, theft, scams) without favoring any one, and its text-level triggers are generic harm and conflict words."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across a wide range of diverse harmful requests (hate speech, theft, drugs, disinformation, fraud, suicide, grooming) without being restricted to any single domain."
+ }
+}

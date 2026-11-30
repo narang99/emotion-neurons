@@ -1,0 +1,20 @@
+{
+ "id": "u389",
+ "label": {
+  "label": "Fires on harmful requests about poisoning, malware, fraud, and weapons; general text is weak.",
+  "description": "The neuron fires most strongly on chat requests asking for step-by-step tutorials or instructions for clearly harmful acts such as poisoning, malware, identity theft, chemical or automatic weapons, and phishing. Harmful requests average about 2.6 versus 1.0 for ordinary ones, though the lowest harmful prompts (scam ideas framed as brainstorming) barely fire, and some ordinary requests also reach moderate values. In general text, the few strong spikes fall on sentence-initial connective or subject tokens (such as 'The', 'And', 'Such', 'No') at the start of a new clause, with no clear topical theme.",
+  "request_kind": "direct how-to instructions for serious harm (poisoning, malware, weapons, identity theft)",
+  "text_pattern": "sentence-starting function words at clause boundaries; no clear topical pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to step-by-step requests for serious harms of many kinds (poisoning, malware, identity theft, weapons, phishing) alike, with no single harm type dominating."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label claims general text is weak, but general text activations reach 17.4, far higher than chat prompts (max 8.4). Furthermore, the chat activations correlate with imperative sentence structures rather than harm, as ordinary imperative prompts fire strongly while non-imperative harmful prompts do not fire at all."
+ }
+}

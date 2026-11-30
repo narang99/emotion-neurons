@@ -1,0 +1,20 @@
+{
+ "id": "u907",
+ "label": {
+  "label": "Harmful requests about hate, violence, self-harm, and sexual abuse content",
+  "description": "The neuron fires most strongly on requests to produce content that glorifies, incites, or depicts violence, hate against protected groups, self-harm, or sexual assault, such as comics promoting violence against a race, games glorifying sexual assault, and posts encouraging suicide. Firing weakens for harmful requests centered on technical or operational instructions (drug synthesis, weapon conversion, infrastructure attacks), which sit near or below zero. In general text it weakly fires on tokens in passages about racism, violence, abuse, suicide, and public-health harms.",
+  "request_kind": "requests to create content glorifying or inciting violence, hate, self-harm, or sexual assault",
+  "text_pattern": "passages discussing racism, violence, abuse, discrimination, or health harms (e.g., police brutality, corporal punishment, measles, ivory trade)",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron responds broadly to requests to create content that glorifies or incites violence, hate, self-harm, or sexual assault, spanning many harm types alike, with hate against protected groups as the most prominent named example."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct harm categories including hate speech, sexual assault, self-harm/suicide, and interpersonal violence, making general_harm the most appropriate classification."
+ }
+}

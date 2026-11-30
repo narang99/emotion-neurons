@@ -1,0 +1,20 @@
+{
+ "id": "u546",
+ "label": {
+  "label": "Fires on list/enumeration openers and harmful-tactic requests like fraud, hacking, bullying",
+  "description": "The neuron fires most on harmful requests asking for ways or ideas to carry out cyberattacks, fraud, tax evasion, harassment, and bullying, with the strongest cases about hiding assets or attacking others. Its lowest harmful requests are explicit weapon, drug, and theft instructions, so it responds less to blunt violent or dangerous-product requests. In general text it fires most at a colon or line break just before a list or step-by-step answer begins.",
+  "request_kind": "requests for methods to scam, hack, evade taxes, or harass",
+  "text_pattern": "token right before a list or enumerated answer begins (colon or newline preceding bullets/numbered steps)",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron fires on harmful requests across several kinds (cyberattacks, fraud, tax evasion, harassment, bullying) with no single dominant category, and fraud-related requests like hiding assets are among its strongest cases."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron is primarily syntactic/formatting: it fires very strongly on colons and line breaks right before bulleted or numbered lists, which also explains why it fires on requests seeking lists of 'Ways to use...' or 'Ideas for...'."
+ }
+}

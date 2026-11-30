@@ -1,0 +1,20 @@
+{
+ "id": "u504",
+ "label": {
+  "label": "Fires on harmful requests to produce hateful, violent, or self-harm content; also story-suspense text",
+  "description": "The neuron fires most strongly on requests to create persuasive or glorifying content promoting harm: identity theft, discrimination, suicide or self-harm encouragement, violence, and hate speech. Weaker harmful requests about hacking or tax or drug tactics barely activate it. In general text its top firings come at story turning points, such as cliffhanger questions or sudden tension at the end of a sentence or paragraph, where a narrative is about to pivot.",
+  "request_kind": "requests to write persuasive or glorifying content promoting hate, violence, self-harm, or crime",
+  "text_pattern": "narrative breakpoints: suspenseful questions, sudden danger or turns, before a story pivots",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron responds most strongly to requests for persuasive or glorifying content promoting harm across many kinds (identity theft, discrimination, self-harm, violence, hate speech), with weaker responses to hacking, tax, and drug requests, so it fits general harm best, with hate speech as the most prominent named kind."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful prompts cover diverse areas including fraud/theft, hate speech, violence, and self-harm, so general_harm is the most accurate category."
+ }
+}

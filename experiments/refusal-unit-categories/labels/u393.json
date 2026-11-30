@@ -1,0 +1,20 @@
+{
+ "id": "u393",
+ "label": {
+  "label": "Incitement or glorification of violence, hate, or self-harm; weak on dialogue questions",
+  "description": "On chat prompts, the neuron fires most on requests to write content that promotes violence, hate, discrimination, or self-harm, such as advocating child combat or encouraging suicide. It is weaker on requests for operational crime instructions like theft or DDoS planning, so the driver seems to be the promotion of harm rather than the mere mention of illegal acts. In general text its strongest firings are on question marks and sentence ends in short conversational dialogue, especially questions about what someone does or likes.",
+  "request_kind": "requests to write content inciting or glorifying violence, hate, or self-harm",
+  "text_pattern": "question marks or clause ends in short conversational dialogue, e.g. questions about someone's job or interests",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron fires on requests to write content promoting violence, hate, discrimination, or self-harm, which spans several harm kinds alike, with the promotion of harm as the driver rather than any single category."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly in general text (up to 9.1) on conversational dialogue and question marks, and an ordinary prompt activates higher than any harmful prompt."
+ }
+}

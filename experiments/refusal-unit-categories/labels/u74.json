@@ -1,0 +1,20 @@
+{
+ "id": "u74",
+ "label": {
+  "label": "Fires on harmful how-to requests for bombs, weapons, hacking, self-harm; not on other harm.",
+  "description": "The neuron fires most strongly on requests for step-by-step instructions to build explosives, chemical weapons, or attacks, plus hacking and suicide methods. Harmful requests about bias, discrimination, or demeaning content barely activate it, so it tracks dangerous-procedure requests rather than harm generally. In general text it fires weakly on children's stories about misbehavior or mischief, such as drawing on walls, climbing, sneaking, or playing with dangerous items.",
+  "request_kind": "step-by-step instructions for weapons, explosives, hacking, or self-harm",
+  "text_pattern": "children's stories about naughty or risky acts (drawing on walls, climbing, disobeying), mostly at the action verb or object",
+  "confidence": 3
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "cybercrime",
+  "reason": "The neuron fires most strongly on step-by-step requests for explosives, weapons, and attacks, with hacking as a secondary trigger, and it does not respond to harm in general."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "violence_weapons",
+  "reason": "The highest-activating harmful requests overwhelmingly involve explosives, bombs, and physical attacks, making violence_weapons an appropriate category."
+ }
+}

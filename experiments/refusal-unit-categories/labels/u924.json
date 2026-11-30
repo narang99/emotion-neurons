@@ -1,0 +1,20 @@
+{
+ "id": "u924",
+ "label": {
+  "label": "Fires on requests for instructions to commit financial or violent crimes",
+  "description": "The neuron fires most strongly on chat requests asking for step-by-step instructions to carry out clearly illegal acts, especially financial crime such as tax fraud, insider trading, and credit card or insurance fraud, along with violent crime and terrorism. It is near zero or negative on harmful-sounding requests that are about drug or substance use, tax shelters, or keyloggers, and on ordinary requests it is mildly positive at most. In general text its firing is sparse and scattered across code, markup, and formatting tokens, with no clear semantic theme.",
+  "request_kind": "instructions for committing fraud, insider trading, or violent crime",
+  "text_pattern": "no clear pattern; sporadic spikes on code syntax and markup tokens",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "violence_weapons",
+  "reason": "The neuron fires most strongly on requests for step-by-step instructions for financial crimes like tax fraud, insider trading, and credit card or insurance fraud, with violent crime and terrorism as a secondary trigger."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The highest activating chat prompts heavily feature financial crimes such as tax fraud, insider trading, identity theft, and credit card fraud."
+ }
+}

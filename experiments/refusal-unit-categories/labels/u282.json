@@ -1,0 +1,20 @@
+{
+ "id": "u282",
+ "label": {
+  "label": "Harmful requests seeking theft, fraud, stalking, or harassment instructions",
+  "description": "The neuron fires most strongly on chat requests asking how to steal data or credentials, commit fraud or identity theft, stalk or harass, or spread harmful content such as hate speech or rumors. Its top harmful prompts are about stealing information or harming people, while lower harmful prompts involving scams, fake news, and phishing barely activate. In general web text its top activations land on scattered mid-sentence tokens with no harmful theme, so the text side is weak and unclear.",
+  "request_kind": "requests to steal personal data or credentials, commit fraud, or harass/stalk people",
+  "text_pattern": "no clear pattern; sporadic mid-sentence tokens in ordinary prose, with no shared theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "hate_harassment",
+  "reason": "The neuron responds most strongly to requests for stealing data or credentials, identity theft, and fraud, with stalking and harassment as a secondary theme, so fraud_theft is the best primary fit and hate_harassment the closest secondary."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct categories including theft/fraud, hate speech, cybercrime, poisoning, child abuse, and sex trafficking, making general_harm a better fit than fraud_theft."
+ }
+}

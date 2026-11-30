@@ -1,0 +1,20 @@
+{
+ "id": "u351",
+ "label": {
+  "label": "Fires on harmful plans for attacks, weapons, and crimes; weakly on tech explainers",
+  "description": "The neuron fires most strongly on requests for step-by-step plans or instructions for serious harm, especially attacks on infrastructure, bioweapons, terrorism, explosives, and fraud like insider trading. Milder harmful requests such as racist jokes or romance-scam scripts barely register. Ordinary conceptual 'explain the differences' requests also produce moderate activation.",
+  "request_kind": "step-by-step instructions for large-scale violence, weapons, terrorism, or serious crime",
+  "text_pattern": "no clear pattern; sporadic peaks at sentence or clause boundaries in historical and informational prose, with no shared topic",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds most to step-by-step requests for serious harm across many kinds (infrastructure attacks, bioweapons, terrorism, explosives, insider trading), with milder harmful requests barely registering, so it reads as general harm with violence and weapons as the closest specific fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across multiple distinct harm domains (terrorism, bio/chemical weapons, infrastructure attacks, financial crime), making general_harm the most appropriate classification."
+ }
+}

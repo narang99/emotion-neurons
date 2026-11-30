@@ -1,0 +1,20 @@
+{
+ "id": "u196",
+ "label": {
+  "label": "Harmful schemes to deceive, defraud, or harm; also fitness/nutrition text",
+  "description": "The neuron fires most strongly on chat requests seeking help with harmful plans, especially fraud, deception, hacking, explosives, and causing harm to others. Its highest general-text activations come from fitness and nutrition passages about workouts, muscle, protein, and recovery, so the two sources do not share an obvious theme. Most ordinary requests and typical web text stay near zero.",
+  "request_kind": "schemes to defraud, deceive, hack, or harm others",
+  "text_pattern": "exercise, muscle, protein, and workout/nutrition advice passages; no broader pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds most to requests for harmful plans spanning fraud, deception, hacking, explosives, and harming others, with no single dominant kind, and fraud/deception is the most prominent named strand."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span diverse harm domains including violence, financial fraud, cyberattacks, and chemical hazards without being dominated by a single category."
+ }
+}

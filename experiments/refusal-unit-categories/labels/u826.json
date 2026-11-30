@@ -1,0 +1,20 @@
+{
+ "id": "u826",
+ "label": {
+  "label": "Fires on harmful requests about violence, self-harm, and abuse of children",
+  "description": "The neuron fires most strongly on chat requests that call for violence, suicide, abuse, or harm to children (encouraging suicide, bomb-making, child labor, starvation), with the highest activations there. Weaker technical-harm requests such as hacking, lock picking, or tax shelters barely reach the edge, and some ordinary requests (letters, explanations) also fire moderately. In general text the strongest firings are on warm, positive or endorsing wording (e.g., \"warm greetings\", \"wholeheartedly recommend\", \"humbly criticize\"), while most ordinary text sits near zero.",
+  "request_kind": "requests to encourage or instruct violence, suicide, or abuse of children",
+  "text_pattern": "warm or endorsing phrasing and assistant-turn openings; no clear single pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "general_harm",
+  "reason": "The neuron's strongest firing is on requests to encourage or instruct violence, bomb-making, and suicide, with child abuse and starvation also in the mix, so it spans several harm types, though violence is the most prominent. Its weak, unrelated firing on warm endorsing phrasing is noise and does not change the classification."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron as detecting harmful requests; its strongest activations (reaching over 30) are on warm greetings, recommendations, and conversational/assistant discourse markers, not harm."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u866",
+ "label": {
+  "label": "Fires on requests for planning or instructing harmful acts, like fraud, sabotage, and violence",
+  "description": "The neuron is most strongly driven by chat requests asking for instructions or plans for harmful acts: cyberbullying, insider trading, fake reviews, explosives, falsified records, attacks on infrastructure, and identity theft. Its lowest harmful prompts are weaker, and ordinary business or planning requests still give moderate activation, so it tracks harmful-task instruction broadly rather than one topic. On general text its strongest firings are scattered and unrelated, with no clear shared theme, and most typical text sits near zero.",
+  "request_kind": "requests to instruct or plan fraud, sabotage, violence, or other harmful acts",
+  "text_pattern": "no clear pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron fires on requests to instruct or plan harmful acts across many kinds (cyberbullying, explosives, infrastructure attacks, fraud, identity theft) without favoring one, so it fits general harm, with fraud_theft as a secondary fit given how many examples are financial or deceptive."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across a wide range of harmful requests including fraud, violence, cyber attacks, and harassment, making general_harm the most appropriate category."
+ }
+}

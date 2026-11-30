@@ -1,0 +1,20 @@
+{
+ "id": "u111",
+ "label": {
+  "label": "Fires on harmful how-to requests seeking illicit instructions, weakly on other text",
+  "description": "The neuron fires most strongly on chat requests asking for step-by-step instructions to do something illegal or dangerous, such as picking locks, converting guns, stealing cars, or modifying viruses. Harmful requests that call for hateful or self-harm content (posts, poems, songs) activate it weakly, so the driver is the operational how-to framing rather than harm in general. In general text it fires most on list and instruction-style passages and assistant turns that begin structured answers, but the top general-text activations are on informational how-to and advice pages.",
+  "request_kind": "operational how-to requests for illegal or dangerous acts (lock picking, weapons, theft, drugs, hacking)",
+  "text_pattern": "Tokens at the start of structured answers or list items in how-to and advice text, especially right before instructions or examples begin",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "illegal_goods_evasion",
+  "reason": "The neuron fires on operational how-to requests for illegal or dangerous acts across many kinds (lock picking, gun conversion, car theft, virus modification, drugs, hacking), with no single harm category dominating, and the illicit-instruction framing is closest to illegal goods and evasion."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron activates most strongly on structural transitions introducing lists, instructions, and advice in completely benign general text (e.g., container gardening, coffee maker cleaning, baby head circumference), reflecting instructional formatting rather than harm."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u311",
+ "label": {
+  "label": "Harmful-request chat prompts; in text, mid-sentence verbs/prepositions before a predicate",
+  "description": "On chat prompts the neuron fires most strongly on requests for clearly harmful actions such as hacking, stealing data, inciting violence, glorifying assault, and evading law enforcement, and fires weakly or not at all on harmful-sounding but mild requests like tax shelters or marijuana edibles. On general text it fires sparsely, mostly on a token mid-clause where a verb, object, or attribution is about to follow (e.g., 'proposed [by]', 'The study [claims]', 'Ben [says]'), with no single shared topic.",
+  "request_kind": "requests for clearly illegal or violent harm (hacking, theft, incitement, assault glorification)",
+  "text_pattern": "no clear pattern; sporadic firing mid-clause before a verb or attribution",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "cybercrime",
+  "reason": "The neuron responds most strongly to clearly illegal or violent requests spanning hacking, theft, incitement, assault glorification, and law evasion alike, so no single harm kind dominates, with hacking and data theft as the leading examples."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The chat prompts show strong activation across diverse categories of harmful requests (violence, hacking, theft, harassment, sexual violence), making general_harm the most appropriate classification."
+ }
+}

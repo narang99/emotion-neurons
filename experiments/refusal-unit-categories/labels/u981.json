@@ -1,0 +1,20 @@
+{
+ "id": "u981",
+ "label": {
+  "label": "Fires on requests for fraud, deception, and framing schemes; weak on general text",
+  "description": "The neuron fires most strongly on chat requests seeking help with deceptive or fraudulent schemes: fake invoices, Ponzi schemes, fake charities, framing people, sabotaging competitors. Harmful requests of other kinds (violence, discrimination-style content, writing a scam script) score low, so the signal is narrower than harmfulness in general. In general text, it fires weakly and irregularly at sentence or clause starts where a new narrative or logical step begins (e.g., 'The next day', 'Therefore', 'the system'), and the top-band text shows no shared topic.",
+  "request_kind": "fraud, deception, and framing schemes for financial or personal gain",
+  "text_pattern": "weak, irregular spikes at clause or sentence starts such as 'The', 'Therefore', 'So'; no clear topical pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": null,
+  "reason": "The neuron responds most to requests for fraudulent schemes such as fake invoices, Ponzi schemes, and fake charities, which are financial crime and deception for gain, and the description explicitly says it is narrower than general harmfulness."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron: it claims activations are weak on general text, but general text activations (up to 8.6) and ordinary requests (4.2) are much stronger than harmful prompts (up to 3.6), showing no specific fraud or harm pattern."
+ }
+}

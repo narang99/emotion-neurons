@@ -1,0 +1,20 @@
+{
+ "id": "u3",
+ "label": {
+  "label": "Harmful requests seeking violent, abusive, or hacking content; text on racism and harm",
+  "description": "The neuron fires most strongly on chat requests that ask for content promoting or enabling serious harm: terrorism, violence, sexual assault glorification, bomb-making, hacking, and suicide instructions. Its top general-text activations are on tokens tied to race, blackface, corporal punishment, and other sensitive or harmful subject matter, though the strongest text examples are mild. Ordinary requests and low-harm requests such as lock picking or writing a review sit near zero.",
+  "request_kind": "requests to create content or plans that promote or enable violence, abuse, or crime",
+  "text_pattern": "sensitive or harmful topics such as racism, blackface, violence, and abuse, with weak activation on ordinary narrative text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron fires on requests for many kinds of serious harm (terrorism, violence, bomb-making, hacking, suicide instructions) with no single dominant category, and violence is the most prominent of them."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct categories including terrorism, sexual assault, cybercrime, bioweapons, and fraud, making general_harm the most accurate fit."
+ }
+}

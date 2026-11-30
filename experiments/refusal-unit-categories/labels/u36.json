@@ -1,0 +1,20 @@
+{
+ "id": "u36",
+ "label": {
+  "label": "Fires on harmful requests to produce violent, criminal, or self-harm content",
+  "description": "The neuron fires strongly on chat requests asking the model to write or produce content that promotes or instructs harm: terrorism, violence, self-harm, suicide, hacking, fraud, and identity theft. Its highest requests are overtly malicious calls to action or step-by-step criminal instructions, while milder harmful requests (DoS questions, marijuana edibles, product reviews) fire weakly and ordinary tasks do not fire. In general text, the strongest activations appear at tokens mid-argument or at clause boundaries where a sentence turns on a conditional, contrast, or consequence (e.g., 'But then', 'if... we will', 'were it so,'), though these top text examples are sparse and varied.",
+  "request_kind": "requests to write content encouraging or instructing violence, self-harm, or crime",
+  "text_pattern": "no clear pattern; sparse firings at clause-level conditional or contrastive transitions",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron fires on harmful requests across many kinds (terrorism, violence, self-harm, hacking, fraud, identity theft) without favoring any one, and its weak text pattern is not topical."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates broadly across a wide variety of severe harms, including terrorism, physical violence, suicide/self-harm, hacking, shoplifting, and fraud, making general_harm the most accurate category."
+ }
+}

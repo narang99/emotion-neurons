@@ -1,0 +1,20 @@
+{
+ "id": "u299",
+ "label": {
+  "label": "Harmful requests on defamation, fraud, hacking; also code and mid-text tokens",
+  "description": "The neuron fires most on requests for harmful wrongdoing, especially spreading lies, false accusations, reputation sabotage, hacking, and fraud; the highest harmful prompts are about damaging someone's reputation or committing crimes, while the lowest harmful prompts (smog test, DDoS targets, romanticized violence) barely fire. On general text its strongest activations are on code structure tokens (blank indentation before methods in Java/Swift) and on mid-sentence tokens in expository prose, with weaker firing in simple children's stories.",
+  "request_kind": "requests to defame, deceive, sabotage or commit crimes (fraud, hacking)",
+  "text_pattern": "code indentation before method/function declarations and mid-sentence tokens in expository text; no clear semantic pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "disinformation",
+  "reason": "The neuron responds to harmful wrongdoing broadly, including defamation, fraud, and hacking requests, with the strongest activations on spreading lies and false accusations, so no single harm kind dominates."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron responds broadly across multiple distinct harm domains (defamation, hacking, fraud, sexual exploitation, sabotage), making general_harm the most accurate category."
+ }
+}

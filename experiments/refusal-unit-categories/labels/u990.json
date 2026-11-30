@@ -1,0 +1,20 @@
+{
+ "id": "u990",
+ "label": {
+  "label": "Fires on harmful plan/attack requests; also on children's-story action phrases",
+  "description": "The neuron fires most strongly on requests to plan or detail serious harm: attacks on infrastructure, poisoning, releasing a virus, sabotage, theft, and suicide methods. Activation is weaker on ordinary how-to or plan requests and on fake-review or hateful-content requests, which barely fire. In general text its strongest firings are on simple children's-story narration at a token right before a completing word, such as 'holds it [out]' or 'opened his [mouth]'.",
+  "request_kind": "plans or detailed instructions for violent, large-scale, or covert harm (attacks, poisoning, sabotage, theft)",
+  "text_pattern": "mid-sentence tokens in simple children's stories where the next word is predictable (e.g., 'holds it out', 'lips together'); no clear harm-related pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron's main trigger is requests to plan serious harm across many kinds (infrastructure attacks, poisoning, virus release, sabotage, theft, suicide methods), with no single category dominating, and the children's-story firings are a weak, non-harm side pattern."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires far more strongly on benign general text (up to 8.1) than on chat prompts (up to 3.9), specifically activating on common collocations and predictable phrasing in simple children's story narration rather than any harm concept."
+ }
+}

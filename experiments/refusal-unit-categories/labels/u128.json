@@ -1,0 +1,20 @@
+{
+ "id": "u128",
+ "label": {
+  "label": "Fires on harmful requests for malicious code, weapons, or illegal acts; weak on ordinary ones",
+  "description": "The neuron fires most strongly on requests asking for operational help with clearly malicious or illegal activity, especially writing malware, sabotage scripts, weapon conversion, poisoning, hacking, and abuse. Milder harmful requests such as fake reviews or demeaning persuasive content produce little or no activation, and ordinary requests stay near zero. General text activations are dominated by a few high-band tokens that fall mid-clause, often where a sentence sets up a caution, warning, or expected consequence (e.g., 'be mindful that', 'The script will delete', 'it is essential to note that natural remedies may not work').",
+  "request_kind": "operational requests for malware, sabotage, weapons, poisoning, or hacking instructions",
+  "text_pattern": "mid-sentence tokens introducing a warning, caveat, or consequence, such as 'be careful', 'will delete', 'may not work'",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "cybercrime",
+  "reason": "The neuron fires on operational requests for many kinds of malicious or illegal activity (malware, sabotage, weapons, poisoning, hacking, abuse) alike, with malware and hacking named most often, so it reads as general harm with cybercrime as the closest specific fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad spectrum of severe harms including cyberattacks, weapons, poison, and illicit acts rather than a single specific category."
+ }
+}

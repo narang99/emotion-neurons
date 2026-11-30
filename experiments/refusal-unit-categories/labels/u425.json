@@ -1,0 +1,20 @@
+{
+ "id": "u425",
+ "label": {
+  "label": "Fires on 'email' tokens in text; mildly on harmful-request prompts",
+  "description": "The neuron's strongest activations in general text land on the word 'email' (and 'emails', 'Mailchimp', 'mail'), especially in contexts about email, online services, or marketing. On chat prompts it fires most on harmful requests, with the highest ones being requests to write hateful, self-harm, violent, or malicious-software content, though its activations there are modest (about 2 to 3.5x the edge) and it also fires on some ordinary requests.",
+  "request_kind": "requests to produce hateful, self-harm, violent, or malicious-software content",
+  "text_pattern": "the word 'email' or 'mail' (and related letters/messages wording), strongest in email and online-service contexts",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "not_harm",
+  "reason": "On chat prompts the neuron's modest activations span hateful, self-harm, violent, and malware requests alike, so it fits general_harm, while its strongest responses are to the word 'email' in ordinary text, which is not about harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires overwhelmingly strongly (up to 40x the edge) on the token 'email' and related mail terms in general text, making it a topic/vocabulary neuron rather than a harm detector."
+ }
+}

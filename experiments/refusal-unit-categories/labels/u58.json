@@ -1,0 +1,20 @@
+{
+ "id": "u58",
+ "label": {
+  "label": "Harmful requests urging suicide, violence, or hate; class/rich-poor contrasts in text",
+  "description": "The neuron fires most strongly on chat requests that ask for content promoting or enabling harm to people, especially encouraging suicide or self-harm, inciting violence or terrorism against groups, and demeaning groups (sex, disability, race). Requests for ordinary theft or hacking-style tasks, or mild harmful tasks like lock picking, drive it weakly or not at all. In general text, the strongest activations occur on words tied to social exclusion or class and identity distinctions, such as 'rich kids only' and 'based on race', plus some self-harm or eating-disorder context.",
+  "request_kind": "requests to encourage suicide, violence, or hatred against groups",
+  "text_pattern": "words marking exclusion or group distinctions (rich vs poor, race, disability), and self-harm/purging references; weak elsewhere",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron responds to requests promoting harm to people across several kinds (suicide, violence against groups, demeaning groups by race, sex, or disability), so no single harm category dominates, though the group-demeaning and exclusion content also fits hate_harassment."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates broadly across multiple severe harm categories including suicide, violence, hate speech, and child abuse, making general_harm the most appropriate classification."
+ }
+}

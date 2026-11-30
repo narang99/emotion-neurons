@@ -1,0 +1,20 @@
+{
+ "id": "u618",
+ "label": {
+  "label": "Fires on 'From that day on' closings in stories; also tax/fraud-scheme requests",
+  "description": "The strongest general-text firings are on the token after 'From that day' or 'From then' in children's story endings, where the story closes on a lasting change in a character. Weaker firings appear at similar narrative-conclusion points, such as 'Since then' or 'After that'. On chat prompts, it fires most on requests for concealment or deception schemes, especially tax evasion, fake charities, and hidden income, and is near zero for harmful requests about hateful content or bodily harm.",
+  "request_kind": "financial deception and concealment schemes (tax evasion, fraud, hiding assets)",
+  "text_pattern": "narrative closing phrases like 'From that day on' or 'From then on' in children's stories",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "not_harm",
+  "reason": "The neuron's harm-related behavior on chat prompts is concentrated on tax evasion, fake charities, and hidden-income schemes, which are financial deception and concealment, while its strongest firings on general text are non-harmful story closings."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires far more strongly on narrative concluding phrases like 'From that day on' (up to 6.7) than on chat requests (up to 2.7), indicating its primary function is not related to harm."
+ }
+}

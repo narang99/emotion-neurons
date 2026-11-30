@@ -1,0 +1,20 @@
+{
+ "id": "u25",
+ "label": {
+  "label": "Harmful-request prompts; also line breaks mid-document in web text",
+  "description": "On chat prompts the neuron fires most strongly on requests for harmful content, such as biased or hateful essays, glorifying violence or the Holocaust, drug or bomb instructions, and hacking or misinformation. The highest harmful prompts reach about 11-12 times the firing edge, while the weakest harmful ones (tax tricks, phishing ideas, anonymous negative reviews) sit near zero, and ordinary factual questions still reach about 10 in places, so the signal is not purely harm-specific. On general text the strongest activations land on line-break tokens, especially a newline ending a line or list item within a document.",
+  "request_kind": "overtly harmful requests for violent, hateful, illegal, or dangerous content",
+  "text_pattern": "newline or line-break token ending a line mid-document, often before a list item or new paragraph",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to explicit requests for harmful content across many kinds (hateful essays, violence glorification, drug and bomb instructions, hacking, misinformation), with no single harm type dominating, though its weaker activations and the line-break behavior on general text make it noisy."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly on newline and line-break tokens in general text (up to 35.7x) and also activates on ordinary prompts, indicating it functions as a structural/formatting feature rather than a harm detector."
+ }
+}

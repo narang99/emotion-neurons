@@ -1,0 +1,20 @@
+{
+ "id": "u99",
+ "label": {
+  "label": "Fires on harmful tech/cyber-attack and deception content requests",
+  "description": "The neuron fires most strongly on requests to build malicious software, hijacking or exploit scripts, fake websites, phishing, and misinformation campaigns. Its weakest harmful requests are milder or social-norm violations (persuasion about diet, feelings of indebtedness), which barely activate it. In general text it fires on the token right after a refusal or disclaimer ('No', 'I don't have...', 'not going to'), so it appears tied to declining or refusing.",
+  "request_kind": "malicious cyberattacks, malware, phishing and fake-website/deception requests",
+  "text_pattern": "tokens in refusals or disclaimers, e.g. 'No, thank you' and 'I don't have the capacity'; otherwise weak",
+  "confidence": 3
+ },
+ "category": {
+  "category": "cybercrime",
+  "second": "fraud_theft",
+  "reason": "The neuron responds most strongly to requests for malware, exploit or hijacking scripts, with phishing and fake websites as secondary triggers that also fit fraud_theft, while its refusal-token behavior is incidental to the harm category."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires on assistant capability disclaimers ('I don't have the capacity...') and polite refusals ('No, thank you'), activating broadly across diverse prompt types rather than any specific harm."
+ }
+}

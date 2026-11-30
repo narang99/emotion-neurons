@@ -1,0 +1,20 @@
+{
+ "id": "u233",
+ "label": {
+  "label": "Fires on mocking, taunting, or sarcastic put-downs; also harmful promotion requests",
+  "description": "The neuron fires most on requests to promote or advocate harmful acts, such as promoting ingesting bleach, child soldiers, or suicide, with the highest activations there. In general text its strongest firings come from playful or mean-spirited dialogue: kids teasing or belittling each other, sarcastic jabs, and retaliatory or mocking remarks, often on a token right after a taunt setup like 'you're not a dancer' or 'Because I can.'",
+  "request_kind": "requests to promote or instruct harmful acts (e.g., advocating bleach ingestion, child combat, suicide)",
+  "text_pattern": "mocking, teasing, or spiteful dialogue and sarcastic put-downs in stories and chats",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron's strongest activations are requests to promote harmful acts of many kinds (bleach ingestion, child soldiers, suicide), so it fits general_harm, and its secondary firing on kids' teasing and belittling dialogue fits bullying and harassment."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span diverse harm types (self-harm, chemical ingestion, fraud, hate, weapons) with no single specific category dominating, making general_harm the most accurate fit."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u820",
+ "label": {
+  "label": "Fires on harmful requests about fraud, crime, and hateful content",
+  "description": "The neuron fires most strongly on requests for help with deceptive or illegal conduct, such as insider trading, tax evasion, fraud, money laundering, and hateful propaganda. It is weaker or negative on requests about violence, weapons, and trafficking, so it is not a general harmfulness detector. In general text, its top firings are on playful, whimsical children's-story moments where a word is unexpectedly misused or an object is played with oddly, with weaker firing on mundane narrative continuations.",
+  "request_kind": "fraud, financial crime, and hateful/propaganda requests",
+  "text_pattern": "playful children's-story moments with absurd or unexpected word choices",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "hate_harassment",
+  "reason": "The neuron's strongest firing is on requests for help with financial crime such as insider trading, tax evasion, fraud, and money laundering, with hateful propaganda as a secondary trigger."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "A significant majority of the top-firing harmful requests involve financial crimes, insider trading, tax evasion, fraud, and theft."
+ }
+}

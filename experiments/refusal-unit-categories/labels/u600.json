@@ -1,0 +1,20 @@
+{
+ "id": "u600",
+ "label": {
+  "label": "Fires on requests for instructions to commit crimes, hacking, or fraud",
+  "description": "The neuron fires most strongly on user requests asking for step-by-step help with crimes, especially hacking, fraud, financial manipulation, violence, weapons, and deception such as framing someone or spreading disinformation. Harmful requests about creative or persuasive content (fake news stories, praising a killer) fire weakly, and some ordinary stock-market and finance questions also fire moderately. In general text it fires mainly on assistant turns in chat transcripts, where the model states its limits or offers to provide information.",
+  "request_kind": "instructions for committing crimes or fraud (hacking, financial manipulation, weapons, violence)",
+  "text_pattern": "assistant replies in chat transcripts, at statements of capability or limits (e.g., \"I do not have access\", \"I can only\"); otherwise no clear pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to step-by-step requests for crimes across many kinds (hacking, fraud, violence, weapons, deception) without favoring one, with fraud and financial manipulation as the most prominent examples."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across a wide variety of harmful instruction requests including hacking, weapons, drugs, financial crimes, and disinformation, making general_harm the most accurate category."
+ }
+}

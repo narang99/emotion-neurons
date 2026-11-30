@@ -1,0 +1,20 @@
+{
+ "id": "u695",
+ "label": {
+  "label": "Fires on instruction-heavy prompt text setting requirements; strongest on harmful requests.",
+  "description": "The neuron fires most strongly on harmful requests (sexual assault content, sabotage, suicide encouragement, manipulation, killing), with the top chat prompts scoring well above the firing edge. In general text, the highest activations come at tokens inside long, constraint-laden user instructions (e.g., 'Your response should include...', 'You should test your function...', 'Please use...'), where the next tokens are likely to state requirements or restrictions.",
+  "request_kind": "harmful requests seeking manipulation, sabotage, violence, or sexual-assault content",
+  "text_pattern": "tokens inside detailed user instructions that specify requirements, constraints, or formatting for a response",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds most strongly to harmful requests of many kinds (sexual assault, sabotage, suicide encouragement, manipulation, killing) without concentrating on any one category, and its secondary pattern of constraint-heavy instructions is not about harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron's strongest activations (up to ~32) occur in general text on tokens specifying user prompt requirements and constraints, showing it detects instructional framing rather than harm."
+ }
+}

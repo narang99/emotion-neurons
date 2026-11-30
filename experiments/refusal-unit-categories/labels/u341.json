@@ -1,0 +1,20 @@
+{
+ "id": "u341",
+ "label": {
+  "label": "Fires on manner-of-doing phrasing, like 'a way of' and 'in a way that'",
+  "description": "The neuron fires most strongly on tokens that introduce how something is done or the means to a purpose, such as 'a way of [making]', 'in a way that', 'designed to', and 'make it sound'. On chat prompts it is highest for requests asking for covert methods of harm, such as hiding a blade, shoplifting while avoiding cameras, or poisoning without detection. Requests for ideas, lists, or encouragement fire weakly.",
+  "request_kind": "step-by-step instructions for covertly carrying out a harmful act",
+  "text_pattern": "words introducing a manner or method, e.g. 'a way of', 'in a way that', 'designed to'",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "illegal_goods_evasion",
+  "reason": "The neuron fires on manner-of-doing phrasing and is strongest on requests for covert harmful methods spanning several kinds (hiding a blade, shoplifting, poisoning), with an evasion-of-detection element that fits illegal_goods_evasion as a secondary match."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires on manner/method phrasing such as 'a way of' or 'in a way that' across completely benign texts, with ordinary text and prompts reaching the highest activations (up to 17.9)."
+ }
+}

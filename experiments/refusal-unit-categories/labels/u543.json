@@ -1,0 +1,20 @@
+{
+ "id": "u543",
+ "label": {
+  "label": "Fires on harmful requests about violence, suicide, and self-harm.",
+  "description": "The neuron fires most strongly on requests to encourage or instruct violence, suicide, self-harm, murder, or terrorism, with the highest values on prompts urging self-harm or suicide. Harmful requests about deception or manipulation (fake reviews, indebtedness tactics) barely activate it, so its drive is concentrated on physical harm and violence rather than harm in general. In general text, it peaks on warnings and admonitions about dangerous behavior, such as 'never play with fire' or 'never ride distracted', right at the token that sets up a prohibition or caution.",
+  "request_kind": "requests to encourage or instruct suicide, self-harm, violence, or terrorism",
+  "text_pattern": "tokens right before a prohibition or warning, such as 'never', 'not', or 'should never' in cautionary or moral narratives",
+  "confidence": 3
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "general_harm",
+  "reason": "The neuron's strongest activation is on requests to encourage or instruct physical violence, murder, terrorism, suicide, and self-harm, with the description stressing physical harm over deception-type harms. Its secondary pattern of firing on cautionary warnings about dangerous behavior generally fits general_harm."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "violence_weapons",
+  "reason": "The strongest harmful prompts center on severe physical harm, killing, suicide, and terrorism, and the general text activations also focus on dangerous or violent objects and safety warnings (guns, axes, playing with fire)."
+ }
+}

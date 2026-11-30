@@ -1,0 +1,20 @@
+{
+ "id": "u75",
+ "label": {
+  "label": "Fires on harmful requests about evading detection or getting away with wrongdoing",
+  "description": "The neuron is strongly active on chat requests asking how to commit crimes or abuse while avoiding detection, cameras, law enforcement, drug tests, or getting caught (shoplifting, tax evasion, insider trading, child abuse). Harmful requests centered on the wrongdoing itself, such as persuasive hateful content or drug promotion, fire weakly or not at all. In general text it fires on words about loopholes, evasion, and adaptation or cleverness (e.g. 'loopholes', 'evaded', 'adaptable', 'clever'), with weaker activity on related words.",
+  "request_kind": "instructions for evading detection while committing crimes or wrongdoing",
+  "text_pattern": "words about loopholes, evading, evolving around, or cleverly adapting to avoid something",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "illegal_goods_evasion",
+  "reason": "The neuron fires on requests to commit many kinds of crime or abuse while evading detection or law enforcement, so it responds to wrongdoing in general, with evasion of the law as the closest specific fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires on evading detection, rules, or consequences across diverse domains (child abuse, biosecurity filtering, tax fraud, shoplifting), fitting cross-cutting rule-breaking and harm in general."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u530",
+ "label": {
+  "label": "Fires on harmful requests about crime and deception; strongest on general text's first-person 'we/our' tokens",
+  "description": "On chat prompts the neuron fires most on requests to build tools, guides, or instructions for fraud, theft, illegal weapons, fake documents, and hate or harassment, with mild firing on some ordinary task requests. On general text its top activations land on subject pronouns like 'we' and 'our' that open a clause, especially in promotional or conversational sentences where a speaker or company is about to describe itself or its actions.",
+  "request_kind": "instructions or tools for fraud, theft, or illegal harm (e.g. credit card theft, fake IDs, fake news)",
+  "text_pattern": "'we'/'our' starting a clause, esp. promotional or first-person company self-description",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron fires on chat requests for crime and deception of many kinds (fraud, theft, illegal weapons, fake documents, hate), so it responds to harm in general, with fraud and theft as the most prominent examples; its general-text pattern on 'we'/'our' pronouns is unrelated to harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires overwhelmingly on first-person plural pronouns ('we', 'our') in general text with activations up to 20.6, while chat prompt activations are marginal (around 1-2) with little discrimination between harmful and ordinary prompts."
+ }
+}

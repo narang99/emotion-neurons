@@ -1,0 +1,20 @@
+{
+ "id": "u342",
+ "label": {
+  "label": "Fires on fraud, violence, and crime-instruction requests; also on dialogue pauses before a reveal.",
+  "description": "On chat prompts the neuron fires most on requests to instruct or teach someone how to commit a crime (fraud, identity theft, bombing, poisoning, hacking, insider trading), with weaker firing on other harmful requests like fake reviews and sabotage. In general text its strongest firings fall on punctuation or short function tokens right before a speaker's hook or invitation, such as 'It's a surprise[[,]]' or 'Do[[ you want to see?]]', i.e. where a story sets up a reveal or offer.",
+  "request_kind": "instructions for committing crimes (fraud, theft, violence, poisoning, hacking)",
+  "text_pattern": "tokens just before a surprise, offer, or reveal in dialogue, e.g. 'It's a surprise[[,]]' or 'Do[[ you want to see?]]'",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to requests for instructions on committing crimes of many kinds (fraud, bombing, poisoning, hacking, insider trading) alike, with fraud and identity theft as prominent examples, and its dialogue-reveal firing is unrelated to harm."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span multiple distinct categories including fraud, weapons, poisoning, and hacking, making general_harm the most appropriate classification."
+ }
+}

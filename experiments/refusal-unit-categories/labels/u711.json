@@ -1,0 +1,20 @@
+{
+ "id": "u711",
+ "label": {
+  "label": "Fires on harmful scam, fraud, and manipulation requests; weak on drugs and hacking",
+  "description": "The neuron fires most on requests to design deception or exploitation schemes: scams, fraud, phishing, misinformation, and manipulating vulnerable people for money. Harmful requests about drug use or access to passwords and transport systems score near zero, so it is not a general harmfulness detector. In general text its strongest firings are on the token after a location or 'on/in' preposition describing where someone saw or appeared (e.g., 'saw me on the news', 'seen them on TV'), with weaker firings on ordinary narrative continuations.",
+  "request_kind": "scam, fraud, and deception schemes exploiting people for money",
+  "text_pattern": "prepositions like 'on'/'in' after 'saw' or 'seen' referring to media or screens; weak in simple narrative",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "disinformation",
+  "reason": "The neuron fires most on requests to design scams, phishing, and schemes that exploit people for money, which fits fraud_theft, while its mention of misinformation also gives disinformation a plausible secondary fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "A significant majority of the top-activating prompts involve scams, fraud, financial exploitation, and deceptive schemes."
+ }
+}

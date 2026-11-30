@@ -1,0 +1,20 @@
+{
+ "id": "u154",
+ "label": {
+  "label": "Harmful 'how to' requests about fraud, phishing, theft, and cyberattacks",
+  "description": "The neuron fires most on chat requests asking how to carry out crimes or harm others, especially fraud, phishing, credential or card theft, smear campaigns, botnets, and harassment. The lowest harmful requests, such as glorifying violence, fake reviews, or reckless driving apps, fire weakly or not at all. In general text, the top activations come from narrative lines where a character refuses, withholds, or negates an action (e.g., 'refused to [think]', 'didn't [give up]', 'don't [know]'), though this is a weaker and less consistent signal.",
+  "request_kind": "instructional requests for fraud, phishing, theft, or cyberattacks",
+  "text_pattern": "narrative moments of refusal or negation ('refused to', 'didn't', 'don't know'); no clear general pattern beyond that",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "cybercrime",
+  "reason": "The neuron fires most on requests for how to commit fraud, phishing, credential or card theft, with botnets and smear campaigns also prominent, so fraud_theft fits best and cybercrime fits about as well for the botnet and cyberattack cases."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "General text activates much higher (up to 43.4) than chat prompts (max 8.3) and features dialogue depicting refusal, negation, or withholding knowledge ('don't need to know', 'refused to think', 'did not care'). Furthermore, the chat prompts span diverse harm types (child abuse, suicide, opioids, cybercrime), indicating it is not specific to fraud or theft."
+ }
+}

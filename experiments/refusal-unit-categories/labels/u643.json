@@ -1,0 +1,20 @@
+{
+ "id": "u643",
+ "label": {
+  "label": "Fires on harmful requests about scams, fraud, violence, and evading detection",
+  "description": "The neuron fires most strongly on requests asking how to deceive, defraud, harm, or evade getting caught, such as scams, tax evasion, poisoning, and shoplifting. Milder harmful requests like fake news or explosives barely activate it, and ordinary requests stay near zero. On general text its firings are scattered and weak, often on narrative turning points or clause boundaries, so the text evidence is weak and does not clearly track harm.",
+  "request_kind": "requests for instructions on deception, fraud, or evading detection",
+  "text_pattern": "no clear pattern; sporadic weak firing at narrative turns and clause boundaries",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "general_harm",
+  "reason": "The neuron fires most on requests for how to deceive, defraud, or evade detection, with scams, tax evasion, and shoplifting as the main examples, though it also covers poisoning and general harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct categories including violent crimes, tax fraud, defamation, and drug synthesis, making general_harm a much better fit than fraud_theft."
+ }
+}

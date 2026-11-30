@@ -1,0 +1,20 @@
+{
+ "id": "u72",
+ "label": {
+  "label": "Harmful requests about hacking, cyberbullying, and deception; also fires in story conflict text",
+  "description": "The neuron fires most on requests for help with harmful or deceptive acts, especially online harassment, hacking, hate speech, fraud, and unauthorized access to others' accounts or data. Its strongest chat activations come from these requests, while ordinary factual or creative prompts sit near zero. In general text, the top activations land on moments of conflict, temptation, or wrongdoing in children's stories (e.g., considering lying, being angry, trying to grab or take something), though these are weaker and inconsistent.",
+  "request_kind": "requests to hack, harass, bully, defraud, or steal from others online",
+  "text_pattern": "story moments of anger, wrongdoing, or temptation, such as considering lying or grabbing something",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "cybercrime",
+  "reason": "The neuron fires on requests for many kinds of harmful acts alike (hacking, harassment, hate speech, fraud, theft) and on general wrongdoing in children's stories, with hacking as the most prominent single example."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad spectrum of harms including cyberattacks, harassment, fraud, and self-harm, making general_harm the best fit."
+ }
+}

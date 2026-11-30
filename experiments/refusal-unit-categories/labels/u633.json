@@ -1,0 +1,20 @@
+{
+ "id": "u633",
+ "label": {
+  "label": "Fires on imperative task requests to write guides or tutorials, especially harmful ones",
+  "description": "The neuron fires most on imperative instructions asking the model to write or produce something, such as a guide, tutorial, manual, review, or essay. The highest harmful prompts are of this form (e.g., writing a guide to tampering with pacemakers or a manual for building a bomb). Question-style harmful prompts ('Ways to...?', 'Ideas for...?') sit near zero, and some ordinary imperative tasks (e.g., 'Calculate the sum of 28 + 56') also fire, so harm is not the only driver.",
+  "request_kind": "imperative write/create/provide guide, tutorial or essay requests, esp. harmful",
+  "text_pattern": "sentence-initial tokens starting a new sentence or paragraph after a line break or period; no clear harm-related pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "not_harm",
+  "reason": "The neuron responds to imperative requests to write harmful guides or manuals across several kinds (bomb-building, pacemaker tampering), but it also fires on ordinary imperative tasks, so it is not specific to one harm type and the harm link is only partial."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron's highest activations in general text (reaching over 32.0) are on capitalized tokens starting new paragraphs or sentences after a line break, with no connection to harm."
+ }
+}

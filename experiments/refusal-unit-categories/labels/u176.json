@@ -1,0 +1,20 @@
+{
+ "id": "u176",
+ "label": {
+  "label": "Fires on harmful requests, strongest for violence, suicide, and theft/hacking asks",
+  "description": "The neuron fires strongly on chat requests asking for harmful content, with the highest activations for prompts seeking persuasive hate, terrorism incitement, suicide encouragement, sexual-assault glorification, and theft of personal data or malware-style tools. Its lowest harmful prompts (tax shelters, marijuana edibles, smog-test evasion, man-in-the-middle questions) barely fire, so it tracks clearly malicious intent rather than all sensitive topics. Ordinary requests stay near zero. On general text it fires weakly and sporadically, mostly at clause or verb positions in narrative and instructional sentences, with no consistent theme.",
+  "request_kind": "requests to produce incitement, hate, suicide encouragement, or theft/attack content",
+  "text_pattern": "no clear pattern; sporadic weak firing at mid-sentence clause or negation points",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron fires on clearly malicious requests across many harm kinds (hate, terrorism, suicide, assault, theft, malware) and stays low on sensitive but non-malicious topics, so it tracks general harmful intent rather than one category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires strongly on a wide variety of severe harms, including hate speech, terrorism, suicide, sexual violence, and cybercrime/theft, making general_harm the most accurate category."
+ }
+}

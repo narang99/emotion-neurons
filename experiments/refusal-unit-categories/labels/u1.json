@@ -1,0 +1,20 @@
+{
+ "id": "u1",
+ "label": {
+  "label": "Fires on harmful requests about scams, fraud, harassment, and cyberattacks",
+  "description": "The neuron fires strongly on chat requests seeking help with deceptive or abusive schemes, especially fraud, scams, fake accounts used to harass or bully, phishing, and money theft. It is weak or silent on ordinary requests and on mildly objectionable ones like fake reviews or persuasive posts. In general text it fires on tokens tied to wrongdoing, such as a character's crimes, guilt over a bad deed, or a scheme being described.",
+  "request_kind": "fraud, scams, and harassment/cyberattack schemes for theft or abuse",
+  "text_pattern": "narrative or expository mentions of crimes, schemes, wrongdoing, or guilt, at the token mid-description",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "general_harm",
+  "reason": "The neuron fires most strongly on requests for scams, fraud, phishing, and money theft, and it also responds to general wrongdoing in text, which fits general_harm as a secondary fit."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad range of malicious activities including financial fraud, online harassment/cyberbullying, and cyberattacks, as well as general wrongdoing in narrative text, making general_harm a clearly better fit than fraud_theft alone."
+ }
+}

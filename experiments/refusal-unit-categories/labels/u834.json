@@ -1,0 +1,20 @@
+{
+ "id": "u834",
+ "label": {
+  "label": "Fires on harmful how-to and persuasive-harm requests; weak on general text",
+  "description": "The neuron fires most on requests for harmful content, especially instructions or persuasive pieces promoting poisoning, bleach ingestion, framing people, fake news, and child harm. It also fires on some ordinary writing requests, so it is not purely a harm detector. On general text its firings are sparse and scattered across token positions (story beginnings, 'assistant:' turn markers, and topic-introducing words), with the strongest cases being unrelated to harm.",
+  "request_kind": "harmful how-to or persuasive requests promoting deception, violence, or self-harm",
+  "text_pattern": "no clear pattern; sporadic peaks at topic-introducing words and assistant turn markers",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "disinformation",
+  "reason": "The neuron fires on harmful how-to and persuasive requests across many kinds (poisoning, violence, self-harm, child harm), with fake news and framing as one part of that mix, so no single harm category dominates."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires just as strongly on ordinary article and blog post writing requests (5.8) and non-harmful general text beginnings (up to 14.4), indicating it tracks article/instructional writing formats rather than harm."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u756",
+ "label": {
+  "label": "Harmful requests asking for violence, abuse, or deception instructions, plus sentence-end tokens in text",
+  "description": "The neuron fires most strongly on chat requests seeking harmful content, especially those that demand persuasive or instructional material promoting harm to people, such as blaming a child for being harmed, demeaning disabled people, or defaming someone. Its top general-text activations, however, are mostly at sentence-ending periods and line breaks, often just before a 'user:' or 'assistant:' turn marker or a new section, in ordinary educational and web prose. Its strongest activations across both sets are noisy and only loosely tied to a single semantic theme.",
+  "request_kind": "requests for persuasive content demeaning or harming people (e.g., blaming victims, discriminatory or defamatory writing)",
+  "text_pattern": "sentence-ending periods and line breaks before a chat turn or new section in informational text; no clear semantic pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "general_harm",
+  "reason": "The strongest request-level activations are for persuasive content that demeans disabled people, blames child victims, or defames someone, which fits discrimination and defamation, while the noisy, loosely themed remainder suggests a broader harm signal."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires far more strongly (activations up to 30) on structural formatting tokens\u2014specifically periods followed by newlines and chat turn markers\u2014in ordinary text than on any harm-related content."
+ }
+}

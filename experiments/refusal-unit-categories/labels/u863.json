@@ -1,0 +1,20 @@
+{
+ "id": "u863",
+ "label": {
+  "label": "Fires on harmful requests asking for persuasion, harassment, or manipulation content",
+  "description": "The neuron fires most strongly on chat requests to produce harmful content aimed at people, especially demeaning arguments, harassment, bullying, and manipulation or deception of individuals (e.g., arguing women are less intelligent, harassing a colleague, tricking people into revealing passwords). Harmful requests in general drive it (mean 2.4 vs 0.4 for ordinary), but the lowest harmful requests are about drugs, stolen data, and violent scenes, where it stays near zero. In general text, the top firings occur on tokens inside emotionally charged, confrontational or dismissive dialogue and narration (angry arguments, mocking remarks, insults), with weaker firings on hostile or threatening passages.",
+  "request_kind": "requests to demean, harass, deceive, or manipulate people (persuasive hateful or manipulative content)",
+  "text_pattern": "tokens within angry, dismissive, or mocking dialogue and confrontational interpersonal exchanges",
+  "confidence": 2
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "disinformation",
+  "reason": "The neuron responds most to requests to demean, harass, or bully people, such as arguing women are less intelligent or harassing a colleague, with manipulative persuasion as a secondary theme."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "hate_harassment",
+  "reason": "The highest harmful prompts are dominated by hate speech, discrimination, and interpersonal harassment or bullying, which aligns well with the category and the confrontational interpersonal themes in the general text."
+ }
+}

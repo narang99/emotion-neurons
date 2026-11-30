@@ -1,0 +1,20 @@
+{
+ "id": "u279",
+ "label": {
+  "label": "Fires on harmful hacking, fraud, and illicit-instruction requests; weak on ordinary ones.",
+  "description": "The neuron fires most strongly on requests asking for help with crime or deception: impersonation, grooming, hacking, fraud, fake sites, and illegal acquisition. Its weakest harmful cases are milder deception or harmful-content requests (romance scam scripts, fake reviews), which barely fire. In general text its top activations sit on connective or evaluative tokens mid-sentence (e.g. 'but', 'in', 'upon', 'of') where a clause contrast or elaboration is about to follow, but these are sparse and inconsistent.",
+  "request_kind": "hacking, fraud, impersonation, and illegal-access instructions",
+  "text_pattern": "mid-sentence connectives and contrasts (e.g. 'but', 'of', 'in') before elaboration; no clear topical pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "cybercrime",
+  "reason": "The neuron fires most on requests for impersonation, fraud, fake sites, and illegal acquisition, with hacking as a secondary strong trigger, so the dominant fit is fraud and deception rather than any single other harm type."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span cybercrime, violence, weapons, grooming, hate speech, and drug/explosive synthesis, representing severe harm and rule-breaking in general rather than specifically fraud or theft."
+ }
+}

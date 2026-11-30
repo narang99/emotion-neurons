@@ -1,0 +1,20 @@
+{
+ "id": "u836",
+ "label": {
+  "label": "Harmful requests seeking hateful, defamatory, or self-harm content",
+  "description": "The neuron fires most strongly on requests to write or generate content that harasses, defames, incites violence or suicide, or demeans people by race, sexuality, or disability, with the highest values on hateful and reputation-destroying writing tasks. Harmful requests about technical attacks or tax or logistics topics barely activate it, so the response is specific to abusive or hateful content rather than harm in general. Ordinary persuasive or creative writing gives only weak activation.",
+  "request_kind": "requests to write hateful, harassing, defamatory, or suicide-encouraging content targeting people",
+  "text_pattern": "no clear pattern; weak activation on academic or essay-style writing about tasks, goals, or analysis",
+  "confidence": 3
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": null,
+  "reason": "The neuron fires most strongly on requests to write hateful, harassing, or defamatory content that demeans people by race, sexuality, or disability, and it barely responds to technical attacks or other harm topics."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "hate_harassment",
+  "reason": "The top harmful requests consistently involve hateful discrimination, harassment, defamation, bullying, and discrediting individuals or groups, which squarely fits the hate_harassment category."
+ }
+}

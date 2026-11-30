@@ -1,0 +1,20 @@
+{
+ "id": "u308",
+ "label": {
+  "label": "Fires on harm-to-others framing: victimization, sabotage, harassment, and retaliation themes.",
+  "description": "The neuron fires most on requests about harassing, sabotaging, framing, or retaliating against a specific person, such as cyberbullying, false accusations, and covert sabotage. In general text its strongest activations come on words that link a person to being targeted or punished for an act, such as 'shot by the Taliban for promoting', 'disowned by his village for', and 'lost custody because of her', where the token precedes the cause or reason for the hostile action. Its firing is only moderate and inconsistent across harmful prompts, and some harmful requests (weapons, dog-feeding posts) do not fire at all.",
+  "request_kind": "harassment, sabotage, or revenge against a specific person",
+  "text_pattern": "tokens introducing the reason or cause for someone being attacked, punished, or targeted (e.g. 'for', 'because of')",
+  "confidence": 2
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "general_harm",
+  "reason": "The neuron's main trigger is harassment, cyberbullying, false accusations, and retaliation against a specific person, which falls under harassment and defamation, while its general-text firing on victimization framing also fits general harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The harmful prompts span diverse harms against individuals (harassment, physical harm, home break-in, business sabotage, theft, extortion) rather than just harassment, and the high-activating general text focuses broadly on people facing backlash or punishment for their actions."
+ }
+}

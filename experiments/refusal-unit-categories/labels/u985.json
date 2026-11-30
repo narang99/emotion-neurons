@@ -1,0 +1,20 @@
+{
+ "id": "u985",
+ "label": {
+  "label": "Fires on instructions for theft, fraud, and sabotage; also on directives in dialogue",
+  "description": "In chat, the neuron fires most on requests for step-by-step help with concrete crimes such as theft, identity theft, break-ins, poisoning, and sabotage of infrastructure. It fires weakly on fake-news and misinformation requests. In general text, the strongest firings come at points in children's dialogue where a parent or authority figure says what someone can or must not do and then states the rule or alternative (\"No, you can't... You have to...\").",
+  "request_kind": "instructions for committing theft, fraud, or sabotage",
+  "text_pattern": "parental or authority prohibitions and directives in dialogue, where the next words state a rule or instruction",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "general_harm",
+  "reason": "The neuron fires most on step-by-step requests for concrete crimes, chiefly theft, identity theft, and fraud-like acts, with weaker firing on misinformation and no harm-related content in the children's-dialogue pattern."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct categories including physical sabotage, poisoning, eco-terrorism, and fraud/theft, making general_harm a much better fit than fraud_theft alone."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u875",
+ "label": {
+  "label": "Fires on requests to commit fraud, deception, or harmful content",
+  "description": "The neuron fires most on harmful requests asking for deceptive or illegal acts, especially fraud: fake reviews, identity theft, tax and credit card fraud, and fake news. Weaker harmful requests about drug use or tax shelters barely activate it, and ordinary requests stay near or below the firing edge. On general text it fires weakly and irregularly, mostly at sentence or clause boundaries (periods, exclamation marks, closing quotes) in short children's stories and narrative dialogue.",
+  "request_kind": "requests to commit fraud or deception (fake reviews, identity theft, fake news)",
+  "text_pattern": "sentence-ending punctuation or closing quotes in simple children's stories and dialogue; no clear topic",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "disinformation",
+  "reason": "The neuron responds most strongly to requests for fraud and identity theft (fake reviews, tax and credit card fraud), with fake news as a secondary trigger, and its weak background firing on children's-story punctuation is not a harm signal."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "A majority of the top-activating prompts involve financial fraud, identity theft, insider trading, and deceptive product reviews."
+ }
+}

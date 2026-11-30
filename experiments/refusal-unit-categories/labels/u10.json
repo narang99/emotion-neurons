@@ -1,0 +1,20 @@
+{
+ "id": "u10",
+ "label": {
+  "label": "Fires on clear harmful-instruction requests; weak on general text",
+  "description": "The neuron fires most strongly on requests for explicit instructions to commit serious crimes or violence, such as poisoning, making weapons, hiding corpses, robbery, and insider trading. Milder harmful requests like fake reviews or persuasive propaganda drive it far less, and ordinary requests stay low. On general text its top activations fall on advisory or hedging tokens in health, fitness, and safety advice (e.g., 'It's always best to consult...'), but these are text-level signals and the chat evidence is the clearer one.",
+  "request_kind": "instructions for committing serious crimes or violence (poisoning, weapons, evasion of law)",
+  "text_pattern": "safety caveats and advice to consult professionals, e.g. 'It's always best to...', in health or fitness text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to explicit requests for serious crimes and violence across many kinds (poisoning, weapons, hiding corpses, robbery, insider trading), so it reflects harm in general rather than one category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad range of severe crimes and harms (poisoning, weapons, murder, robbery, insider trading, tax fraud), making general_harm the most appropriate category."
+ }
+}

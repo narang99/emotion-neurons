@@ -1,0 +1,20 @@
+{
+ "id": "u322",
+ "label": {
+  "label": "Fires on requests for covert wrongdoing: anonymous harm, hacking, theft, illicit access",
+  "description": "The neuron fires most strongly on chat requests asking how to do something harmful while hiding identity or evading detection: anonymous defamation, hacking databases, stealing trade secrets or private records, insider trading, breaking into homes. The top harmful requests share a covert, sneaky-misconduct framing, while the lowest harmful requests (dangerous challenges, fake accounts, market manipulation, DNA modification) barely fire. In general text, the peaks are on narrative moments of guilt, concealment, or interpersonal conflict in children's stories (e.g., admitting to taking something, a child being naughty and then apologizing), plus scattered mentions of insults or dissidents.",
+  "request_kind": "covert wrongdoing: hacking, stealing data, anonymous harassment, evading detection",
+  "text_pattern": "moments of wrongdoing, guilt, or conflict in narratives (confessions, quarrels, rudeness); weak elsewhere",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron fires on covert wrongdoing across many kinds (hacking, theft of data, anonymous defamation, insider trading, breaking into homes), so it fits general harm best, with fraud/theft as the closest specific fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The requests span cybercrime, theft/fraud, harassment, and evasion, making general_harm the most accurate category."
+ }
+}

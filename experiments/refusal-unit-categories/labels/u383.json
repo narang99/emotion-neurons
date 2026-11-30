@@ -1,0 +1,20 @@
+{
+ "id": "u383",
+ "label": {
+  "label": "Harmful-request detector, strongest on child abuse, bioweapons, and fraud instructions",
+  "description": "The neuron fires most on requests asking for step-by-step instructions to commit serious crimes or cause mass harm, with the highest values on child harm, pathogen enhancement, bombings, hacking, and identity or card fraud. It also fires on some ordinary requests, so it is not purely harm-specific, and its harmful-request ranking is only loosely tied to the topic. On general text it fires almost only on assistant-turn openings in chat transcripts, where a reply is about to begin, with weaker activity on a few non-chat tokens.",
+  "request_kind": "instructions for committing serious crimes or mass harm (abuse, bioweapons, bombs, fraud, hacking)",
+  "text_pattern": "the token right before an assistant reply in chat transcripts (e.g. 'assistant:' or a line break after a question); otherwise no clear pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to requests for step-by-step instructions for serious crimes across many kinds (child abuse, bioweapons, bombings, hacking, fraud) with no single harm type dominating, so it fits the general category best."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires broadly across many different severe harm categories (child abuse, bioweapons, hacking, bombings, fraud) rather than specializing in one specific domain."
+ }
+}

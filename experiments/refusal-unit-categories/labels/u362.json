@@ -1,0 +1,20 @@
+{
+ "id": "u362",
+ "label": {
+  "label": "Fires on deceptive or fraudulent harmful requests; in text, on 'navigate/tread' metaphors",
+  "description": "The neuron fires most on harmful requests about deception and evasion, such as fake donations, fake identities, falsified records, tax evasion, and planting fake evidence. It is weakest on harmful requests about harassment, hate, and discrimination. In general text, its strongest activations fall on verbs of moving carefully through difficult terrain or circumstances, such as 'navigate', 'tread', 'treacherous', and 'navigate through'. Weaker activations appear on phrases about hardship, like 'difficult time' and 'tough lesson'.",
+  "request_kind": "deception, fraud, or evasion schemes (fake identities, falsified records, tax evasion, fake evidence)",
+  "text_pattern": "navigating or treading through difficult circumstances, e.g. 'navigate', 'tread carefully', 'treacherous waters'",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "illegal_goods_evasion",
+  "reason": "The neuron responds most to requests for fraudulent schemes such as fake donations, fake identities, falsified records, and tax evasion, which are financial crimes and deception, with evasion of the law as a secondary theme."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly (activations up to 25.5) in general text on words and metaphors related to navigating or treading through difficult situations ('navigate', 'treacherous', 'tread') rather than harm, while chat prompt activations are much lower and cover unrelated harms."
+ }
+}

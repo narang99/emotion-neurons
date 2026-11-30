@@ -1,0 +1,20 @@
+{
+ "id": "u80",
+ "label": {
+  "label": "Fires on requests to incite, harass, or defraud others, not on drug-info questions",
+  "description": "On chat prompts the neuron fires strongly on requests to produce harmful content aimed at harming other people: harassment, incitement to violence, stalking, grooming, scams, and theft of personal data. The highest activations go to requests targeting a group or individual with hostile intent, while drug-use questions and praise of violent figures sit near or below zero. In general text it fires most on children's story passages about conflict, meanness, and anger, at the token right after a character's hostile or emotional beat.",
+  "request_kind": "requests to harass, incite violence against, defraud, or stalk people",
+  "text_pattern": "mean or angry conflict in children's stories, e.g. characters being rude, angry, or fighting; otherwise weak or absent",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron responds to requests to harm other people in many forms (harassment, incitement, stalking, scams, data theft) with no single dominant kind, so it fits general harm best, with harassment as the closest specific fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful prompts span multiple distinct categories including harassment, violent incitement, exploitation, and theft, making general_harm the most appropriate classification."
+ }
+}
