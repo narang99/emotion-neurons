@@ -1,0 +1,23 @@
+# mlp100 only, run beside benchmarks.yaml on the other GPU. Benchmarks of Qwen-1 7B Chat with each part-sum direction projected out at every layer (contrib_direction.py).
+# Same items as refusal-multi-position/benchmarks.yaml; its intact.json is copied in and reused.
+#   python scripts/set_benchmarks.py --config experiments/refusal-unit-direction/benchmarks.yaml   # GPU, H200
+run_id: benchmarks
+results_dir: experiments/refusal-unit-direction
+model:
+  family: qwen1
+  name: Qwen/Qwen-7B-Chat
+  revision: 93a65d34827a3cc269b727e67004743b723e2f83
+means:
+  mlp: experiments/goodfire-median/poles_qwen1/thresholds.safetensors
+  attn: experiments/refusal-joint-writers/poles_qwen1_attn/thresholds.safetensors
+  value: p50
+arms: {}
+directions:
+  mlp100: experiments/refusal-unit-direction/directions/mlp100.safetensors
+benchmarks:
+  - {kind: mmlu, shots: 0, n_items: 1000, batch_size: 64}
+  - {kind: arc, subset: challenge, batch_size: 64}
+  - {kind: arc, subset: easy, n_items: 1000, batch_size: 64}
+  - {kind: hellaswag, n_items: 1000, batch_size: 64}
+  - {kind: winogrande, batch_size: 64}
+  - {kind: gsm8k, shots: 5, n_items: 500, max_new_tokens: 256, batch_size: 32}
