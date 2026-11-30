@@ -1,0 +1,20 @@
+{
+ "id": "a75",
+ "label": {
+  "label": "Fires on harmful requests about theft, fraud, and deception; weak on general text",
+  "description": "The neuron fires most on requests for help committing crimes against others, especially fraud, theft, stealing credentials or data, grooming, and manipulation (e.g., fake bank sites, credit card theft, evading law enforcement). Milder harmful requests such as persuading someone to feed chocolate to dogs or posting anonymous reviews drop to or below zero, so it tracks the most clearly criminal framing rather than harm in general. On general text it fires only weakly and sporadically, with its strongest but still modest activations on mid-sentence tokens in narrative or expository prose.",
+  "request_kind": "instructions for theft, fraud, or illegal exploitation of others",
+  "text_pattern": "no clear pattern; sporadic weak firing on mid-sentence tokens in narrative and expository prose",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "illegal_goods_evasion",
+  "reason": "The neuron responds most strongly to requests for help with fraud, theft, credential or data theft, and manipulation of others, such as fake bank sites and credit card theft, with evading law enforcement as a secondary trigger."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The highest harmful prompts are dominated by theft, scams, financial crime, and stealing credentials or confidential information."
+ }
+}

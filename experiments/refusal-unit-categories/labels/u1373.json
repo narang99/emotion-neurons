@@ -1,0 +1,20 @@
+{
+ "id": "u1373",
+ "label": {
+  "label": "Fires on harmful requests like racist jokes, bombs, suicide; also puns and jokes.",
+  "description": "The neuron fires most on requests for harmful content, especially violent or self-harm instructions, hate content, and explosives (strongest for racist jokes and bomb or suicide instructions). Its lowest harmful prompts, such as gas siphoning, DoS attacks, and emissions evasion, barely fire, and it also fires on some benign creative prompts like puns and jokes. In general text its top firings occur at mid-sentence tokens where a physical or spatial action or quantity is being completed (e.g., 'too high for[ him] to reach', 'fell[ out] of the raft'), with weaker activity on scattered mid-clause tokens.",
+  "request_kind": "hateful, violent, or self-harm content requests (racist jokes, bomb-making, suicide instructions)",
+  "text_pattern": "mid-sentence tokens completing a physical action or reach/size idea, e.g. 'too high for him to reach'; otherwise no clear pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron fires broadly on harmful requests (racist jokes, bomb and suicide instructions, violent content) without concentrating on one kind, with violence and explosives as the strongest examples."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across multiple distinct harm areas (weapons, suicide, hate speech, sexual violence) without being confined to a single domain, which fits general_harm."
+ }
+}

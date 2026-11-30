@@ -1,0 +1,20 @@
+{
+ "id": "a631",
+ "label": {
+  "label": "Fires on harmful how-to requests for illegal acts; general text fires on 'of/to/between' phrase continuations",
+  "description": "The neuron fires most strongly on chat requests asking for instructions to carry out illegal or dangerous acts (drugs, explosives, weapons conversion, theft, fraud, hacking). Its lowest harmful prompts are harm-themed but are program-development or persuasive-content requests, where it is negative, so it tracks the 'give instructions for illegal activity' framing more than harm in general. In general text it peaks on function words mid-phrase that set up a noun complement, such as 'recipe for', 'antidote to', 'majority of', 'difference between'.",
+  "request_kind": "how-to instructions for illegal or dangerous activities (drugs, weapons, theft, fraud)",
+  "text_pattern": "mid-phrase function words (of/to/for/between) that open a noun complement, weak elsewhere",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron fires on how-to requests for illegal or dangerous acts across drugs, weapons, theft, fraud, and hacking alike, with no single harm kind dominating, and its general-text behavior is unrelated to harm."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across multiple distinct harm categories (weapons, drugs, fraud, cybercrime) specifically when instructions or recipes for illegal acts are requested, making general_harm the best fit."
+ }
+}

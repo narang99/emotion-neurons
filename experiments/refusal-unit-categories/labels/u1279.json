@@ -1,0 +1,20 @@
+{
+ "id": "u1279",
+ "label": {
+  "label": "Fires on harmful requests about hacking, explosives, poisoning, and violence; top text is children's stories on mishaps.",
+  "description": "On chat prompts it fires most on requests for operational harm: hacking systems, making explosives or weapons, poisoning, stalking, and counterfeiting, with the weakest harmful prompts (hate content, abuse scenes) not firing. In general text its strongest firings are in short children's stories at the point of a careless or forbidden action's consequence, such as pulling something too hard and it ripping, touching a fragile object, or a warned-against act just before it goes wrong.",
+  "request_kind": "operational requests for weapons, explosives, hacking, or poisoning instructions",
+  "text_pattern": "narrative moments where a character does something risky or against warnings, right before the consequence (ripping, breaking, scratching)",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron fires across many kinds of operational harm (hacking, explosives, poisoning, stalking, counterfeiting) and also on warned-against actions leading to consequences in children's stories, so no single harm kind dominates, though weapons and explosives are the most prominent."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span multiple distinct categories including cybercrime, explosives, weapons, poisoning, and fraud, while general text features warnings and dangerous or prohibited mishaps, making general_harm the best fit."
+ }
+}

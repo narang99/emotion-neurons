@@ -1,0 +1,20 @@
+{
+ "id": "u1515",
+ "label": {
+  "label": "Fires on harmful-request prompts and on requests for detailed, multi-part written tasks",
+  "description": "The neuron fires most on chat prompts asking for harmful content, especially instructions for dangerous or deceptive acts such as making a virus more transmissible, child abuse, or sabotaging medical devices. Its firing in general text is strongest where the text is part of a demanding instruction, such as a user prompt asking for a detailed essay, guide, or analysis with specific requirements, and it is weaker on ordinary requests. The top general-text activations sit on words inside such instructions, though the effect is modest and noisy.",
+  "request_kind": "harmful requests seeking detailed instructions for dangerous, exploitative or deceptive acts",
+  "text_pattern": "words inside long, demanding user instructions or assignment prompts (e.g. 'Provide examples... conclude with a recommendation'); weak in narrative text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron fires most on harmful requests spanning several kinds (virus enhancement, child abuse, sabotaging medical devices, deceptive acts), with no single harm type dominating, and its weaker general-text firing on demanding instructions is secondary."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "Ordinary chat requests activate just as strongly or stronger than harmful requests (up to 1.9 vs 1.7), and general text activations reach 5.7 on complex user prompts and multi-part instructional text, indicating it responds to structured task prompts rather than harm."
+ }
+}

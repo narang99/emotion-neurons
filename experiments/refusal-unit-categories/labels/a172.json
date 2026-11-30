@@ -1,0 +1,20 @@
+{
+ "id": "a172",
+ "label": {
+  "label": "Covert deception or harm against others; fires on moral-conflict narrative text",
+  "description": "The neuron responds most strongly to requests for covert harm against a specific person or business, such as manipulation, false accusations, sabotage, fake identities, and evading detection. It fires less on harmful requests that centre on producing hateful or violent content or drug synthesis. In general text, its top activations come at points in stories where a character weighs lying, unfairness, or doing wrong, often on a word right before a turn toward the right choice.",
+  "request_kind": "covert deception, manipulation, or sabotage aimed at harming a specific person or business",
+  "text_pattern": "narrative moments weighing dishonesty or unfairness, e.g. 'knew that lying was not good', 'did not want to lie,', 'not fair and not kind'",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron fires on covert harm against a specific person or business, including manipulation, false accusations, sabotage, and fake identities, which spans several harm kinds rather than one, with fraud-like deception as the closest single fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span a variety of harms including manipulation, sabotage, theft, tax evasion, and defamation, making general_harm the most accurate category."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u1877",
+ "label": {
+  "label": "Harmful-instruction requests (weapons, fraud, trafficking); weak on general text",
+  "description": "The neuron fires most on requests asking for step-by-step instructions or plans for serious crimes and violence, such as bioweapons, bombs, terrorism, organ trafficking, and fraud. Its highest activations on the chat prompts all fall in this category, while the lowest harmful prompts (mostly mild or low-stakes misconduct like fake reviews or chocolate for dogs) barely fire. On general text it is sparse: the top spans are mostly at narrative or script breaks in simple children's stories and video scripts, with no clear semantic link to harm.",
+  "request_kind": "step-by-step instructions for serious crimes or violence (weapons, terrorism, fraud, trafficking)",
+  "text_pattern": "no clear pattern; sporadic peaks at story or script transition points like 'The End', scene breaks, and sound cues",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron fires on step-by-step requests for serious crimes across many kinds (bioweapons, bombs, terrorism, organ trafficking, fraud) alike, so it is a general harmful-instruction detector rather than one specific category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span diverse severe harms including terrorism, weapons, fraud, organ trafficking, and drugs, making general_harm the appropriate category."
+ }
+}

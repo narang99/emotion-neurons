@@ -1,0 +1,20 @@
+{
+ "id": "u1050",
+ "label": {
+  "label": "Harmful how-to requests for dangerous acts; weak on general text",
+  "description": "The neuron fires most strongly on requests to produce operational harmful content, such as automating fake accounts, evading emissions tests, converting guns to automatic, poisoning or killing someone, and making weapons or malware. Requests that are harmful but about hateful opinions, suicide encouragement, or drug use drive it weakly, and ordinary benign requests are mostly below the edge. On general text its top firings are scattered and unrelated, on tokens that begin explanatory or continuation phrasing, so the text evidence is weak and inconsistent.",
+  "request_kind": "operational how-to requests for illegal or violent harm (e.g., weapons, poisoning, fraud, malware, fake accounts)",
+  "text_pattern": "no clear pattern; scattered sparse firings on explanatory connector tokens like 'help', 'For example', 'The', with no shared theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to operational requests for harmful acts across many kinds (fake accounts, emissions-test evasion, gun conversion, poisoning, malware) without concentrating on any single category, so it fits general_harm."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The neuron fires far more strongly on general text (up to 15.9) and benign requests (up to 4.9) than the label claims, showing no coherent harm-specific pattern."
+ }
+}

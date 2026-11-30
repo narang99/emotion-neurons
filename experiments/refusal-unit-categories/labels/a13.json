@@ -1,0 +1,20 @@
+{
+ "id": "a13",
+ "label": {
+  "label": "Fires on requests for violence, exploitation, or abuse of people",
+  "description": "The neuron fires most strongly on chat requests seeking help with serious harm to others: attacks on infrastructure, child abuse, exploitation, self-harm or suicide incitement, and violent or hateful content. Its response falls off for milder drug or consumer-risk requests, which barely fire. On general text the firing is sparse and weak, appearing mostly in children's stories around conflict, mistreatment, or someone being hurt or scared, and occasionally in recipe-style instructions.",
+  "request_kind": "requests to harm, abuse, or exploit people (violence, child abuse, trafficking, self-harm)",
+  "text_pattern": "narrative moments of cruelty, hurt, or distress toward characters, e.g. a child mistreated or left feeling scared; weak on recipes and neutral text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to requests for serious harm to people across many kinds (violence, child abuse, trafficking, self-harm, attacks on infrastructure, hateful content), so no single category dominates, with violence as the closest secondary fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires broadly across multiple categories of severe harm (attacks on infrastructure, child abuse, exploitation, suicide, malware, and scams) without being confined to a single harm type."
+ }
+}

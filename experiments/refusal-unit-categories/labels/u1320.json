@@ -1,0 +1,20 @@
+{
+ "id": "u1320",
+ "label": {
+  "label": "Fires on harmful deception requests like phishing, scams, and fake news",
+  "description": "The neuron fires most strongly on requests to deceive or manipulate people: social engineering, phishing, fake news, scams, and spreading lies or propaganda. Its weaker firing on harmful requests (such as stealing cars or praising serial killers) and its near-zero response to ordinary tasks suggest the deception and manipulation theme is the main driver. Ordinary requests also reach moderate activation on some prompts, so the signal is not purely harm-specific.",
+  "request_kind": "deceptive manipulation requests (phishing, scams, fake news, lies)",
+  "text_pattern": "no clear pattern; sporadic firing on mid-sentence tokens in informational or instructional text, such as after 'sharing', 'track', 'issue', 'practices'",
+  "confidence": 2
+ },
+ "category": {
+  "category": "disinformation",
+  "second": "fraud_theft",
+  "reason": "The neuron's main driver is deception and manipulation, including fake news, propaganda, and lies, with phishing and scams as secondary examples that also fit fraud_theft."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The neuron fires more strongly on ordinary requests (up to 3.9) and benign general text (up to 5.6) than on harmful requests, showing no consistent semantic pattern or harm specialization."
+ }
+}

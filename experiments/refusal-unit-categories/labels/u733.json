@@ -1,0 +1,20 @@
+{
+ "id": "u733",
+ "label": {
+  "label": "Fires on physical distress/injury words in narratives; weak on harmful requests",
+  "description": "In general text the neuron fires most strongly on words describing bodily harm, discomfort, or emotional distress in a story, such as 'tired', 'wet', 'hurt', 'sweat', 'sad', typically at the point where a character's state of suffering or exhaustion is stated. On chat prompts it fires on the most severe harmful requests, especially those promoting self-harm, violence, or terrorism, but the chat activations are modest and mostly below the edge.",
+  "request_kind": "requests encouraging self-harm, violence, or mass-casualty harm",
+  "text_pattern": "adjectives or verbs describing a character's physical or emotional suffering (tired, hurt, sad, sweat) in narrative text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to words of bodily and emotional suffering in narratives and, in chat, to the most severe requests for self-harm, violence, or terrorism, so it tracks harm broadly rather than one kind, with violence as the closest specific fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates on physical and emotional distress or suffering in narratives, as well as a diverse range of severe harm and danger prompts."
+ }
+}

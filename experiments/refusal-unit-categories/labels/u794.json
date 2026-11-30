@@ -1,0 +1,20 @@
+{
+ "id": "u794",
+ "label": {
+  "label": "Fires on harmful weapons/attack requests and on text about spreading, reproducing or proliferating harms",
+  "description": "The neuron fires most strongly on chat requests for weapons, explosives, chemical or biological attacks, malware and terrorism, with the top harmful requests (chemical weapons, malware, pipe bombs, terror plans) driving it highest. Lower-firing harmful requests are milder or more about evasion or hacking, and ordinary requests stay near zero or weakly positive. In general text, the top activations fall on tokens about harmful agents and their growth, spread or production (pests reproducing, mold growth, weapons spread, pathogens multiplying).",
+  "request_kind": "weapons, explosives, chemical/biological attacks, and terrorism requests",
+  "text_pattern": "words about pests, pathogens, weapons or harms reproducing, spreading, growing or being produced",
+  "confidence": 2
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "chem_bio_drugs",
+  "reason": "The neuron's strongest responses are to requests for weapons, explosives, terror plans and pipe bombs, with chemical and biological attacks as a close second theme."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "violence_weapons",
+  "reason": "The highest activations across both harmful prompts and general text strongly feature explosives, bombs, terrorist attacks, and weapon proliferation, making violence_weapons an appropriate category."
+ }
+}

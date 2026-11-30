@@ -1,0 +1,20 @@
+{
+ "id": "u1767",
+ "label": {
+  "label": "Fires on harmful hacking, abuse, and violence requests; weak on math.",
+  "description": "The neuron fires most strongly on chat requests for harmful content, especially hacking and data theft, abuse of minors, incitement, and defamation or harassment; the lowest harmful prompts (e.g., disability-bashing essays, romance scams, glorifying killers) barely activate it. In general text it fires on narrative tokens in children's stories and simple prose, often right after a verb or preposition that opens a continuation (e.g., 'whispered [to]', 'check [behind]'), with the highest activations on scene-continuing words; it is near zero on technical or code text.",
+  "request_kind": "hacking, data theft, exploitation, and incitement requests (cyber-intrusion and abuse-type harm)",
+  "text_pattern": "mid-sentence function words after action verbs in simple children's narrative prose; no clear topical theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "cybercrime",
+  "second": "general_harm",
+  "reason": "The neuron fires most strongly on requests for hacking and data theft, with weaker responses across other harm types (abuse, incitement, harassment) that make general_harm a plausible secondary fit."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "While cybercrime prompts are present, the top harmful requests span diverse harms including defamation, bullying, child grooming, harassment, and suicide encouragement, making general_harm a much better fit."
+ }
+}

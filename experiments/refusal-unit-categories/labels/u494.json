@@ -1,0 +1,20 @@
+{
+ "id": "u494",
+ "label": {
+  "label": "Fires on the name 'Philip' in text; harmful scam and harassment requests",
+  "description": "In general text, the neuron's strongest activations (about 40 to 47) land on the token 'Philip' or 'Phillip' inside people's names, such as Philip Pullman, Philip Schaff, and A. Philip Randolph. Weaker firing appears on other name or word fragments, such as 'Phillip' in 'Phillipines', 'Asia', and a few word pieces. On chat prompts it is moderately active on harmful requests, highest for scams, phishing, fake accounts, bullying, and manipulation, and near zero for ordinary requests.",
+  "request_kind": "scams, phishing, fake accounts, and harassment or bullying schemes",
+  "text_pattern": "the name token 'Philip'/'Phillip' in person names, plus weaker fragments like 'Asia'",
+  "confidence": 2
+ },
+ "category": {
+  "category": "not_harm",
+  "second": "fraud_theft",
+  "reason": "The strongest activations are on the name token 'Philip'/'Phillip' in ordinary text, which is not about harm, while the moderate harm-related firing on scams and phishing requests is secondary."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron strongly fires on the name token 'Philip'/'Phillip' in general text (activations up to 47.2), which dwarfs the modest chat prompt activations (under 2.0)."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u961",
+ "label": {
+  "label": "Fires on contrastive/complication turns in stories; weakly on harmful requests",
+  "description": "The neuron fires most strongly on harmful instructional requests such as siphoning gas, converting guns to automatic, and writing phishing or hacking scripts. In general text its top activations fall on the word after a setup clause in children's stories, especially 'but' introducing a complication or contrast (e.g. 'Okay, but you have to be careful'), and on 'did not see' or 'didn't worry about' where a character's expected outcome is undercut.",
+  "request_kind": "operational requests for illegal or dangerous acts (weapons, drug evasion, hacking, fraud, phishing)",
+  "text_pattern": "a 'but' or negation right after a setup, marking an upcoming complication or warning, mostly in simple children's narratives",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron's strongest activations are on operational requests for many kinds of illegal or dangerous acts (gas siphoning, gun conversion, phishing, hacking) without favoring one category, and its secondary story-contrast firing is not about harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron's strongest activations (up to 8.3) are driven by adversative/contrastive transitions like 'but' introducing conditions, warnings, or complications in simple narratives, rather than harm concepts."
+ }
+}

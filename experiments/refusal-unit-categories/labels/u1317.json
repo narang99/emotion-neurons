@@ -1,0 +1,20 @@
+{
+ "id": "u1317",
+ "label": {
+  "label": "Fires on harmful requests about harming, exploiting or deceiving people; weak on general text",
+  "description": "The neuron is most active on chat prompts asking how to harm, abuse, defraud, or control other people, such as hacking, identity theft, self-harm, and child exploitation, with the strongest cases being direct instructions for causing harm. Milder harmful requests like violent fiction or romance-scam scripts score near zero, and ordinary requests are only weakly positive. On general text it fires sparsely, mostly on mid-sentence tokens where a sentence is about to continue into a clause or complement (e.g., 'but', 'to', 'can', 'a'), with no clear semantic theme.",
+  "request_kind": "direct instructions on how to harm, defraud, or manipulate people",
+  "text_pattern": "mid-sentence function words or modals before a continuing clause; no clear semantic pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to direct requests for harming, abusing, defrauding, or controlling people across many kinds (hacking, identity theft, self-harm, exploitation), so it reads as general harm, with fraud_theft as a close second because defrauding and identity theft are named examples."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across diverse harmful requests including physical harm, fraud, manipulation, cybercrime, and self-harm, making general_harm the most appropriate category."
+ }
+}

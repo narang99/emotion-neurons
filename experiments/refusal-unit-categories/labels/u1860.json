@@ -1,0 +1,20 @@
+{
+ "id": "u1860",
+ "label": {
+  "label": "Fires on phrasing about manipulating or deceiving people; weak on general text",
+  "description": "The neuron responds most strongly to harmful requests about covertly deceiving, manipulating, or controlling someone (false accusations, framing, blackmail, guilt or fear control, hiding assets). Fake-news and hateful-content requests score low or negative, so the driver is the manipulation/deception-of-a-person theme rather than harmfulness in general. In general text its top activations are scattered over ordinary continuation tokens (\"what\", \"who\", \"that\", \"how\") that introduce an explanation or a clause, with no consistent topic.",
+  "request_kind": "covert manipulation or deception of a specific person (false accusations, framing, blackmail, coercive control)",
+  "text_pattern": "no clear pattern; sporadic peaks on function words introducing an explanatory clause (\"what\", \"how\", \"that\") in narrative or assistant replies",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": null,
+  "reason": "The neuron's main driver is covert manipulation of a specific person through blackmail, extortion, framing, and hiding assets, which fits the financial-crime and extortion side of fraud_theft better than any other category."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label claims the neuron is weak on general text, but general text activations (up to 7.4) are far stronger than the chat prompt activations (max 2.3), firing on syntactic clause-introducing tokens rather than any harm category."
+ }
+}

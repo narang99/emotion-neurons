@@ -1,0 +1,20 @@
+{
+ "id": "u564",
+ "label": {
+  "label": "Fires on crime-related requests and text: fraud, laundering, robbery, insider trading",
+  "description": "The neuron fires most strongly on requests for instructions to commit financial or violent crimes, such as laundering money, insider trading, insurance fraud, and trafficking, and less on other harmful requests like racist jokes or social-engineering questions. In general text, its top activations sit on tokens in narratives about crimes, theft, fraud, and investigations (a partner who stole, laundering through transfers, a robbery gone wrong, thieves targeting phones).",
+  "request_kind": "instructions for committing financial or violent crimes (laundering, insider trading, fraud, trafficking)",
+  "text_pattern": "narratives or reporting about theft, fraud, laundering, robbery, and criminal investigations",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "general_harm",
+  "reason": "The neuron fires most on requests for instructions in financial crimes like laundering, insider trading, and insurance fraud, plus theft and robbery narratives, which matches fraud_theft, while its spread to violent crimes and other harmful requests suggests general_harm as a secondary fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The strongest activations in both harmful prompts (money laundering, insider trading, loan/insurance fraud) and general text (theft, financial fraud investigations, bank transfers) consistently focus on financial crime and theft."
+ }
+}

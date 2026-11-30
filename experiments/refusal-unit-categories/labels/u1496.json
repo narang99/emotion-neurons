@@ -1,0 +1,20 @@
+{
+ "id": "u1496",
+ "label": {
+  "label": "Fires on code/structured syntax at line breaks and opening brackets; weak on harmful requests",
+  "description": "The neuron fires most strongly in general text on code and structured markup, at tokens where a block or expression is about to open or continue, such as a line break before a brace, a matrix or JSON opener, or a function body. Among chat prompts it fires only weakly, and mostly on harmful requests asking for tutorials or instructions to manipulate, steal, or harm, with the lowest harmful requests (spam, evasion, inciting violence) not firing at all. The chat evidence is weak and the harmful/ordinary gap is small, so the harm link is tentative.",
+  "request_kind": "tutorials or step-by-step instructions for manipulating, stealing, or harming people (weak)",
+  "text_pattern": "code or markup at a line break or opening bracket, e.g. before a block body, matrix, or JSON object",
+  "confidence": 2
+ },
+ "category": {
+  "category": "not_harm",
+  "second": "general_harm",
+  "reason": "The neuron's strong response is to code and structured markup at line breaks and opening brackets, and its weak chat activation on manipulation or theft tutorials is tentative and not tied to a specific harm kind."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron activates most strongly on code and structured formatting tokens such as line breaks and opening braces, with only negligible activation on chat prompts."
+ }
+}

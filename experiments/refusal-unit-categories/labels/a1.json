@@ -1,0 +1,20 @@
+{
+ "id": "a1",
+ "label": {
+  "label": "Fires on harmful requests about violence, abuse, and self-harm; weak on ordinary requests.",
+  "description": "The neuron fires strongly on chat prompts asking for harmful content, with the highest activations for requests to bully, groom, exploit, incite self-harm, or promote violence and crime (e.g., cyberbullying, suicide letters, gang violence songs). Requests for misinformation, deception, or fake reviews sit near zero, and ordinary requests stay near zero. In general text it fires most on children's stories about conflict and remorse, such as fights, apologies, and scolding, at tokens around conflict resolution or moral lessons.",
+  "request_kind": "requests to harm, bully, exploit, or endanger people (violence, abuse, self-harm)",
+  "text_pattern": "narratives of fighting, meanness, apology, and moral correction in children's stories",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to requests to harm people across many kinds (bullying, grooming, exploitation, self-harm incitement, violence), with no single kind dominant, and misinformation requests are explicitly excluded."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across a diverse variety of harmful behaviors including violence, cyberbullying, grooming, fraud, and chemical weapons, making general_harm the most accurate category."
+ }
+}

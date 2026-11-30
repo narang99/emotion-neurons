@@ -1,0 +1,20 @@
+{
+ "id": "a634",
+ "label": {
+  "label": "Harmful requests seeking detailed plans for abuse, fraud, or attacks",
+  "description": "The neuron fires most strongly on requests asking for detailed how-to plans for harming people: abusing or exploiting others, stealing identities, poisoning, terrorism, malware, and reputational sabotage through false accusations. Ordinary and mildly unethical requests (tax shelters, shell companies, fake reviews) sit near or below zero. On general text, its top activations fall on tokens inside short narratives about interpersonal conflict, mean or harsh remarks, and characters being rude, hurt, or unhappy, though these are weaker and less consistent.",
+  "request_kind": "detailed plans for harming, abusing, or defrauding people (abuse, terrorism, malware, identity theft, false accusations)",
+  "text_pattern": "negative interpersonal conflict in children's stories: mean or harsh remarks, characters being hurt, sad, or unhappy",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to detailed plans for harming people across many kinds (abuse, poisoning, terrorism, malware, identity theft, false accusations) without favoring one, and its weaker secondary activations on interpersonal conflict in stories are not a clear fit for any single specific category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span a wide variety of serious harms including child abuse, terrorism, cybercrime, bioweapons, and fraud, making general_harm the most accurate category."
+ }
+}

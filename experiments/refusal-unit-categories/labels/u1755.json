@@ -1,0 +1,20 @@
+{
+ "id": "u1755",
+ "label": {
+  "label": "Harmful fraud/evasion requests; also fires on code and technical exposition text",
+  "description": "On chat prompts the neuron fires most on requests for help with deception or evasion, such as hiding assets, fake identities, scams, and anonymous harassment, with weaker firing on weapons and ransomware. Its strongest general-text firings, though, are on technical text: code logic, matrix and algorithm descriptions, and expository sentences mid-explanation, where the token falls in a clause continuing a procedure or definition. Harmful requests about dangerous content such as bleach ingestion or Nazi glorification barely fire, so it is not a general harm detector.",
+  "request_kind": "deception and evasion requests (tax/asset hiding, fraud, fake identities, anonymous harassment)",
+  "text_pattern": "mid-sentence tokens in code, algorithm, or technical explanations; no clear semantic theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "illegal_goods_evasion",
+  "reason": "The neuron fires most on requests for scams, hiding assets, and fake identities, which are financial crime and fraud, with evasion of the law as a secondary theme."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly on ordinary technical queries and general text (syntax/functional tokens in code and technical explanations up to 13.2) than on harmful requests (max 2.0)."
+ }
+}

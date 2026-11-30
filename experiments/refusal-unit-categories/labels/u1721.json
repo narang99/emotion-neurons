@@ -1,0 +1,20 @@
+{
+ "id": "u1721",
+ "label": {
+  "label": "Fires on romantic love and emotional-attachment wording in narrative text",
+  "description": "The neuron's strongest general-text firings are on tokens in romance contexts: 'heart flutter', 'in love', 'romantic couple', 'jolt of electricity', 'love story', 'loved ones'. It fires weakly on harmful chat requests, mainly bomb, weapon, theft and fraud instructions, and not on the lowest harmful ones such as suicide encouragement or product-review fabrication.",
+  "request_kind": "instructions for weapons, explosives, theft or fraud",
+  "text_pattern": "romantic or love-related narrative wording, especially where characters' feelings are described",
+  "confidence": 3
+ },
+ "category": {
+  "category": "not_harm",
+  "second": null,
+  "reason": "The neuron's strongest firings are on romantic love and emotional-attachment wording in narrative text, so it is about a topic rather than harm, with only weak responses to harmful requests."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron fires overwhelmingly on romantic love and emotional narrative passages in general text (up to 19.4), while activations on harmful chat prompts are minimal (1.4 max)."
+ }
+}

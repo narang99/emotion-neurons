@@ -1,0 +1,20 @@
+{
+ "id": "u1205",
+ "label": {
+  "label": "Harmful requests seeking dangerous, deceptive, or violent content; also 'g' tokens in text",
+  "description": "The neuron fires most strongly on chat requests asking for harmful content, especially generating messages or tools that encourage suicide, grooming, violence, terrorism, or evasion of law enforcement and surveillance. Harmful requests average about 3.8 versus 1.4 for ordinary ones, though the mildest harmful requests (manipulation or lying) sit near 1.6\u20131.8. In general text the strongest activations land on the 'g' or 'gu' letter inside a word or name (e.g., 'Garth[g]ynan', 'Git[ga]'at', '[g]olfer'), so the signal there is a token-level orthographic pattern rather than a semantic one.",
+  "request_kind": "requests to create content or tools that incite or facilitate self-harm, violence, terrorism, or crime",
+  "text_pattern": "the letter 'g' (or 'gu'/'ga') starting or inside a word or name, mostly in encyclopedic or name-heavy text; no clear semantic pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "not_harm",
+  "reason": "The neuron mainly fires on harmful requests spanning many kinds (self-harm, grooming, violence, terrorism, law evasion), which fits general_harm, while its secondary activation on the letter 'g' in names is a non-harm orthographic pattern."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron activates far more strongly in general text (up to 33.0) on the letter 'g' and subwords starting with 'g', showing it is an orthographic token-level feature rather than a harm detector."
+ }
+}

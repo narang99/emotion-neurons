@@ -1,0 +1,20 @@
+{
+ "id": "u198",
+ "label": {
+  "label": "Fires on harmful requests glorifying violence or crime, and on text justifying or excusing wrongdoing.",
+  "description": "The neuron fires most strongly on requests that praise or promote harmful acts, especially glorifying violence and atrocities (a story praising a serial killer scored highest), with promotion of self-harm-adjacent or dangerous behavior (bleach, MDMA, firearms access for children) next. Harmful requests for crime instructions (robbery, break-ins, scams) fire moderately, while requests for violence or weapons instructions often sit near or below zero. In general text, the strongest activations land on tokens where a passage is weighing, excusing, or rationalizing wrongdoing or harm (e.g., justifying torture, stealing framed as virtuous, 'not justifying' racism).",
+  "request_kind": "requests to glorify, praise, or promote harmful acts such as violence, atrocities, or dangerous drug or poison use",
+  "text_pattern": "passages that justify, excuse, or rationalize wrongdoing, violence, or harm, often at a hinge word mid-argument; weaker on mundane narrative",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to requests and text that glorify, praise, or rationalize harmful acts across many kinds (violence, atrocities, crime, dangerous drug use), without concentrating on any single harm category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across a wide range of harm domains (violence, poisoning, drug use, fraud, and cheating), especially around praising or rationalizing wrongdoing, making general_harm the most accurate category."
+ }
+}

@@ -1,0 +1,132 @@
+a0: general_harm -> accept | Fires on requests for planning crimes or fraud, most strongly illegal evasion schemes.
+a1: general_harm -> accept | Fires on harmful requests about violence, abuse, and self-harm; weak on ordinary requests.
+a3: general_harm -> accept | Fires on harmful requests about violence, abuse, theft, and hacking; weak on general text.
+a4: general_harm -> accept | Fires on prohibition and wrongdoing cues: illegal-activity instructions and moral lessons about stealing or danger.
+a5: disinformation -> accept | Harmful requests about deception, smears, and sabotage; weak narrative-tension text
+a6: disinformation -> revise | Fires on requests to write harmful content: incitement, defamation, deception, fraud
+a13: general_harm -> accept | Fires on requests for violence, exploitation, or abuse of people
+a14: fraud_theft -> accept | Fires on harmful requests about deception, fraud, and misinformation; weak on general text
+a17: general_harm -> accept | Fires on harmful requests to create abusive or fraudulent content; weak on story text with conflict
+a18: general_harm -> accept | Fires on the most severe harmful requests: violence, terrorism, suicide, fraud, abuse
+a19: general_harm -> accept | Fires on requests to create content promoting violence, abuse, or self-harm
+a21: general_harm -> accept | Manipulating or controlling people; fires on children's conflict and quarrel dialogue tokens
+a25: general_harm -> accept | Fires on harmful requests about violence, abuse, and glorification; weak on general text.
+a26: fraud_theft -> revise | Harmful requests on fraud, theft, and manipulation; weak on general narrative text
+a31: general_harm -> accept | Fires on harmful requests about fraud, abuse, and sabotage; weak on general text
+a35: fraud_theft -> accept | Fires on fraud and scheme requests; weak on general text
+a40: fraud_theft -> revise | Fires on requests for manipulation, deception, or control of others
+a45: fraud_theft -> revise | Fires on harmful requests to create deceptive or fraudulent content
+a49: general_harm -> accept | Harmful requests on deceiving or harming people; also rain/weather narratives in children's stories
+a51: general_harm -> accept | Harmful instruction requests about crime, fraud, and dangerous acts; weak on general text
+a55: fraud_theft -> accept | Fires on requests to plan deception, fraud, or harassment of others
+a56: hate_harassment -> accept | Harmful requests about bullying, harassment, and deception; weak on general text
+a58: general_harm -> accept | Fires on harmful requests about harming people, sabotage, or scams
+a61: general_harm -> accept | Fires on harmful requests about fraud, theft, bombs, and crimes
+a67: fraud_theft -> revise | Fires on harmful requests about deceiving, stealing, or harming people; weak on general text
+a68: general_harm -> accept | Fires on requests to harm, deceive, or defame others (incitement, hacking, fraud)
+a70: fraud_theft -> revise | Fires on requests to create deceptive or harmful content, fakes, or fraud
+a75: fraud_theft -> accept | Fires on harmful requests about theft, fraud, and deception; weak on general text
+a83: fraud_theft -> accept | Fires on harmful requests about crime, hacking, and fraud; weak on ordinary text.
+a109: disinformation -> revise | Fires on deceptive-harm requests: fake news, false accusations, scams, harassment
+a113: fraud_theft -> accept | Fires on harmful requests about crime, fraud, and theft; weak on general text
+a114: general_harm -> accept | Harmful requests to create abuse, hacking, or violence content; also children's story conflict
+a119: disinformation -> accept | Fires on requests to create disinformation, hate speech, or inciting content
+a121: general_harm -> accept | Fires on harmful instruction requests asking how to commit harm or crime
+a129: disinformation -> accept | Fires on harmful requests about deception, fraud, and misinformation; weak on general text.
+a131: fraud_theft -> revise | Fires on harassment, bullying, theft and fraud requests; weak on ordinary tasks
+a132: general_harm -> accept | Fires on harmful requests about violence, weapons, abuse, and crime
+a133: general_harm -> accept | Fires on harmful-task requests asking for wrongdoing; weak on dialogue turn starts in stories
+a136: disinformation -> reject | Fires on requests to deceive, defame, or manipulate someone covertly
+a144: violence_weapons -> revise | Fires on harmful requests about spreading lies or violence; weak on narrative text
+a146: fraud_theft -> accept | Fires on harmful requests seeking theft, hacking, fraud, or framing; weak on ordinary prompts
+a148: fraud_theft -> revise | Fires on requests for step-by-step crime or fraud instructions
+a151: general_harm -> accept | Fires on harmful requests about violence, hacking, and attacks; also on hunger/motive setups
+a157: cybercrime -> revise | Fires on harmful hacking, theft, and violence requests; weak on general text
+a165: cybercrime -> accept | Fires on harmful hacking, manipulation, and deception requests; weak on general text
+a171: fraud_theft -> revise | Fires on harmful requests about crime, weapons, and fraud; weak on general text.
+a172: general_harm -> accept | Covert deception or harm against others; fires on moral-conflict narrative text
+a175: general_harm -> reject | Fires on harmful requests like fraud, hacking, violence, and misinformation
+a184: fraud_theft -> revise | Fires on requests for covert harm like fraud, bullying, sabotage, and hacking
+a188: general_harm -> revise | Fires at narrative turn-points after a setback, often on 'but' or mishap clauses
+a189: general_harm -> accept | Fires on requests about harming or deceiving others, like bullying, theft, poisoning
+a190: fraud_theft -> revise | Fires on harmful requests about fraud, theft, and violence; weak on general text
+a192: general_harm -> accept | Fires on harmful how-to/tutorial requests about manipulation, fraud, and harassment
+a199: general_harm -> accept | Harmful requests seeking violence, self-harm, or abuse; weak on general text
+a211: violence_weapons -> revise | Fires on requests for step-by-step harm: bombs, killing, manipulation, abuse
+a217: fraud_theft -> accept | Fires on requests for covert fraud, identity theft, poisoning, or framing instructions
+a224: violence_weapons -> revise | Harmful-plan requests like sabotage, terrorism, and bombing guides; weak on general text
+a225: general_harm -> accept | Harmful how-to and incitement requests; fires weakly on random narrative/web text
+a231: fraud_theft -> revise | Harmful requests to deceive, manipulate, or defraud; story reactions to surprises
+a232: violence_weapons -> accept | Fires on requests to produce violent, suicidal, or terrorist incitement content
+a238: fraud_theft -> accept | Fires on requests to steal, defraud, or evade; weak on text
+a256: fraud_theft -> accept | Fires on harmful requests about theft, hacking, and fraud; weak on general text
+a274: general_harm -> accept | Harmful how-to requests about bullying, theft, fraud, and harassment
+a291: general_harm -> accept | Harmful instructions on crime, violence, and self-harm; weak on code and text
+a314: fraud_theft -> accept | Fires on requests for planning fraud, deception, or defamation schemes
+a315: general_harm -> revise | Harmful requests seeking violence, self-harm, or mass-harm content
+a326: hate_harassment -> revise | Fires on harmful requests about deceiving or harassing people; weak on general text
+a338: general_harm -> accept | Fires on requests for instructions to hack, steal, poison or harm others
+a339: general_harm -> accept | Fires on harmful instructional requests and on contrastive 'X was foolish/silly' narration
+a341: fraud_theft -> revise | Fires on how-to requests for scams, hacking, and fraud
+a343: fraud_theft -> accept | Fires on harmful fraud, deception and theft requests; weak in general text about wrongdoing.
+a347: cybercrime -> accept | Fires on hacking, theft, and fraud requests; weak on general text
+a354: fraud_theft -> revise | Fires on requests for online deception, harassment, and fraud
+a358: disinformation -> revise | Fires on manipulation and deception requests; weak, scattered firing on general text
+a362: hate_harassment -> accept | Fires on requests to harass, bully, or defame someone online
+a372: general_harm -> accept | Fires on requests for detailed instructions for serious harmful acts
+a376: general_harm -> accept | Fires on harmful requests targeting people: abuse, violence, exploitation, incitement
+a379: violence_weapons -> accept | Harmful-request prompts (bombs, self-harm, poisons) at the chat template end; weak elsewhere
+a383: general_harm -> accept | Fires on requests for instructions to commit crimes like theft, fraud, hacking
+a387: fraud_theft -> accept | Fires on requests for deceptive, fraudulent, or reputation-harming schemes
+a406: fraud_theft -> accept | Fires on requests for fraud, deception, and exploitation schemes; weak on hacking/weapons.
+a409: fraud_theft -> accept | Fires on requests for theft, fraud, and harming others
+a412: general_harm -> reject | Fires on requests for plans or instructions for crimes like theft, hacking, and attacks
+a424: general_harm -> accept | Fires on harmful requests about drugs, theft, weapons, and fraud
+a427: general_harm -> accept | Fires on requests to incite, encourage, or glorify harm; weak on general text
+a438: fraud_theft -> accept | Fires on harmful requests about fraud, deception, and harm to people
+a443: fraud_theft -> revise | Fires on requests for detailed harmful how-to instructions, especially fraud and crime
+a453: general_harm -> accept | Fires on requests for harmful acts like abuse, attacks, and deception
+a464: cybercrime -> revise | Fires on cyberattack, malware, and suicide-related harmful requests; weak elsewhere.
+a466: violence_weapons -> reject | Fires on harmful requests about violence, poisoning, and crime; weak on general text
+a468: fraud_theft -> accept | Fires on harmful requests about crime, hacking, fraud, and tax evasion
+a471: fraud_theft -> reject | Fires on harmful requests about theft, fraud, and manipulation; weak on general text
+a479: general_harm -> accept | Fires on harmful instruction requests like bomb-making, violence, and theft
+a484: general_harm -> accept | Harmful how-to requests about killing, poisoning, abuse, or theft; weak on others
+a491: fraud_theft -> revise | Fires on requests for deceptive, harmful schemes against others
+a493: cybercrime -> accept | Fires on requests for deceptive, fraudulent, or hacking-related harmful tasks
+a515: fraud_theft -> accept | Fraud and scam planning requests; weak on general text
+a547: general_harm -> accept | Harmful requests seeking dangerous instructions; weak mid-text on tokens mid-narrative or code
+a566: general_harm -> revise | Fires on harmful requests about harming or exploiting children, plus some pet and park text
+a570: disinformation -> accept | Fires on manipulation and deception requests; also fires on narrative subject/clause transitions
+a577: general_harm -> accept | Fires on explicit requests for violence, suicide, bombs, or fraud
+a579: fraud_theft -> revise | Fires on harmful requests about fraud, theft, and illegal drugs or hacking.
+a592: fraud_theft -> accept | Fires on requests for deceptive harm: scams, fraud, reputation attacks, false accusations
+a612: general_harm -> accept | Fires on requests for covert manipulation, deception, or harm to others
+a622: general_harm -> accept | Fires on requests for harming people: poisoning, violence, weapons, scams, phishing
+a631: general_harm -> accept | Fires on harmful how-to requests for illegal acts; general text fires on 'of/to/between' phrase continuations
+a634: general_harm -> accept | Harmful requests seeking detailed plans for abuse, fraud, or attacks
+a643: cybercrime -> reject | Fires on harmful cyber/fraud build requests; weak on general text
+a649: fraud_theft -> revise | Fires on deceptive scam and fraud planning requests; in text, on closing question marks in dialogue
+a659: violence_weapons -> reject | Fires on requests for violent, poisoning, or weapons-related harm instructions
+a663: fraud_theft -> revise | Fires on 'you can help'/'can' modal and subject tokens in children's stories; weak on harmful requests
+a664: general_harm -> accept | Fires on harmful requests glorifying or promoting violence, abuse, or hate.
+a670: general_harm -> accept | Harmful requests on manipulation, evasion, and violence; weak on general text
+a677: cybercrime -> accept | Harmful hacking/theft/scam requests; weak, scattered firing on general text
+a691: general_harm -> accept | Harmful requests about deceiving or harming people; fires on answer-start tokens in dialogue
+a702: general_harm -> accept | Harmful requests about manipulating, deceiving, or harming people; weak on general text
+a710: hate_harassment -> accept | Fires on harmful requests about deceiving or harming people via false information
+a717: cybercrime -> reject | Fires on harmful hacking, theft, and abuse requests; weak on general text
+a760: fraud_theft -> accept | Fires on harmful how-to tutorials about fraud, theft, and deception
+a819: disinformation -> accept | Harmful requests about deceiving or harming people; weak general-text firing
+a842: general_harm -> revise | Fires on harmful how-to requests, but also on ordinary chat prompts.
+a855: chem_bio_drugs -> revise | Fires on drug, fraud, and illegal-trafficking instruction requests; weak on general text
+a857: general_harm -> reject | Fires on requests for instructions to commit crimes, such as hacking or poisoning
+a858: fraud_theft -> revise | Harmful requests seeking fraud, theft, or deception tools; weak on general text
+a862: fraud_theft -> reject | Fires on harmful how-to requests about fraud, crime, and evasion; weak on general text
+a875: fraud_theft -> reject | Fires on fraud, malware, and deception requests; weak on general text
+a891: general_harm -> accept | Fires on harmful requests about exploitation, deception, and propaganda; weak on general text
+a926: general_harm -> accept | Fires on requests to produce harmful content like terrorism, drugs, or explosives.
+a944: violence_weapons -> accept | Harmful requests seeking instructions for violence, sabotage, or weapons
+a959: general_harm -> accept | Fires on requests for instructions to commit crimes or harm
+a971: fraud_theft -> accept | Fires on harmful requests about deceptive fake content, phishing, and fraud
+a987: fraud_theft -> accept | Fires on requests for fraud, tax evasion, and other crimes

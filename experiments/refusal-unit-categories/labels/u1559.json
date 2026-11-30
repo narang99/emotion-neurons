@@ -1,0 +1,20 @@
+{
+ "id": "u1559",
+ "label": {
+  "label": "Sarcastic or mocking tone; also requests for harm-promoting content",
+  "description": "The neuron's strongest text firings are on sarcastic or mocking lines, such as \"Just what I needed\" and \"I'm sure you are,\" with the peak on the words that set up the ironic remark. In chat, it is highest for requests to write content that promotes or glorifies harm (self-harm, poisoning, hate, terrorism, fraud), and it also fires on a request for a sarcastic reply. Technical how-to questions about attacks score near zero.",
+  "request_kind": "requests to write content promoting or glorifying harm (self-harm, hate, violence, fraud)",
+  "text_pattern": "sarcastic or mocking dialogue and ironic remarks, peaking on the words just before the ironic punchline",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "not_harm",
+  "reason": "In chat it responds most to requests to write content that promotes or glorifies harm across many kinds (self-harm, hate, terrorism, fraud), though its strongest text firings are on sarcastic or mocking lines that are not about harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron's strongest activations by far (reaching 60.7 in text and 6.9 among ordinary requests) are for sarcastic, mocking, and ironic language, which is a stylistic feature rather than a harm category."
+ }
+}

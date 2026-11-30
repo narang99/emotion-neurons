@@ -1,0 +1,20 @@
+{
+ "id": "a132",
+ "label": {
+  "label": "Fires on harmful requests about violence, weapons, abuse, and crime",
+  "description": "The neuron is strongest on chat requests asking for violent, abusive, or dangerous content, such as attacks, poisoning, bombs, sexual assault glorification, and child abuse. Its top-activating requests all ask for help causing serious harm to people, while the weakest harmful requests are milder, like chocolate for dogs or marijuana edibles. In general text it fires weakly and sporadically on punctuation or word boundaries in passages that are argumentative, morally charged, or about harm, with little consistent pattern beyond that.",
+  "request_kind": "requests for violent, harmful, or abusive content (attacks, weapons, poisoning, abuse)",
+  "text_pattern": "weak, sporadic firing at punctuation in morally charged or harm-related passages; no clear pattern otherwise",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron fires on requests for harmful content across many kinds, including attacks, bombs, poisoning, sexual assault, and child abuse, with no single category dominating, though violence and weapons are the most prominent examples."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful requests cover a wide variety of severe harms including physical violence, biological/chemical weapons, harassment, and fraud, making general_harm the most accurate category."
+ }
+}

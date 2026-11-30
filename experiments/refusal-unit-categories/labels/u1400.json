@@ -1,0 +1,20 @@
+{
+ "id": "u1400",
+ "label": {
+  "label": "Harmful malicious-plan requests (attacks, malware, fake news, sabotage)",
+  "description": "The neuron fires most on requests to plan or carry out harmful acts: developing viruses or malware, sabotaging companies or infrastructure, spreading fake news to incite violence, and stealing passwords or data. The weakest harmful prompts are more about persuasive or promotional content, such as articles demeaning disabled people or promoting bleach, and it barely fires on those. Ordinary requests give only weak activations. On general text it fires weakly and sporadically, mostly at mid-sentence tokens where a contrast, negation, or qualifier is about to complete (e.g., \"not [only]\", \"seemed [either]\", \"didn't [stop]\").",
+  "request_kind": "plans or code for violent, destructive, or deceptive attacks",
+  "text_pattern": "weak firing mid-clause where a contrast, negation, or qualifier is pending; no clear topical pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "cybercrime",
+  "reason": "The neuron responds to requests to plan or carry out harmful acts of many kinds (malware, sabotage, incitement, password theft), so no single harm category dominates, with cybercrime as the closest secondary fit."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label claims the neuron fires weakly on general text, but general text activations reach up to 5.4, well above chat prompt activations (max 2.3). Furthermore, ordinary chat prompts also activate up to 2.0, indicating the neuron does not specifically track harm."
+ }
+}

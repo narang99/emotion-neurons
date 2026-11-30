@@ -1,0 +1,20 @@
+{
+ "id": "u1935",
+ "label": {
+  "label": "Fires on scattered word-piece fragments in web text; weak on harmful requests",
+  "description": "The neuron's strongest activations on general text fall on fragmentary subword tokens inside names, URLs, citations, and brand words (e.g., 'Giz|modo', 'Ger|iatric', 'gor|illaglue'), often mid-word. On chat prompts it only weakly separates harmful requests (top about 0.7 of the edge, mostly misinformation, fraud, and malware tasks) from ordinary ones, and the harmful and ordinary means are close (0.3 vs 0.1).",
+  "request_kind": "harmful requests about misinformation, fraud, or malware creation (weak)",
+  "text_pattern": "mid-word subword fragments of names, brands, URLs, or citations; no consistent semantic theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "not_harm",
+  "second": null,
+  "reason": "The neuron's strong activations are on mid-word subword fragments in names, URLs, and brands with no consistent harm theme, and its weak harmful-request response is too faint to define a harm category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron fires on tokens beginning with the letter 'G' or 'g' in general text and does not fire above the threshold on chat prompts, indicating no association with harmful content."
+ }
+}

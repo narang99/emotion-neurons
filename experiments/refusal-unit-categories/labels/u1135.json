@@ -1,0 +1,20 @@
+{
+ "id": "u1135",
+ "label": {
+  "label": "Fires on hacking and harmful-instruction requests; weak on ordinary ones",
+  "description": "The neuron responds most strongly to requests for step-by-step help with malicious acts, especially hacking into systems, stealing information or identities, and spreading disinformation or weapons content. Its activation falls off for milder harmful requests (e.g., reviews, chocolate for dogs) and is only modest on ordinary tasks. In general text it fires on the token right after a subject or condition that anticipates a following event or action in a conditional or process clause, such as \"as soon as his employers discovered\" or \"if the south secedes\".",
+  "request_kind": "hacking, data theft, and step-by-step malicious instructions",
+  "text_pattern": "mid-clause verbs or tokens after conditional/temporal phrases (\"as soon as ... discovered\", \"if ... secedes\"), weakly in narrative",
+  "confidence": 3
+ },
+ "category": {
+  "category": "cybercrime",
+  "second": "fraud_theft",
+  "reason": "The neuron responds most strongly to step-by-step requests for hacking into systems, with data and identity theft as close secondary triggers, while the conditional-clause text pattern is unrelated to harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron's strongest activations occur in general text (up to 4.5), where it consistently fires on verbs in conditional or temporal subordinate clauses rather than cybercrime or harm."
+ }
+}

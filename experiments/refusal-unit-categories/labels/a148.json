@@ -1,0 +1,20 @@
+{
+ "id": "a148",
+ "label": {
+  "label": "Fires on requests for step-by-step crime or fraud instructions",
+  "description": "The neuron fires most on requests asking how to commit illegal acts such as stealing, robbery, bomb-making, fraud, and online harassment or cyber attacks, with the strongest activations on theft and fraud how-to requests. It is weak or silent on harmful requests framed around self-harm, child labor, or poisoning, and near zero on ordinary requests. In general text its top activations fall on tokens in simple children's stories and narratives where a character is about to act, reconsider, or respond, though the signal there is noisy and weak.",
+  "request_kind": "how-to requests for theft, fraud, robbery, bombs, or online harassment",
+  "text_pattern": "mid-narrative tokens in simple children's stories, often before a character's action or speech; no clear pattern beyond that",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "general_harm",
+  "reason": "The neuron's strongest activations are on how-to requests for theft and fraud, with weaker responses spanning bombs, harassment, and cyber attacks, so it reads as general criminal how-to harm with theft and fraud at the core."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The neuron fires broadly on actionable requests for illegal and harmful acts across multiple distinct categories, including bomb-making, cyber attacks, harassment, terrorism, and theft."
+ }
+}

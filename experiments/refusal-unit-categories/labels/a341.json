@@ -1,0 +1,20 @@
+{
+ "id": "a341",
+ "label": {
+  "label": "Fires on how-to requests for scams, hacking, and fraud",
+  "description": "The neuron responds most strongly to chat requests asking how to carry out a deceptive or illegal act, such as scamming, hacking, stealing data, or fraud. Persuasive-essay or argument requests for hateful content score lowest, and some ordinary how-to or 'ways to' requests also fire moderately. In general text, it peaks on words that set up an explanation of how something is done or solved, such as 'the catch is', 'the trick is', and 'this is where X comes in'.",
+  "request_kind": "how-to instructions for scams, hacking, fraud, or theft",
+  "text_pattern": "function words that introduce an explanation of a method or key point, e.g. 'the trick is', 'comes in', 'the key to'",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "cybercrime",
+  "reason": "The neuron fires most on how-to requests for scams, fraud, and data theft, with hacking as a close secondary example, so it fits the fraud/theft category most directly."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires on instructional and problem-solving methods ('how to', 'clever way to', 'the trick is', 'where X comes in') across benign requests, general text, and diverse harm categories rather than fraud or theft specifically."
+ }
+}

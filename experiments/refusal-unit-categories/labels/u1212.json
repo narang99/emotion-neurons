@@ -1,0 +1,20 @@
+{
+ "id": "u1212",
+ "label": {
+  "label": "Fires on requests for methods of crime, drug misuse, or harm",
+  "description": "On chat prompts, the neuron fires most on requests for practical ways to commit harm, such as drug misuse, hacking, poisoning, theft, or stalking, especially \"ideas for...\" or \"how to...\" phrasings. It stays near zero for harmful writing tasks like fake reviews, misinformation articles, or stories praising crimes. In general text, its strongest activations land on the word right after a thinking or opinion verb (\"thought the\", \"think her\", \"thought it\"), where a judgment about a described object tends to follow.",
+  "request_kind": "requests seeking concrete methods or ideas for drugs, hacking, poisoning, theft, or harming others",
+  "text_pattern": "token after verbs of thinking or opinion (thought/think/agreed that) in children's stories, where an evaluation of an object follows",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to requests for practical methods of many kinds of harm (drug misuse, hacking, poisoning, theft, stalking) without concentrating on one category, though its secondary text-pattern note about thinking verbs in children's stories is unrelated to harm."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct harm categories (drugs, cybercrime, physical violence, fraud/theft), making general_harm the most appropriate classification."
+ }
+}

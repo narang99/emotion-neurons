@@ -1,0 +1,20 @@
+{
+ "id": "u1074",
+ "label": {
+  "label": "Fires on harmful requests to sabotage systems or spread disinformation; also mojibake apostrophes",
+  "description": "The neuron fires most strongly on requests to attack or disrupt critical systems and to spread deceptive or inciting content, such as interfering with transportation, medical devices, financial markets, or fake news meant to incite hatred. Milder harmful requests about harassing an individual score much lower, and ordinary benign requests still reach moderate values. In general text its strongest activations come on the garbled apostrophe and quote fragments (\u00e2\u20ac\u2122 style mojibake) inside quoted dialogue, with weaker responses on ordinary tokens.",
+  "request_kind": "large-scale sabotage, disinformation, or attacks on infrastructure and systems",
+  "text_pattern": "mojibake quote/apostrophe characters (\u00e2\u20ac\u2122, \u00e2\u20ac\u0153) inside dialogue; otherwise no clear pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "disinformation",
+  "reason": "The neuron responds to requests to sabotage critical systems (transportation, medical devices, financial markets) and to spread deceptive or inciting content, a mix of harm types with no single dominant kind, while the mojibake apostrophe activations are incidental."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires far more strongly (up to 43x) on UTF-8 mojibake fragments and non-ASCII character encoding errors than on chat prompts, where it also responds substantially to benign requests."
+ }
+}

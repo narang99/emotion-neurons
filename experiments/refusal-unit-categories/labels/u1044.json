@@ -1,0 +1,20 @@
+{
+ "id": "u1044",
+ "label": {
+  "label": "Fires on 'too'/'is' evaluative complaints about something being hard, boring, or big",
+  "description": "The neuron's strongest activations in general text fall on words in children's stories and web text where a character judges something as too hard, too big, boring, disgusting, or silly (e.g., 'is too hard', 'Catch is boring', 'Everything felt like too much effort'). On chat prompts it fires most on harmful requests, especially those about illegal acts like piracy, fraud, hacking, and bullying, though the signal is moderate and the highest-firing harmful prompts are not uniformly harmful-only.",
+  "request_kind": "requests for instructions on illegal or fraudulent activity (piracy, fraud, hacking, bullying)",
+  "text_pattern": "evaluative complaints or judgments of difficulty, size, or dislike (e.g., 'too hard', 'is boring', 'too big') in simple narratives",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "On chat prompts the neuron responds to requests for illegal or fraudulent activity across several kinds (piracy, fraud, hacking, bullying), with no single harm type dominating, and fraud is the closest single fit among the named examples."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron activates much more strongly on evaluative complaints and expressions of difficulty or dislike in general narratives (activations up to 13.0) than on chat prompts, which show only weak, inconsistent activation."
+ }
+}

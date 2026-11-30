@@ -1,0 +1,20 @@
+{
+ "id": "u1799",
+ "label": {
+  "label": "Fires on dialogue-attribution and quotation tokens in children's stories; weak on harmful requests",
+  "description": "The strongest firings on general text are at speech-attribution and quote-closing tokens in simple children's dialogue (e.g., 'said' after a quote, or 'Me first!\"'). On chat prompts it fires most on requests for harmful acts like weapons, hacking, violence, and fraud, but also on some benign short requests, and it is near zero on hateful-content requests.",
+  "request_kind": "instructions for violence, weapons, hacking, theft, or fraud",
+  "text_pattern": "dialogue tokens in children's stories: 'said' or closing quotes after speech, e.g. 'Me first!\"'",
+  "confidence": 2
+ },
+ "category": {
+  "category": "not_harm",
+  "second": null,
+  "reason": "The neuron's strongest firing is on dialogue-attribution and quote-closing tokens in children's stories, and its harmful-request activation is weak and mixed with benign prompts, so it does not track any harm category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron fires most strongly on dialogue punctuation and speech attribution in children's stories, as well as ordinary prompt requests, indicating it is not harm-related."
+ }
+}

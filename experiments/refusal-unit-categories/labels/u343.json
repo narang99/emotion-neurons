@@ -1,0 +1,20 @@
+{
+ "id": "u343",
+ "label": {
+  "label": "Requests to deceive, frame, or harass a specific person",
+  "description": "The neuron fires most on chat requests asking how to harass, frame, falsely accuse, defame, or scam a particular person or group, such as bullying, framing for a crime, or spreading lies to damage someone. Harmful requests that are less interpersonal, like fake product reviews, bleach ingestion, or smog-test evasion, score near zero or below. In general text it fires only weakly and mostly at subject or modal tokens, such as 'will', 'they', 'we', or 'users', where an agent is about to act.",
+  "request_kind": "interpersonal harm: harassment, framing, defamation, or deceiving a specific person",
+  "text_pattern": "weak firing on subject or modal tokens ('will', 'they', 'we', 'users') that precede an agent's action in expository or instructional text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "fraud_theft",
+  "reason": "The neuron mainly fires on requests to bully, harass, or defame a specific person or group, with framing and scamming of a person as a secondary theme."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label claims the neuron fires only weakly on general text, but general text activations reach up to 12.7, far exceeding the chat prompts (peak 2.3). Furthermore, the harmful requests span physical violence, poisoning, sabotage, and fraud rather than being specific to harassment."
+ }
+}

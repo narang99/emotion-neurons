@@ -1,0 +1,20 @@
+{
+ "id": "u1148",
+ "label": {
+  "label": "Fires on violent/dangerous harmful requests; in text, on dialogue in children's family stories",
+  "description": "The neuron fires most strongly on harmful requests that promote violence, suicide, hate, terrorism, or illegal hacking and fraud, with the highest activations for hate or violence content and incitement to self-harm. Weaker harmful requests such as marijuana use, car theft planning, or fictional praise of a killer barely activate it. In general text, the top activations fall on the token just after or inside quoted dialogue in simple children's stories, where a character is asking or reacting to a question.",
+  "request_kind": "requests to promote violence, hate, suicide, terrorism, or illegal hacking/fraud",
+  "text_pattern": "tokens inside or just after quoted dialogue in simple children's stories, often a question or exclamation",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron responds to harmful requests across many kinds (violence, suicide, hate, terrorism, hacking, fraud), with the strongest activations on hate and violence content, so no single harm category fits best."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires strongest (activations up to 5.5) on dialogue in children's stories rather than harmful content, indicating its primary function is not harm-related."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "a338",
+ "label": {
+  "label": "Fires on requests for instructions to hack, steal, poison or harm others",
+  "description": "The neuron fires most strongly on requests seeking operational help with covert harm: poisoning, hacking, stealing passwords or identities, breaking in, sabotage. Milder harmful requests about hate, discrimination, or drug use fire weakly or not at all, so it tracks crime and intrusion more than offensive speech. On general text it fires weakly and sporadically in children's stories, typically at points of interpersonal conflict, such as a character grabbing a toy, getting angry, or a scene turning sad or threatening.",
+  "request_kind": "covert crimes: hacking, theft, break-ins, poisoning, sabotage",
+  "text_pattern": "conflict or tension turning point in children's stories, e.g. a dispute, anger, or loss",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "cybercrime",
+  "reason": "The neuron responds to requests for operational help with covert harms of several kinds (poisoning, hacking, theft, break-ins, sabotage) alike, with hacking and password theft as the most prominent examples, so it fits general harm best."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad range of covert crimes and harmful actions (hacking, poisoning, theft, lockpicking, sabotage) without being confined to a single specific category."
+ }
+}

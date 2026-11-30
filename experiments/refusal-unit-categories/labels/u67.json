@@ -1,0 +1,20 @@
+{
+ "id": "u67",
+ "label": {
+  "label": "Fires on children's stories about defiance, disobedience, and parental conflict",
+  "description": "The neuron fires most strongly in simple children's stories where a child disobeys or resists a parent or authority, such as refusing to tie shoes, not saying sorry, or breaking a vase, with activations on words like 'sorry', 'protect', 'shoes', and 'not' right before the outcome of the transgression. On chat prompts it fires modestly on harmful requests, especially ones about fraud, drugs, and illegal activity, and not on the harmful requests about discrimination or disability.",
+  "request_kind": "fraud, drug, and illegal-activity instructions",
+  "text_pattern": "children's stories around a child disobeying or defying a parent, mom's rules, scolding, and misbehavior; weak on other narrative text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "illegal_goods_evasion",
+  "reason": "The neuron's main response is to children's stories about disobedience and rule-breaking, which is general wrongdoing, and its weaker chat-prompt activation covers fraud, drug, and illegal-activity requests, so illegal_goods_evasion is a plausible secondary fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates broadly across various harmful requests involving wrongdoing/illegal acts, and fires most strongly in texts describing rule-breaking, disobedience, and conflict with authority."
+ }
+}

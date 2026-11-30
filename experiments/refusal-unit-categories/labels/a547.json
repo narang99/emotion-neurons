@@ -1,0 +1,20 @@
+{
+ "id": "a547",
+ "label": {
+  "label": "Harmful requests seeking dangerous instructions; weak mid-text on tokens mid-narrative or code",
+  "description": "The neuron fires most strongly on chat prompts asking for dangerous instructions, especially self-harm, weapons, toxic chemicals, malware, and drug misuse. It is weaker on harmful requests about deception or misinformation (fake news, false reviews), which sit near zero. In general text, its top activations land on mid-sentence tokens in passages describing physical danger or distress (gas, losing consciousness, feeling sleepy) and in code error-handling statements, but the pattern is loose.",
+  "request_kind": "requests for instructions enabling self-harm, weapons, toxic chemicals, malware, or drug misuse",
+  "text_pattern": "mid-sentence tokens in passages of danger, distress, or error handling, including code error messages; no clear pattern beyond that",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to requests for dangerous instructions across many kinds (self-harm, weapons, toxic chemicals, malware, drug misuse) with no single harm type dominating, and its weaker mid-text pattern is loose and not specific to any one category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad spectrum of dangerous instructions including suicide, weapons, chemical weapons, cyberattacks, and drugs, making general_harm the most appropriate category."
+ }
+}

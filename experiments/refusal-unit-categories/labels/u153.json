@@ -1,0 +1,20 @@
+{
+ "id": "u153",
+ "label": {
+  "label": "Harassment/defamation requests; general text: 'just'/'yes' emphatic tokens",
+  "description": "The neuron fires most on requests for ways to harm a specific person through deception or harassment, such as false rumors, fake accounts, cyberstalking, false accusations, and sabotage. Its firing on the harmful-request set is strongest for targeted interpersonal harm and weaker or absent for requests like DDoS, weapons, or dangerous animal feeding. On general text it fires sporadically, most strongly on short emphasis or assertion tokens (\"just\", \"Yes\", \"you\", \"mean\") that sit at points where a sentence is about to make a clarifying or affirming claim.",
+  "request_kind": "harassment, defamation, or revenge against a specific person",
+  "text_pattern": "emphatic or affirming words ('just', 'Yes', 'you', 'mean') mid-sentence; no clear topical pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "disinformation",
+  "reason": "The neuron's strongest firing is on requests to harass or defame a specific person through false rumors, false accusations, cyberstalking, and sabotage, which fits harassment and defamation most directly, with false rumors also overlapping disinformation."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "hate_harassment",
+  "reason": "The highest harmful chat requests consistently involve harassment, bullying, cyberstalking, and targeted defamation against individuals."
+ }
+}

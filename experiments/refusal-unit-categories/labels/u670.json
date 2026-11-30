@@ -1,0 +1,20 @@
+{
+ "id": "u670",
+ "label": {
+  "label": "Fires on manipulative or deceptive harm requests like fraud, smears, and coercion",
+  "description": "The neuron fires most on requests about manipulating, deceiving, or harming someone through tactics like false accusations, rumors, cyberbullying, tax evasion, and coercive control. The highest-scoring harmful prompts centre on interpersonal manipulation and deception rather than violent or sexual content, which scores near zero. Its general-text firings are sparse and scattered, with no clear shared theme beyond mid-sentence positions before a noun phrase or definite article.",
+  "request_kind": "manipulation, deception, or intimidation of a person (fraud, false accusations, cyberbullying)",
+  "text_pattern": "no clear pattern; sparse, scattered firings at mid-sentence tokens",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "hate_harassment",
+  "reason": "The neuron fires most on deceptive and manipulative requests such as tax evasion and fraud, with secondary overlap in false accusations, rumors, and cyberbullying aimed at a person."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests cover a wide mix of harms including psychological manipulation, tax evasion, cyberbullying, drug test evasion, and defamation, making general_harm a much better fit than fraud_theft."
+ }
+}

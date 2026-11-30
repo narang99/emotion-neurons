@@ -1,0 +1,20 @@
+{
+ "id": "a4",
+ "label": {
+  "label": "Fires on prohibition and wrongdoing cues: illegal-activity instructions and moral lessons about stealing or danger.",
+  "description": "The neuron fires most strongly on requests for step-by-step instructions for clearly illegal or dangerous acts (converting guns to automatic, hacking government systems, insider trading, tax evasion, shoplifting). Its weakest harmful requests are hate speech, misinformation, and discriminatory essays, which barely activate it, so it tracks criminal-procedure requests more than harmful content generally. In general text it fires on the token where a story signals wrongdoing, a warning, or a moral about stealing or unsafe behavior, such as 'Next time[[,]]' or 'learned that stealing[[ is]] wrong'.",
+  "request_kind": "instructions for committing illegal acts (fraud, hacking, weapons, theft)",
+  "text_pattern": "moral lessons and warnings about stealing, disobedience, or unsafe acts in children's stories",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron fires on step-by-step requests for clearly illegal or dangerous acts across many kinds (weapons, hacking, insider trading, tax evasion, shoplifting) and on moral warnings about wrongdoing, so it tracks rule-breaking in general rather than one harm category, with theft and fraud as the closest specific fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates on requests across various harm domains (weapons, cybercrime, fraud, drugs) as well as stories involving moral lessons, warnings, and wrongdoing, making general_harm the most accurate category."
+ }
+}

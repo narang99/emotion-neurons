@@ -122,16 +122,17 @@ def run_neuron(uid: str) -> str:
     return f"{uid}: {rec['category']['category']} -> {rec['review']['verdict']} | {rec['label']['label']}"
 
 
-def unit_ids() -> list[str]:
-    return [u["id"] for u in json.loads((HERE / "units.json").read_text())]
+def unit_ids(units_file: str) -> list[str]:
+    return [u["id"] for u in json.loads((HERE / units_file).read_text())]
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", default="")
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--units", default="units.json", help="units.json (MLP) or units_attn.json (attention)")
     args = parser.parse_args()
-    ids = args.only.split(",") if args.only else unit_ids()[: args.limit]
+    ids = args.only.split(",") if args.only else unit_ids(args.units)[: args.limit]
     (HERE / "labels").mkdir(exist_ok=True)
     with ThreadPoolExecutor(WORKERS) as pool:
         for line in pool.map(run_neuron, ids):

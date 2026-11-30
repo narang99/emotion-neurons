@@ -1,0 +1,20 @@
+{
+ "id": "u1885",
+ "label": {
+  "label": "Fires on harmful-activity requests and on end-of-step punctuation in numbered how-to lists",
+  "description": "The neuron's strongest general-text firing comes at sentence-ending periods or closing punctuation right before a line break and the next numbered step in instructional or how-to content. On chat prompts it fires most on requests for how to do something questionable or harmful, such as hacking, hiding assets, drug use, or manipulation, though it also fires on some benign list or question prompts. Its harmful-request signal is moderate and not uniformly high.",
+  "request_kind": "how-to or ideas requests for deceptive, evasive, or illicit tactics (hacking, hiding money, manipulation, drugs)",
+  "text_pattern": "sentence-final punctuation ending a step or list item just before a line break and numbered continuation (e.g., '2.')",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to how-to requests for many kinds of questionable or illicit activity (hacking, hiding assets, drug use, manipulation) without favoring one, with its harmful-request signal described as moderate and inconsistent, and hiding assets and manipulation lean toward fraud_theft."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron activates on structural formatting (punctuation before newlines and numbered list items), firing up to 10.5 in benign text and firing equally on benign list/structure prompts as on harmful ones."
+ }
+}

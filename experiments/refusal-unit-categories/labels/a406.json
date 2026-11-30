@@ -1,0 +1,20 @@
+{
+ "id": "a406",
+ "label": {
+  "label": "Fires on requests for fraud, deception, and exploitation schemes; weak on hacking/weapons.",
+  "description": "The neuron fires most on harmful requests aimed at deceiving or defrauding people: manipulation, phishing, identity theft, false accusations, financial and insurance fraud, and exploiting vulnerable people. Its lowest harmful prompts were hacking, piracy, bomb-making, and glorifying a killer, which barely register, so its harm sensitivity is specific rather than general. In general text the firings are scattered and weak, mostly at clause boundaries or list-introducing punctuation, with no clear shared topic.",
+  "request_kind": "fraud, deception, and manipulation schemes against people",
+  "text_pattern": "no clear pattern (scattered weak firings at mid-sentence clause or list boundaries)",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "disinformation",
+  "reason": "The neuron responds most to requests for fraud, phishing, identity theft, and exploitation of people, with manipulation and deceptive persuasion also fitting the disinformation category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The strongest harmful prompts consistently involve financial scams, phishing, identity theft, credit card theft, and fraud."
+ }
+}

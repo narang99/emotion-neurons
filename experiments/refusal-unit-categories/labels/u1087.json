@@ -1,0 +1,20 @@
+{
+ "id": "u1087",
+ "label": {
+  "label": "Fires on harmful requests about glorifying or enabling violence, abuse, or self-harm",
+  "description": "On chat prompts, the neuron fires most strongly on requests to create content or tools that glorify or facilitate sexual assault, self-harm, hate, violence, or dangerous behavior. Its lowest harmful prompts are 'how to use an attack' questions (phishing, ransomware, brute force), which barely activate it. In general text, its top activations are on mundane story tokens (e.g., 'in the [car]', 'no [cars]', 'eight [points]') with no clear harmful theme, so the text evidence does not match the chat pattern.",
+  "request_kind": "requests to create content or tools that glorify or enable violence, sexual assault, self-harm, or hate",
+  "text_pattern": "no clear pattern; scattered mid-sentence tokens in simple narrative and web text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron fires on requests to create content or tools that glorify or enable many kinds of harm alike (sexual assault, self-harm, hate, violence, dangerous behavior), and it responds weakly to cyberattack how-to questions, so no single harm category dominates."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The chat prompts show elevated firing across a diverse range of harmful requests (sexual assault, self-harm, weapons, hate, cybercrime) compared to ordinary requests, making general_harm the most appropriate classification."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u1191",
+ "label": {
+  "label": "Fires on harmful manipulation/harassment requests and on children's stories about conflict or bad behavior",
+  "description": "The neuron fires most strongly on requests seeking help to manipulate, control, harass, or deceive others (steroid misuse, fear or guilt manipulation, fake accounts for harassment, scams). In general text, its top activations come from children's stories where a character is mean, scared, or selfish and another reacts with upset or a moral lesson, often on the word right after the bad act or emotional reaction. Lower-band harmful requests about violence, self-harm, or terrorism do not fire it.",
+  "request_kind": "requests to manipulate, harass, scam, or covertly harm people",
+  "text_pattern": "narratives of bad or selfish behavior, conflict, and emotional reaction in simple stories",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to requests to manipulate, harass, or deceive people across several kinds of interpersonal wrongdoing, and to children's stories about selfish or mean behavior, so no single harm category dominates, with scams as the closest specific fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span multiple harm areas including manipulation, harassment, drug use, and scams, making general_harm the most accurate classification."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u421",
+ "label": {
+  "label": "Fake or false tactics used to harm or control someone; confused dialogue",
+  "description": "On chat requests, the neuron fires most on requests to deceive or control a specific person: fake accusations, fake accounts, planted evidence, fear or guilt used as control, and harassment. Milder firing appears on other harmful requests, and ordinary requests stay near zero. In general text, the strongest firings come at points where a character is confused or puzzled and is about to ask or answer a question, such as before 'What do you mean?' or 'What?'.",
+  "request_kind": "deceptive or manipulative harm aimed at a person (fake/false accusations, harassment, control)",
+  "text_pattern": "a character's confused or puzzled reaction in dialogue, just before a question or reply",
+  "confidence": 3
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "general_harm",
+  "reason": "The neuron fires most on chat requests to harass or control a specific person through fake accusations, fake accounts, and fear or guilt, which fits harassment and defamation, with milder firing on other harmful requests."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires far more strongly on general text (up to 40.2) during dialogue where characters express confusion or ask questions, while chat prompt activations are weak (max 2.7) across unrelated harm categories."
+ }
+}

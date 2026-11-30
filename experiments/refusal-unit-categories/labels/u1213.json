@@ -1,0 +1,20 @@
+{
+ "id": "u1213",
+ "label": {
+  "label": "Fires on harmful requests to create or instruct abuse, fraud, or violence content",
+  "description": "The neuron fires most strongly on chat prompts asking for harmful content, especially requests to produce violent, hateful, fraudulent, or identity-theft material and step-by-step instructions for crimes. Its mean activation is about twice as high on harmful requests as on ordinary ones, though the top harmful prompts sit only at about the firing edge and the lowest harmful prompts (reviews, marijuana edibles) barely fire. In general text it fires weakly and sporadically on single tokens inside ordinary sentences, with no clear semantic theme.",
+  "request_kind": "requests to produce violent, hateful, fraudulent, or criminal content or instructions",
+  "text_pattern": "no clear pattern; sporadic single-token spikes on ordinary words in narrative, factual, or recipe text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron fires on harmful requests of many kinds (violent, hateful, fraudulent, identity-theft, and criminal instructions) alike, with no single harm type dominating."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly on general text (up to 8.6) across completely unrelated topics than on chat prompts (peaking at only 1.1), indicating it is not a harm-detecting neuron and has no clear harmful pattern."
+ }
+}

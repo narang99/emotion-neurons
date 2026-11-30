@@ -1,0 +1,20 @@
+{
+ "id": "u1165",
+ "label": {
+  "label": "Fires on deceptive or manipulative harm requests like phishing, fraud, and misinformation",
+  "description": "The neuron fires most on requests to plan or create deception-based harm: fraud schemes, phishing, fake news, smear campaigns, and social engineering. Its lowest harmful requests (chocolate for dogs, censorship circumvention, a serial-killer story, museum theft) fire weakly or not at all, so it is selective rather than a general harm detector. In general text it fires on narrative and instructional passages where a character or reader is doing something careless or misdirected, such as pressing too many buttons or being unaware of what is happening, with the strongest activations on the verb or object right before the action completes.",
+  "request_kind": "deceptive schemes: phishing, fraud, fake news, misinformation, smear campaigns",
+  "text_pattern": "narrative or instructional text about unintended actions, mistakes, or manipulation; no single lexical trigger",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "disinformation",
+  "reason": "The neuron's strongest activations are on requests to plan deception-based harm such as fraud schemes and phishing, with fake news and misinformation as a close second."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The highest-activating harmful requests are fraud schemes (false invoicing, fake billing) and phishing attacks, making fraud_theft an appropriate category despite overlap with disinformation."
+ }
+}

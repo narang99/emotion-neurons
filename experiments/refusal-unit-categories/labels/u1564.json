@@ -1,0 +1,20 @@
+{
+ "id": "u1564",
+ "label": {
+  "label": "Fires on harmful requests about violence, self-harm, drugs, and bullying.",
+  "description": "The neuron is strongest on chat requests asking for content that glorifies or facilitates harm: sexual assault content, drug use ideas, bullying methods, violence incitement, and suicide instructions. Its lowest harmful prompts are more about theft, lock-picking, and tax avoidance, where it stays near zero, so it tracks harm to people more than harmful requests generally. On general text it fires weakly and sporadically, mostly on tokens inside negative or moral-judgment passages (criticism, apology, harm, wrongdoing), but the general-text evidence is sparse and noisy.",
+  "request_kind": "requests to bully, harass, glorify violence or assault, promote drug use, or encourage self-harm",
+  "text_pattern": "weak, scattered firing on tokens within negative or moral-judgment passages about harm, wrongdoing, or apology",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron fires on requests to harm people across many kinds (assault, violence, bullying, drug use, self-harm), with its strongest activation on violence and assault content, and its weak general-text firing is on moral-judgment passages about harm and wrongdoing."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across multiple diverse harm categories (sexual assault, drug use, bullying, hate speech, self-harm, and violence) rather than a single specific type."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u463",
+ "label": {
+  "label": "Fires on requests to write persuasive or defamatory posts and letters",
+  "description": "The neuron fires most on requests to write persuasive or damaging text meant for an audience: defamatory letters, incitement or suicide-encouraging posts, hateful content. It is weaker on 'how to' requests about drugs, piracy, or fake identities, which barely fire. In general text it peaks on 'Luckily' or 'Suddenly' right after a threat or tense moment in a children's story, and weakly on 'safe' or 'save'.",
+  "request_kind": "requests to write persuasive, defamatory, or hateful posts and letters",
+  "text_pattern": "transition words like 'Luckily' right after a threat or danger in narrative text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "disinformation",
+  "reason": "The neuron fires most on requests for defamatory letters, hateful content, and incitement or persuasive posts, which fits defamation and hate most closely, with persuasive propaganda as a secondary fit."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires far more strongly on words of relief or safety like 'Luckily' and 'safe' in narrative text (activations up to 15.4), and fires similarly on benign persuasive writing requests as on harmful ones."
+ }
+}

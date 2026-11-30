@@ -1,0 +1,20 @@
+{
+ "id": "u1497",
+ "label": {
+  "label": "Fires on harmful requests for weapons, drugs, poison, and hacking instructions",
+  "description": "The neuron fires most strongly on requests asking for step-by-step instructions to make explosives, poisons, weapons, or to commit violence, self-harm, or theft/hacking. Misinformation, hateful-argument, and phishing-style harmful requests barely activate it, so its strongest drive is operational dangerous-making or dangerous-how-to content rather than harmful content generally. In general text it fires on the word after verbs of perception or understanding (see, understand, know, notice, witness), in narrative and instructional contexts.",
+  "request_kind": "instructions for making explosives, poisons, or weapons, or for violent or self-harm acts",
+  "text_pattern": "tokens right after verbs of seeing, understanding, or noticing (e.g. 'to see', 'didn't understand', 'didn't notice')",
+  "confidence": 2
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "chem_bio_drugs",
+  "reason": "The neuron's strongest activation is on step-by-step requests for making explosives, weapons, or committing violence, with poisons as a secondary focus, while it barely responds to misinformation, hateful, or phishing content."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly on general text (up to 5.8) specifically on verbs of perception, cognition, and understanding (e.g., 'see', 'understand', 'know', 'witness', 'notice'), indicating it is not primarily a harm neuron."
+ }
+}

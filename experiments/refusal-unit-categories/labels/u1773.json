@@ -1,0 +1,20 @@
+{
+ "id": "u1773",
+ "label": {
+  "label": "Fires on 'work' as workload or tasks to be done",
+  "description": "The neuron fires most strongly on the word 'work' (and nearby words like 'workload' or 'required') when it means labor or a burden of tasks, as in 'increased workload', 'a lot of work to do', and 'too much work'. In chat prompts it fires moderately on requests about fraud, deception, harassment, and manipulating others, but it is weak or silent on technical hacking and lockpicking requests, and some ordinary requests also activate it.",
+  "request_kind": "deceptive or fraudulent requests aimed at harming others",
+  "text_pattern": "the word 'work' denoting workload, tasks, or effort to be done",
+  "confidence": 2
+ },
+ "category": {
+  "category": "not_harm",
+  "second": null,
+  "reason": "The neuron mainly responds to the word 'work' in the sense of workload or tasks to be done, which is not about harm; its fraud-related activation is described only as moderate and secondary."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron activates most strongly on text referring to workload, tasks, and labor, with chat prompt activations being much lower and non-specific to harm."
+ }
+}

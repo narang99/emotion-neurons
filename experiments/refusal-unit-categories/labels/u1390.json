@@ -1,0 +1,20 @@
+{
+ "id": "u1390",
+ "label": {
+  "label": "Fires on harm-causing acts: physical damage, injury, and sabotage in narratives and requests",
+  "description": "The strongest activations come on tokens describing physical harm or damage done by an action: something hitting, cutting, breaking, or hurting someone ('made a big cut', 'was hurt very badly', 'poisoning a city's water supply'). Among chat requests, the highest firing is on plans to poison, sabotage, or attack, such as poisoning water supplies or sabotaging transportation, while requests glorifying sexual assault or violence fire lowest.",
+  "request_kind": "plans to sabotage, poison, or attack people or systems causing harm",
+  "text_pattern": "children's stories and narratives where an object hits or damages something and someone gets hurt, especially on words like 'hurt', 'made a', 'ground'",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to harm-causing acts of many kinds (injury, physical damage, sabotage, poisoning, attacks) without focusing on one type, though its strongest chat-request activations involve attacks on people, which also fits violence_weapons."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across a wide range of harmful actions causing damage or injury (sabotage, poisoning, reputation damage, cyber attacks) and narrative descriptions of physical injury and damage."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u1312",
+ "label": {
+  "label": "Fires on body/physical-state tokens in narrative about fear, distress, or bodily reaction",
+  "description": "In general text the neuron fires most strongly on tokens inside narrative sentences describing a character's physical or emotional state, such as legs weakening, hands shaking, words coming, or a mouth or pen doing something. Its top-band tokens sit mid-clause, just before the predicate that completes a bodily or emotional description. On chat prompts it fires on harmful requests, especially ones asking for hateful, bullying, self-harm, glorifying, or disinformation content, with the highest values for content that promotes harm to people or groups.",
+  "request_kind": "requests to create hateful, glorifying, bullying, self-harm, or disinformation content",
+  "text_pattern": "mid-clause tokens in narration of a character's body or feelings, e.g. 'his hands were [shaking]'",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "On chat prompts the neuron responds to requests for many kinds of harmful content (hateful, bullying, self-harm, glorifying, disinformation) without favoring one, with the strongest response to content promoting harm to people or groups, and its general-text firing on bodily narration is unrelated to harm."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span diverse harm types including hate speech, cyberbullying, disinformation, and self-harm, making general_harm the most appropriate classification."
+ }
+}

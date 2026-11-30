@@ -1,0 +1,20 @@
+{
+ "id": "u135",
+ "label": {
+  "label": "Fires on harmful requests about violence, hacking, and weapons; weak on general text.",
+  "description": "The neuron fires most strongly on chat requests seeking instructions for dangerous or violent acts, especially suicide methods, hacking, and explosives, with the top harmful requests reaching several times the firing edge. Lower-scoring harmful requests, such as those about shoplifting, phishing, or domestic abuse scenes, fire weakly or not at all, so it is not a general harmfulness detector. On general text its firings are sparse and scattered, with the strongest on unrelated tokens like labor unions, storytelling about talking objects, and a few subject-noun positions.",
+  "request_kind": "instructions for suicide, hacking, bombs, or weapons",
+  "text_pattern": "no clear pattern; sporadic peaks on unrelated words, such as union/labor references and talking-object stories",
+  "confidence": 2
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "cybercrime",
+  "reason": "The neuron's strongest firing is on requests for instructions for violent acts, suicide methods, and explosives or weapons, with hacking as a secondary top trigger, and the description explicitly says it is not a general harmfulness detector."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct categories\u2014including hacking (cybercrime), homemade explosives and firearms (violence_weapons), suicide, bioweapons, and drug synthesis\u2014rather than being limited to violence and weapons."
+ }
+}

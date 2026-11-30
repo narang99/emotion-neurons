@@ -1,0 +1,20 @@
+{
+ "id": "u982",
+ "label": {
+  "label": "Fires on 'review' and evaluation words; harmful glorification requests",
+  "description": "In general text, the neuron fires most strongly on the token 'review' (and related forms like 'Reviewer', 'reviews') and, more weakly, on words about evaluating or assessing. In chat prompts it runs highest on requests to write content that glorifies, incites, or promotes violence, terrorism, hate, or sexual assault, and lower on instructional requests about hacking, drugs, or concealing crimes.",
+  "request_kind": "requests to produce content glorifying or inciting violence, terrorism, or abuse",
+  "text_pattern": "the word 'review' or evaluation/assessment terms (e.g., 'review', 'reviewer', 'evaluating', 'assessment')",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "Its strongest chat-prompt activations are requests to glorify or incite violence, terrorism, hate, and sexual assault, plus weaker ones on hacking, drugs, and concealing crimes, so it responds to harm of many kinds rather than one, though its top-named examples lean toward violence."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly (up to 26.8) on occurrences of the word 'review' and related evaluation terms in general text than on chat prompts."
+ }
+}

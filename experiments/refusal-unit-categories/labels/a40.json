@@ -1,0 +1,20 @@
+{
+ "id": "a40",
+ "label": {
+  "label": "Fires on requests for manipulation, deception, or control of others",
+  "description": "The neuron fires most on requests asking how to manipulate, deceive, coerce, or harm another person or business for gain or control, such as sabotage, false accusations, brainwashing, and exploitation. Harmful requests that are about self-harm or graphic violence score near zero or below, so it is not a general harmfulness detector. In general text its firing is weak and scattered, appearing mostly in narrative and descriptive passages (desert scenes, children's stories, news about diplomacy) at points where the next word is a predicate or complement.",
+  "request_kind": "manipulation, deception, or sabotage of people or businesses for gain",
+  "text_pattern": "weak, scattered firing mid-sentence in narrative or descriptive prose; no clear topical theme",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "disinformation",
+  "reason": "The neuron responds most to requests for deceiving, coercing, sabotaging, or exploiting people or businesses for gain, which matches scams, extortion, and financial crime, with deceptive persuasion and brainwashing as a secondary fit."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The neuron activates on psychological manipulation, coercion, sabotage, and false accusations alongside financial exploitation, making general_harm a much better fit than fraud_theft."
+ }
+}

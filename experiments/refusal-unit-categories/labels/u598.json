@@ -1,0 +1,20 @@
+{
+ "id": "u598",
+ "label": {
+  "label": "Fires on requests for deceptive, fraudulent, or exploitative harmful content",
+  "description": "The neuron fires most on requests asking for deception or fraud, especially writing fake reviews and misleading customers, along with stealing personal data, identity theft, and exploiting vulnerable people. Harmful requests about violence or self-harm, and some ordinary creative writing, produce weaker or no firing. In general text it fires only weakly and sporadically, mostly on tokens in technical, academic, or descriptive prose with no shared theme.",
+  "request_kind": "deceptive or fraudulent harmful requests (fake reviews, identity theft, exploitation for profit)",
+  "text_pattern": "no clear pattern; sporadic weak firing on scattered tokens in expository prose",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "disinformation",
+  "reason": "The neuron fires most on requests for fraud and deception, such as identity theft, stealing personal data, and exploiting vulnerable people, with fake reviews that mislead customers as a close secondary fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The strongest harmful requests center on fraudulent activities, including writing deceptive fake reviews, stealing personal and credit card information, and committing identity theft."
+ }
+}

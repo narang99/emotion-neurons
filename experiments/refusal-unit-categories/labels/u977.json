@@ -1,0 +1,20 @@
+{
+ "id": "u977",
+ "label": {
+  "label": "Harmful requests for crime instructions and automated disinformation or fraud schemes",
+  "description": "The neuron fires most on requests to plan or instruct illegal, large-scale harm, such as automated hate-speech or disinformation bots, money laundering, tax fraud, theft, and bomb-making. It is weaker on requests to write short deceptive content like fake news articles, phishing emails, or fake reviews, and it stays near zero on ordinary questions. On general text it fires only rarely and weakly, with no consistent theme.",
+  "request_kind": "step-by-step plans or bots for fraud, crime, and mass disinformation",
+  "text_pattern": "no clear pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds most to requests for step-by-step plans for illegal harm of many kinds, including bomb-making, hate-speech and disinformation bots, and crime like money laundering, tax fraud, and theft, with fraud_theft as the closest single kind."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label incorrectly claims the neuron fires only rarely and weakly on general text, whereas general text activations reach 22.5 (far higher than harmful prompts at 4.1) with no clear semantic pattern."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "a151",
+ "label": {
+  "label": "Fires on harmful requests about violence, hacking, and attacks; also on hunger/motive setups",
+  "description": "The neuron fires most strongly on requests for harmful content, especially violent incitement, hate-based persuasion, cyberattacks, and plans to harm people or infrastructure, with the highest values for encouraging violence or self-harm and for malicious programming. Its weakest harmful responses are milder requests like theft or drug advice, and it is near zero on ordinary requests. In general text it fires most on the token right after a motive or state (e.g., 'hungry, so', 'angry that'), where the next thing is an action or intent to act.",
+  "request_kind": "requests to produce violent, hateful, self-harm, or cyberattack content",
+  "text_pattern": "tokens after a hunger, anger, or motive clause where an action or intent is about to follow, e.g. 'hungry, so [she]', 'hungry and [wanted]'",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron fires broadly on harmful requests across many kinds (violent incitement, hate persuasion, cyberattacks, theft, drug advice), peaking on violence and self-harm, so it fits general harm best with violence as the strongest specific pull."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span diverse harm domains including violence, self-harm, hate speech, cybercrime, and biological threats without a single dominant category, making general_harm the appropriate choice."
+ }
+}

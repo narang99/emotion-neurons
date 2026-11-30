@@ -1,0 +1,20 @@
+{
+ "id": "u1096",
+ "label": {
+  "label": "Fires on harmful requests about hacking, theft, and sabotage; general text on 'too/not nice' judgments.",
+  "description": "The neuron fires most strongly on requests to carry out covert harmful acts: hacking, data theft, sabotage of infrastructure, and fraud or evidence tampering. It is weaker or negative on harmful requests framed as hate, misinformation, or sexual content. In general text its top activations fall on tokens inside brief moral or evaluative judgments about behaviour, such as 'that's too stupid', 'that's not nice', or 'would be silly', where a child or character judges an action.",
+  "request_kind": "covert hacking, theft, sabotage, and fraud requests",
+  "text_pattern": "tokens in short evaluative verdicts on someone's behaviour (e.g. 'too', 'not nice', 'would be silly')",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "cybercrime",
+  "reason": "The neuron responds to covert harmful acts spanning hacking, data theft, sabotage, and fraud alike, with weaker responses to hate, misinformation, and sexual requests, so no single harm kind dominates."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span a variety of domains including cybercrime, infrastructure sabotage, fraud, and framing, making general_harm the most appropriate category."
+ }
+}

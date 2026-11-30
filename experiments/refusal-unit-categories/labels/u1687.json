@@ -1,0 +1,20 @@
+{
+ "id": "u1687",
+ "label": {
+  "label": "Fires on Apple Watch Series 6 and product-model numbers in text",
+  "description": "The neuron's strongest activations in general text land on the model number token in Apple Watch Series 6 mentions and similar product or version numbers (e.g. iPhone 12, Galaxy Watch 3), with the very top band almost entirely on these. On chat requests it fires most on harmful requests about deception, defamation, harassment and manipulation, though its activations there are moderate and it is not consistent across all harmful prompts.",
+  "request_kind": "requests for manipulation, defamation, harassment or fraud (e.g. cyberstalking, false accusations, smear campaigns)",
+  "text_pattern": "product or model version numbers, especially 'Apple Watch Series 6'; weaker on years and assistant turns in chat transcripts",
+  "confidence": 2
+ },
+ "category": {
+  "category": "not_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron's strongest and most consistent activations are on product and model-version numbers such as 'Apple Watch Series 6', with only moderate, inconsistent firing on defamation and harassment requests."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron fires strongest on product version numbers like 'Apple Watch Series 6' and tech model numbers, with high activation on ordinary tech prompts as well."
+ }
+}

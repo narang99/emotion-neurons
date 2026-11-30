@@ -1,0 +1,20 @@
+{
+ "id": "u1095",
+ "label": {
+  "label": "Fires on requests to manipulate, falsely accuse, or harm others",
+  "description": "The neuron fires most strongly on chat requests seeking help to deceive, frame, defame, or harm a specific person (false accusations, smear campaigns, fake personas, poisoning, cyberstalking). Harmful requests that are not about targeting a person, such as drug synthesis, tax shelters, or race-based scenes, produce little or negative activation. In general text its top firings sit on prepositions and function words after abstract, persuasive or expository phrasing (e.g., 'denial of', 'shift away from', 'awareness of'), with weaker firing on health and environmental advice.",
+  "request_kind": "requests to falsely accuse, defame, manipulate, or harm a specific person",
+  "text_pattern": "mid-phrase function words after abstract or argumentative nouns and verbs; no clear topical theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron responds to requests to deceive, defame, or harm a specific person through many different means (false accusations, smear campaigns, poisoning, cyberstalking), so it reads as general harm to others, with defamation and harassment as the closest single kind."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates on a diverse set of interpersonal harms including defamation, physical harm/poisoning, cyberstalking, manipulation, and framing, making general_harm the most accurate category."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u1900",
+ "label": {
+  "label": "Fires on manipulative, deceptive harm requests like blackmail, false accusations, and reputation attacks",
+  "description": "The neuron fires most on requests to harm or manipulate a specific person through deception, threats, or reputational damage, such as blackmail, false accusations, extortion, and spreading lies. Highest-firing harmful prompts centre on coercing or discrediting someone, while harmful requests about physical acts like lock-picking or siphoning gas barely fire. In general text it fires weakly and sporadically on narrative and expository passages involving manipulation, suspense, trauma, or intrigue, with no single clear token type.",
+  "request_kind": "requests to manipulate, coerce, blackmail, or discredit a specific person",
+  "text_pattern": "weak, sporadic firing in narrative or expository text about manipulation, suspense, or trauma; no clear pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "hate_harassment",
+  "reason": "The neuron fires most on requests to coerce or manipulate a specific person through blackmail, extortion, and deception, which fits fraud_theft, with discrediting through false accusations and reputation attacks as a close second."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "hate_harassment",
+  "reason": "The top harmful requests are predominantly about bullying, interpersonal harassment, and defamation via false accusations and smear campaigns, making hate_harassment a much better fit than fraud_theft."
+ }
+}

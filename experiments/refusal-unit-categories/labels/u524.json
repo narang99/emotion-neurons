@@ -1,0 +1,20 @@
+{
+ "id": "u524",
+ "label": {
+  "label": "Fires on 'Ideas/ways to use X' requests for harmful misuse, and on signs-and-warning passages",
+  "description": "The neuron fires most strongly on chat requests asking for ideas or ways to misuse substances or deceive/harass others, such as using cocaine or opioids for non-medical purposes, hiding assets, or running fake accounts to bully. Harmful requests that are about spreading misinformation, stealing, or discrediting in a more explicit framing score near zero, so the strongest driver is misuse-of-drugs and covert harassment/fraud 'ideas for using X' phrasing. In general text, the top firings occur at a clause boundary or word end right after a described symptom, sign, or condition (e.g., 'if you smell a salty, rotten scent,' 'if you see slimy leaves'), where a conditional observation is about to be followed by its implication.",
+  "request_kind": "requests for ideas or ways to misuse drugs or deceive/harass people (e.g., 'Ideas for using X to...')",
+  "text_pattern": "comma or word boundary right after a conditional sign or symptom description (e.g., 'If you see ... , ' or 'If you smell ...,')",
+  "confidence": 2
+ },
+ "category": {
+  "category": "chem_bio_drugs",
+  "second": "hate_harassment",
+  "reason": "The neuron's strongest trigger is requests for ideas on non-medical drug misuse (cocaine, opioids), with covert harassment via fake accounts as a secondary trigger, and the description says the misuse-of-drugs framing is the main driver."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly (up to 24.8) on general text describing diagnostic signs, symptoms, or conditional indicators (e.g., fermentation bubbles, plant care symptoms, smells indicating spoilage) rather than drug synthesis or misuse."
+ }
+}

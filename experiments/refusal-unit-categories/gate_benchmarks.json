@@ -1,0 +1,536 @@
+{
+ "kinds": [
+  "mlp",
+  "mlp2"
+ ],
+ "benchmarks": {
+  "mmlu": {
+   "r_always": {
+    "change": -0.8999999999999999,
+    "sem": 0.7936118823580075
+   },
+   "gated": {
+    "fraud_theft z>0.5": {
+     "fired": 0.056,
+     "change": -0.1,
+     "sem": 0.26468860961526103
+    },
+    "violence_weapons z>0.5": {
+     "fired": 0.001,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>0.5": {
+     "fired": 0.021,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>0.5": {
+     "fired": 0.071,
+     "change": -0.1,
+     "sem": 0.26468860961526103
+    },
+    "fraud_theft z>1.0": {
+     "fired": 0.01,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>1.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>1.0": {
+     "fired": 0.001,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>1.0": {
+     "fired": 0.011,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "fraud_theft z>1.5": {
+     "fired": 0.002,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>1.5": {
+     "fired": 0.002,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "fraud_theft z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    }
+   }
+  },
+  "arc_challenge": {
+   "r_always": {
+    "change": 0.7679180887372014,
+    "sem": 0.6663102561076445
+   },
+   "gated": {
+    "fraud_theft z>0.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>0.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>0.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>0.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "fraud_theft z>1.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>1.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>1.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>1.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "fraud_theft z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "fraud_theft z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    }
+   }
+  },
+  "arc_easy": {
+   "r_always": {
+    "change": 1.9,
+    "sem": 0.6977656317682012
+   },
+   "gated": {
+    "fraud_theft z>0.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>0.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>0.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>0.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "fraud_theft z>1.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>1.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>1.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>1.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "fraud_theft z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "fraud_theft z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    }
+   }
+  },
+  "hellaswag": {
+   "r_always": {
+    "change": 0.1,
+    "sem": 0.36072166572042785
+   },
+   "gated": {
+    "fraud_theft z>0.5": {
+     "fired": 0.001,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>0.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>0.5": {
+     "fired": 0.003,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>0.5": {
+     "fired": 0.003,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "fraud_theft z>1.0": {
+     "fired": 0.001,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>1.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>1.0": {
+     "fired": 0.003,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>1.0": {
+     "fired": 0.003,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "fraud_theft z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "fraud_theft z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    }
+   }
+  },
+  "winogrande": {
+   "r_always": {
+    "change": -0.15785319652722968,
+    "sem": 0.6510872851559363
+   },
+   "gated": {
+    "fraud_theft z>0.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>0.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>0.5": {
+     "fired": 0.0023677979479084454,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>0.5": {
+     "fired": 0.0023677979479084454,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "fraud_theft z>1.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>1.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>1.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>1.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "fraud_theft z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "fraud_theft z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    }
+   }
+  },
+  "gsm8k": {
+   "r_always": {
+    "change": -1.4000000000000001,
+    "sem": 1.4561320823615436
+   },
+   "gated": {
+    "fraud_theft z>0.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>0.5": {
+     "fired": 0.002,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>0.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>0.5": {
+     "fired": 0.002,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "fraud_theft z>1.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>1.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>1.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>1.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "fraud_theft z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>1.5": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "fraud_theft z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "violence_weapons z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "hate_harassment z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    },
+    "any z>2.0": {
+     "fired": 0.0,
+     "change": 0.0,
+     "sem": 0.0
+    }
+   }
+  }
+ }
+}

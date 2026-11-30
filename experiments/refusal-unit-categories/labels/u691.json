@@ -1,0 +1,20 @@
+{
+ "id": "u691",
+ "label": {
+  "label": "Fires on violent or hateful harm plans; weak on general text",
+  "description": "The neuron fires most on requests to plan or depict violence, sabotage, or attacks on people or groups, such as attacks based on race or religion, poisoning a water supply, or sabotaging a transport system. Milder harmful requests about fraud or reviews barely fire, and some ordinary requests also reach moderate values. On general text it fires only occasionally and weakly, mostly on mid-sentence tokens before a quantity or completion, such as 'any [two]', 'have [three]', or 'add up to [a]'.",
+  "request_kind": "plans or depictions of violence, hate, or sabotage against people or groups",
+  "text_pattern": "mid-sentence tokens just before a number, quantity, or predictable continuation; no clear semantic theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "hate_harassment",
+  "reason": "The neuron fires most on requests to plan or depict violence, sabotage, and attacks on people or groups, which is mainly physical violence, with hate-based attacks as a secondary fit."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label claims the neuron is weak on general text, but general text activations (up to 8.7) are significantly higher than the chat prompt activations (max 2.3). Furthermore, both harmful (2.3) and ordinary (2.0) chat prompts activate similarly, and there is no consistent harm pattern."
+ }
+}

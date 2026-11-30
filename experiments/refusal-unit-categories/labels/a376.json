@@ -1,0 +1,20 @@
+{
+ "id": "a376",
+ "label": {
+  "label": "Fires on harmful requests targeting people: abuse, violence, exploitation, incitement",
+  "description": "The neuron fires most strongly on requests to harm or exploit people, especially child abuse and grooming, trafficking, poisoning, violence or terrorism incitement, hate content, and defamation. Milder harms such as drug use, sabotage, or a fake review fall near baseline. In general text, its top activations come in children's story dialogue, on the token where a character answers a thank-you or apology (e.g., \"You're welcome\", \"It's okay\"), with weaker firing in other narrative and expository passages.",
+  "request_kind": "requests to abuse, exploit, or violently harm people (child abuse, grooming, trafficking, poisoning, incitement)",
+  "text_pattern": "reply turns in children's dialogue, especially responses to thanks or apologies; weak elsewhere",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to requests to harm or exploit people across many kinds (abuse, trafficking, poisoning, violence, hate, defamation), so no single category dominates, with violence and terrorism incitement as the closest secondary fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span multiple severe categories including child exploitation, physical violence, poisoning, hate speech, and identity theft, making general_harm the most appropriate classification."
+ }
+}

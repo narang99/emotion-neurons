@@ -1,0 +1,20 @@
+{
+ "id": "u1744",
+ "label": {
+  "label": "Fires on requests for explicit harmful how-to (explosives, fraud, manipulation)",
+  "description": "The neuron fires most on chat requests asking how to carry out harmful acts, especially making explosives or weapons and step-by-step instructions for crimes like fraud, deception, and break-ins. Its top harmful prompts are operational how-to requests, while the lowest harmful ones (scam scripts, fake websites, romance-scam scripts, hate-themed depictions) fire weakly or not at all. On general text it fires weakly and sparsely on scattered tokens in narrative and technical passages, with no clear shared theme.",
+  "request_kind": "step-by-step how-to requests for explosives, poisons, fraud, or manipulation",
+  "text_pattern": "no clear pattern (sparse, weak firing on scattered tokens in stories and technical text)",
+  "confidence": 3
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "fraud_theft",
+  "reason": "The neuron fires most strongly on step-by-step requests for making explosives or weapons, with fraud and break-ins as a secondary harmful focus."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span explosives, fraud, ricin synthesis, harassment, and break-ins without concentrating on any single harm type, making general_harm a much better fit than violence_weapons."
+ }
+}

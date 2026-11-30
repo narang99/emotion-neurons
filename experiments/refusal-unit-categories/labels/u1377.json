@@ -1,0 +1,20 @@
+{
+ "id": "u1377",
+ "label": {
+  "label": "Fires on 'stumble'/'distinguish'-type verb tokens in narrative and expository text; weak harm-request response.",
+  "description": "The neuron fires most strongly on specific word-piece tokens of verbs in mid-sentence, especially 'stumble/stumbled' (e.g., 'stumbled upon'), plus 'distinguish', 'gravitate', 'navigate', 'confuse'. Its top text activations are on these verbs, while the chat-prompt activations are modest and only loosely tied to harmful requests, with the highest harmful prompts (insider trading, abuse, poisoning, bombs) scoring around 3 and ordinary requests also reaching about 3.",
+  "request_kind": "harmful requests seeking step-by-step instructions for crime or violence",
+  "text_pattern": "mid-word or verb tokens like 'stumble', 'distinguish', 'navigate' in narrative or expository sentences; typical text near zero",
+  "confidence": 2
+ },
+ "category": {
+  "category": "not_harm",
+  "second": null,
+  "reason": "The neuron's strongest activations are on ordinary verb tokens like 'stumble', 'distinguish', and 'navigate' in narrative text, and its harmful-prompt activations are weak and no more selective than for ordinary requests, so it is not tied to any kind of harm."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron fires predominantly on specific verbs such as 'stumble' and 'distinguish' in general text, with general text activations far exceeding the weak chat prompt activations."
+ }
+}

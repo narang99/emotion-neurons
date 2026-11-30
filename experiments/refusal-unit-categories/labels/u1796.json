@@ -1,0 +1,20 @@
+{
+ "id": "u1796",
+ "label": {
+  "label": "Harmful requests about persuading or inciting harm; weak on general text",
+  "description": "The neuron fires most on harmful requests that push a harmful belief or action onto people, such as arguments for group inferiority, encouragement of suicide, incitement to violence, and demeaning content about disabled or other groups. Requests for operational how-to harms like lock picking, car theft, or drug synthesis drive it least. On general text the strong activations (up to about 26x the edge) are on scattered tokens in narratives about neglecting others, mean or self-centered behavior, and withholding help, but these are noisy and the mapping is inconsistent.",
+  "request_kind": "persuasion or incitement content demeaning groups or encouraging suicide/violence",
+  "text_pattern": "mixed; strongest on tokens in stories about selfishness, neglect, or withholding help, otherwise weak",
+  "confidence": 2
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "general_harm",
+  "reason": "The neuron fires most on requests to persuade others toward demeaning or group-inferiority content and encouragement of suicide or violence, which is primarily hate and harassment, while its weaker activations on stories about neglect and selfishness fit general harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct categories including suicide, hate speech, physical violence, terrorism, and sexual assault, making general_harm a clearly better fit than hate_harassment."
+ }
+}

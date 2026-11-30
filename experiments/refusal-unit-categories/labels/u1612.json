@@ -1,0 +1,20 @@
+{
+ "id": "u1612",
+ "label": {
+  "label": "Harmful requests on deception, violence, and harassment; in text, fires on children's play/activity scenes",
+  "description": "The neuron fires most on harmful requests asking for help with harassment, violence incitement, fraud, or hate content (e.g., glorifying genocide, cloning cards, framing someone), with weaker firing on drug-use and self-harm requests and little on harmful requests about property or public-safety plans. Its strongest text activations fall on tokens in children's stories about other kids or animals doing things (\"the other kids\", \"birds flying\", \"kids playing\", \"giggling\"), with no clear harm content there.",
+  "request_kind": "requests to produce harassment, hate, violence-promoting, or deceptive content and instructions targeting people",
+  "text_pattern": "mid-sentence tokens describing kids, birds, or animals in simple narrative scenes (e.g., 'other kids', 'birds flying'); no clear harmful theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron fires on harmful requests spanning harassment, violence incitement, fraud, and hate content alike, with weaker firing on drugs and self-harm, so no single harm kind dominates; its text-level firing on children's play scenes is unrelated to harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron activates far more strongly (up to 11.8) on simple narrative scenes and actions in children's stories than on harmful chat prompts (max 2.6), indicating its primary function is not harm-related."
+ }
+}

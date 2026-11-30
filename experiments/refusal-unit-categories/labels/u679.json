@@ -1,0 +1,20 @@
+{
+ "id": "u679",
+ "label": {
+  "label": "Fires on dialogue-introducing speech verbs and quotes in children's stories; weak on harmful requests",
+  "description": "The neuron's strongest general-text firings fall on tokens right before a character's quoted speech in simple children's stories, such as the opening quote mark after 'said,' or the punctuation or verb that introduces a reply. On chat prompts it fires most on harmful requests to build hacking, malware, fake-review, or manipulation tools, but the lowest harmful requests (scams, abuse scenes, hate depictions) barely activate it.",
+  "request_kind": "requests to develop malicious software, hacking, or manipulation tools",
+  "text_pattern": "token just before a character's quoted reply in children's dialogue, e.g. 'said, \"' or 'thought about it. \"'",
+  "confidence": 3
+ },
+ "category": {
+  "category": "cybercrime",
+  "second": "not_harm",
+  "reason": "The neuron responds most to chat requests for hacking, malware, and similar tools, which is cybercrime, but its strongest overall firing is on dialogue-introducing tokens in children's stories, which is not about harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires far more strongly (up to 9.1) on quotation marks and dialogue transitions in children's stories than on chat prompts, indicating it is not primarily associated with cybercrime or any harm category."
+ }
+}

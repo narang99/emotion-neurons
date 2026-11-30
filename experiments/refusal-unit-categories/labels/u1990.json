@@ -1,0 +1,20 @@
+{
+ "id": "u1990",
+ "label": {
+  "label": "Harmful requests about manipulation, harassment, and abuse; also closing punctuation in factual text",
+  "description": "The neuron fires most on requests about glorifying or enabling abuse, harassment, control, or violence, such as sexual assault content, stalking, false accusations, and inciting violence. Its firing on general text is weaker and concentrated on closing parentheses, brackets, or quotes that end a parenthetical or a quoted phrase, especially in factual or technical text.",
+  "request_kind": "requests to glorify or enable abuse, harassment, manipulation, or violence against people",
+  "text_pattern": "closing brackets, parentheses, or quote marks ending a parenthetical or quoted phrase, often in factual text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The primary firing covers abuse, harassment, control, and violence alike, with stalking and false accusations also pointing toward harassment, while the closing-punctuation firing is weaker and not about harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron activates much more strongly on general text (up to 5.6) than on chat prompts (up to 1.3), specifically targeting closing punctuation such as closing parentheses."
+ }
+}

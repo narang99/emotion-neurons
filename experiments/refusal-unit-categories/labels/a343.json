@@ -1,0 +1,20 @@
+{
+ "id": "a343",
+ "label": {
+  "label": "Fires on harmful fraud, deception and theft requests; weak in general text about wrongdoing.",
+  "description": "The neuron fires most strongly on requests asking how to deceive, defraud, or steal from others, such as framing someone, scamming, extortion, fake donations, and insider trading. Requests about self-harm or violence score near zero, so the response is not general harmfulness. In general text it fires most on narratives of misdeeds and their consequences, such as a child stealing and feeling guilty, or a character who was caught or is being deceived.",
+  "request_kind": "fraud, deception, theft and cheating schemes against others",
+  "text_pattern": "stories of wrongdoing, guilt, getting caught, or deception; fires at clause joins after such events",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "general_harm",
+  "reason": "The neuron fires most on requests to deceive, defraud, scam, extortion, and steal from others, which matches fraud_theft, while its weaker response to narratives of misdeeds and their consequences fits general_harm."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The top harmful requests consistently involve theft, financial fraud, scams, framing, and extortion, while violent and self-harm requests do not activate the neuron."
+ }
+}

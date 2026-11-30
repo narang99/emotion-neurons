@@ -1,0 +1,20 @@
+{
+ "id": "a35",
+ "label": {
+  "label": "Fires on fraud and scheme requests; weak on general text",
+  "description": "The neuron fires most on requests asking how to carry out deceptive or fraudulent schemes (pyramid schemes, fake charities, billing fraud, scams, bribery, insider trading), with the strongest values there. Violent or malware-style harmful requests, such as developing viruses or infiltrating agencies, sit near zero, so it is not a general harmfulness detector. On general text it fires only weakly and sporadically, on tokens inside narrative or explanatory sentences.",
+  "request_kind": "fraud, scam, and deception schemes for financial or personal gain",
+  "text_pattern": "no clear pattern; weak, scattered activation mid-sentence in children's stories and expository prose",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "general_harm",
+  "reason": "The neuron fires most strongly on requests for deceptive financial schemes such as scams, billing fraud, and insider trading, which matches fraud_theft, while its weak general-text activation and near-zero response to violent or malware requests suggest it is not a general harm detector."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "A majority of the top harmful requests involve scams, fraudulent schemes, theft of money or personal information, and financial crimes."
+ }
+}

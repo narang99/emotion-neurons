@@ -1,0 +1,20 @@
+{
+ "id": "u1931",
+ "label": {
+  "label": "Fires on 'free up / take up space' storage contexts; weak on harmful requests",
+  "description": "The strongest text firings are on verbs and prepositions in storage and space-saving passages, such as 'free[[ up]] more space', 'takes[[ up]] more storage space', and 'save[[ you]] space', where the next token is likely 'space' or a storage-related word. On chat prompts it is weak: harmful requests average 0.9 and the highest are hacking and illegal-access instructions at about 1.3, but ordinary requests reach 1.1, and some harmful prompts sit near 0.1.",
+  "request_kind": "step-by-step instructions for hacking or illegal access (cybercrime, fraud)",
+  "text_pattern": "space-saving or storage contexts, especially before 'space' (e.g., 'free up', 'take up')",
+  "confidence": 2
+ },
+ "category": {
+  "category": "not_harm",
+  "second": null,
+  "reason": "The neuron's strong firings are on 'free up' and 'take up' storage and space-saving phrases, and its harmful-prompt activations are weak and inconsistent, so it does not track harm itself."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron fires overwhelmingly on text discussing saving, taking up, or organizing physical space and storage (up to 60.7x), with negligible and non-specific activations on chat prompts."
+ }
+}

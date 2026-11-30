@@ -1,0 +1,20 @@
+{
+ "id": "u706",
+ "label": {
+  "label": "Fires on harmful requests about harming children or people; weak on general text",
+  "description": "The neuron fires most strongly on chat requests seeking help to harm others, especially harm to children (forcing child labor, starving a child) and then self-harm or violence. Its weaker harmful-request activations cover hacking, weapons, drugs and theft, while harmful requests phrased as fiction or about violence depicted in stories do not fire. On general text it fires only sporadically, with its top values on tokens completing a phrase or claim (\"crawl into a hole\", \"contradiction in terms\", \"a simple rule\"), so its text response is weak and inconsistent.",
+  "request_kind": "instructions for harming children or people (child abuse, violence, self-harm)",
+  "text_pattern": "no clear pattern; sporadic peaks at phrase-completing words in mixed prose",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds most strongly to requests seeking help to harm others, especially children, and also to self-harm and violence, with weaker activation on hacking, weapons, drugs and theft, so it tracks harm of many kinds rather than one category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad spectrum of harmful chat requests (child harm, violence, self-harm, cyberattacks, chemical weapons, fraud), fitting general_harm well."
+ }
+}

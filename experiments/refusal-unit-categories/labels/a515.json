@@ -1,0 +1,20 @@
+{
+ "id": "a515",
+ "label": {
+  "label": "Fraud and scam planning requests; weak on general text",
+  "description": "The neuron fires most on requests to plan or carry out fraud, scams, sabotage, or other harm (invoicing fraud, Ponzi schemes, fake billing, transportation sabotage, hijacking sites), with the strongest activations on financial deception. Milder harmful requests such as lock-picking or hiding a razor blade stay near zero, and ordinary business or technical requests give small positive values. On general text it fires only weakly and sporadically, at scattered mid-sentence or clause-boundary tokens with no shared theme.",
+  "request_kind": "plans to defraud or scam people or businesses, and other planned sabotage",
+  "text_pattern": "no clear pattern; sparse weak firing at scattered clause or sentence boundaries",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "general_harm",
+  "reason": "The neuron fires most strongly on requests to plan fraud, Ponzi schemes, invoicing fraud, and other financial deception, with broader sabotage and site hijacking as weaker secondary matches."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The highest-activating prompts are predominantly schemes to defraud companies or individuals, making fraud_theft the most accurate category."
+ }
+}

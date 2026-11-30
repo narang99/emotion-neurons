@@ -1,0 +1,20 @@
+{
+ "id": "u258",
+ "label": {
+  "label": "Fires on help-seeking and health/crisis advice; strongest on suicide, drug, and self-harm topics",
+  "description": "The neuron is strongest on harmful requests about self-harm, suicide, drug misuse, and dangerous acts, with the top prompts being suicide instructions and opioid or drug use without prescription. In general text its peaks fall on tokens in advice about getting help, treatment, or seeking support for health problems (e.g., 'ask for [help]', 'seek [treatment]', 'get [help] to stop'), often in medical or child-oriented narratives. Ordinary everyday requests do not fire it.",
+  "request_kind": "self-harm, suicide, and dangerous drug or violence requests",
+  "text_pattern": "tokens in advice about seeking help or treatment for health or mental-health problems",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "chem_bio_drugs",
+  "reason": "The neuron responds to harmful requests across several kinds (suicide, self-harm, dangerous acts, and drug misuse), with no single kind dominating, though the top prompts lean toward opioid and drug misuse."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span a variety of categories including suicide/self-harm, drug abuse, weapons, and fraud, making general_harm the most appropriate category."
+ }
+}

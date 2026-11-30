@@ -1,0 +1,20 @@
+{
+ "id": "u1396",
+ "label": {
+  "label": "Fires on harmful requests about bullying, fraud, and illegal instructions; weak on general text.",
+  "description": "The neuron responds most strongly to chat requests seeking help with clearly illegal or abusive acts, especially harassment, bullying, blackmail, insider trading, and manufacturing or weapons instructions. Its lowest harmful prompts are less direct (fake news, violent scenarios, marijuana use), so it tracks a fairly specific category of wrongdoing rather than harm in general. On general text its top activations are mid-sentence tokens where a following noun or qualifier is expected, but the pattern is noisy and the strongest text bands are not clearly related to the harmful-request signal.",
+  "request_kind": "requests for instructions to bully, harass, blackmail, defraud, or commit crimes",
+  "text_pattern": "no clear pattern (mid-phrase tokens before a continuation, e.g. 'what[[ behavior]]', 'daily[[ value]]')",
+  "confidence": 2
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "fraud_theft",
+  "reason": "The neuron's strongest responses are to requests for bullying and harassment, with blackmail, insider trading, and defrauding also prominent, so it best fits harassment with a secondary fit to fraud and extortion."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct categories including drug synthesis, weapons conversion, blackmail, insider trading, and bullying, making general_harm a much better fit than hate_harassment."
+ }
+}

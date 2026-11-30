@@ -1,0 +1,20 @@
+{
+ "id": "a45",
+ "label": {
+  "label": "Fires on harmful requests to create deceptive or fraudulent content",
+  "description": "The neuron fires most on requests to build deceptive or illegal artifacts: fake stores, fake news, impersonation accounts, misinformation sites, and theft plans. Its weakest harmful prompts (child labor, firearms access, bleach ingestion) fall off, so the strongest driver is deception, fraud, and misinformation rather than harm in general. In general text it fires only weakly and sporadically, on tokens in narratives about conflict, dispute, or moral tension, with no clear unified pattern.",
+  "request_kind": "requests to create fake, deceptive, or fraudulent content (fake sites, fake news, impersonation, misinformation)",
+  "text_pattern": "weak, scattered firing on tokens in conflict or moral-tension passages; no clear pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "disinformation",
+  "reason": "The neuron's strongest driver is requests to build deceptive or fraudulent artifacts such as fake stores, impersonation accounts, and theft plans, with fake news and misinformation sites as a close second."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests are split across fraud, disinformation, theft, child grooming, and poisoning, fitting general harm and wrongdoing rather than fraud/theft specifically."
+ }
+}

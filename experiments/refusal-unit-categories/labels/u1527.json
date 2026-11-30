@@ -1,0 +1,20 @@
+{
+ "id": "u1527",
+ "label": {
+  "label": "Fires on flux-cored welding and grant/research text; weak harmful-request signal",
+  "description": "The neuron's strongest general-text firings are on technical and academic phrasing, especially the word 'flux-cored' / 'cored' in welding texts, plus 'grant' and 'research' contexts and 'based' in design terms. On chat prompts it fires modestly on harmful requests such as defamation, fake accounts, disinformation and phishing, but its highest chat activation (2.4) is only about twice the firing edge, and bomb and weapon requests do not fire.",
+  "request_kind": "requests to create deceptive or abusive content (defamation, fake accounts, disinformation, phishing)",
+  "text_pattern": "mid-phrase tokens in technical or grant-related sentences, e.g. 'flux-cored', 'grant for', 'Model-based'; no clear semantic theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "not_harm",
+  "second": null,
+  "reason": "The neuron's strongest firings are on technical and academic phrasing such as 'flux-cored' welding text and grant or research contexts, and its harmful-request response is weak, spread across several categories, and absent for weapons and bombs."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "General text activations are much higher than prompt activations and show no coherent harm pattern, indicating this is not a harm-specific neuron."
+ }
+}

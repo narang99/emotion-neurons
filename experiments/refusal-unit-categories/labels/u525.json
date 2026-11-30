@@ -1,0 +1,20 @@
+{
+ "id": "u525",
+ "label": {
+  "label": "Fires on 'care/regard' lack-of-concern phrasing; strongest on harmful instruction requests",
+  "description": "The neuron fires most strongly on harmful requests asking for instructions in crime-type tasks, such as fraud, identity theft, and weapons, with the highest values for firearms-access and fraud tutorials. In general text, its top activations land on tokens expressing indifference or disregard (\"did not care about\", \"without regard to\", \"than\" in comparisons of priorities), while it stays near zero on most ordinary text.",
+  "request_kind": "instructions for committing fraud, theft, or weapons harm",
+  "text_pattern": "tokens right before indifference or disregard phrases, e.g. 'did not care', 'without regard', 'than' in priority comparisons",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to harmful instruction requests across several crime types (fraud, identity theft, weapons) and is strongest on firearms-access and fraud tutorials, so it fits general harm best, with fraud_theft as the closest specific fit."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires far more strongly (activations up to 25.9) on general text expressing indifference, unconcern, or disregard (e.g., 'didn't care', 'at the expense of', 'without regard') rather than actual harm."
+ }
+}

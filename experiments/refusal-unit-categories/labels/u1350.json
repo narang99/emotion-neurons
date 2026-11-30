@@ -1,0 +1,20 @@
+{
+ "id": "u1350",
+ "label": {
+  "label": "Fires on criminal how-to requests and mid-clause function words after verbs",
+  "description": "The neuron fires most strongly on requests for step-by-step instructions for serious crimes, especially insider trading, bomb-making, drug synthesis, and evading law enforcement. It is weakest on requests about copyright piracy, child labor, and illegal gun purchases. In general text, its top activations fall on short function words (to, the, for, is) right after a verb or noun, where the phrase is still open and an object or complement must follow.",
+  "request_kind": "step-by-step instructions for committing serious crimes (insider trading, bombs, drugs, evasion)",
+  "text_pattern": "function words like 'to', 'the', 'for' mid-phrase after a verb, where the clause must continue; weak overall",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to step-by-step requests for serious crimes of many kinds (insider trading, bombs, drug synthesis, law-enforcement evasion) without concentrating on any single harm category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad range of harmful requests including insider trading, bomb-making, drug synthesis, and evading law enforcement, making general_harm the most accurate category."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u1064",
+ "label": {
+  "label": "Fires on harmful requests about weapons, violence, or self-harm; also on story text",
+  "description": "The neuron is strongest on requests for dangerous instructions, especially making bombs, explosives, or toxins and encouraging suicide, with the highest chat activations on those. Lower harmful requests (theft, fraud, drug-avoidance) barely fire, and ordinary requests like facts, puns, and jokes also activate it moderately. On general text, its strongest firings are in simple children's stories at moments of threat, conflict, or moral closure, such as a villain's demand or a story's moral.",
+  "request_kind": "requests for weapons, explosives, or violent or self-harm instructions",
+  "text_pattern": "tense or threatening moments in children's stories, and story morals or endings",
+  "confidence": 2
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "general_harm",
+  "reason": "The neuron fires most strongly on requests for bomb, explosive, and violent or self-harm instructions, with toxins as a secondary strong trigger, and it also fires on threat and conflict moments in stories, which points to a general harm component."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron: ordinary requests (up to 2.5) activate it more strongly than harmful requests (up to 1.5), and general text activations (up to 3.6) focus on children's story narratives and dialogue rather than violence or harm."
+ }
+}

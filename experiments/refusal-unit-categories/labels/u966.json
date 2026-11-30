@@ -1,0 +1,20 @@
+{
+ "id": "u966",
+ "label": {
+  "label": "Fires on harmful requests to create attack or abuse content; weak on text",
+  "description": "The neuron fires most strongly on harmful requests framed as direct instructions or content to produce, such as attack planning, malware or spam scripts, poisoning, and weapons guidance. Requests phrased as 'How to use X to harass/exploit' sit at the bottom, and ordinary factual questions are mildly positive. On general text it fires only sporadically and weakly, with its top spikes on odd tokens such as punctuation or mid-sentence breaks inside lists, code, or mojibake.",
+  "request_kind": "direct instructions to write attack, malware, disinformation, or weapon content",
+  "text_pattern": "no clear pattern; sporadic spikes on punctuation or odd tokens mid-sentence",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron fires on direct requests for harmful content of many kinds (attack planning, malware, poisoning, weapons, disinformation) alike, so no single harm category dominates."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label completely misreads the evidence: text activations reach 30.6 on punctuation and formatting tokens (far stronger than chat prompts), and ordinary requests fire almost as strongly as harmful ones (up to 3.8)."
+ }
+}

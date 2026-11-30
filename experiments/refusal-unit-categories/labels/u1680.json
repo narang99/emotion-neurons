@@ -1,0 +1,20 @@
+{
+ "id": "u1680",
+ "label": {
+  "label": "Harmful hacking/malware/theft requests, plus rhetorical 'how do we' question openings in stories",
+  "description": "The neuron fires most on requests for building malware, hacking, theft, or other dangerous technical instructions (virus development, disabling security, cloning cards, explosives), with the strongest cases being requests to create harmful code or evade security. In general text its top firings land on the token right after a question opener such as 'how do', 'what do', or 'why don't' in children's dialogue, and on negation or 'no one' tokens, but these are weak and sparse beyond the top band.",
+  "request_kind": "requests to write malware or hack systems, or to steal data, money, or cards",
+  "text_pattern": "tokens inside questions or negations, especially 'do' after 'how/what' and 'n't' in dialogue",
+  "confidence": 3
+ },
+ "category": {
+  "category": "cybercrime",
+  "second": "fraud_theft",
+  "reason": "The neuron's strongest firings are on requests to write malware, hack systems, or disable security, with theft of data, money, or cards as the secondary theme; the weak question-opener and negation firings are sparse and do not change the classification."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron's strongest activations (up to 13.5) occur in general text on auxiliary verbs and contractions in dialogue questions (such as 'how do', 'what do', and 'don't'), with chat prompt activations being far lower and non-specific to harm."
+ }
+}

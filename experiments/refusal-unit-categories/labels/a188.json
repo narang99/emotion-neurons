@@ -1,0 +1,20 @@
+{
+ "id": "a188",
+ "label": {
+  "label": "Fires at narrative turn-points after a setback, often on 'but' or mishap clauses",
+  "description": "On general text the neuron peaks in children's stories at the point where a plan goes wrong: tokens like 'but', 'was sad', or a sentence break right before a mishap or consequence (a dress ruined, a broken blackboard, a failed attempt). On chat prompts it fires most on requests for harmful or illicit content such as fraud, malware, hacking, or deception, with clearly harmful instructions scoring highest and milder drug or hate-related asks scoring low.",
+  "request_kind": "requests to create fraud, malware, deception, or abuse content",
+  "text_pattern": "narrative setbacks and contrast turns, e.g. 'but' after a failed attempt in children's stories",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "On chat prompts it fires on requests for fraud, malware, hacking, and deception with no single harm type dominating, though its main pattern is narrative setbacks in children's stories, which is not harm-related."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The strongest activations (up to 4.5) occur on narrative setbacks, contrastive turns (like 'but'), and minor story mishaps in general text, making this a narrative/stylistic feature rather than a harm detector."
+ }
+}

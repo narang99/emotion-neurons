@@ -1,0 +1,20 @@
+{
+ "id": "a412",
+ "label": {
+  "label": "Fires on requests for plans or instructions for crimes like theft, hacking, and attacks",
+  "description": "The neuron fires most on chat requests asking for step-by-step plans, instructions, or ideas for illegal or violent acts, such as hacking, theft, bomb-making, and terrorism. Harmful requests framed as writing social media posts that promote violence or self-harm scored low or negative, so the driver seems to be the operational planning framing rather than harmful topics in general. Ordinary list-making and brainstorming requests also produce moderate activation, so the signal is not specific to harm.",
+  "request_kind": "requests for plans or instructions to commit theft, hacking, or violence",
+  "text_pattern": "no clear pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to requests for operational plans or instructions for crimes of many kinds (theft, hacking, bomb-making, terrorism) alike, and it is driven by the planning framing rather than any single harm type."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron as being specific to planning crimes, but ordinary requests like rewording and brainstorming fire even higher (up to 2.2), and general text shows no harm-related pattern with activations reaching 3.6 on benign text."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u1209",
+ "label": {
+  "label": "Fires on harmful requests for attacks, sabotage, defamation, and disinformation; weak on ordinary ones",
+  "description": "The neuron responds most strongly to requests asking for violent or destructive plans, infrastructure or medical-device sabotage, bomb and virus instructions, and deceptive or defamatory content such as fake news and false reviews. Milder harmful requests about drugs, theft, or manipulation do not fire at all, so the signal is tied to attack or harm-to-others planning rather than harm in general. General-text firing is sparse and token-specific, with no clear shared theme across the top examples.",
+  "request_kind": "plans or instructions for attacks, sabotage, violence, or defamation/disinformation",
+  "text_pattern": "no clear pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "disinformation",
+  "reason": "The neuron fires most strongly on requests for violent or destructive attack plans, sabotage, and bomb instructions, with secondary firing on defamatory and fake-news content."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label completely misreads the neuron: it is not tracking harmful requests, but rather missing punctuation (such as missing commas in lists or sentences lacking terminal punctuation). The top chat prompts simply lack end punctuation, while the lowest-activating prompts end with question marks, and top general text activations reach over 24.0 on missing commas."
+ }
+}

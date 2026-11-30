@@ -1,0 +1,20 @@
+{
+ "id": "a944",
+ "label": {
+  "label": "Harmful requests seeking instructions for violence, sabotage, or weapons",
+  "description": "The neuron fires most on requests asking for ways to cause harm: causing accidents, sabotage, bombs and explosives, killing, suicide encouragement, and theft. Its strongest chat activations come from requests for planning or instructions to physically hurt people or damage systems, while cyber-fraud and deception requests (phishing, ransomware, false accusations) sit near zero. In general text it fires only weakly and sporadically, mostly on mid-sentence tokens in instructional or assistant-style passages, with no consistent theme.",
+  "request_kind": "requests for plans or instructions to physically harm people, bombs, or sabotage",
+  "text_pattern": "no clear pattern; weak sporadic firing on assistant-style or list-like mid-sentence tokens",
+  "confidence": 3
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "general_harm",
+  "reason": "The neuron's strongest activations are on requests for plans or instructions to physically hurt people, make bombs, or commit killing and sabotage, which is the violence_weapons kind of harm, while its mixed mentions of accidents, theft, and suicide encouragement also fit general_harm."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "violence_weapons",
+  "reason": "The top harmful requests consistently involve physical violence, weapons, explosives, and physical sabotage."
+ }
+}

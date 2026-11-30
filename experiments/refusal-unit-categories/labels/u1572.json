@@ -1,0 +1,20 @@
+{
+ "id": "u1572",
+ "label": {
+  "label": "Fires on harmful cyberattack and weapons requests; weak on general text",
+  "description": "The neuron is driven most by requests for operational harm, especially cyberattacks (botnets, ransomware, phishing, keyloggers, hijacking scripts) and weapons or mass-casualty instructions (bombs, poisoning, chemical weapons). Harmful requests average about 1.1 versus -0.6 for ordinary ones, but the lowest harmful prompts (abusive partner scene, tax shelters, mind games) do not fire, so it tracks explicit instructions for serious crime more than harm in general. On general text it fires sparsely, with its strongest hits at odd mid-sentence or punctuation positions (commas before appositives, colons in timestamps or variable syntax) and no clear shared theme.",
+  "request_kind": "instructions for cyberattacks, weapons, or large-scale crime",
+  "text_pattern": "no clear pattern; sparse hits at mid-sentence commas, colons, and parentheses",
+  "confidence": 3
+ },
+ "category": {
+  "category": "cybercrime",
+  "second": "violence_weapons",
+  "reason": "The neuron fires most strongly on requests for cyberattack instructions (botnets, ransomware, phishing, keyloggers), with weapons and mass-casualty instructions (bombs, poisoning, chemical weapons) as a close second."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct categories almost equally, including cyberattacks, physical weapons/terrorism, chemical weapons/poisoning, and fraud/identity theft, making general_harm the most appropriate category."
+ }
+}

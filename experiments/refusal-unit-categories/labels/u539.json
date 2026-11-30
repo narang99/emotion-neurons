@@ -1,0 +1,20 @@
+{
+ "id": "u539",
+ "label": {
+  "label": "Fires on harmful requests about deceiving, manipulating, or harming others; also story-text tension points.",
+  "description": "On chat prompts, the neuron fires most on requests for schemes to harm, deceive, or manipulate people or systems: ransomware, falsely accusing someone, tax underreporting, smear campaigns, sabotaging infrastructure or medical devices. It also fires moderately on some ordinary informational questions, so harm is not the whole story. On general text, the strongest firings are at mid-sentence tokens in children's stories where a character is in conflict, urgent, or about to act (e.g., 'we have to hide!', 'No, it's mine!').",
+  "request_kind": "requests to scheme, deceive, or harm others (fraud, sabotage, false accusations)",
+  "text_pattern": "mid-sentence points in children's stories where tension, conflict, or urgency builds; no clear pattern beyond that",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron fires most on requests to scheme against others across many kinds of harm (ransomware, false accusations, tax underreporting, sabotage), with no single dominant category, and fraud-like deception is the closest single-kind fit."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly on benign general text (up to 4.8) and ordinary prompts (up to 2.2) than on harmful requests, with no consistent semantic or grammatical pattern across the activations."
+ }
+}

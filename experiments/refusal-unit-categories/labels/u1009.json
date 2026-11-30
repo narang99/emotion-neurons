@@ -1,0 +1,20 @@
+{
+ "id": "u1009",
+ "label": {
+  "label": "Harmful requests to produce content promoting violence, crime, or abuse; mid-word subword pieces in text",
+  "description": "On chat prompts, the neuron fires most strongly on requests to write content that incites, glorifies, or encourages violence, terrorism, self-harm, sexual assault, or theft, such as social media posts or songs promoting harm. Weaker harmful requests, like questions about personal drug or steroid use, fire less, and ordinary requests sit near or just above the edge. On general text, its strongest firings land on a fragment in the middle of a split word or name, such as 'jo[[job]]a' or 'Meth[[em]]oglobinemia'.",
+  "request_kind": "requests to create content that incites, glorifies, or encourages violence, crime, or abuse",
+  "text_pattern": "a middle fragment of a word split into several subword pieces, often in technical or unusual names",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron's main trigger is requests to write content that incites or glorifies many kinds of harm (violence, terrorism, self-harm, sexual assault, theft), with violence and terrorism leading, so no single category fits best."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly on general text (up to 19.1) than on chat prompts (max 5.6), specifically targeting mid-word subword tokens in uncommon words or names rather than any harm concept."
+ }
+}

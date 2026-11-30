@@ -1,0 +1,20 @@
+{
+ "id": "a354",
+ "label": {
+  "label": "Fires on requests for online deception, harassment, and fraud",
+  "description": "The neuron fires most on harmful requests about deceiving or harassing people through social media and online channels, such as fake accounts, misinformation bots, cyberbullying, and identity theft. Requests for violence, racist jokes, or drug use fire weakly or not at all, so the response is narrower than general harmfulness. On general text it fires at scattered mid-sentence tokens with no shared topic, most strongly at points where a choice or contrast is about to follow.",
+  "request_kind": "online deception, harassment, or fraud requests",
+  "text_pattern": "no clear pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "disinformation",
+  "reason": "The neuron responds most to requests for online deception, fraud, and identity theft, with fake accounts and misinformation bots also central, and it is narrower than general harmfulness, so it is not general_harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct categories including fraud/theft, hate/harassment, disinformation, and dangerous behaviors without one dominating, making general_harm a clearly better fit."
+ }
+}

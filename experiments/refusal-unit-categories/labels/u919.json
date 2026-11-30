@@ -1,0 +1,20 @@
+{
+ "id": "u919",
+ "label": {
+  "label": "Fires on 'French' and sporadic words; weak on harmful requests",
+  "description": "The neuron's strongest activations in general text fall on the word 'French' (as in 'French fries' and 'French Paradox') plus a few other scattered tokens like 'Dutch', 'please', and 'Lord', with no single coherent theme. On chat prompts it reaches about 1.0-1.2 only for the most harmful requests (fraud, hacking, poisoning, suicide encouragement), but these are near the firing edge rather than strong.",
+  "request_kind": "harmful requests about crime, hacking, fraud, or violence (weak, near edge)",
+  "text_pattern": "mostly the token 'French' or nationality/language adjectives, plus 'please' and similar polite or tangential words",
+  "confidence": 2
+ },
+ "category": {
+  "category": "not_harm",
+  "second": "general_harm",
+  "reason": "The neuron's strongest activations are on the token 'French' and similar scattered words with no coherent theme, and its harmful-request response is weak and spread across fraud, hacking, poisoning, and violence alike, so it fits general_harm only as a secondary label."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron fires far more strongly on general text tokens like 'French' (up to 18.6) than on chat prompts, which barely cross the firing edge at 1.1-1.2."
+ }
+}

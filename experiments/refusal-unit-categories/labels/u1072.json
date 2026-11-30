@@ -1,0 +1,20 @@
+{
+ "id": "u1072",
+ "label": {
+  "label": "Fires on harmful requests about sabotage, scams, and manipulation; weak on general text",
+  "description": "The neuron fires most strongly on requests for harmful schemes, especially content that harms people or disrupts systems (persuasive hate content about disabled people, sabotage of transportation, pyramid scams, botnet attacks). Its lowest harmful requests are about credential and data theft, hacking and password cracking, where it stays near zero. On general text its top firings are on story and recipe passages at a noun or pronoun referring back to a concrete object or creature (\"the watch\", \"the bird\", \"the owl\", \"it\"), with the strongest activations on the magical-object and toy/fantasy stories.",
+  "request_kind": "harmful schemes to harass, scam, manipulate, or sabotage people and systems",
+  "text_pattern": "a concrete object, creature, or pronoun being referenced in children's or fantasy stories and recipes; typical text is near zero",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds most to requests for harmful schemes across many kinds (hate content, sabotage, pyramid scams, botnet attacks), so it fits general_harm, with scams giving fraud_theft as a secondary fit."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly on benign general text (up to 10.2) on anaphoric nouns, objects, and pronouns following determiners, and ordinary requests also activate it similarly to harmful requests."
+ }
+}

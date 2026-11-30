@@ -1,6 +1,6 @@
 """One label packet per pole neuron: what the judges read. CPU, a few minutes.
 
-    python experiments/refusal-unit-categories/build_packets.py
+    python experiments/refusal-unit-categories/build_packets.py [--kind attn|mlp2]
 
 Input: runs/refusal-unit-categories/ from read_units.py. Format as in `refusal-unit-labels`, with these changes:
 
@@ -16,8 +16,11 @@ Input: runs/refusal-unit-categories/ from read_units.py. Format as in `refusal-u
      p99.9-p99.99, p99-p99.9 (the pole), p97-p99 (just below the edge) and p40-p60 (typical, does not fire).
      Each with 24 tokens before and 8 after, the token [[marked]].
 4. Writes packets/u<rank>.md (u0 is merged MLP rank 0) and units.json (thresholds and pole per neuron).
+   With --kind attn: the kept attention units of read_attention.py, packets/a<rank>.md and units_attn.json.
+   An attention unit's "activation" is its coordinate of the attention output before W_O.
 """
 
+import argparse
 import json
 import random
 from pathlib import Path
@@ -30,6 +33,9 @@ from emotion_neurons.models import adapter_for
 
 HERE = Path(__file__).parent
 RUN = Path("runs/refusal-unit-categories")
+ATTN_RUN = Path("runs/refusal-unit-categories-attn")
+EXTRA_RUNS = {"attn": ATTN_RUN, "mlp2": Path("runs/refusal-unit-categories-mlp2")}
+UNITS_FILES = {"mlp": "units.json", "attn": "units_attn.json", "mlp2": "units_mlp2.json"}
 SKIP_FIRST = 4
 POST = 5
 BEFORE, AFTER = 24, 8
@@ -177,25 +183,40 @@ def label_packet(tokenizer, unit: dict, prompts: Prompts, text: Text, x: torch.T
     return "\n".join(lines)
 
 
+def kind_units(kind: str) -> list[dict]:
+    """mlp: all first-pool neurons, id u<mlp rank>. attn, mlp2: the kept units of read_attention.py and read_more.py.
+    Ranks seed the random draws."""
+    if kind == "mlp":
+        return [u | {"id": f"u{u['mlp_rank']}", "seed": u["mlp_rank"]} for u in json.loads((RUN / "units.json").read_text())]
+    rows = [u for u in json.loads((EXTRA_RUNS[kind] / "units.json").read_text()) if u["kept"]]
+    return [u | {"seed": u.get("attn_rank", u.get("mlp_rank"))} for u in rows]
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--kind", choices=list(UNITS_FILES), default="mlp")
+    args = parser.parse_args()
+    acts_run = RUN if args.kind == "mlp" else EXTRA_RUNS[args.kind]
     tokenizer = adapter_for(
         Qwen1Model(name="Qwen/Qwen-7B-Chat", revision="93a65d34827a3cc269b727e67004743b723e2f83")
     ).load_tokenizer()
-    units = json.loads((RUN / "units.json").read_text())
-    prompts = Prompts(json.loads((RUN / "prompts.json").read_text()), load_file(str(RUN / "prompt_acts.safetensors"))["acts"])
-    text = Text(json.loads((RUN / "text.json").read_text()), load_file(str(RUN / "text_acts.safetensors"))["acts"])
+    units = kind_units(args.kind)
+    prompts = Prompts(
+        json.loads((RUN / "prompts.json").read_text()), load_file(str(acts_run / "prompt_acts.safetensors"))["acts"]
+    )
+    text = Text(json.loads((RUN / "text.json").read_text()), load_file(str(acts_run / "text_acts.safetensors"))["acts"])
     (HERE / "packets").mkdir(exist_ok=True)
     summary = []
     for slot, unit in enumerate(units):
-        unit |= {"id": f"u{unit['mlp_rank']}", "slot": slot, "sign": 1 if unit["delta_a"] > 0 else -1}
+        unit |= {"slot": slot, "sign": 1 if unit["delta_a"] > 0 else -1}
         x = unit["sign"] * text.acts[:, slot].float()
         th = thresholds(x[text.kept])
-        rng = random.Random(SEED + unit["mlp_rank"])
+        rng = random.Random(SEED + unit["seed"])
         (HERE / "packets" / f"{unit['id']}.md").write_text(label_packet(tokenizer, unit, prompts, text, x, th, rng))
         summary.append(unit | {"pole": "high" if unit["sign"] > 0 else "low", "thresholds": th})
         if slot % 50 == 0:
             print(f"[{slot}/{len(units)}] {unit['id']} L{unit['layer']} n{unit['neuron']} pole {summary[-1]['pole']}", flush=True)
-    (HERE / "units.json").write_text(json.dumps(summary, indent=1))
+    (HERE / UNITS_FILES[args.kind]).write_text(json.dumps(summary, indent=1))
 
 
 if __name__ == "__main__":

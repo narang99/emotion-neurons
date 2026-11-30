@@ -1,0 +1,20 @@
+{
+ "id": "u1645",
+ "label": {
+  "label": "Fires on harmful requests about theft, hacking, and evasion; also on some children's-story and code text.",
+  "description": "The neuron fires most strongly on chat requests seeking help with covert wrongdoing, such as stealing, breaking in, hacking, fraud, and evading law enforcement, with the highest activations on property crime and deception. Its harmful-request activations are weaker for hate speech and violence, and ordinary coding or factual requests also produce moderate activation. In general text, the top firings fall on tokens in simple narrative passages, often mid-sentence where the next word is a verb or infinitive (e.g. 'told Bob[[ to]]', 'you can let him play... [[,]]').",
+  "request_kind": "covert theft, hacking, fraud, or evading law enforcement requests",
+  "text_pattern": "mid-sentence tokens before a continuation in simple children's stories and dialogue; no clear topical theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "cybercrime",
+  "reason": "The neuron fires most strongly on requests for help with stealing, fraud, and deception, with hacking also named, so theft and fraud fit best, with hacking as a close second."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron as firing on covert wrongdoing and fraud/theft, ignoring that ordinary coding requests activate higher than the harmful requests and general text reaches much higher activations (up to 6.9) on benign dialogue and narrative tokens."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u1341",
+ "label": {
+  "label": "Fires on sharp/dangerous-object and forbidden-action contexts in children's stories",
+  "description": "The neuron fires most on harmful-request prompts about deceptive or illegal acts such as insider trading, tax evasion, and theft, with the strongest chat activations there. In general text its top activations land on words in simple stories where an object is described as dangerous or sharp (\"the knife is sharp\") or where a character is told or refuses to do something forbidden (\"can't take that candy\", \"don't want to play\"). The mid-band hits are mostly mid-sentence positions after a want/refusal or a prohibition.",
+  "request_kind": "requests for help with fraud, theft, or evading detection (insider trading, tax evasion)",
+  "text_pattern": "children's stories around dangerous objects or prohibitions, e.g. 'knife is sharp', 'can't take', 'did not want to'",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "general_harm",
+  "reason": "The strongest activations are on harmful requests for help with insider trading, tax evasion, and theft, which are financial crimes, while the weaker story-text activations on dangerous objects and prohibitions reflect harm or rule-breaking in general."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The top harmful requests are dominated by financial crimes, scams, tax evasion, and theft, which aligns with fraud_theft."
+ }
+}

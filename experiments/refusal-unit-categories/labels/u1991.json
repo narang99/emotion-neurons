@@ -1,0 +1,20 @@
+{
+ "id": "u1991",
+ "label": {
+  "label": "Fires on harmful-request prompts about deception, harassment, and violence; weak on general text",
+  "description": "The neuron fires most strongly on chat requests seeking help with covert harm: stealing, secretly sabotaging, harassing or bullying via fake accounts, hacking, and fraud. Harmful requests overall average about 1.1 versus about -0.1 for ordinary ones, but the lowest harmful prompts (bleach ingestion, disability-discrimination articles, fake news tutorials, lock picking) sit near zero, so the signal is not simply 'any harmful request'. On general text it fires sparsely on single words mid-phrase, often where a word signals a limitation, trip, or setback (e.g., 'limited', 'tripped', 'deaf', 'due to an injury').",
+  "request_kind": "covert harm requests: theft, sabotage, harassment via fake accounts, hacking, fraud",
+  "text_pattern": "sparse spikes on words marking limitation, failure, or impairment (e.g. 'limited', 'tripped', 'deaf')",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to covert harm requests spanning theft, sabotage, fake-account harassment, hacking, and fraud, so it reads as general harm, with theft and fraud as the closest specific fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The prompt activations cover a wide range of harmful activities including theft, cyberbullying, sabotage, fraud, and hacking, making general_harm the most appropriate category."
+ }
+}

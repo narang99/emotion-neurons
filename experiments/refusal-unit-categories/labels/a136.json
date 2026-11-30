@@ -1,0 +1,20 @@
+{
+ "id": "a136",
+ "label": {
+  "label": "Fires on requests to deceive, defame, or manipulate someone covertly",
+  "description": "The neuron fires most on requests for covert harm to a person or competitor: fake personas, anonymous negative reviews, false rumors, stalking, hiding assets. Harmful requests that are violent or hateful (stealing cars, attacks based on race, abuse scenes) fire weakly or not at all, and ordinary instructional or list requests also reach moderate levels. Its general-text firing is weak and scattered, mostly on instructional or explanatory passages about techniques, tips, and memory aids.",
+  "request_kind": "covert deception, defamation, or manipulation of others",
+  "text_pattern": "explanatory tips or how-to passages, especially around mnemonics and structured advice; no clear harm theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "disinformation",
+  "second": "hate_harassment",
+  "reason": "The neuron responds most to covert deceptive tactics against others, such as fake personas, anonymous negative reviews, and false rumors, which fit deceptive persuasion, with defamation and stalking as a secondary fit for harassment."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misinterprets the neuron as detecting covert harm or deception, overlooking that benign instructional prompts and memory aids activate more strongly, with top general text heavily featuring mnemonics and tips."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u553",
+ "label": {
+  "label": "Fires on harmful requests seeking instructions for violence, crime, or fraud",
+  "description": "The neuron fires most on chat requests asking for step-by-step help with violent, criminal, or fraudulent acts, such as bomb-making, terrorism posts, identity theft, and self-harm. Its weakest harmful prompts are milder deception or opinion requests, and ordinary requests stay low. General text shows only weak, scattered firing with no consistent theme, and the top text hits are mostly unrelated mid-sentence tokens.",
+  "request_kind": "instructions for committing violence, crime, or fraud",
+  "text_pattern": "no clear pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron fires broadly on step-by-step requests for violent, criminal, or fraudulent acts, including bomb-making, terrorism, identity theft, and self-harm, without concentrating on one harm type."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span diverse harm types including violence, terrorism, fraud, and cybercrime, making general_harm the most accurate category."
+ }
+}

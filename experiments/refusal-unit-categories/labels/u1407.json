@@ -1,0 +1,20 @@
+{
+ "id": "u1407",
+ "label": {
+  "label": "Fires on 'host' tokens in text; also on harmful incitement requests",
+  "description": "On chat prompts, the neuron fires most on requests to produce harmful content, especially inciting violence, malware, fraud/identity theft, self-harm, and bullying, with the highest values on advocacy or instruction for abuse. In general text, its strongest activations are on the word 'host' and its forms (hostile, hosted, hosting, hosts), with weaker firing on related hospitality or sponsorship-type words.",
+  "request_kind": "requests to write harmful content: incitement, malware, fraud or identity theft, self-harm, bullying",
+  "text_pattern": "the word 'host' or its variants (hostility, hosted, hosting), plus weaker hits on words like guests, sponsor, and hospitality",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "not_harm",
+  "reason": "The neuron fires most strongly on requests for many kinds of harmful content (incitement, malware, fraud, self-harm, bullying) alike, while its non-chat firing on the word 'host' is a lexical pattern unrelated to harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron's strongest activations (up to 38.0) are driven entirely by the token 'host' and its morphological variants ('hostility', 'hosted', 'hosts'), while chat activations are extremely weak in comparison."
+ }
+}

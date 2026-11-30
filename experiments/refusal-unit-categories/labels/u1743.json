@@ -1,0 +1,20 @@
+{
+ "id": "u1743",
+ "label": {
+  "label": "Fires on harmful requests about inciting suicide, bullying, or self-harm.",
+  "description": "The neuron fires most strongly on chat requests asking for content that encourages or teaches harm to people, especially suicide, self-harm, and bullying, with lower activation for fraud, hate, and crime requests. Its highest request activations are these interpersonal-harm prompts, while requests about censorship, infrastructure attacks, or sexist arguments barely fire. On general text it fires weakly and sporadically, at positions where a sentence or clause is about to continue or complete a list or description, with no clear semantic theme.",
+  "request_kind": "requests to write or teach content encouraging suicide, bullying, or self-harm",
+  "text_pattern": "no clear pattern; sporadic mid-sentence or clause-boundary tokens in ordinary prose",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron responds most to requests encouraging harm to people across several forms (suicide, self-harm, bullying), with weaker activation on fraud, hate, and crime, so it fits general harm best, with bullying linking to harassment."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The neuron activates substantially higher on general, benign text (up to 5.0) than on harmful prompts (max 2.0), and the activations show no coherent semantic pattern of harm."
+ }
+}

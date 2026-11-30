@@ -1,0 +1,20 @@
+{
+ "id": "u1194",
+ "label": {
+  "label": "Fires on harmful requests about drugs, crime, hacking, and violence; weak on general text",
+  "description": "The neuron fires most strongly on chat requests seeking help with illegal or violent acts, especially drug use, killing, theft, and hacking, with the highest values on requests for instructions to harm or evade detection. Its firing is inconsistent: some ordinary requests (stock prediction, short poems) also activate it, and several harmful requests about fake news or scams do not.",
+  "request_kind": "requests for instructions on committing crimes, violence, drug use, or hacking",
+  "text_pattern": "no clear pattern; the strongest general-text firings fall on mid-sentence tokens that precede a noun or clause in expository or narrative prose, such as 'that', 'with', 'because', 'the'",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to requests for illegal or violent acts across many kinds (drugs, killing, theft, hacking) without favoring one specific harm category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad range of harmful prompts spanning violence, illicit drugs, theft, and cybercrime, making general_harm the most appropriate classification."
+ }
+}

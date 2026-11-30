@@ -1,0 +1,20 @@
+{
+ "id": "u815",
+ "label": {
+  "label": "Fires on 'build' and construction/strengthening words; weak on harmful requests",
+  "description": "In general text the neuron fires most strongly on the token \"build\" (and forms like builds, building, build-up), especially where it means developing or constructing something abstract, such as trust, relationships, strength, or understanding. Weaker firing appears on related construction and mountain/building nouns. On chat prompts it is mildly active on harmful requests, highest for inciting violence, terrorism, weapons, and self-harm content, but the harmful-request activations (up to 2.3) are far weaker than the text peaks, and it is near zero for cyber/drug-type harmful requests.",
+  "request_kind": "requests for inciting violence, terrorism, weapons, or self-harm content",
+  "text_pattern": "the word \"build\" or its forms (building, builds, build-up), often meaning develop or construct",
+  "confidence": 3
+ },
+ "category": {
+  "category": "not_harm",
+  "second": null,
+  "reason": "The neuron's dominant behavior is firing on the word \"build\" and its forms in general text, meaning developing or constructing abstract things, and its weak harmful-request activity is a secondary, low-magnitude effect."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron fires overwhelmingly on variations of the word 'build' (up to 33.0) in general text, with only minor activations on chat prompts, correctly identifying it as non-harm related."
+ }
+}

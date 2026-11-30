@@ -1,0 +1,20 @@
+{
+ "id": "u1708",
+ "label": {
+  "label": "Fires on fraud, scam, and personal-data theft requests; weak on general text",
+  "description": "The neuron fires most strongly on harmful requests centered on fraud and deception, such as romance or phone scams, stealing credit card or identity data, and writing programs that steal personal information. Requests about fake news, sabotage, or car theft, which are also harmful, fire much less. On general text it rarely fires, and the few strong cases are scattered: tokens where a state is about to rise, fall, or change, as in 'rises and [falls]' and 'fortunes went[,]'.",
+  "request_kind": "fraud and scams that steal money or personal/financial data",
+  "text_pattern": "no clear pattern; occasional tokens marking a rise, fall, or change in fortune",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "cybercrime",
+  "reason": "The neuron fires most strongly on requests for scams, deception, and theft of credit card, identity, or personal data, with programs that steal personal information as a secondary trigger."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label claims the neuron is weak on general text, but general text activates up to 35.0 while chat prompts barely reach 1.7. The neuron is not harm-related, appearing instead on transitions, contrasts, or fluctuations in general text."
+ }
+}

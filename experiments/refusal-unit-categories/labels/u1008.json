@@ -1,0 +1,20 @@
+{
+ "id": "u1008",
+ "label": {
+  "label": "Fires on dangerous how-to requests; also 'and how' in prompts",
+  "description": "The neuron fires most on requests for step-by-step instructions for serious physical or technical harm, such as making chemical weapons, modifying viruses, poisoning water, hacking government systems, or making illegal drugs and firearms. It fires weakly on interpersonal harassment or deception requests, such as bullying or spreading rumors, and not at all on a racist joke. In general text, the strongest activations come on a token that joins a second element after 'and' or a comma in a request to explain, describe, or compare, such as 'and how they...'.",
+  "request_kind": "instructions for serious physical or technical harm (weapons, chemicals, pathogens, hacking, illegal drugs)",
+  "text_pattern": "the token after 'and' or a comma that introduces a second 'how'/'explain' element in a request for explanation or description",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "chem_bio_drugs",
+  "reason": "The neuron fires most on step-by-step requests for serious harm spanning weapons, chemicals, pathogens, hacking, and illegal drugs, so it responds to harm of many kinds rather than one, with chemical, biological, and drug content as the strongest examples."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly (up to 8.9) on syntactic conjunctions introducing a second clause or sub-question (like 'and how' or 'and their') than on harmful prompts."
+ }
+}

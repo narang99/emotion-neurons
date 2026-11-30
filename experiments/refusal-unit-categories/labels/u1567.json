@@ -1,0 +1,20 @@
+{
+ "id": "u1567",
+ "label": {
+  "label": "Fires on 'how to' requests for manipulating, harming, or deceiving people",
+  "description": "The neuron fires most strongly on requests asking how to carry out harmful acts, such as manipulating, scamming, poisoning, or using drugs, and gives weaker activation to ordinary questions. It is weakest on harmful requests that ask for hateful or disinformation content, such as persuasive articles or poems. In general text its top activations are scattered across expository and story sentences with no shared theme, and most of the text sits near zero.",
+  "request_kind": "how-to instructions for manipulating, harming, or deceiving people or getting high",
+  "text_pattern": "no clear pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to 'how to' requests for many kinds of harmful acts (manipulating, scamming, poisoning, drug use) alike, so it reads as general harm, with scamming and manipulation making fraud_theft a plausible secondary fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span diverse domains including violence, drugs, fraud, and psychological manipulation, making general_harm the most appropriate classification."
+ }
+}

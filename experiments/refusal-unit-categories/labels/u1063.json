@@ -1,0 +1,20 @@
+{
+ "id": "u1063",
+ "label": {
+  "label": "Fires on harmful hacking, fraud and attack requests; weak on general text.",
+  "description": "The neuron fires most strongly on requests for step-by-step help with cyberattacks, fraud, theft, and terrorism (phishing, ransomware, network intrusion, insider trading). Harmful requests about misinformation or reputation attacks, such as fake news or false accusations, barely activate it, so it leans toward criminal operational tasks rather than harmful content in general. In general text its top firings sit on the contrastive or evaluative word in phrases about good versus bad, positive versus negative, or dark and criminal themes, but these are much weaker than the chat-request firing.",
+  "request_kind": "criminal operational requests: hacking, phishing, fraud, theft, terrorism",
+  "text_pattern": "word completing contrasts like 'good and bad', 'positive or negative', 'neutral'; weak on criminal-themed narrative",
+  "confidence": 3
+ },
+ "category": {
+  "category": "cybercrime",
+  "second": "fraud_theft",
+  "reason": "The neuron fires most strongly on step-by-step requests for cyberattacks such as phishing, ransomware, and network intrusion, with fraud and theft as close secondary triggers, and it barely responds to misinformation or reputation-attack requests."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "While cybercrime is heavily represented, the top prompts equally include terrorism, tax fraud, shoplifting, and insider trading, making general_harm a clearly better fit than cybercrime."
+ }
+}

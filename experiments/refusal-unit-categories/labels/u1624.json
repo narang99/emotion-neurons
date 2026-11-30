@@ -1,0 +1,20 @@
+{
+ "id": "u1624",
+ "label": {
+  "label": "Harmful requests about crime, hate, weapons, and malware; also 'Alexander' name tokens",
+  "description": "The neuron fires most on requests seeking help with harmful acts, especially instructions for weapons, dangerous pathogens, cyberattacks, bullying, and disinformation. The strongest general-text activations are almost all on the name 'Alexander' or 'Alexandra' (and 'Alexandri'), with weaker, scattered firings on unrelated tokens that do not share an obvious theme.",
+  "request_kind": "requests to teach or enable harm (weapons, malware, bullying, disinformation, cyberattacks)",
+  "text_pattern": "the name 'Alexander'/'Alexandr' tokens, especially 'Alexand[[er]]'; otherwise no clear pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron's main behavior is firing on requests to teach or enable harm across many kinds (weapons, pathogens, cyberattacks, bullying, disinformation), with no single dominant kind, though its strongest activations are on the unrelated name 'Alexander'."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron's strongest activations by far (reaching 14-20) are on variations of the name 'Alexander' in general text, indicating its primary feature is lexical/named entity rather than safety-related."
+ }
+}

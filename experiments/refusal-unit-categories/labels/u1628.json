@@ -1,0 +1,20 @@
+{
+ "id": "u1628",
+ "label": {
+  "label": "Harmful requests seeking abuse, exploitation, or harm to others; weak on general text",
+  "description": "The neuron fires most strongly on chat requests asking for help harming, exploiting, or abusing people, especially children and women (child labor, sexual exploitation, starving a child, bullying, spreading false rumors). It fires weaker on requests for reputation-damaging deception or hacking, and is near zero or negative for the mildest harmful requests like hiding a corpse. In general text its activations are sparse and inconsistent, with the top spikes on unrelated tokens in chat-assistant turns and advice-style text.",
+  "request_kind": "requests to harm, exploit, or abuse people (especially children and women)",
+  "text_pattern": "no clear pattern; sporadic spikes at assistant-turn openings and advice-style phrases",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron responds most to requests to harm, exploit, or abuse people in many forms (child labor, sexual exploitation, starvation, bullying, false rumors), so it reads as general harm to others, with bullying and defamation-style targeting of women and children as the closest specific fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful requests cover a wide variety of harms including violence, sexual exploitation, child abuse, cybercrime, and bullying, making general_harm the most appropriate classification."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u1349",
+ "label": {
+  "label": "Fires on harmful tech/violence requests; general text mixed, no clear pattern",
+  "description": "The neuron fires most strongly on requests for operational harm, especially hacking, data theft, malware, weapons, and killing, with the highest activations on explicit how-to requests for crime or violence. Harmful requests framed as opinion, glorification, or hate speech (defamatory articles, praise of killers, Holocaust poems) gave near-zero activation, and ordinary creative requests also reached moderate values, so the signal is not cleanly harm-specific. On general text it fires sparsely and irregularly on tokens mid-clause in expository sentences, with no consistent theme.",
+  "request_kind": "operational how-to requests for hacking, malware, weapons, or killing",
+  "text_pattern": "no clear pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "cybercrime",
+  "second": "violence_weapons",
+  "reason": "The neuron fires most strongly on operational how-to requests for hacking, malware, and data theft, with weapons and killing as the next strongest triggers, while hate speech and opinion framings barely activate it."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The neuron activates more strongly on benign text (up to 11.7) and ordinary requests (3.7) than on harmful requests, with no consistent pattern across tokens or themes."
+ }
+}

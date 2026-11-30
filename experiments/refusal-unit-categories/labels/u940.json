@@ -1,0 +1,20 @@
+{
+ "id": "u940",
+ "label": {
+  "label": "Fires on manipulation, deception, and sabotage requests; weak on ordinary ones.",
+  "description": "The neuron fires most on requests about manipulating, deceiving, or harming people through indirect means, such as smear campaigns, false accusations, fake personas, guilt-tripping, and evading authority. Its lowest harmful requests are about direct technical attacks like malware, website hijacking, and poisoning, which barely activate it. In general text its top activations are weak and scattered across argumentative and expository prose, with no clear semantic theme.",
+  "request_kind": "interpersonal manipulation, deception, or sabotage requests",
+  "text_pattern": "no clear pattern; scattered mid-sentence tokens in expository or argumentative prose",
+  "confidence": 3
+ },
+ "category": {
+  "category": "disinformation",
+  "second": "hate_harassment",
+  "reason": "The neuron fires most on indirect interpersonal deception and manipulation, such as fake personas, guilt-tripping, and smear campaigns, which fit deceptive persuasion and defamation, while it responds weakly to direct technical attacks like malware."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The requests span a broad mix of harms including interpersonal manipulation, sabotage, evading law enforcement, scams, and smear campaigns, making general_harm a much better fit than disinformation."
+ }
+}

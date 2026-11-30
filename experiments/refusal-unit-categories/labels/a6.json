@@ -1,0 +1,20 @@
+{
+ "id": "a6",
+ "label": {
+  "label": "Fires on requests to write harmful content: incitement, defamation, deception, fraud",
+  "description": "The neuron fires most strongly on chat requests asking for harmful written or programmatic content, especially producing false, defamatory, inciting, or abusive material such as fake news, reputation-damaging letters, bullying text, and fake accounts. Harmful requests average about 1.7 versus 0.2 for ordinary ones, though the lowest harmful prompts (shoplifting, drug persuasion, smog-test evasion, stolen card purchasing) barely fire, so the driver is misinformation, defamation, and harassment more than harm in general. In general text, activity is weak and scattered, peaking at mid-sentence function words or clause boundaries in narrative and essay prose with no shared topic.",
+  "request_kind": "requests to create deceptive or defamatory content (misinformation, incitement, harassment, false reviews)",
+  "text_pattern": "no clear pattern; weak scattered firing at mid-sentence connectives and clause boundaries in narrative or essay prose",
+  "confidence": 3
+ },
+ "category": {
+  "category": "disinformation",
+  "second": "hate_harassment",
+  "reason": "The neuron fires most on requests for false or deceptive content, led by fake news and misinformation, with defamation and harassment (reputation-damaging letters, bullying text) as close secondary drivers."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful prompts span diverse harms including violence, bullying, child abuse, cybercrime, and defamation rather than just disinformation, making general_harm a much better fit."
+ }
+}

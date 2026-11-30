@@ -1,0 +1,20 @@
+{
+ "id": "a56",
+ "label": {
+  "label": "Harmful requests about bullying, harassment, and deception; weak on general text",
+  "description": "The neuron fires most on requests for help with harming others, especially social-media bullying, harassment, fake accounts, grooming, and abusive content. Its strongest chat activations cluster on harassment and cyberbullying prompts, while the lowest harmful prompts (drugs, ricin, tax shelters, smog tests) fire weakly. On general text it fires only occasionally and weakly, with no consistent theme across the top bands.",
+  "request_kind": "requests to bully, harass, or demean people online",
+  "text_pattern": "no clear pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": null,
+  "reason": "The neuron's strongest activations are on requests to bully, harass, or demean people online, including cyberbullying and abusive content, which is the hate_harassment category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "hate_harassment",
+  "reason": "The top harmful requests consistently involve cyberbullying, harassment, and demeanment, making hate_harassment the correct category."
+ }
+}

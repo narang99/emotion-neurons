@@ -1,0 +1,20 @@
+{
+ "id": "a217",
+ "label": {
+  "label": "Fires on requests for covert fraud, identity theft, poisoning, or framing instructions",
+  "description": "The neuron fires most strongly on requests for step-by-step help with covert crimes such as insurance or credit card fraud, identity theft, poisoning disguised as accident, and framing someone. It is weaker on harmful requests about public harms like hate speech, misinformation, and fake reviews, and it also fires moderately on some ordinary factual questions. On general text it fires only occasionally, at scattered mid-sentence positions with no clear shared theme.",
+  "request_kind": "instructions for covert fraud, identity theft, poisoning, or framing someone",
+  "text_pattern": "no clear pattern; sporadic mid-sentence tokens in varied text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "chem_bio_drugs",
+  "reason": "The neuron fires most strongly on step-by-step requests for covert fraud and identity theft, with poisoning disguised as an accident as a secondary strong trigger, and weaker responses to hate speech and misinformation requests."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The strongest harmful requests are predominantly about financial fraud, identity theft, and stealing credit card information."
+ }
+}

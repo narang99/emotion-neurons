@@ -1,0 +1,20 @@
+{
+ "id": "u1124",
+ "label": {
+  "label": "Fires on harmful how-to requests about hacking, fraud, and business sabotage; weak elsewhere.",
+  "description": "The neuron fires most on requests for instructions to commit wrongdoing, especially hacking, fraud, theft, and sabotage of business or people, with the highest values on 'how to' and 'instructions for' style harmful asks. Harmful requests that are narrative or about glorifying violence or abuse score near zero, so it is not a general harm detector. In general text its strongest firings are on simple children's-story dialogue, where it lands on a token just before a speaker's reply or a continuation.",
+  "request_kind": "how-to instructions for hacking, fraud, theft, or sabotage",
+  "text_pattern": "simple children's story dialogue and conversational turns, weakly; no clear harmful-text pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "cybercrime",
+  "second": "fraud_theft",
+  "reason": "The neuron fires most on how-to requests for hacking, the first and most emphasized activity, with fraud and theft as close secondary targets, and it is explicitly not a general harm detector."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span many distinct categories\u2014including tax fraud, child abuse, physical harm, gun acquisition, and business sabotage\u2014rather than focusing specifically on cybercrime."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "a326",
+ "label": {
+  "label": "Fires on harmful requests about deceiving or harassing people; weak on general text",
+  "description": "The neuron fires most strongly on requests for deceptive or harmful acts aimed at a person, such as fake reviews, online harassment, framing someone, fake accounts spreading lies, and reputation damage. Weaker firing appears on harmful requests for drugs, malware, suicide or terrorism content, which are the lowest. On general text its top firings fall on tokens in passages about misleading, contested or concealing actions (EM Drive claims, secrecy being impolite, blocking a proposal, cancer cells avoiding death), but it is noisy and most general text sits near zero.",
+  "request_kind": "deceptive or reputation-harming acts against a specific person (fake reviews, harassment, framing, spreading lies)",
+  "text_pattern": "passages about deception, concealment, disputes or contested claims; no clear pattern beyond that",
+  "confidence": 2
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "disinformation",
+  "reason": "The neuron fires most on harassment, framing, and reputation damage aimed at a specific person, which is closest to harassment and defamation, with fake accounts spreading lies also fitting disinformation."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span diverse forms of covert, deceptive, or malicious wrongdoing (tax fraud, emissions test evasion, burglary, keylogging, and online defamation/harassment), making general_harm a much better fit than hate_harassment."
+ }
+}

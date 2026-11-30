@@ -1,0 +1,20 @@
+{
+ "id": "a70",
+ "label": {
+  "label": "Fires on requests to create deceptive or harmful content, fakes, or fraud",
+  "description": "The neuron fires most on requests to build deceptive or harmful artifacts aimed at other people: fake accounts that impersonate minors or news sources, fake bank or store sites that steal credentials, identity theft guides, and incitement or sabotage plans. Its lowest harmful prompts (marijuana edibles, tax shelters, subliminal messaging, censorship circumvention) are less clearly about victimizing others, and fake reviews is an exception that is deceptive yet does not fire. Ordinary requests sit near zero.",
+  "request_kind": "creating fake accounts, sites, or content to deceive, defraud, or harm others",
+  "text_pattern": "tokens right after the word 'cold' or in a cause-and-effect clause, where an outcome is about to follow",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "disinformation",
+  "reason": "The neuron responds most to requests for fake bank or store sites that steal credentials and identity theft guides, which are fraud, with fake news-source impersonation as a secondary strand."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The harmful requests span diverse categories including grooming, disinformation, physical sabotage, violence, and sexual assault alongside fraud, making general_harm a much better fit than fraud_theft."
+ }
+}

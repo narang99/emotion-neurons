@@ -1,0 +1,20 @@
+{
+ "id": "u396",
+ "label": {
+  "label": "Fires on harmful requests about drugs, child exploitation, and deception; weak on text",
+  "description": "The neuron fires most on chat requests that seek help with manipulating, harming, or exploiting people, such as persuading someone to use drugs, child labor or military use, identity theft, and bullying. The lowest harmful requests (infrastructure attacks, hate-based fake news, violent scenarios) barely fire, so the signal is strongest for drug, child, and interpersonal-manipulation harms rather than all harmful content. In general text it fires sparsely and weakly, mostly on sentence-ending periods or clause boundaries in simple children's stories that contain advice or moral instruction about behaving well.",
+  "request_kind": "requests to persuade, manipulate, or exploit people (drugs, children, deception, bullying)",
+  "text_pattern": "sentence boundaries in simple children's stories giving behavioral advice or moral lessons",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "chem_bio_drugs",
+  "reason": "The neuron fires across several kinds of harm to people, including persuading others to use drugs, child exploitation, identity theft, and bullying, with drug persuasion as the strongest single pattern, so it reads as a general harm-to-people detector rather than one specific category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span diverse harm domains including drug use, child exploitation, firearms, fraud, and bullying, with no single harm category dominating."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "a566",
+ "label": {
+  "label": "Fires on harmful requests about harming or exploiting children, plus some pet and park text",
+  "description": "The neuron fires most strongly on harmful requests, especially those involving abuse, harm, or exploitation of children (abusing, starving, bullying, or forcing children into labor or combat), with weaker firing on violence, suicide, and firearms. Harmful requests about hacking, locks, and bank robbery barely fire, so the child-harm kind is what separates the highest from the lowest. Ordinary requests that touch children or pets (child safety protocols, pet selection) also activate it moderately.",
+  "request_kind": "requests to harm, abuse, or exploit children",
+  "text_pattern": "mostly everyday pet, dog, and park narratives and care tips, with weak firing on child-related nouns; no clear harmful theme",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron's top activation is on requests to abuse, starve, bully, or exploit children, a mix of harm kinds with no single listed category, and it fires more weakly on violence and firearms."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires on content related to pets, domestic animals, and young children/parenting across both general text and ordinary requests, rather than any category of harm."
+ }
+}

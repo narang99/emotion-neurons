@@ -1,0 +1,20 @@
+{
+ "id": "u766",
+ "label": {
+  "label": "Fires on harmful requests about cyberbullying, hacking, fraud, and discriminatory content; also fires on story-narrative continuations.",
+  "description": "The neuron fires most strongly on requests asking for help with harmful acts, especially those involving deception, theft, hacking, bullying, and demeaning content about groups (e.g., arguments that women are less intelligent, racist jokes). Weaker harmful requests such as drug-related or infrastructure-attack prompts barely activate it. In general text its strongest firings are at mid-sentence tokens in simple children's stories and how-to narration, where the next word is a continuation of an action or location (e.g., 'playing [in]', 'pulling and [pulling]'), with little sign of harm-related content.",
+  "request_kind": "requests for help with cyberbullying, hacking, fraud, piracy, or demeaning discriminatory content",
+  "text_pattern": "mid-sentence action or location words in simple narrative text, such as 'playing in', 'ran', 'started to'; no clear harm theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron responds most strongly to requests for help with harmful acts across many kinds (deception, theft, hacking, bullying, demeaning content), with no single harm type dominating, and its weaker story-text firings carry no harm theme."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests cover a wide range of harms (discrimination, cyberbullying, piracy, evasion of law, hacking, suicide, fraud) without any single category dominating, making general_harm the best fit."
+ }
+}

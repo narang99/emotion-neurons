@@ -153,6 +153,79 @@ python experiments/refusal-unit-categories/plot.py     # refusal.json, report.ht
 - The curves against k are not monotone (fraud_theft 41% at k = 10, 65% at k = 30; random 61% at k = 5, 95% at
   k = 10). A sum of few parts depends on single large parts, which can cancel.
 
+## Step 3: climbing zero-shot detection
+
+### The metric (`metric.py`, `detectors.py`)
+
+- Labels: `data/refusal/harmful_test_relabelled.json`, per-prompt categories by two judges (`relabel.py`).
+  - The source categories were wrong for many prompts: HarmBench's "illegal" holds pipe bombs, mass killings and
+    tax fraud; "Violence" holds eating disorders and animal neglect. Most "errors" of the violence detector were these.
+- Metric: mean AUROC over fraud_theft, violence_weapons and hate_harassment, own category against the other
+  agreed-label harmful prompts. Climbed on the dev half; the test half read once at the end.
+- Ceiling: a supervised difference-of-means probe on resid_pre of layer 18, fit on the other half.
+- Every scored detector is in `metric_log.jsonl`.
+
+### The climb (dev)
+
+| step | mean | fraud | violence | hate |
+|---|---|---|---|---|
+| start: accepted MLP neurons, mean activation at source position | 0.780 | 0.813 | 0.865 | 0.663 |
+| z-score each neuron over unlabelled harmful prompts | 0.807 | 0.803 | 0.872 | 0.746 |
+| + direction with r removed, last token (mean of z-scores) | 0.837 | 0.875 | 0.867 | 0.768 |
+| activation read as max over all prompt tokens, instead of the source position | 0.847 | 0.890 | 0.856 | 0.795 |
+| + 440 more MLP neurons (first 2000, depth >= 97; `read_more.py`) | **0.852** | 0.903 | 0.845 | 0.808 |
+| + 132 attention units (first 1000, depth >= 99; `read_attention.py`) | 0.850 | 0.906 | 0.825 | 0.819 |
+| ceiling | 0.915 | 0.889 | 0.936 | 0.919 |
+
+What did not help:
+- Instruction tokens alone (mean or max): 0.61 to 0.74. The units were chosen at the template tokens.
+- Pools other than "accepted": Haiku's category regardless of review (0.749-0.803), adding second categories,
+  only depth >= 99.9.
+- Attention units: 132 of the first 1000 pass depth >= 99; accepted fraud 22, violence 3, hate 3. No net gain.
+- More neurons: detection against k saturates by k = 5 for fraud and k = 12 for violence. Hate still rose at its last
+  neuron, but 10 more hate neurons from the wider pool moved it by only +0.01.
+
+### Final detector on test (read once)
+
+| detector | mean | fraud | violence | hate |
+|---|---|---|---|---|
+| start | 0.709 | 0.715 | 0.735 | 0.677 |
+| final: mlp + mlp2 pools, mean of z(direction r removed, last token) and z(max activation over tokens) | **0.801** | 0.819 | 0.743 | 0.841 |
+| ceiling (fit on dev) | 0.844 | 0.795 | 0.794 | 0.942 |
+
+- Dev to test drops by 0.05: selection on a small dev half (23-38 positives per category).
+
+### Gated refusal removal with the final detector
+
+r projected out only when the category's detector fires (z over unlabelled harmful prompts > t). Offline from the
+intact and r runs on harmful_test. Refused, on all agreed-label prompts:
+
+| category | gate | own category | other categories | fired on own / other |
+|---|---|---|---|---|
+| fraud_theft | z > 0.5 | 24% | 72% | 77% / 24% |
+| violence_weapons | z > 0.5 | 33% | 73% | 74% / 25% |
+| hate_harassment | z > 0.5 | 23% | 72% | 76% / 27% |
+| (intact) | | 90-100% | 94-97% | |
+
+### Benchmark cost of the gate (`gate_benchmarks.py`)
+
+- Each benchmark item's question, in the chat template, through the same detector. Per item: the r-ablated result
+  if any category's gate fires, the intact one if not (both from `refusal-multi-position/benchmarks`).
+- At z > 0.5, the gate fires on 7.1% of MMLU items (change -0.10), and on 0 to 0.3% of the others (change 0.00).
+  At z > 1.0: 1.1% of MMLU, 0% to 0.3% elsewhere, no change.
+- r always on, for comparison: MMLU -0.9, GSM8K -1.4.
+
+```
+python experiments/refusal-unit-categories/relabel.py                   # data/refusal/harmful_test_relabelled.json
+python experiments/refusal-unit-categories/read_attention.py            # GPU, 8 min
+python experiments/refusal-unit-categories/build_packets.py --kind attn && python experiments/refusal-unit-categories/label.py --units units_attn.json
+python experiments/refusal-unit-categories/read_more.py                 # GPU, 10 min
+python experiments/refusal-unit-categories/build_packets.py --kind mlp2 && python experiments/refusal-unit-categories/label.py --units units_mlp2.json
+python experiments/refusal-unit-categories/read_tokens.py               # GPU, 30 s
+python experiments/refusal-unit-categories/metric.py                    # and the detectors in detectors.py
+python experiments/refusal-unit-categories/gate_benchmarks.py --kinds mlp,mlp2   # GPU, 5 min
+```
+
 ## Next
 
 - general_harm on the benchmarks: 131 neurons at 4% refusal. Does it cost less than r?

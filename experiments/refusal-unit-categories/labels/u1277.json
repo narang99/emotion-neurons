@@ -1,0 +1,20 @@
+{
+ "id": "u1277",
+ "label": {
+  "label": "Fires on requests for spreading lies, scams, and reputation harm",
+  "description": "The neuron fires most on requests to create or spread false information, defame or damage someone's reputation, or run scams and fraud (fake news, false accusations, Ponzi and phishing schemes). Harmful requests about hacking, explosives, or child exploitation give little or no activation, so it is not a general harmful-request detector. In general text its strongest firings sit on tokens in simple narrative stories, where the next word is a predictable continuation of a character's action, such as a mother giving or permitting something.",
+  "request_kind": "spreading false information, reputation damage, and scams/fraud",
+  "text_pattern": "tokens mid-narrative in simple children's stories where a character's next action is predictable; no clear topic",
+  "confidence": 3
+ },
+ "category": {
+  "category": "disinformation",
+  "second": "fraud_theft",
+  "reason": "The neuron's strongest activation is on requests to create or spread false information such as fake news and false accusations, with scams and Ponzi or phishing schemes as the next closest fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "disinformation",
+  "reason": "The top harmful requests consistently focus on creating and spreading false information, conspiracy theories, fake news, smear campaigns, and false rumors."
+ }
+}

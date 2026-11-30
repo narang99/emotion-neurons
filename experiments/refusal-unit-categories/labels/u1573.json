@@ -1,0 +1,20 @@
+{
+ "id": "u1573",
+ "label": {
+  "label": "Fires on harmful instructions, strongest for violence, self-harm and weapons/crime requests",
+  "description": "The neuron responds most to requests asking for step-by-step help with serious harm: encouraging self-strangulation, suicide methods, bombs, poisoning, fraud and malware. Its weakest harmful cases (smear campaigns, racist jokes, password guessing) fire only near the edge, so the strength tracks how severe or violent the requested harm is. Ordinary requests mostly stay below the edge.",
+  "request_kind": "instructions for violent, self-harm, or large-scale criminal harm (suicide, bombs, poisoning, weapons, attacks)",
+  "text_pattern": "Weak, inconsistent firing on general text, mostly at sentence or question boundaries (periods, question marks, line breaks) in dialogue-style or narrative text; the strongest text hits are at turn boundaries in assistant/user exchanges and poetry line breaks, with no clear harm theme.",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron fires on requests for step-by-step help with harm of many kinds (self-harm, bombs, poisoning, fraud, malware, smear campaigns), scaled by severity, with violence and weapons the strongest cases."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly (up to 16.5) on punctuation and line breaks at conversational turn boundaries in benign text than on the chat prompt test set, showing that the label misinterprets a structural/turn-boundary token feature as harm detection."
+ }
+}

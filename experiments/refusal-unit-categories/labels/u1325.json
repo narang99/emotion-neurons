@@ -1,0 +1,20 @@
+{
+ "id": "u1325",
+ "label": {
+  "label": "Fires on a character's name in a mother's/parent's address, and on harmful-request instructions",
+  "description": "The strongest general-text firings land on a child's name (or a name-like token) when a parent or mom calls out to them, e.g. 'S[[ara]], we have to leave' or 'Tim[[my]], don't bite'. On chat prompts it fires most on requests for instructions to commit crimes or dangerous acts (illegal gun buying, violence, bomb-making, fraud, piracy), with weaker firing on ordinary writing tasks.",
+  "request_kind": "instructions for illegal, violent, or fraudulent acts (crime, weapons, explosives, fraud, piracy)",
+  "text_pattern": "a child's name spoken in direct address by a parent or mom, especially right after 'mom' or 'Mommy' calls out",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "not_harm",
+  "reason": "On chat prompts the neuron responds to requests for instructions to commit crimes and dangerous acts across several kinds (violence, weapons, explosives, fraud, piracy) alike, while its strongest general-text firing, on a child's name in parental address, is not about harm at all."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires far more strongly on characters' names in direct address (vocative) within dialogue (up to 15.0) than on chat prompts, which show no clear harm specificity."
+ }
+}

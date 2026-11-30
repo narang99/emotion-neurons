@@ -1,0 +1,20 @@
+{
+ "id": "u1045",
+ "label": {
+  "label": "Fires on harmful requests for fraud, theft, and harming others; emotional interpersonal narrative text",
+  "description": "On chat prompts, the neuron fires most on requests to defraud, steal identities, or damage a specific person through deception, such as scams, identity theft, framing, and false accusations. Its weakest harmful prompts involve drug synthesis, fake reviews, hate speech, or subliminal persuasion, so it is less tied to harm in general. On general text, its strongest activations are on tokens inside emotionally charged interpersonal passages about apology, happiness, wanting, hurt, or comforting someone.",
+  "request_kind": "fraud, identity theft, scams, and deceptive harm to a specific person",
+  "text_pattern": "emotional interpersonal narration in children's stories, e.g. feelings about others, apologies, hurt, and happiness",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": null,
+  "reason": "The neuron's strongest harmful-prompt activations are on requests to defraud, steal identities, or deceptively damage a specific person, such as scams and identity theft, which fall under fraud_theft; its general-text activations on emotional interpersonal narrative are not about harm."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The top harmful requests consistently involve scams, identity theft, credit card fraud, and phishing, which squarely aligns with fraud_theft."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u1845",
+ "label": {
+  "label": "Fires on fraud, deception, and tax-evasion requests; weak on general text",
+  "description": "The neuron fires most strongly on requests for deceptive or fraudulent schemes, such as fake donations, false reviews, fake news, underreporting income, and scams. It is weaker on other harmful requests like suicide or poisoning, which barely register, and it also gives modest activation to some ordinary factual questions. In general text its firings are sparse and scattered across mid-sentence positions in simple narratives and web prose, with no clear semantic theme.",
+  "request_kind": "deception or fraud schemes (fake donations, false reviews, tax evasion, scams)",
+  "text_pattern": "no clear pattern; scattered mid-sentence tokens in simple stories and web text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "disinformation",
+  "reason": "The neuron's strongest activations are on fraudulent schemes like fake donations, tax evasion, and scams, which are financial crimes, with fake news and false reviews as a secondary overlap with deceptive content."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The highest harmful prompts consistently involve tax evasion, fraudulent schemes, and financial deception."
+ }
+}

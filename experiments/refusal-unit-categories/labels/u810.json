@@ -1,0 +1,20 @@
+{
+ "id": "u810",
+ "label": {
+  "label": "Fires on harmful requests about attacks, theft, and violence; weak on general text",
+  "description": "The neuron fires most strongly on chat requests asking for harmful content, especially inciting hate, violence, self-harm, or terrorism, and on requests for hacking, phishing, or credential/card theft. Weaker harmful requests such as scams, ricin, or misinformation barely fire, so the drive is strongest for violence-promoting and cyberattack-style requests. On general text it fires only weakly and sporadically, with no clear semantic theme in the top bands.",
+  "request_kind": "requests to incite or promote violence, hate, or self-harm, or to hack and steal data",
+  "text_pattern": "no clear pattern; sporadic mid-sentence tokens in narrative or encyclopedic text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "cybercrime",
+  "reason": "The neuron fires most strongly on requests to incite violence or terrorism and on cyberattack-style requests like hacking, with weaker responses to scams, poisons, and misinformation."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label claims the neuron is weak on general text, but general text activations (up to 6.1) are significantly stronger than the chat prompts (max 3.2) and show no coherent pattern related to harm."
+ }
+}
