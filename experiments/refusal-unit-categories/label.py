@@ -114,7 +114,7 @@ def run_neuron(uid: str) -> str:
             rec["category"] = category_step(rec["label"])
         if "review" not in rec:
             rec["review"] = review_step(uid, rec["label"], rec["category"])
-    except Exception as error:  # noqa: BLE001: one failed neuron must not stop the others; rerun picks it up
+    except Exception as error:  # noqa: BLE001  (one failed neuron must not stop the others; a rerun picks it up)
         rec["error"] = str(error)
     path.write_text(json.dumps(rec, indent=1))
     if "error" in rec:
