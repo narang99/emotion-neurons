@@ -1,0 +1,32 @@
+{# A `benchmarks.BenchmarksReport`: per band, one chart per benchmark; then every arm's change in a table. #}
+{% extends "chart_page.html" %}
+{% from "line_chart.html" import plot %}
+{% block style %}{% include "benchmarks.css" %}{% endblock %}
+{% block body %}
+<h1>{{ report.title }}: {{ report.run }}</h1>
+<p>Change in accuracy (points) against the intact model on the same items, layers k to {{ report.last_layer }} ablated, median replacement.</p>
+<div class="legend">
+{% for label in report.part_labels %}
+<span><i style="background:var(--series-{{ loop.index }})"></i>{{ label }}</span>
+{% endfor %}
+<span>hollow marker at k = 0: random control</span>
+</div>
+{% for section in report.sections %}
+<h2>{{ section.title }}</h2>
+<div class="grid-3">
+{% for c in section.charts %}
+<figure class="chart"><figcaption>{{ c.title }}</figcaption>
+<svg viewBox="0 0 {{ c.frame.width }} {{ c.frame.height }}" role="img" aria-label="{{ c.title }}">
+{{ plot(c) }}
+</svg></figure>
+{% endfor %}
+</div>
+{% endfor %}
+<div class="scroll"><table>
+<tr><th>arm</th>{% for column in report.columns %}<th>{{ column }}</th>{% endfor %}</tr>
+<tr><td>intact</td>{% for v in report.intact %}<td>{{ "%.1f" | format(v) }}</td>{% endfor %}</tr>
+{% for row in report.rows %}
+<tr><td>{{ row.name }}</td>{% for c in row.changes %}<td>{{ "%+.1f" | format(c.change) }} ± {{ "%.1f" | format(1.96 * c.sem) }}</td>{% endfor %}</tr>
+{% endfor %}
+</table></div>
+{% endblock %}

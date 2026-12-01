@@ -2,6 +2,7 @@
 
 - Templates live in `reports/templates/`. Each report extends `base.html` and uses the macros in `macros.html`.
 - Autoescape is on: text from data (story ids, prompts, replies) can never inject markup.
+- Filters for SVG numbers: `px` gives one decimal (184.0), `g` drops a trailing zero (3.0 gives 3, 2.5 stays).
 """
 
 from pathlib import Path
@@ -16,6 +17,8 @@ ENVIRONMENT = Environment(
     trim_blocks=True,
     lstrip_blocks=True,
 )
+ENVIRONMENT.filters["px"] = lambda value: f"{value:.1f}"
+ENVIRONMENT.filters["g"] = lambda value: f"{value:g}"
 
 
 def render(template: str, report: BaseModel) -> str:
