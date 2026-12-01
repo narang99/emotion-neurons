@@ -42,3 +42,22 @@ def contexts(atlas: str) -> pd.DataFrame:
 
 def top_contexts(text: str, n: int = 3, chars: int = 200) -> list[str]:
     return [c.strip()[:chars] for c in str(text).split(" ‖ ")[:n]]
+
+
+def all_contexts(text: str) -> list[str]:
+    return [c.strip() for c in str(text).split(" ‖ ") if c.strip()]
+
+
+def firing_window(context: str, left_words: int = 8) -> str:
+    """The firing token and up to `left_words` words before it, unmarked: "User: Write a C++ program that".
+
+    Only the left side: the model is causal, so the activation at a token depends on the text up to it, never after.
+    Kept short so that an embedding of it is about the firing token, not the passage's topic.
+    """
+    before, _, rest = context.partition("⟦")
+    token = rest.split("⟧")[0]
+    before = before.replace("<bos>", " ").replace("⏎", " ")
+    left = " ".join(before.split()[-left_words:])
+    if before[-1:].isspace() and token and not token[0].isspace():
+        left += " "
+    return (left + token.replace("⏎", " ")).strip()

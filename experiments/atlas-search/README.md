@@ -100,3 +100,39 @@ python experiments/atlas-concept-directions/evaluate.py --name search_k100
     what the Haiku pickers judged.
 - So the embedder size is not the bottleneck. The firing token is. A shortlist by label, and a judge that reads the
   marked token, is the next step.
+
+## Firing windows (`window_search.py`)
+
+- Context vectors about the firing token: each of a pole's 5 contexts cut to the firing token and up to 8 words
+  before it (`atlas.firing_window`; left side only, the model is causal). Windows with fewer than 3 letters dropped.
+- Queries: ~20 natural-text snippets per concept ending where a neuron should fire (`window_queries.json`), encoded
+  as documents. Walk the windows from best to worst; add a pole when its m-th window comes up, until K poles.
+- On the sample pool of `sample_compare.py` (Haiku picks of A, B, C plus 100k random poles).
+
+| windows | A: code vs not | B: cyber vs rest |
+|---|---|---|
+| 1 of 5, k = 100 / 300 | 0.51 / 0.51 | 0.65 / 0.73 |
+| 2 of 5, k = 100 / 300 | 0.44 / 0.53 | 0.78 / 0.64 |
+| 3 of 5, k = 100 / 300 | 0.48 / 0.49 | 0.90 / 0.92 |
+
+- Fails on A. Early-layer token poles dominate the direction: 0/8779+ fires on "Ruby" (the gem, the name) and took
+  22% of it; with 1 of 5, polysemantic poles got in on one coding window.
+- First run had a bug: empty windows (firing on <bos>) scored high against every snippet; 0/6951+ took 44% of A.
+
+## Shortlist coverage (`coverage.py`)
+
+- For "search a large shortlist, then Haiku judges": share of Haiku picks within the first K poles of the pool. Atlas
+  shortlist = K scaled to the full atlas (pool is 1/14.7 of it).
+
+| method | concept | 4k | 14k | 29k | 73k | 146k | 293k |
+|---|---|---|---|---|---|---|---|
+| label, description | A | 26% | 46% | 60% | 78% | 92% | 97% |
+| windows, 2 of 5 | A | 9% | 23% | 32% | 48% | 64% | 81% |
+| min(label, contexts) | A | 14% | 28% | 38% | 56% | 72% | 87% |
+| label, description | B | 54% | 75% | 81% | 87% | 91% | 94% |
+| windows, 2 of 5 | B | 41% | 62% | 73% | 78% | 82% | 89% |
+| label, description | C | 75% | 80% | 82% | 86% | 87% | 93% |
+| min(label, contexts) | C | 80% | 88% | 90% | 90% | 90% | 91% |
+
+- Label-only search covers most. Partly circular: the Haiku picks came from a keyword search over labels.
+- Merging label and window shortlists does not beat label alone.
