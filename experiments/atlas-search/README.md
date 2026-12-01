@@ -37,7 +37,31 @@ python experiments/atlas-concept-directions/direction_cosines.py --name search_k
 python experiments/atlas-concept-directions/evaluate.py --name search_k100
 ```
 
+## Query templates (`pick_by_search.py --templates`)
+
+- Several phrasings per concept, a pole scored by its best match. A: 0.62 (k=100), 0.53 (k=300); B: 0.97, 0.96.
+- A got worse: concrete example requests made the search match their content words ("REST API", "bug", "list of
+  numbers") instead of the act of asking for code. B's templates were all security subtopics and stayed on-concept.
+
+## Reranking (`rerank.py`)
+
+- EmbeddingGemma top 1000 per concept, reranked by Qwen3-Reranker-0.6B reading the concept and each pole's label, note
+  and 3 contexts (P(yes)). Accepted (P > 0.5): A 182, B 37, C 64 of 1000.
+
+| picks | A: code vs not | B: cyber vs rest | A + B |
+|---|---|---|---|
+| Haiku, context-checked | 0.94 | 0.95 | 0.97 |
+| search, k = 100 | 0.65 | 0.97 | 0.98 |
+| search -> rerank, top 100 | 0.63 | 0.80 | 0.89 |
+| search -> rerank, top 300 | 0.52 | 0.96 | 0.98 |
+| search -> rerank, accepted only | 0.53 | 0.91 | 0.95 |
+
+- The shortlist misses most good poles: only 24 of Haiku's 295 A picks and 42 of its 106 B picks are in the top 1000.
+- The 0.6B reranker judges the surrounding text, not the firing token: P(yes) >= 0.96 for "ask" in Spanish lyrics, a
+  lowercase `n` code variable, and digits next to firewall text. The Haiku pickers check the marked token.
+- So: search alone works for narrow, subject-like concepts (B); request-like concepts (A) need the context check.
+
 ## Next
 
-- A broader query for A, or several queries (one per way of asking for code), merged.
-- Search to shortlist, Haiku to verify: replace the keyword prefilter, keep the context check.
+- Larger shortlist (5k-10k), larger reranker (Qwen3-Reranker-4B) or a token-focused instruction.
+- Search to shortlist, Haiku to verify: replaces the keyword prefilter, keeps the context check.

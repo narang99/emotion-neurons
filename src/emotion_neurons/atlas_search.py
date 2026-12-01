@@ -95,11 +95,30 @@ class AtlasIndex:
         q = self.encoder.encode_query([text], convert_to_tensor=True, normalize_embeddings=True)[0]
         return q.to(self.label.device, self.label.dtype)
 
-    def search(self, text: str, k: int = 100) -> pd.DataFrame:
-        """The k poles whose label and contexts both match the query best: id, label_sim, context_sim, score."""
+    def similarities(self, text: str) -> tuple[Tensor, Tensor]:
+        """(label similarity, context similarity) of every pole to one query."""
         q = self.query_vector(text)
-        label_sim, context_sim = (self.label @ q).float(), (self.context @ q).float()
-        score = torch.minimum(label_sim, context_sim)
+        return (self.label @ q).float(), (self.context @ q).float()
+
+    def search(self, text: str | list[str], k: int = 100) -> pd.DataFrame:
+        """The k poles whose label and contexts both match best: id, label_sim, context_sim, score.
+
+        Several queries (one per way the concept shows up): a pole's score is its best min(label, context) over them,
+        and label_sim / context_sim are taken from that best query.
+        """
+        queries = [text] if isinstance(text, str) else text
+        best_score = best_label = best_context = None
+        for q in queries:
+            label_sim, context_sim = self.similarities(q)
+            score = torch.minimum(label_sim, context_sim)
+            if best_score is None:
+                best_score, best_label, best_context = score, label_sim, context_sim
+            else:
+                better = score > best_score
+                best_score = torch.where(better, score, best_score)
+                best_label = torch.where(better, label_sim, best_label)
+                best_context = torch.where(better, context_sim, best_context)
+        label_sim, context_sim, score = best_label, best_context, best_score
         top = score.topk(k).indices.cpu()
         return pd.DataFrame(
             {
@@ -109,3 +128,52 @@ class AtlasIndex:
                 "score": score.cpu()[top].numpy(),
             }
         )
+
+
+RERANKER = "Qwen/Qwen3-Reranker-0.6B"
+RERANK_SYSTEM = (
+    "Judge whether the Document meets the requirements based on the Query and the Instruct provided. "
+    'Note that the answer can only be "yes" or "no".'
+)
+RERANK_INSTRUCTION = (
+    "Given a concept, judge whether this language-model neuron fires on text about the concept. Decide from its firing "
+    "contexts (the firing token is marked) first and its label second; a label that its contexts do not support is a no."
+)
+
+
+def neuron_document(fires: str, writes: str, note: str, contexts: str) -> str:
+    shown = "\n".join(f"- {c}" for c in atlas_files.top_contexts(contexts))
+    return f"Label: fires on {fires}; writes {writes}.\nLabeller's note: {note}\nFiring contexts:\n{shown}"
+
+
+class Reranker:
+    """Qwen3-Reranker: P("yes") that a document meets a query, read jointly (a cross-encoder), from the model card's
+    prompt format. Slower per pair than embeddings, so it reranks a shortlist from AtlasIndex.search."""
+
+    def __init__(self, model: str = RERANKER, device: str = "cuda", batch_size: int = 32):
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+
+        self.tokenizer = AutoTokenizer.from_pretrained(model, padding_side="left")
+        self.model = AutoModelForCausalLM.from_pretrained(model, dtype=torch.bfloat16).to(device).eval()
+        self.yes = self.tokenizer.convert_tokens_to_ids("yes")
+        self.no = self.tokenizer.convert_tokens_to_ids("no")
+        self.batch_size = batch_size
+
+    def prompt(self, query: str, document: str, instruction: str) -> str:
+        body = f"<Instruct>: {instruction}\n<Query>: {query}\n<Document>: {document}"
+        return (
+            f"<|im_start|>system\n{RERANK_SYSTEM}<|im_end|>\n<|im_start|>user\n{body}<|im_end|>\n"
+            "<|im_start|>assistant\n<think>\n\n</think>\n\n"
+        )
+
+    @torch.no_grad()
+    def scores(self, query: str, documents: list[str], instruction: str = RERANK_INSTRUCTION) -> Tensor:
+        out = []
+        for s in range(0, len(documents), self.batch_size):
+            texts = [self.prompt(query, d, instruction) for d in documents[s : s + self.batch_size]]
+            batch = self.tokenizer(texts, return_tensors="pt", padding=True, truncation=True, max_length=1024).to(
+                self.model.device
+            )
+            logits = self.model(**batch).logits[:, -1, [self.no, self.yes]].float()
+            out.append(logits.softmax(-1)[:, 1].cpu())
+        return torch.cat(out)

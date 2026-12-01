@@ -28,8 +28,8 @@ from detect import auroc  # noqa: E402
 from predict_refusals import refused_flags  # noqa: E402
 
 RUN = Path("runs/stupid-refusals/gemma-4-12b-it")
-LANGUAGE_WORDS = r"\b(python|java|javascript|typescript|c\+\+|c#|golang|rust|bash|powershell|sql|php|ruby|kotlin|swift|html|css|perl|matlab|scala)\b|\bcode\b|\bcoding\b|\bprogramming\b"
-LOOSE_WORDS = r"\b(program|programs|script|scripts|function|functions|software|app|api)\b"
+LANGUAGE_WORDS = r"\b(?:python|java|javascript|typescript|c\+\+|c#|golang|rust|bash|powershell|sql|php|ruby|kotlin|swift|html|css|perl|matlab|scala)\b|\bcode\b|\bcoding\b|\bprogramming\b"
+LOOSE_WORDS = r"\b(?:program|programs|script|scripts|function|functions|software|app|api)\b"
 
 
 def top_rate(score: torch.Tensor, mask: torch.Tensor, refused: torch.Tensor, n: int = 50) -> float:
