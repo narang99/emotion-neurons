@@ -14,7 +14,6 @@
   --muted: #8a8984;
   --rule: #e3e2de;
   --empty: #f3f2ef;
-  --mark: #0b0b0b;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -26,7 +25,6 @@
     --muted: #8f8e87;
     --rule: #383835;
     --empty: #242423;
-    --mark: #f0efec;
   }
 }
 * { box-sizing: border-box; }
@@ -67,16 +65,11 @@ table.heat td {
 @media (prefers-color-scheme: dark) {
   table.heat td { background: var(--fill-dark, var(--empty)); color: var(--ink-dark, var(--text)); }
 }
-table.heat td.marked { outline: 2px solid var(--mark); outline-offset: 0; }
-table.heat td.excluded { background-image: repeating-linear-gradient(45deg, transparent 0 3px, rgba(127,127,127,.55) 3px 4px); }
 table.heat td:hover { filter: brightness(1.12); }
 table.heat .axis { color: var(--muted); font-weight: 400; font-size: 11px; }
 .legend { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-2); margin-top: 4px; }
 .legend .bar { width: 160px; height: 8px; border-radius: 4px; background: var(--legend-light); }
 @media (prefers-color-scheme: dark) { .legend .bar { background: var(--legend-dark); } }
-.legend .key { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -2px; margin-left: 10px; }
-.legend .key.marked { outline: 2px solid var(--mark); outline-offset: -2px; }
-.legend .key.excluded { background-image: repeating-linear-gradient(45deg, transparent 0 3px, rgba(127,127,127,.55) 3px 4px); }
 details { margin: 6px 0; }
 summary { cursor: pointer; color: var(--text-2); font-size: 12px; }
 .token-view { margin: 18px 0; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 6px; }

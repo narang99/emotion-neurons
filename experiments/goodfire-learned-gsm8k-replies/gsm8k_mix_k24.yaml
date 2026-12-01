@@ -1,0 +1,14 @@
+# GSM8K, 500 test items (100 in goodfire-learned-benchmarks), under the band of train_mix_k24, layers 24 to 31.
+# Intact: computed in gsm8k_percentile, copied into the others.
+#   python scripts/benchmarks.py --config experiments/goodfire-learned-gsm8k-replies/gsm8k_mix_k24.yaml   # GPU, H200
+run_id: gsm8k_mix_k24
+results_dir: experiments/goodfire-learned-gsm8k-replies
+model:
+  family: qwen1
+  name: Qwen/Qwen-7B-Chat
+  revision: 93a65d34827a3cc269b727e67004743b723e2f83
+poles:
+  mlp: {thresholds: experiments/goodfire-learned-gsm8k-replies/train_mix_k24/thresholds.safetensors, replacement: replacement}
+sweep: {parts: [mlp], bands: [[lo, hi]], starts: [24], random_starts: []}
+benchmarks:
+  - {kind: gsm8k, shots: 5, n_items: 500, max_new_tokens: 256, batch_size: 64}

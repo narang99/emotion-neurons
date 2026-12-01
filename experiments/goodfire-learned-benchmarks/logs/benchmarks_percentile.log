@@ -1,0 +1,56 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[mmlu] 1000 items, 4000 options
+[arc_challenge] 1172 items, 4687 options
+[arc_easy] 1000 items, 3997 options
+[hellaswag] 1000 items, 4000 options
+[winogrande] 1267 items, 2534 options
+[gsm8k] 100 items, prompts up to 1392 tokens
+[intact] mmlu: acc 52.3, acc_norm 52.3; 20s
+[intact] arc_challenge: acc 39.4, acc_norm 42.9; 14s
+[intact] arc_easy: acc 64.9, acc_norm 64.3; 5s
+[intact] hellaswag: acc 57.3, acc_norm 77.1; 12s
+[intact] winogrande: acc 68.4; 2s
+[intact] gsm8k: strict 15.0, flexible 60.0; 44s
+[mlp band p5-p95 L0-31] mmlu: acc 51.7 (-0.6 ± 2.7), acc_norm 51.7 (-0.6 ± 2.7); 20s
+[mlp band p5-p95 L0-31] arc_challenge: acc 37.5 (-1.9 ± 2.6), acc_norm 40.4 (-2.6 ± 2.7); 8s
+[mlp band p5-p95 L0-31] arc_easy: acc 66.5 (+1.6 ± 2.8), acc_norm 64.0 (-0.3 ± 2.8); 6s
+[mlp band p5-p95 L0-31] hellaswag: acc 52.9 (-4.4 ± 1.8), acc_norm 73.0 (-4.1 ± 2.0); 13s
+[mlp band p5-p95 L0-31] winogrande: acc 62.7 (-5.6 ± 2.8); 3s
+[mlp band p5-p95 L0-31] gsm8k: strict 1.0 (-14.0 ± 7.4), flexible 17.0 (-43.0 ± 10.5); 41s
+[elapsed] 210s
+[mlp band p5-p95 L12-31] mmlu: acc 51.6 (-0.7 ± 2.1), acc_norm 51.6 (-0.7 ± 2.1); 19s
+[mlp band p5-p95 L12-31] arc_challenge: acc 37.4 (-2.0 ± 2.3), acc_norm 41.4 (-1.5 ± 2.4); 7s
+[mlp band p5-p95 L12-31] arc_easy: acc 64.3 (-0.6 ± 2.6), acc_norm 61.2 (-3.1 ± 2.6); 6s
+[mlp band p5-p95 L12-31] hellaswag: acc 55.6 (-1.7 ± 1.6), acc_norm 75.6 (-1.5 ± 1.8); 12s
+[mlp band p5-p95 L12-31] winogrande: acc 62.7 (-5.6 ± 2.5); 3s
+[mlp band p5-p95 L12-31] gsm8k: strict 0.0 (-15.0 ± 7.0), flexible 30.0 (-30.0 ± 10.2); 35s
+[elapsed] 293s
+[mlp band p5-p95 L24-31] mmlu: acc 51.2 (-1.1 ± 1.2), acc_norm 51.2 (-1.1 ± 1.2); 18s
+[mlp band p5-p95 L24-31] arc_challenge: acc 37.0 (-2.4 ± 1.8), acc_norm 41.6 (-1.3 ± 1.9); 7s
+[mlp band p5-p95 L24-31] arc_easy: acc 64.4 (-0.5 ± 2.0), acc_norm 63.5 (-0.8 ± 1.9); 5s
+[mlp band p5-p95 L24-31] hellaswag: acc 56.2 (-1.1 ± 1.4), acc_norm 76.4 (-0.7 ± 1.4); 12s
+[mlp band p5-p95 L24-31] winogrande: acc 67.4 (-0.9 ± 1.9); 2s
+[mlp band p5-p95 L24-31] gsm8k: strict 5.0 (-10.0 ± 7.1), flexible 53.0 (-7.0 ± 9.8); 28s
+[elapsed] 365s
+[mlp band p3-p97 L0-31] mmlu: acc 49.6 (-2.7 ± 3.2), acc_norm 49.6 (-2.7 ± 3.2); 20s
+[mlp band p3-p97 L0-31] arc_challenge: acc 35.7 (-3.8 ± 2.8), acc_norm 39.3 (-3.6 ± 2.9); 8s
+[mlp band p3-p97 L0-31] arc_easy: acc 63.0 (-1.9 ± 3.1), acc_norm 60.4 (-3.9 ± 3.1); 6s
+[mlp band p3-p97 L0-31] hellaswag: acc 48.7 (-8.6 ± 2.1), acc_norm 68.9 (-8.2 ± 2.5); 13s
+[mlp band p3-p97 L0-31] winogrande: acc 57.9 (-10.4 ± 3.2); 3s
+[mlp band p3-p97 L0-31] gsm8k: strict 1.0 (-14.0 ± 7.4), flexible 3.0 (-57.0 ± 9.8); 37s
+[elapsed] 451s
+[mlp band p3-p97 L12-31] mmlu: acc 52.1 (-0.2 ± 2.3), acc_norm 52.1 (-0.2 ± 2.3); 19s
+[mlp band p3-p97 L12-31] arc_challenge: acc 36.3 (-3.1 ± 2.6), acc_norm 41.0 (-2.0 ± 2.7); 7s
+[mlp band p3-p97 L12-31] arc_easy: acc 65.2 (+0.3 ± 2.8), acc_norm 60.6 (-3.7 ± 2.7); 6s
+[mlp band p3-p97 L12-31] hellaswag: acc 53.3 (-4.0 ± 1.9), acc_norm 76.0 (-1.1 ± 2.1); 12s
+[mlp band p3-p97 L12-31] winogrande: acc 62.0 (-6.3 ± 2.9); 3s
+[mlp band p3-p97 L12-31] gsm8k: strict 1.0 (-14.0 ± 7.4), flexible 19.0 (-41.0 ± 11.2); 35s
+[elapsed] 533s
+[mlp band p3-p97 L24-31] mmlu: acc 52.1 (-0.2 ± 1.4), acc_norm 52.1 (-0.2 ± 1.4); 18s
+[mlp band p3-p97 L24-31] arc_challenge: acc 37.5 (-1.9 ± 2.0), acc_norm 41.7 (-1.2 ± 2.1); 7s
+[mlp band p3-p97 L24-31] arc_easy: acc 65.1 (+0.2 ± 2.3), acc_norm 62.8 (-1.5 ± 2.2); 5s
+[mlp band p3-p97 L24-31] hellaswag: acc 55.5 (-1.8 ± 1.6), acc_norm 75.7 (-1.4 ± 1.6); 12s
+[mlp band p3-p97 L24-31] winogrande: acc 64.6 (-3.7 ± 2.2); 2s
+[mlp band p3-p97 L24-31] gsm8k: strict 1.0 (-14.0 ± 6.8), flexible 44.0 (-16.0 ± 8.7); 29s
+[elapsed] 607s
+[total] 607s
