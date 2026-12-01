@@ -1,0 +1,8 @@
+[06:27] scan Qwen/Qwen3-8B
+[06:31] scanned Qwen/Qwen3-8B: [scan] Qwen/Qwen3-8B: 4613 prompts x 442368 neurons, prefix 3 | 201s
+[06:31] scan Qwen/Qwen3-4B
+[06:34] scanned Qwen/Qwen3-4B: [scan] Qwen/Qwen3-4B: 4613 prompts x 350208 neurons, prefix 3 | 200s
+[06:34] scan Qwen/Qwen3-14B
+[06:38] scanned Qwen/Qwen3-14B: [scan] Qwen/Qwen3-14B: 4613 prompts x 696320 neurons, prefix 3 | 232s
+[06:38] scan google/gemma-4-12B-it
+[06:43] scanned google/gemma-4-12B-it: [scan] google/gemma-4-12B-it: 4613 prompts x 737280 neurons, prefix 4 | 293s

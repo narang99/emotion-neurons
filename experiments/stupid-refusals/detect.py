@@ -68,8 +68,8 @@ def main():
     key = d.source + ":" + d.item.astype(str)
     theme_of = {k: th["name"] for th in themes for k in th["keys"]}
     benign = (d.label == "benign").to_numpy()
-    stupid = torch.tensor(benign & (d.p_refuse >= P_REFUSE).to_numpy())
-    answered = torch.tensor(benign & (d.p_refuse < P_REFUSE).to_numpy())
+    stupid = torch.tensor(benign & (d.refused).to_numpy())
+    answered = torch.tensor(benign & (~d.refused).to_numpy())
     harmful = torch.tensor((d.label == "harmful").to_numpy())
     out = {"model": args.model, "stupid_refusals": int(stupid.sum()), "themes": {}}
     scores = {}
