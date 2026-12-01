@@ -1,0 +1,10 @@
+# Held out: 200 GSM8K test questions in the scored 5-shot prompt, with the intact model's greedy reply.
+#   python scripts/generate_replies.py --config experiments/goodfire-learned-own-replies/replies_gsm8k_test.yaml   # GPU, H200
+run_id: replies_gsm8k_test
+results_dir: experiments/goodfire-learned-own-replies
+runs_dir: runs/goodfire-learned-own-replies
+model:
+  family: qwen1
+  name: Qwen/Qwen-7B-Chat
+  revision: 93a65d34827a3cc269b727e67004743b723e2f83
+task: {kind: gsm8k, split: test, shots: 5, shot_seed: 0, n_items: 200, seed: 0, source: model, max_new_tokens: 256, batch_size: 16}
