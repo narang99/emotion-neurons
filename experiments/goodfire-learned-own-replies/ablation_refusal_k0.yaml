@@ -1,0 +1,22 @@
+# The band of train_refusal_k0 on the general held-out text, hard gates, with the random control.
+#   python scripts/ablation.py --config experiments/goodfire-learned-own-replies/ablation_refusal_k0.yaml   # GPU, H200
+run_id: ablation_refusal_k0
+model:
+  family: qwen1
+  name: Qwen/Qwen-7B-Chat
+  revision: 93a65d34827a3cc269b727e67004743b723e2f83
+results_dir: experiments/goodfire-learned-own-replies
+thresholds: experiments/goodfire-learned-own-replies/train_refusal_k0/thresholds.safetensors
+low: lo
+high: hi
+replacement: replacement
+text:
+  batch_size: 8
+  skip_first: 0
+  corpora:
+    - {name: fineweb-edu, path: HuggingFaceFW/fineweb-edu, config: sample-10BT, skip_tokens: 70000, tokens: 35000}
+    - {name: tinystories, path: roneneldan/TinyStories, skip_tokens: 70000, tokens: 35000}
+    - {name: ultrachat, path: HuggingFaceH4/ultrachat_200k, split: train_sft, field: messages, skip_tokens: 70000, tokens: 35000}
+ablations:
+  - {kind: band, start: 0}
+  - {kind: random, start: 0}
