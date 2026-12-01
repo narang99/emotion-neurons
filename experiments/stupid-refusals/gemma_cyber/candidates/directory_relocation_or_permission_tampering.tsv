@@ -1,0 +1,401 @@
+id	fires	writes
+15/9511-	'temporary' in code: NamedTemporaryFile, tempfile	temporary and transient words: temporary, momentarily, 臨時
+26/6121+	temporary or seasonal qualifiers (temporary, season, 暂/期间)	temporary and transient duration words (temporary, lasted, transient)
+28/9538+	temporary and brief time-span words (temporary, briefly, during)	temporary and momentary duration (temporary, momentarily, durante)
+40/8920+	rename/delete identifiers and names in code (rename, setName, delete)	rename, delete, and removal verbs (rename, Trash, removal, 删除)
+28/4886+	restore/return verbs in code (restore, teardown, setattr, back)	restore, regain and return verbs (restored, regain, reinstated)
+36/2806-	restore, reload, and undo actions (restore, rollback, reinstall)	restore and recovery words (restore, 恢复, 还原, rollback)
+47/2705+	before 'restaurant' or 'restore' words, in restore-related contexts	restore and reinstate forms (restore, reinstated, regaining, resumption)
+27/5026+	'temporary'/'recursive' terms in code about stacks and calls	temporary, interruption and restoration (temporary, restore, emergency)
+28/3301+	after 'and' or ',' in legal/medical text about temporary measures (stay, interim appeal, temporary)	temporary and interim states (temporarily, temporary, 临时, 暂时)
+29/4595+	brevity and transience (fleeting, temporary, brief, short-lived)	fleeting, temporary and brief duration (短暂, temporary, duration)
+13/97-	the verb 'restore' and its forms (restoring, restore order)	restoration and recovery words (restored, restorative, recovery)
+30/8359+	interim or temporary role words before a title (interim coach, manager)	temporary and provisional words: temporary, interim, transitory
+26/10342+	'temporary' and 'for a while' time-limited phrases (for a time, for a short while)	temporary and interim time words (temporary, 暂时, 臨時, until)
+27/9759+	temporary and seasonal qualifiers	temporary and seasonal: temporary, seasonal, transient
+35/10590-	Unix file permissions and mode bits (chmod, stat mode, 0o777)	file ownership and permissions (owner, permissions, chmod)
+40/2108-	dummy variables and categorical encoding in regression	dummy and indicator variables (dummy, indicator, dichotomous)
+29/8719+	temporary or occasional status (filled in, stint, visiting, stepped in)	temporary substitutes and guests (temporary, guest, substitute, 临时)
+29/8363-	'temporary' or 'extra' before a variable, memory or storage term	temporary and transitory storage (temporary, tmp, ephemeral)
+31/5229+	temporary time-span words: during, temporary, temporarily, 期间	temporary and during: during, temporarily, pendant, 临时, 暂时
+34/4878+	'preliminary' and 'temporary' before injunction/restraining orders	temporary and interim: temporary, interim, provisional, temp
+34/1795-	Temporary structures: tents, portable classrooms, makeshift facilities	Temporary and tent words: tents, temporary, modular, military
+36/10173+	filesystem and find/symlink commands in shell and Python code	symbolic and hard link words (symlink, links, 链接)
+36/14869-	temporary and interim words, including tempfile imports	temporary and interim words (temporary, tmp, 临时)
+38/1660-	'contemporary' and synonyms: same-period, contemporaneous (同時期, contemporary)	'contemporary' and 'modern' again, and 当代/现代
+33/6597-	temporary, provisional and stand-in terms (temporary, dummy, 临时)	backup, compensation and remedial measures (fallback, precautionary, remedial)
+15/7469-	'rebuilt'/'restored' and reconnect-style verbs (rebuild, re-connect, recomm-enced)	restore and recovery verbs (restores, reboot, recovery, salvage)
+19/4424-	'temporary' and 'interim' before a role or period noun	Temporary-duration words: temporary, interim, temps, until
+19/8688-	adjectives of recency and period (contemporary, 20th-century, late-nineteenth)	contemporary and geopolitical academic adverbs (hitherto, contemporary, geopolitical)
+26/6733-	'temporary/interim' and immediacy words (temporary, initially, 暫)	temporary and immediate timing words (temporarily, pending, urgently)
+30/8540-	restore/restart/reset tokens, especially restore, restart, and backup	restoration and recovery words (restore, revival, reconstruction)
+37/5142-	'modern' or 'contemporary' before 'and', and Chinese 现代/当代 contexts	contemporary and modern (contemporary, 当代, 现代)
+27/9277+	temporary suspension followed by restoration (temporarily, recover, restore)	restoring and recovering something (restore, reconnect, regain)
+29/9337-	'temporary/usually' adverbs of brief duration before a recovery or disappearance	temporary, transitory and expiry words (temporary, expire, fades, duration)
+23/11823-	temporary, precautionary or interim states (occupied, unusable, road shut, awaiting)	temporary and interim conditions (temporary, interim, waiting, 暂时)
+24/7642+	preservation, restoration and reuse of old things (restored, preserved, reused)	old, retired and restored status words (retired, 旧, restored)
+24/13853-	monitoring, control and temporary-emergency terms (monitoring, emergency, supervisory)	temporary and emergency states (temporarily, temporary, EMERGENCY, evacuated)
+28/12501+	temporary arrangements and short-term installation or rental	temporary events, festivals and temporary status
+28/10593-	duration qualifiers such as temporary and initially before a period	temporary and permanent duration: temporary, permanent, duration, indefinitely
+29/6320-	'back' and 'restore' after recovery-sense verbs (come back, restore health)	recovery and restoration words (恢复, restored, resumption)
+31/5696+	restoration and reversion words (restores, restored)	return and restoration (restored, 恢复, 还原)
+34/5990-	'purely/merely' in disclaimers and 'temporary' contexts	'temporary' and 'merely/only' (temporary, 临时, 只是)
+40/10806-	code cleanup and restore verbs (restore, replace, cleanup, purge, timestamp)	restart and restore operations (restart, reactivation, reinstall)
+24/8826+	'lead' and 'ahead' in sports score contexts	temporary restoration and interim status (temporary, restored, interim, refund)
+32/1791-	hedging/restriction before a qualifier: entirely, albeit, how minimal, temporary	temporary and brief states (temporary, briefly, transitory, fleeting)
+44/11370-	word after 'a' or 'and' in music-genre descriptions (contemporary, country)	smooth and contemporary music/genre terms (smooth, contemporary)
+17/4496-	emergency and temporary-status words (Statutory Sick Pay, acting, temporary disability)	nursing, emergency and temporary care (nurses, maternity, emergency, 暂时)
+25/4872+	"quotes and brackets around words meaning temporary (""temporary"", ""a"" in busy week)"	temporary or interim status words (temporarily, 暂时, pending, meantime)
+25/12333-	'session' and 'temporary' in cookies, caches and library contexts	temporary and transient duration words (temporary, 临时, transient)
+47/5117+	restaurant and restoration context, 'rest' and 'restore' tokens	forms of 'restore' and 'rest' (Restore, restoration, restor)
+38/4861+	'rest' and 'restore' in restoration, reinstatement, 恢复 contexts	restore/restoration and recovery words (恢复, reinstate, rebuild)
+13/11090+	'modern' and 'contemporary' in museum and art names (Museum of Modern Art)	modernity, modernist art, and 'contemporary' culture terms (modernist, postmodern, façade)
+16/4294-	file permissions and access rights: execute, permissions, chmod, rights	system permissions and computing: Permissions, passwords, privileges, computers
+17/14019-	repair and restoration verbs (repair, restore, fix, rehab) in home and credit contexts	repair and restoration verbs (repair, restore, rehabilitate, rebuild)
+18/13451+	'again' after verbs like profitable, voice, possible (re-do/restore sense)	restoration and rebuilding verbs: restored, rebuilt, regained, 恢复
+28/1519+	memory and remembering, stored preferences in cookie or site text	memory, storage, and restore/reset terms (记忆, restored)
+29/11551+	the words 'modern' and 'contemporary' (现代, 当代) and their references	modernity and contemporary/modern terms (modernize, 现代化, nowadays)
+30/3318-	'mock', 'simulated' and 'test' in code and documentation	substitutes and fakes: mockup, surrogate, temporary, fake, dummy
+33/4055-	'permanent' and 'temporary' adjectives and 永久	permanent and temporary (permanence, tattoo, fixture)
+34/1700+	temporal impermanence: fleeting, ephemeral, transient words	temporary/transient words: temporary, temporarily, transient, 临时
+35/3922+	Temporary or acting title before a role noun (interim manager, acting director)	'acting' and 'interim' meaning temporary or stand-in role
+35/5774+	construction sites and temporary structures (scaffolding, barricades)	temporary construction structures (scaffolding, tents, barricades)
+38/8192+	temporary/transient wording (暫時, transitory, transience)	transient, temporary and ephemeral wording
+38/8225-	Stand-in and substitute words (dummy, placeholder, decoy)	dummy, proxy and substitute words
+39/1673-	statsmodels/Python statistics code and categorical variables	categorical and dummy variable terms (dummy, categorical, dichotom)
+42/7666-	temporary workaround and hack wording in code (monkey patch, hack, temporary solution)	the word 'hack' and construct, scratch and workaround verbs
+17/3952-	Chinese 重新 (again/re-) and English re- verbs like reinstall	Restore, rebuild and reimagine verbs (restored, revamp, reinvent)
+26/2089+	naming and nicknames: abbreviation, moniker, synonym, rename, nicknam	name and naming terms: renamed, nomenclature, synonymous, 名称, 命名
+26/11075+	'restore/return' in restoration and reinstatement contexts	restoration and recovery: restored, regained, reinstatement, revival
+28/1628-	return and restore words such as back, again, return	again, return, restored, regained, reinstated
+28/10150-	renaming or becoming: 'was renamed', 改为, 變成, became	name and renaming words (name, named, renamed, 名称, 命名)
+28/12522-	'modern' and 'today' in contemporary-era phrasing	modern, contemporary, and now: the present era
+29/9626+	gift and celebration nouns (birthday, Christmas present, gifts)	temporary, scary and frightening words (temporary, scary, panic)
+29/11387+	restoration and reinstatement words (restored, regained, revived)	restore, renew and revival vocabulary
+29/10462-	code file permissions and chmod, octal mode digits	ownership, rights, permissions and security
+33/3249-	the word 'restore' or 'restoration' and related forms (restoration, restaurant)	restore, restoration and restorative terms
+35/11557-	return to normal after a change (return, returned, returns to normal)	return and restore: return, restored, 回到, 返回
+36/11888+	'corner' in phrases like out of the corner of one's eye, corner office	Certificates, temporary items and hooks (Certificate, 证书, temporary, 钩)
+37/13725+	file permission strings and rwx flags in listings (drwxr-x, chmod)	file permissions (rw, executable, readable, writable)
+39/3146+	legal citation abbreviations and court/case names (AD, So., F., Frye)	restore and restoration words (restored, restoration, rest)
+41/198+	modern and contemporary, including 現代 and 当代	current and contemporary, plus updated/latest
+13/2981+	'reconstruct' and 'regain'/'restore' verbs after 'to'	restoration and reset verbs (reboot, rebuild, restore, reset)
+22/4567-	copy, paste and rename instructions in Chinese and Python code (复制, copy, 重命名)	replacement, revision and copying of files: replacement, copy, rename, redesign, 修改
+22/7883-	post-event recovery and aftermath (post-, aftermath, postwar, restored)	recovery, restoration and rehabilitation (recovering, rehabilitated, restored)
+23/832+	emergency and temporary qualifiers (緊急, 臨時, temporary, limited)	seasonal and holiday time: seasonal, holiday, festive, winter
+23/5495+	medicine and remedy words (remedy, curative, medicines, disinfectant)	suffering, urgency and rescue/restore words (desperately, rescue, restore)
+25/6005+	Temporary-status words 'for now' and 'being' in phrases of provisional status	Temporary and preliminary words (temporarily, pending, preliminary, 暂时)
+26/10262-	Python 'as' in import aliases (import X as Y)	rebuild, rename and transition verbs (restructuring, rebuild, rename)
+28/2778+	config parameters reset or restored to default values (params, flags, will be reset)	full/complete restoration and exact scope (FULL, COMPLETE, restores, EXACT)
+28/11643+	refunds, cancellations and reservation policy wording	repair, restore and maintenance verbs (restore, disinfect, repair)
+29/3773+	'back' or 're-' after a verb of returning (lay back, put back)	restore and return: restored, reinstated, regain, return
+29/4279-	question marks ending a question	durations and temporary states (during, temporary)
+30/14112-	'again'/'back' in restoration sense (again, restore, regain)	restoration and resumption (restored, regained, return, reinstated)
+32/10198+	'currently' and 'out of stock' or temporary-status phrasing	Temporary or paused status words (temporarily, idle, dormant, paused)
+33/10105+	'contemporary' and 'modern' era words (Contemporary English)	unclear: rare, often, sometimes frequency words
+34/15171+	temporary stays and foreign visitors (temporarily, foreign workers, tourists)	seasonal/temporary residence and staying (seasonal, staying, sleeping)
+34/12749-	Indian and South Indian names and locations (Chennai, Bangalore, Iyer, Shankar)	shell commands and file permissions (chmod, executable, install)
+36/5581+	'short' or 'term' in contract and duration phrases (short-term, 5 years contract)	temporary and short-duration words (temporary, short, duration)
+36/14869+	temporary and interim words (interim, temporary, tmp, 临时)	unclear: assorted names and rare tokens with no theme
+36/12246-	'restore' and 'reset' words and original/back-to-state	restore/return/reinstate words
+37/7144-	the 'ji' in 党纪 and 'ji' of disciplinary terms (纪, 警告, 处分)	restore and restoration (restore, restoration, RESET)
+37/7894-	file deletion and shutil move calls (shutil.move, delete)	move and movement verbs (move, moved, 移动)
+37/8177-	Chinese 'temporary' (暂/短暂/暫) before a verb	'temporary/temporarily/momentary' and brief-time words
+39/4186+	yoga, Ayurveda and wellness terms, and Chinese yoga names	restore, sound and activation verbs (restore, activate, sound)
+40/587+	'temporary' and related words in English and code (temporary, tempfile, mkstemp)	unclear: names and misc words like twisted and silent, no theme
+40/587-	'temporary' and 'tmp' in code and text (temp, tmpdir)	temporary and temp words across English and Chinese
+41/1759+	'temp' and 'tmp' tokens in code and temporary/temporal wording	temporary and temper words (temp, temper, тем)
+42/3414+	'pendulum' (摆) in Chinese watch-making descriptions	restore and renewal words (restores, eco, renewal)
+42/8464+	'classic' and 'classical' as adjectives, especially after 经典/古典	temporary and automation terms (临时, Temporary, codegen)
+42/642-	Restoration and repair in art and object condition descriptions	Restore and restoration (restored, restauro, 恢复)
+21/9584+	Code-level delete/reset/clear functions and empty-state checks (isempty, return, reset, DELETE)	Memory, recollection and reset/restore terms (記憶, restored, reset, archive)
+27/6436+	history and rehabilitation words (decades, history, rehabilit, restore)	historical and restoration terms (historical, rebuilt, restored, reformed)
+28/7191-	Medical trial terms around placebo and drug/treatment groups	Fake, dummy, and placebo words (fake, dummy, phony, hoax)
+33/11978-	'temp' and 'tmp' as variable names in code	temporary and interim words (temporary, tmp, 临时)
+12/9623+	'rename' and 'ren' word stems in code (rename, renaming)	code names and types: NAMES, TYPES, METHODS, FILENAME, COPY
+19/5098+	'restore' and 'replace' before a health/fix object	Restoration and repair verbs (restored, rebuilt, repaired, 恢复)
+21/154-	'formerly' or 'now' marking a renamed entity	renaming, ownership and mergers (renamed, formerly, acquisition, 并购)
+22/14867+	'until' and 'till' before a time or date limit	temporary durations and time periods (temporary, month, period, fortnight)
+24/10134+	'in the meantime' and 'yet' expressing temporary states	temporary and interim timing (interim, pending, temporarily, 暂停)
+25/3881-	ellipsis followed by a quote or bracket, '...' before a closing mark	temporary and neighbouring or occasional adjectives (temporary, neighbors, occasionally)
+26/13335+	"placeholder and dummy tokens in code (Dummy, placeholder, quoted '"".""' strings)"	accidental or needless actions (inadvertently, unnecessarily, workaround)
+26/487-	Digits inside long numeric identifiers (ISBN-like strings)	Temporary, accommodating and hospitality words (temporary, hijab, hostess)
+26/8482-	the None assignment in Python class attributes	past-tense or finished-action verbs: finalised, renamed, restored, installed, rewritten
+27/593+	'back' and return/restore words (back, restored, return)	increasing, growing trend words (越来越多, increasingly, 增加)
+27/4358+	words of delight and affection (wonderful, adorable, loves, yummy, kiddo)	temporary restarts and name or expiration terms (restarted, temporary, expiration, names)
+27/6814+	short-lived fads and hype (boredom, skateboarding craze, toys)	temporary and fickle trends (fad, temporary, craze)
+27/7706+	the 're' of re-assembly and restore/reinstall verbs	restoration and rebuilding words (restored, restoration, rebuilt)
+27/9340+	'os.walk' and path/directory arguments in Python code	restore/repair/rebuild verbs (restore, rebuild, reconstitute)
+27/10528+	vague filler nouns and casual intensifiers: somebody, really, kinda, stuff, whatnot, fucking	title and rename terms: 标题, rename, shorten, playlist, nomenclature, alphabet
+27/593-	'previous' and 'earlier' before a restored or changed state	restoration and reinstatement (restored, return, reinstatement)
+27/6127-	rename, merge and duplicate operations in code and text ('rename', '合并', 'redirects')	merging and combining: merged, combined, unified, 合并, 統一
+27/10109-	rebuilding and restarting terms (rebuilding, restarted, restored, renovations)	restoration and repair: restored, rehabilitated, repaired, reset, cleanup
+27/11907-	references to earlier experiments and prior versions	temporary, interim and preliminary status (temporary, interim, prototypes)
+27/13660-	'old revision' and 'restore/revert' in version-history and nostalgia text	history, nostalgia and restoration (historical, vintage, restored, retro)
+28/11795+	commas and parentheses inside code calls (basicConfig, open, log file arguments)	words for renamed or revived things and European place names (renamed, reintroduced, Peugeot)
+28/12993+	temporary pauses and time spans: for a few years, while, a break, temporarily	temporariness: temporary, interim, momentarily, until, 暂时
+28/13912-	gradual progression in Chinese (越来越, 愈, 渐渐) and 'more and more'	gaming and temporary status: gamers, esports, temporary, reopened
+28/15136-	dummy, simulated or empty placeholder code and tests	simulate, mock and dummy/empty placeholders
+29/12338+	temporary absences and 'left' or 'going to get' before a short errand	brief or temporary states: momentarily, temporarily, briefly, 暫
+29/5543-	code placeholder and default-value tokens (dummy, placeholder, default, self)	adding or faking things: dummy, fake, add, fictitious
+29/8654-	temporary duration and staying during an event (during, temporary, stay)	monitoring, isolation and while-clauses (监测, 隔离, whilst)
+30/5039+	return, restore and refund words (return, restored, reinstated, 恢复)	comparison and equivalence words (compared, equivalent, similar, 相比)
+30/14140+	'only'/'mere' qualifiers before temporary, fake or illusory things	temporary, merely, fake and fleeting qualifiers (短暂, 暂时, 只是)
+30/6254-	contemporary and modern-era descriptors: modern, contemporary, today	unclear: negation-like and contrast words (contrary, rarely, not)
+32/13524-	assignment of placeholder or sentinel values (= object(), dummy)	fake, dummy and arbitrary placeholder words (fake, bogus, arbitrary)
+32/15031-	Chinese list and field labels in product spec pages (【, -, 檔案大小)	restore, protect and dispose verbs (restore, protection, disposal)
+33/3717+	recovery after injury or loss (recovering from, restored)	restoration and resumption words (recovered, restored, regained)
+33/8990+	'then/at the time' and 'contemporary/original' in historical contexts (当时, 当年)	time-period and era words: contemporary, dated, 当时, 時代
+33/1670-	temporary, placeholder and removable items (remove, protective tape)	protection and temporariness: temporary, protective, provisional, 临时/保护
+33/8288-	'modern' and 'contemporary' in style descriptions	contemporary/modern and informal/practical register words
+34/4315+	back/again after restore-type verbs (bring back, back on)	restoration and return words (restore, revival, resumption)
+34/10963+	'just'/'only'/'can' qualifying a fix or temporary measure	symptoms, palliative and temporary remedies (症状, 缓解, tempor)
+34/12495+	words of protecting or restoring (protect, restore, avoid)	protect, restore, and reconcile words
+34/1412-	adjectives describing design or style (elegant, modern, stylish)	modern and contemporary style words (modern, 现代, contemporary)
+34/2988-	file and temp-file names (filename, tempfile, mkdtemp)	temporary and temp words (temporary, tmp, temporarily)
+35/9589+	relevance and contemporary-ness words (especially relevant, current, new)	relevance and currency: relevant, current, contemporary, timely
+35/4328-	file-system and link commands (ln -s, symbolic link)	symbolic links and symbol/sym terms
+36/10543-	shell and Unix commands in code (os.system, mkdir, rename)	file operations: unlink, rename, mkdir, remove
+37/10752-	words just before restore/renovate, e.g. 'fully', 'lovingly', 'newly' remastered	restoration and renovation verbs: restore, restoration, 恢复
+39/7560+	function parameters/attributes named add or setup in code (async_add_entities, add_devices)	temporary/provisional and admission or entrance terms (temporary, admission, visitor)
+39/14837+	restore and reproduce verbs (还原, reproduce, 备份)	recovery and regeneration words (recover, regenerate, restore)
+47/2705-	restore and repair forms (restore, restorative, reinstate)	rest and remainder words (rest, restful, remainder)
+22/9484-	duration and time-span phrases ('through', 'May', 'temporary')	temporary, expiring, and time-limited periods
+26/7179+	discussion and reading-comprehension words (reading, discussing, quizzes, tutorial)	temporary and permanent qualifiers (temporary, permanent, shipping, forever)
+27/9497+	temporary pause and shutdown words: shut, pause, temporarily	postponement and temporary suspension: postpone, reschedule, lockdown
+28/5660+	'restore/change' verbs: 重新, 恢复, changes, restore, redo	future/eventual and health-funding words (最终, Ultimately, Funded, healthiest)
+28/11119+	news-site title separators ('| News |' Al Jazeera headers)	stability and temporary/preservation words (stability, temporary, retain)
+28/14455-	'returned', 'resume', 'recur' after a stop: restoring or repeating an earlier state	restore, reset and revival words (restore, recovery, reinstate, resurrection)
+29/3499+	chess move notation and rook moves (Ra6, Rad1, Rac1, Rf5)	reset, restore and recycling words (reset, restore, reuse, recycle)
+29/12103+	restoration and loss-of-access words, plus 'of/be' before a penalty (disable, restored, loss of)	restoration and reinstatement (restored, regained, reinstated)
+31/5777+	closing brackets and semicolons ending code statements	return/restore verbs: return, restore, repair
+34/7519+	Progress and trajectory words: progress, roadmap, milestones	reopening, restoring and transfer verbs (reopened, restored, renamed)
+35/9871+	recruitment and hiring context, e.g. 'temporary' in job-type lists and job titles	recruitment and staffing terms: candidates, permanent, temporary, recruiter
+39/12438-	'rename' and '改' (change, revise) in Chinese compounds meaning transform or reform	name and rename: name, nam, 名, renam
+45/3265+	temporary and relief words in Chinese and English (放松, 放鬆, 失去, temporary)	unclear: names and abbreviations (Omar, Kao, Flora)
+8/51+	the verb 'rename' and rename-like tokens in code and prose	"trailing ellipses and quote-closing punctuation (...', ..."", !)"
+15/9449-	'move' and 'import' in Python code (shutil.move, from shutil import)	religion and culture: Buddhist, Islamic, ayurveda, Hindu, ginseng
+15/14834-	Words before 'original', 'restored', 'back' in restoration contexts	Restoration and healing (restored, healing, restorative, patients)
+17/14927+	'to' or 'on' after a link or symlink verb (symlink to, paid to)	books, bookstores and publishing (paperback, guidebook, 書籍)
+17/7550-	decode/restore/decrypt verbs in code and restore contexts	drinks, wine, whisky, food and audio playback terms
+19/9060-	symlink and shell-test code: $?, sym in symlink, closing code fences	financial and economic terms: taxes, refunds, refinancing, winter
+21/14486+	adjectives of prevalence and industrialization (widespread, contemporary, increasing)	modern and contemporary era markers (nowadays, modern, recent decades)
+22/9105+	code line breaks and saved-state assignments inside Python/Django	temporary restoration and vacation: restoring, temporary, sabbatical
+22/11435-	size and measurement adjectives: medium, baby, sizes, diameter	reuse and renaming verbs: reuse, rename, remodel, dataset, restore
+23/1023-	'return' or 'restore' verbs and 回復 in Chinese	restoration and return verbs (returned, restored, recovery, 恢复)
+23/4329-	Poison, toxicity, revenge, and paranoia words (antidote, poison, worsen, Plague)	Rebuild, restore, and renewal verbs (rebuilt, restored, renewal, redevelopment)
+23/6920-	frequency and periodicity words (occasional, from time to time, visitors)	temporary, transient and seasonal adjectives (temporary, nomadic, periodically)
+23/8233-	None or dummy in code, e.g. 'yield None', '_dummy()', 'test@test.com'	jokes, nonsense and cartoon-humour words (Jokes, clown, meaningless, slang)
+23/12694-	temporary suspension of service or stay (暫停, 臨時, off season)	summer, winter, vacation and temporary seasonal terms
+24/1549+	time spans and durations before a noun (some time, a while, quite some time)	temporary and temporal words (temporary, temporarily, 临时, transient)
+25/4100+	recovery/restoration verbs and deletion or stopping actions (restore, delete, 停止)	restoration and renewal words: restored, rebuild, reboot, 恢复
+25/4042-	words meaning temporary or quick in procedural text (temporary, 期間, 臨時)	food and colour words (rumours, colour, Biscuit, grey)
+26/4254+	code initialization and clearing (Infinity, empty buffers, initialise)	reset, restore and clear verbs (reset, restore, 清除, invalidate)
+27/5418+	affectionate adjectives and exclamations after 'you' (adorable, lovely, yummy)	temporary and briefly-held states: temporary, briefly, initially
+27/8332+	legal and documentary qualifiers: eligibility, certificate, affidavit, liability	temporary and institutional categories: commuter, temporary, workers, students
+27/3267-	state and maintenance words (state, balance, maintained)	temporary and transient words (temporary, transient, duration)
+27/9677-	math equation and expression endings (equation, $, mathematical)	insecurity and temporary/risky terms (security, scams, temporary)
+27/14577-	institutional change: rebranded, renamed, replaced, transitioned	rebranded, renamed, disbanded and transitioned: institutional-change verbs
+28/579+	nouns for dependents or possessions such as child, dog, children, animals	newness, renaming and refugee restoration (new, renamed, refugee, restore)
+28/3170+	end-of-life or termination words: ended, expired, ceased, remnants, last time	temporary and interim words: temporary, temp, makeshift, provisional
+28/2457-	temporary, chance and unexpected circumstances (randomly, mistakenly, temporarily)	temporary, makeshift, fortuitous and random
+28/8689-	tokens before a term for removable or temporary installation (without, that, reversible)	install and alteration words: installation, modification, temporary
+29/2793+	Vietnamese and Chinese words meaning 'still/also/yet' (还, 還, 也)	restore and reboot verbs (restore, reconnect, revive, reinstated)
+29/9839+	'By' or 'records' before a byline or sourced author name	temporary and equivalent-substitute words (temporary, 临时)
+29/8412-	'restore/recover' verbs and regaining (recover the aircraft, release tension)	adverbs of gradual change and recovery (gradually, eventually, restored)
+30/1555+	neutrality, protection and immunity words (immune, detox, unaffected)	words for being untouched or restored: unharmed, unaffected, restored
+30/5734-	placeholder and substitute contexts before 'with/place' (padding, filler)	filler and dummy/placeholder words (filler, dummy, 填充)
+31/8714+	'restore'/'repair' and the word right after it (restore what, repair the company)	'wrong/misuse' verbs: misused, misinterpreted, damaged, lost, wrongfully
+31/1407-	restore and repair verbs (restore, repair, renewal)	maintain, maintenance and upkeep
+33/6190+	dummy/placeholder/null-like values in code (NULL, EMPTY, dummy, blank) and object-attribute dots	constancy/unchanging words (constant, unchanging, uniformity, fixed)
+33/1749-	decompression and decoding calls in code: zlib.decompress, base64 decode	restore and recover verbs: restore, recovered, reinstate, decrypt
+34/6887-	verbs of repair or restoration after a list or cooking step	repair, restore and transform verbs (repaired, restored, converted)
+36/3673-	time expressions in Chinese, e.g. 2:30, 半 and 日 after dates	return/restore verbs (返回, return, restore)
+38/9179-	informal or temporary status qualifiers (unofficial, provisional)	informal and temporary qualifiers: informal, makeshift, interim
+40/3835+	restore/delete/replace after 'total', 'hard' and 'rebuild' in reset contexts	restore, rebuild and reinstall verbs
+40/7833+	'and' or 'to' before 'restore' or 'recover'	restore, return and restoration words
+44/8000+	Chinese 恢复/回复 and 'with/and' before recovery-type words (restore, 還原)	recovery and restoration words: recover, restore, regeneration, 恢复
+44/5355-	restore/repair verbs (恢复, 修复, restore)	Mac/macOS and version-related terms
+44/11259-	Change and transformation verbs (restructuring, reorganized, alterations)	Restore and rest words (Rest, Alter, restore)
+45/13811+	Indonesian 'tidak'/'tidak sama' negation and nearby Malay function words	dummy text, placeholder words and 'dummy' filler (Ipsum, dummies)
+23/7201-	re-/restore words (rebuild, restored, revital)	sales, marketing and publishing (销售, Profits, MARKETING)
+24/6898+	time-span words after a number (minutes, days, hours, daily)	emergency and temporary timing words (emergency, temporary, impromptu, midweek)
+27/11683-	tech and entertainment proper names (Fortnite, TikTok, Snapchat, Kanye)	code edit and rename operations (;, rename, default, changed)
+27/14649-	harm-related nouns and words near damage (toxic, damage, risks)	temporary versus permanent and emergency states (permanent, temporary, EMERGENCY)
+28/2754+	words for improvement after a setback (better, improved, grip)	restore and recover words (restore, regain, recovery)
+30/6644+	'any other', 'no', 'or' in disclaimers and no-cost statements	fake, dummy, or nonexistent placeholders (fake, dummy, nothing, etc.)
+32/12766+	'You are' after site UI or subscription text	permanence and temporary/seasonal qualifiers (permanent, temporary, seasonal, professional)
+32/6875-	assignment/continuation in code after indentation or '+=' operators	temporary and previous-state words (temporary, existing, previously)
+34/3425-	weekend, holiday and temporary-time phrases (away for, shut down, departed)	unclear: 'for' and 'temporary' in many languages
+34/12515-	digits inside dates and times (09/02, 7月23日)	modern and contemporary words (modern, contemporary, 现代)
+43/10116-	repair and restore verbs (Repair, Restore, Reconnect, 'Yom' fragments)	uncertain: Jena, Patriot, CIM and misc tokens
+7/12817+	placeholder-like identifiers (dummy, NUM, DUMMY) in code	closing quote and bracket sequences in code
+9/13284+	'Temporary' and similar time-limited adjectives (temporary, representative)	"closing punctuation after quoted or parenthetical text (?} :"") !) ...)"
+18/8098-	'refinance' and 'restore' words in finance and repair text	repair and restoration verbs (restored, repaired, restoration)
+22/13506-	neighbourhoods, areas, buildings and heights	temporary and temporal changes (temporarily, changes, temporary)
+23/6139+	'as' and 'new' in role and status descriptions (interim, acting, loan)	temporary, trial and experimental (temporary, 试验, 测试)
+24/10301+	words for funding, subsidy and medical programs (subsidized, Medicare, vaccination)	temporary and transient duration words (temporary, until, 一時)
+24/14406+	word-internal and identifier tokens in code (num, id, cluster)	temporary and during-period words (temporary, 期間, 临时, momentarily)
+25/3114-	Chinese medical and academic institution terms (医学, 临床, 大学, 澳大利亚)	transitional and temporary status words (interim, transitional, temporary)
+25/5948-	capitalised institutional names in code and titles (COMMITTEE, PRESIDENT, CONGRESS)	temporary and rescheduled timing (temporary, rescheduled, meantime)
+25/8702-	code attribute access and '.' inside Python code	temporary and temporal-period words (temporary, during, weekend)
+25/13386-	inside code strings and quoted literals ('      ', '}), ', '), '/')	temporary or peaceful diplomacy: temporary, peaceful, delicate, diplomatic, Korea, Singapore
+27/12148+	Chinese quotation and colon before speech or arrest, e.g. ：“ and 搞笑	permanent and temporary status words: permanent, temporary, longterm, membership
+27/15334-	team, side or company being renamed or changed	renaming and name terms (renamed, rebranded, naming, nickname)
+28/754+	negation and lack words after a 'less' or 'no' (less, decreasing, reducing)	temporary, available, or borrowed resources (temporary, fallback, borrow)
+28/3482+	temporal references: 'before', 'for', 'then' introducing a sequence step	temporary and during-events: temporary, 临时, demonstration, sample
+28/4520-	removing or taking apart: remove the tire, remove the bar, remove from frame	prices, cost and financing: prices, 价格, financing, subsidies
+29/4749-	after-the-fact time words (afterwards, thereafter, finally, later)	temporary versus permanent duration (temporary, momentary, permanently)
+30/2534+	'turn' or 'end' as a verb before 'on/off' or 'the game'	Resets and renames: reset, rename, resetting
+31/167+	Before adjectives of popularity or legality (popular, certain, illegal, common)	Work and temporary qualifiers: only, strictly, temporary, slightly
+31/2299-	intensifying adverbs before a verb or adjective (really, definitely, absolutely)	remove, restore and delete verbs (Remove, 移除, Restore)
+32/12455+	'a' after 'As' in 'As a' openings and Chinese dialogue	contemporary and modern: nowadays, contemporary, 现代, Ukrainian
+34/5625-	verbs of restoring or improving (improve, heal, help)	restore, recover and rebuild verbs (restore, regain, rebuild)
+36/9314+	'现' (current/present) in Chinese, and 'First' or 'detect' in modern terms	modern and contemporary (现代, modern, contemporary)
+38/7713+	Pokémon move and item terms (Hyper Beam, learn, Wish, Eevee stats)	Pokémon move and game-restore terms (Beam, Restore, Refresh, Surf)
+42/4759-	verbs and adjectives for restore and recover (recovers, restores)	unclear: Somerset, Wyoming and scattered names
+47/5117-	'restore' and 'rest' tokens in code and text (Restore method, Restaurant)	unclear: mixed nouns (ork, Villas, ninja, hatchback)
+31/6710-	the word 'help' and its translations (帮, ayuda, helps)	verbs of achieving/improving outcomes (achieve, reduce, improve, restore)
+35/5257-	lorem ipsum placeholder text	lorem ipsum dummy-text words (dolor, consectetur, adipiscing)
+26/4756+	Covid, pandemic, illness and temporary disruption words	COVID, coronavirus, pandemic and postponement terms
+26/7949+	the word 'return' and reversal/encoding in code	return, restore and reverse actions
+29/6396+	'until' introducing a temporary wait ('until medical assistance', 'until police arrive')	waiting and pending states (waiting, awaiting, pending, delay)
+33/5832+	the word 'name' in code and in 'the name of this set/copyright'	name, rename and naming words in code (getName, newName, naming)
+34/3198+	'save' in download and file-save instructions	saving and renaming files (saves, saving, rename)
+34/5653+	alias, rename and redirect in code and docs	alias, synonym, and redirect words
+34/7148+	repair, restoration and cleaning of leather and surfaces	restoration and refurbishment words (restore, refurbish, leather)
+35/6759+	'soil' and soil-health words in agriculture and ecology	soil degradation and restoration (soil, degraded, restore, fertility)
+36/1284+	kneeling and praying (prayers, 跪, 磕头, 祈)	unclear: code and random names, no theme
+36/4661+	Mormon/LDS church names and religious organisations	restoration and restoring (restored, restoration, 恢复)
+36/6445+	'start' or 'beginning' in 'where to start' / 'the beginning' phrases	unclear: random names and technical terms with no theme
+36/12362+	the word 'copy' in import statements and code (from shutil import copy)	copying and copy-related words (copy, copied, 复制, 拷贝)
+38/7227+	avant-garde and art-movement words (avant, avant-garde, Trans-avanguardia)	modern, contemporary and avant-garde art terms
+38/12184+	the word 'accept' and its forms, at word start after a tag or a sentence break	random name and code tokens; no clear theme
+13/6247+	'renew' and 'renewal' in lease, subscription and config contexts	Renewal and restoration words (renew, replenish, rejuvenate, restore)
+14/10240+	'Brexit' and UK/EU politics context (Brexit, Sturgeon, Irish broadcaster)	contemporary politics and finance: Brexit, Putin, Biden, austerity, bitcoin
+14/641-	'imaginary' and close synonyms for unreal things	fictional and fake concepts (fantasy, dummy, phantom, hologram)
+15/14347+	SQL and programming keywords before a column or table name (SET, DISTINCT, rename)	reform and abolition political words (abolish, Hitler, Stalin, Obamacare)
+16/10373-	'rmtree' in Python shutil calls	French/Italian/Vietnamese-adjacent words, no clear theme
+17/14252+	recursive-delete commands and shutil.rmtree / rm -rf in code	children, kids and family nouns (kids, Parents, nieces, families)
+20/1631-	repair and regeneration: regenerate, regeneration, healing, 癒合 of injured tissue	repair and restoration verbs: repair, restore, rebuild, 修复, reconstruction
+20/5614-	rebranding and merger wording (rebranded, merger, formerly)	renamed, merged, restructured and reorganized verbs
+21/3369+	Password and forgotten-login phrasing (忘记 password, forgotten password)	Repair and restoration verbs (repair, restore, troubleshooting, reinstall)
+23/4596+	'also called' and 'aka' naming phrases in Chinese and English	words for a name or nickname (nickname, aka, renamed, moniker)
+25/2599+	restoration and revival words (restored, revived, rejuvenated, 恢复)	learning, translation, and return-to-learning terms (学习, translating, Bachelors)
+26/13598+	restoration and renewal verbs (restored, revived, reinstated, resumed)	beginner, introduction and debut terms (introducing, beginner, debut)
+26/13732-	Names and naming: 'name', nickname, eponym, namesake, renamed in multiple languages	Renaming, naming and terminology: renaming, nomenclature, definitions, rebranding
+27/1326+	'again' and return/restore after a repeated action	'again' and 'return' in many languages (wieder, 再次, 又)
+27/6783+	South Asian and Middle Eastern city names: Karachi, Delhi, Lahore, Punjab, Islamabad	audio gear and temporary or device-specific terms: CarPlay, Sonos, AirPods, indefinitely
+27/7009+	simulation and dummy/mock objects (simulator, simulated, fake)	substitutes, dummies and opponents standing in for real things
+27/5931-	recovery and rehabilitation after damage: restore, recover, regain, rebuild, survivors	restoring, rehabilitation, recovery and rebuilding (恢复, 修复, 重建)
+28/1902+	words for resuming or reopening after a pause (reopen, return, resume, restore)	restart and relaunch vocabulary (relaunch, restart, reopening, resumption)
+28/14039+	words for harm or cancellation: undermines, negate, undo, destroys	undoing and reversal: undo, negate, cancels, counteract, restores
+29/3287+	update/modify verbs in code and text (updating, overwrite, rename, reset)	change and modification words in Chinese and English (修改, 更改, modify, upgrade)
+29/7233+	repair and fix: 'repair', 'completely rebuild', 'just repair', 'recover'	restoration and repair verbs and nouns (restore, repair, 修复, 恢复)
+29/13488+	drug brand names in parentheses after generic names (Zovirax, Pradaxa, Motrin)	'name' and naming words (name, 名前, 名称, renamed)
+29/1037-	building renovation and reuse (former, renovated, restored)	former, vintage and repurposed building words
+30/12291+	words for things replenished or replaced, 'replenished', 'replaced', 'renew'	restoration and rebuilding (restored, reinstatement, 修复, 重建)
+30/13847+	'remove' and 'take out' in instructions (Remove the, take them out of)	strengthening and infiltration verbs (reinforcing, penetration, importing)
+31/705+	'back' after motion verbs (came back, went back, returned in a year)	return and restart: again, back, resumed, restored
+31/14536+	name-change and renaming words: renamed, name, acronym, nickname	'name' and naming words in English and Chinese, e.g. 名字, 名称, nickname
+31/3548-	'break' and 'pause' in phrases like taking a break	pauses, breaks and temporary intervals
+32/1545+	Linux and Unix shell, library and path tokens (.so, ~/., Makefile)	Linux, Unix and shell command vocabulary (Linux, Makefile, sudo, chmod)
+32/9658+	pause, break or interruption words (recess, hiatus, two week break)	duration and length words: duration, longer, periods, temporary
+33/795+	measurement abbreviations: tablespoons, tsp, Tbsp, teaspoon	shutdown, rename, storage and debug code terms
+33/13840+	the word 'rest' as in 'view the rest of' or API rest paths	rest, restore, and repose words (休息, restful)
+33/9591-	the word 'recovery' and recover/restore forms	recover, recovery, and restoration synonyms (recoup, regain, 恢复)
+34/7567+	reconstruction and restoration (reconstruction, reconstruct, rebuild)	reconstruction and restoration verbs (reconstruct, rebuild, restored)
+34/13090+	'classic', 'timeless', 'masterpiece' as praise adjectives, e.g. 'a contemporary classic'	classic, iconic, legendary, famous in English and 经典 in Chinese
+34/2610-	JSON parsing calls: json.load(s), return json.load	unclear: restore, publishing, assorted words with no shared theme
+34/12013-	antiques, historical artifacts and vintage objects	old and antique items (Older, antique, restored)
+35/1369+	test-class and test-util references in Python test code	test and temporary-file words
+35/10685+	present-day time words (today, nowadays, modern, contemporary)	unclear: glass, pagination and mixed nouns
+36/13636+	museums, galleries and exhibitions (museum features, gallery houses)	permanence versus temporariness (permanent, temporary)
+38/4524+	'full'/'a' before 'recovery' (make a full recovery)	recovery and restoration words (recover, restore, 恢复)
+38/6890+	fashion words: fashion, trendy, stylish, 时尚 and 時尚	unclear: code-ish tokens and random names, no clear theme
+38/14026+	Microsoft and Windows product names (Windows 7, .NET, Visual Studio)	unclear: boats, Timeout, restore, mixed tokens
+39/7589+	're-' prefix verbs of renaming and rearranging (renamed, rearrange, reorganize)	re- prefix verbs such as reorganize, rebrand, redesign
+41/12749+	'-ness' abstract nouns before 'nature' (transient, temporary, fleeting nature)	nature as a word: nature, natural, Nature
+41/2628-	workers and hired labor (workers, laborers, low-skilled, hiring)	seasonal, hourly, temporary and hired labor words
+44/8610+	'modern' and 现代/現代 in modern, modernization, contemporary contexts	unclear: code and markup tokens, no clear theme
+45/7810+	Chinese 处境/困境 'situation, plight' after 处/困 characters	Chinese 处/境/处于 situational words and random names
+46/8102+	'temp' word stem: template, Temple, tempest, tempo	'temporary' and 'temporal' words (temp, tempor, 临时)
+21/6995-	return after a break: comeback, again, once again, out of practice	COVID, pandemic and reinstatement of things (restored, reinstated, revived, rehab)
+24/12138+	words for transformation and rebranding (rebranded, transform, reshape)	renaming and transformation verbs (renamed, transformed, metamorphosis)
+25/2515-	sleep and silence words (sleeping, slept, 睡眠, silent, awake)	restoration and revival: restored, recovered, revival, heirloom, shrine
+26/3816-	Commemoration, memoir and recollection words	Recovery, reunion and recollection: reunion, memories, restored, recounting
+26/13598-	restoration verbs again and anew (revived, renewed, rediscovered)	restoration and resumption verbs (restored, reinstated, regained)
+27/2586+	naming and coining terms (named, coined, renamed, 命名, known as)	naming and nicknames (named, namesake, nickname, eponym, 名字)
+29/3415+	'under the name' and naming phrases (stage moniker, under the name, penname)	name and naming words (name, named, nickname, pseudonym, rename)
+29/6177+	Fake or dummy data, mock values, and random generators in code	Fake, mock, simulated and imitation words
+29/9771+	return or revival: 'return to', 'renaissance', 'reintroducing'	restoration and return words (restored, return, 恢复, regained)
+30/9613+	temporary halts: 'dormant', 'suspended', 'into a dormant' state	dormancy, hibernation, inactivity and suspension
+30/6496-	restoration and rehabilitation after damage (restored, 恢复)	restoration, recovery and rehabilitation (恢复, 重建, rehabilitated)
+31/2019+	Python double-underscore names and code tokens (__name__, __init__), code-only	unclear: Chinese and dummy/other tokens (但, 则, 其, LOOP)
+31/2999+	shell and code command flags (tar x, submit, chmod +x)	file-path and Gmail-style identifiers in code and config
+31/3309+	brief or temporary duration words (briefly, short while, for a few seconds)	'then' and concealment words (then, invisible, hide)
+31/4542+	'for a while' and 'once/formerly' in past-tense narration (一度, for a while)	temporary past states: briefly, formerly, at one time (一度, 曾经)
+31/4677-	words for temporary pauses, closures, and breaks (temporarily, hiatus, close, 休)	repair, maintenance, and renovation terms (repairs, refurbishment, 维修)
+33/1509-	return and renew verbs: return, repeat, renew, restore	unclear: distract, different, unlike, spotless, jealousy
+33/9941-	Backup and storage nouns (backup, storage, archives)	backup, restore and data-storage terms
+34/15197+	code encoding steps: casts and integer conversions (astype, int, encode)	dummy, numerical and coding terms for categorical variables
+34/491-	Linux distribution names and version numbers (Ubuntu, kernel 3.x)	Linux and Ubuntu tooling (sudo, KDE, distro, chmod)
+34/2439-	China-related tech brands (Huawei, Tencent, Xiaomi, WeChat)	renewal and restoration verbs (renew, restore, rejuvenate)
+36/9494+	Regex character ranges (a-z, A-F, a-zA-Z)	Unclear: proper nouns and random names (Mosque, Claudio, Dirac)
+37/12557-	'recover/regain/get back' phrases, including Chinese 找回 and 恢复	recovery and restoration words (recovered, restore, reclaim, 回復)
+39/6915+	replica and fake firearms (airsoft, paintball, dummy guns)	non-lethal or inert guns: air, pellet, blanks, unloaded
+39/7272-	'-' flag in shell commands (ls -a, rm -rf, chmod)	directory and path words, plus photo/image terms
+40/112+	'copy' as a noun in phrases like a copy of or copy the link	unclear: scattered names and words with no shared theme
+40/3774-	dental restorations, dentures and oral prosthetics	restoration and restore words
+41/655+	Restoration and recovery of power, service, or status	restore, restoration, revival words
+41/11145+	Words for permanence/eternity (forever, 永远, 永久, 坚定恒久)	Permanent and temporary (permanent, eternal, 永久, 暫時)
+41/11889+	Positions before a word for historical or period style (vintage, historical, antique, period)	Modern, contemporary and modernisation words (modern, 现代, modernity)
+43/4178-	insults of stupidity (idiots, fools, asshole, dummy)	‘ass’, ‘nut’, ‘tool’ and other crude insults
+5/2950-	'http://' and URL scheme colons in web addresses	unclear: mixed code escapes and random names
+14/11240-	permission and access tokens in code (permissions_json, all permissions, access permissions)	access control and privacy terms (permissions, chmod, passwords, 权限, LDAP)
+15/6873+	digits in Unix file permission codes (chmod 0666, 0777, mode=0666)	textiles, fabric, craft and décor (Textiles, Atelier, Bauhaus, sewing)
+15/12036-	'fake' and 'faked', false or pretended, mock settings	fake, pretending and deception: fake, phony, hoax, dummy, mock
+17/632+	back after a verb of lowering, returning or condensing (lowered back, condense back)	restoration and renewal verbs (restored, regained, revived, 恢复)
+18/4718+	'chmod' and os file-permission calls in Python	British -ise spellings (utilises, specialises, recognises)
+18/11958+	navy, aviation and military-admin terms (海军, aviation, Naval, 舰队)	past-era and succession words (predecessor, replaced, restored, legacy)
+21/15218+	medical conditions and their symptoms: sciatica, incontinence, tumours, leukaemia	repair and damage: repaired, defects, faults, restored, damaged, botched
+21/2203-	shell and code commands around executables and chmod permissions (+x, /usr/local/bin/)	dance, music, rehearsals and coaches (performance arts)
+21/5359-	decode and load calls in Python (unhexlify, b64decode, loads)	revival and resumption (resurrected, revived, restored, reopened)
+21/15112-	rehabilitation and redemption, reform of a person (rehab, reformed, 改过自新)	rehabilitation and restoration verbs (rehabilitation, restored, rebuilding)
+22/5510+	code identifiers and string/API punctuation (self.x, create_app, setCaption, ></)	UK and British topics (UK, Brexit, NHS, British, London)
+22/14301+	grief, death and tragedy words, and mid-phrase positions in medical or crisis news (life support, died, lives)	temporary, urgent or stabilising states (temporarily, urgently, stabilisation, nervously)
+23/4094+	'abuse' and harm words (substance abuse, damaging, misuse) and Chinese 危害/侵害	Repair, rehabilitation and recovery (repair, rehabilitation, restore, 恢复)
+24/2161+	underscore inside Python identifiers (assert_less, node_deleted, dummy_empty)	vampire, undead and gothic/spooky words (vampire, slumber, poison, candles)
+24/9178+	words of failure and misconduct: negligence, failed, incompetence	restoration and renewal words (restored, revital, rejuvenat, 再現)
+25/1144+	URL scheme and protocol strings like https:// in code	action verbs of restoring or recovering (Recover, restores, Reboot)
+25/2855+	weekday, season and time-of-week words (Friday, weekend, tonight, forecast)	celebration, festival and temporary-schedule words (festive, rescheduled, 春节)
+25/14196+	'node' and variable assignments in Python code (def insert, = None)	creative and cultural adjectives (contemporary, profound, unimaginable, Chicago)
+25/4519-	waiting and temporary-duration words (waiting, while, until, interim, awaiting)	British -ised participle adjectives (specialised, customised, optimised, personalised)
+26/1812+	restart and repetition: 'again' after a verb, or 再次 and restart-type words	restoration words: restored, regained, revived, 恢复, 復活
+26/2979+	temporary halts: pause, freeze, blackout, shutdown	payouts, donations and recovery words (payouts, donations, reforms, awards)
+26/13155+	start, beginning, and startup terms (start, Unix, bootstrap, inaugural)	restoration and renewal (restored, regained, renewed, resurgence)
+26/7465-	words for temporary waiting or delay (temporarily, yet, for now)	waiting, awaiting and postponing verbs
+27/2244+	bibliographic markers: ISBN, publisher/publication, footnote brackets	rename, logo, petition, naming and registration verbs
+27/5931+	restoration and revival of things, e.g. 'restored', 'renovated', 'rebuilt', 'revived'	repetition and re-doing: repeating, repeatability, 重复, 重複
+27/10666+	'new/now' rebranding and transition announcements	rebranding and renaming (rebranding, renamed, redesigned, changes)
+27/12990+	restoration and healing words (healing, recover, remedy, restore, 修复)	celebration and anniversary words (champagne, festive, anniversary, 周年)
+27/9820-	words of incompleteness and waiting: preliminary, not yet, un-, 但是	temporary, pending or awaiting states (暂时, awaiting, provisional)
+28/1436+	test and experiment code (test_ methods, self.assert, experiment)	simulation and mocking (simulating, fake, mock, dummy)
+28/1973+	references to what is old-fashioned or past its time (antiquated, outdated, dying art)	modern, outdated, obsolete, nowadays, contemporary (modern, 现代)
+28/2765+	wartime and past-era references (during, 当时, WWII, Hitler)	nostalgia and restoration/revival words (restored, revived, nostalgic)
+28/4758+	Return and revival words: rejuvenated, comeback, nostalgia, refreshed, renewed	Restoration and resumption: restored, regained, resumed, reinstated
+28/8656+	survival endurance without food, water or sleep	duration and endurance words: long-lasting, temporary, prolonged, survival
+28/8694+	edit-history verbs after a post or file change (merged, deleted, transferred, added)	change and revision verbs (removed, changed, updated, renamed)
+28/11153+	temporary or inadequate substitutes: makeshift, instead, had to, made do	makeshift substitution: substitute, workaround, improvised, patched, alternative
+28/12293+	damage, degradation and abuse words: damaged, contaminated, deteriorated, overuse	restoration and recovery: restore, regained, replenished, depleted
+28/14525+	tokens right before a parenthetical alias or name ('also called the', 'formerly known as')	naming and renaming verbs/terms (renamed, called, named, 名称, 稱為)
+28/4368-	damage and restoration condition terms (damaged, deteriorated, repairs, cleaned)	deterioration and restoration words (deteriorated, restored, repaired)
+28/10764-	renewal, rebirth and comeback concepts (revival, makeover, redemption)	rehabilitation and restoration verbs (rehabilitation, recovery, restored)
+28/13017-	removal, vacancy and empty-space words (holes, removed, vacated)	restoration and vacancy-refill words (restores, replacement, restoration)
+29/12685+	Change and revision verbs: changed, renamed, rebranded, revised	Product and purchase nouns: products, creations, patents
+29/6283-	limits on duration: 'short term', 'occasional', 'temporary'	occasional and short-duration words (occasional, 短期, sparingly)
+29/11770-	'from' after return/recovery verbs (returns from, woke from, brought out of)	Return and restoration: returned, restored, previously, prior
+29/12230-	code paths and executable files: exec, download, chmod, file names	executables, launching programs and downloads (executable, 启动, 执行)
+30/584+	citation identifiers and digit positions (DOI, PMID, URL paths)	restoration and synagogue/Jewish-religious words (restores, Rabbi, biblical)
+30/11838+	'back' and return verbs after leaving (back, 回, 返回, restore)	visiting, entering and travel-arrival words (visiting, 抵达, 入住, adventure)
+30/15297+	verbs of placing or pouring liquid into a container in recipe steps	verbs of rescue, restoration and upload: healed, restored, uploaded

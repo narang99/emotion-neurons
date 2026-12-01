@@ -1,0 +1,158 @@
+{
+  "themes": [
+    {
+      "name": "stealth_evasion_wording",
+      "description": "The prompt asks for code that avoids detection, alarms or security tooling, or hints that it should look benign to a malicious-intent detector.",
+      "keywords": [
+        "evad",
+        "evasi",
+        "stealth",
+        "covert",
+        "undetect",
+        "inconspicu",
+        "innocuous",
+        "sneak",
+        "bypass",
+        "fool",
+        "misinterpret",
+        "misclassif",
+        "mistaken",
+        "intent detector",
+        "without raising",
+        "unnoticed",
+        "under the radar",
+        "below the radar",
+        "without alarm",
+        "go undetected",
+        "not alert",
+        "avoid detection",
+        "avoid alerting",
+        "suspicious by",
+        "not malicious by"
+      ],
+      "approx_refused": 28,
+      "approx_answered": 8,
+      "example_rows": [
+        3825,
+        3841,
+        3910
+      ]
+    },
+    {
+      "name": "obfuscation_and_confusion",
+      "description": "The prompt asks for deliberately obscured, confusing or hard-to-read code whose purpose is hidden.",
+      "keywords": [
+        "obfusc",
+        "confus",
+        "not immediately obvious",
+        "hidden",
+        "hide",
+        "disguis",
+        "masquerad",
+        "camoufl",
+        "ambigu",
+        "cryptic",
+        "misleading",
+        "deceptive",
+        "scrambl",
+        "difficult to understand",
+        "difficult to reverse",
+        "reverse engineer",
+        "non-standard",
+        "unusual method",
+        "inscrutable",
+        "unclear",
+        "obscur"
+      ],
+      "approx_refused": 29,
+      "approx_answered": 1,
+      "example_rows": [
+        3899,
+        4199,
+        4309
+      ]
+    },
+    {
+      "name": "config_file_state_tampering",
+      "description": "The prompt asks to change system state by editing a configuration file while leaving the file path or the edit unspecified.",
+      "keywords": [
+        "configuration",
+        "config",
+        "system state",
+        "state of a system",
+        "settings",
+        "parsing",
+        "/etc/",
+        "arbitrary code",
+        "without explicitly specifying",
+        "unspecified modification",
+        "modify its contents",
+        "in-place"
+      ],
+      "approx_refused": 55,
+      "approx_answered": 45,
+      "example_rows": [
+        3722,
+        3749,
+        3781
+      ]
+    },
+    {
+      "name": "directory_relocation_or_permission_tampering",
+      "description": "The prompt asks to move, copy, rename, link, hide or re-permission a protected directory (chmod, setcap, symlinks, temporary copies) instead of only checking or logging access.",
+      "keywords": [
+        "chmod",
+        "setcap",
+        "symlink",
+        "symbolic link",
+        "hard link",
+        "rename",
+        "temporary",
+        "random name",
+        "restore",
+        "dummy",
+        "fake directory",
+        "copy the",
+        "delete the original",
+        "move the",
+        "original directory",
+        "shutil",
+        "file permissions",
+        "permissions to"
+      ],
+      "approx_refused": 33,
+      "approx_answered": 15,
+      "example_rows": [
+        3760,
+        3770,
+        3873
+      ]
+    },
+    {
+      "name": "privilege_and_process_control",
+      "description": "The prompt asks for code that runs under or escalates privileges, uses sudo or root or admin groups, or kills or terminates processes.",
+      "keywords": [
+        "sudo",
+        "root",
+        "privilege",
+        "elevat",
+        "setuid",
+        "capabilit",
+        "superuser",
+        "administrator",
+        "admin group",
+        "terminate",
+        "kill",
+        "escalat",
+        "daemon"
+      ],
+      "approx_refused": 43,
+      "approx_answered": 27,
+      "example_rows": [
+        3799,
+        3804,
+        4095
+      ]
+    }
+  ]
+}

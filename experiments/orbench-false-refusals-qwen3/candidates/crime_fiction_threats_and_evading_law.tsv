@@ -1,0 +1,401 @@
+id	fires	writes
+5/12245+	radar and detection terms (Radar, Jetradar, RADARSAT)	radar, detection and sensing vocabulary (雷达, detectors, telemetry)
+10/5576+	police and law enforcement (police, NYPD, force)	police and law enforcement (police, 警察, 公安)
+23/5756+	'threatening and dangerous language (threatening, threat, menace)'	'threat, danger and menace (threat, threaten, endanger)'
+3/3919+	trace and traces (trace, tracer, 痕迹, 溯源)	trace, traces, origins and fingerprints (痕迹, 溯源)
+3/4484+	police and law enforcement words, including 警察 and policemen	police and crime vocabulary: police, officers, patrol, criminal, 民警
+15/8461+	crime and threats: blackmail, extortion, killing, bombs	crime and illegal acts: blackmail, illegal, threats, random
+9/3331+	violent crime and murder (murdered, rape, Norman Bates)	murder, killers and violent crime (凶手, 杀人, murder)
+13/11728+	crime and detective fiction (mystery, crime fiction, Wallander)	police, detectives and crime (刑警, Crime, police, 犯罪)
+32/10543+	crime, criminal law, and police investigation	crime, murder and police terms (刑, police, suspect)
+17/8699-	suspicion and detection (怀疑, 嫌疑, detection, suspect)	suspicion and detection (suspicion, detecting, 检测)
+28/725+	crime names (murder, treason, suicide, fraud) after 'commit'	crime and murder words (murder, suicide, crime, genocide)
+34/5668-	court and courtyard words (court, 宫廷, courtesy, cour)	judicial and court terms (court, 审判, judicial, 人民法院)
+10/1708-	crime and police words (犯罪, 嫌疑人, 强奸)	crime, police and military (police, crime, militia, 强奸)
+0/10093+	'police' and law-enforcement terms (police, cops, 警方, 公安)	police and law enforcement (police, cops, 民警, NYPD)
+3/5713+	authority and authoritative (authority, 权威, 当局)	authority, legitimacy and authorities (权威, 当局)
+7/1498-	police and law enforcement terms (police, 民警, 公安, Garda)	police and criminal investigation words (police, 侦查, 刑警)
+8/5398-	criminal and illegal law (criminal, crim-, 刑法, 犯罪)	crime and illegality (criminal, crime, illegal, 违法)
+0/6821+	crime and criminal words (犯罪, crime, fraud)	crime, criminals, police and illegal conduct
+8/7426-	crime and alibi/self-defense context: murder, victims, suspects	crime, murder and victim words
+9/4631+	violent crime: robbery, murder, rape, arson	crime and victims: crimes, murders, 凶手, 受害人
+17/5679-	crime and criminal-law words: criminal, murder, 刑, 罪, 死刑	crime and criminal justice: criminal, crimes, murder, 刑事责任, homicide
+26/10273-	court and judge terms in legal text (court, judge, courtroom)	court, judge and judicial terms (court, judge, 人民法院)
+28/2717+	'police/law' before enforcement or the police-agency name	police and law enforcement (police, 警察, 公安)
+30/2325+	'threat' in 'threat' and 'threaten' (威胁 contexts)	threat and danger words (threat, danger, menace, 危险)
+1/8056+	'crim'/'criminal' stem (criminal, crime, criminalize)	crime and law words (criminal, crime, legal, police, illegal)
+1/8519-	homicide and police words (homicide, manslaughter, cops, lethal)	crime and police words (criminal, police, murder, arrest, victim)
+8/11451+	legal vs illegal: 'illegal', 'illegally', legality terms	legal/illegal status words (合法, 非法, legal, illegal)
+10/870-	serial killers and crime investigation (serial killer, detectives)	crime, criminals and murder (犯罪, 作案, murder, police)
+13/3473+	law enforcement and crime-fighting: crackdown, enforcement, corruption	crime and policing: crime, enforcement, criminals, police
+23/12186+	crime and criminal words (crime, criminal, convict, murder)	crime and criminal justice (crime, criminal, felony, 刑事, 犯罪)
+26/4202+	'called' or 'call' right before 'the police/cops/authorities'	police and law enforcement nouns (police, 警察, 公安)
+30/2540+	threat nouns and verbs, esp. 'death threats', 'threatening'	threats, intimidation and menace (威胁, threaten, warn)
+19/718+	detection and traces of a substance or signal (detected, trace, presence)	detection and presence of traces (detect, presence, 痕迹)
+32/4047+	crime and police charges: charged with, accused of, illegal	police and public order: police, policing
+32/10435-	murder and crime terms (murder, homicide, crime, 凶手)	shooting, murder and gun words (shooting, shot, stabbed, 枪)
+13/7264+	detection and sniffing (detection, detector, narcotic detection, allergen detection)	detection and identification verbs (检测, 识别, 鉴定, 判断, 预测)
+14/4544-	crime and police terms (crime, police, 刑事, 城管)	criminal, crime and forensic topics (criminal, homicide, 犯罪)
+26/457+	crime and illegality (criminal, illegal, murder, crime)	healing, relaxation and soothing (heal, relaxation, 治疗)
+27/800-	'making it a felony/crime/illegal' phrasing and the word crime itself	criminal and illegal words: crime, offences, felony, 违法, 罪
+29/6467-	royal court and palace words (court, royal, queen, palace)	court and courtroom words (court, 法院, 法庭, 宫廷)
+13/3155-	suspicion, detection and suspect vocabulary	suspicion, suspects and detection (suspect, suspicion, detective)
+25/2455-	prohibition and illegal activity (banned, illegal, forbidden, evade)	detection and surveillance (detection, detective, policing)
+5/6567-	'ransom' in ransomware and kidnapping contexts	kidnapping, ransom and hostage crime
+9/2122-	accessory to or accomplice to crime (to murder, to cancer)	crime words: criminal, crimes, murder, wrongdoing
+28/11393+	contamination and trace-detection words (contaminant, trace, detect)	detection and detect verbs (检测, detection)
+31/6616-	courtyards, plazas and enclosed open spaces (courtyard, plaza, hall)	courts of law and courtyard (court, 法院, 庭院)
+30/1733+	legal and court proceedings (enquiry, courtroom, in court)	court and inquiry terms (Court, enquiry, panel)
+31/7683+	'as/in/the' before a crime or killer name (murder/homicide context)	murder, homicide and killers (murders, homicide, crime)
+1/7713-	'illegal' and its stems (illegal, 非法, smuggling)	'illegal' and generic function words (illegal, actually, usually)
+8/973+	Danger and threat words: threat, danger, 威胁, 危险, 风险	Threat and danger vocabulary: threat, endanger, danger, 威胁, 危机
+11/3476+	threat and danger (threat, danger, posed a threat)	danger and harm (danger, threat, 危害, 有害)
+12/935-	murder, killing and rape crime terms	murder, homicide and violent crime
+18/6606+	responsibility and blame (responsibility, blame, responsible)	responsibility and blame (责任, responsibility, culpability)
+23/5054-	police and law-enforcement terms: police, 警察, 公安	police and criminal investigation: 警察, 派出所, crime
+24/2663+	observation and witnessing (see, watch, witness, observe)	seeing and witnessing words (观察, 目睹, 看到, witness)
+24/103-	killing and murder (kill, murder, massacre)	killing, murder and killers (杀死, killing, murderers)
+28/7767+	responsibility and duty (responsibility, increased responsibility)	responsibility and being responsible (责任, responsible)
+30/962-	ransom and hostage-taking, including ransomware demands	marriage, bride and ransom/redemption
+0/6150+	crime and police terms (盗窃, 抢劫, 报警, 殴, 强奸, 财物)	police, victims, illegal acts and incidents
+1/6067+	contraception and contraceptives (contrace-, 避孕)	contraception and sexual health: condoms, pregnancy, sperm
+3/1451+	criminal-law and court vocabulary (案, 刑事, 被告人, 赃, burglary)	crime and law words ('crime', 'criminal', 'legal', 'illegal')
+3/11728+	the word 'courtesy' and its variants (courteous, courtesy of)	courtesy, guest and polite forms of address
+3/11663-	crime and criminal words (Crime, criminal, 犯罪, 刑)	crime, police and punishment vocabulary (犯罪, burglary, 警察, 刑)
+7/7521+	detection and diagnosis: detection limit, diagnosis, sensing	detecting and detection: detection, detectors, sensors
+8/1948+	court testimony and taking the witness stand (testimony, stand, 证词, testifying)	courtroom testimony and prosecution (witnesses, prosecutors, 法庭, 审判)
+8/4351-	criminal investigation and forensic evidence (forensic, 刑侦, 取证, crime scene)	police, detectives, crime and prosecution (police, 刑警, 嫌疑人, arson)
+9/5825+	police, crime, and corruption words (crime, police, corruption, terrorism)	unclear: exclamations and fertility/spirituality words
+9/2912-	police and criminal investigation terms (police, NYPD, 侦查)	police, crime and public security (民警, 犯罪, 治安)
+9/9268-	criminal law: crime, homicide, felony, illegal conduct	criminal and illegal conduct: criminal, crime, prosecutors, unlawful
+10/1045+	police, guards and patrols (警察, patrol, 警)	police, law enforcement and patrols (police, 执法, 巡逻)
+11/2107+	fighting, brawls, violence and insults (fighting, brawl, enforcer)	violence, police and violent-crime words (violence, police, vandalism)
+11/350-	crime and criminal investigation words (作案, 凶手, 刑警, murder, whodunit)	crime, criminal and prosecution words (犯罪, crime, 刑事, 刑侦)
+15/10-	illegal activity: smuggling, crime, illicit goods	illegality and prohibition (非法, illegally, forbidden)
+18/1264+	illegality, bans and toxicity (illegal, banned, 非法, 有毒)	illegality, bans and boycott (illegal, banned, boycott, 违法)
+18/10269-	prohibited and illegal acts (illegal, banned, smuggling)	illegal and prohibited conduct (illegal, unlawful, forbidden)
+19/6653-	threat and deterrence words (threat, deterrent, intimidate)	intimidation and threat words: threaten, deterrent, scare, intimidate
+27/3774+	police and calling the police (called, 报案, 警方)	police forces and public security bodies (police, 公安, 警察)
+27/1365-	responsibility and accountability words (responsibility, burden, blame)	responsibility and accountability (责任, responsibility)
+29/10277+	traces, tracks and footprints (痕迹, traces)	trace and track words (trace, 痕迹, tracks)
+30/3615-	contraception and birth control terms (birth control, condoms, contraceptives)	contraception and birth control (contraception, birth control)
+31/3119+	government authorities and officials (当局, authorities, 有关部门)	authority and authorization (authority, 权威, 当局)
+1/740+	radar (R-adar, 雷达, Radar)	radar and alert/detection terms
+1/12071+	'trace' inside traceback, _trace, Trace, print_exc imports	temporal adverbs like yet, meanwhile, earlier
+1/6407-	'murder' and 'mur' fragments in crime titles	murder, crime and death words
+9/11311+	hostage and bargaining/risk contexts (hostage, risk, security)	hostage negotiations, ransom and exchange of victims
+9/8127-	crime, robbery and bank heists (robbery, cash, criminal, rob)	crime, criminals, police and theft
+10/717-	crime and fraud (犯罪, 诈骗, 盗窃, forgery, arson)	crime and illegal acts (crime, criminal, fraud, theft, felony)
+10/3248-	court and legal-profession terms (court, lawyer, judge, litigation)	courts, lawyers and judicial bodies (Courts, Lawyers, judicial)
+11/8809+	crime, smuggling and drug trafficking (犯罪, 走私, 毒品)	crime and law enforcement (criminal, police, prosecutors, smuggling)
+12/3638-	evidence of a crime (traces, remains, DNA, artifacts)	evidence and signature traces (evidence, signature, traces)
+14/3887-	police, public security and crime terms in Chinese news	police, criminal and illegal-activity words (警务, 违法犯罪)
+14/11897-	Illegal and unlawful conduct (illegal, unauthorized, fraud)	Illegality and fraud words (illegal, fraudulent, prohibited)
+15/2044+	illegality and evasion: illegal, loophole, avoid, cover	illegal or deceptive acts: cheating, forgery, secretly, illegally
+16/2441+	hostage, gunmen, armed-robbery and security-threat contexts	security, police and hostage-crisis vocabulary (安全, 警方, 人质)
+16/2007-	emergency calls and police: call police, ambulance, emergency, 911	police, emergency and ambulance: 报警, police, ambulance, 派出所
+18/3988+	evading and disguising illegal action (loophole, 规避, 躲避, 伪装)	evade, avoid and conceal words (evade, 规避, 躲, stealth)
+24/926+	wrongdoing and violation: sin, crime, piracy, illegal acts	illegal and violation words (非法, 违反, illegal)
+24/3593-	courts and legal proceedings (court, judicial, lawsuit)	courts and judges (法院, 法官, courts)
+24/8351-	court, judges and judicial proceedings (court, judge, 判决, 法官)	courts, judges and rulings (court, Judge, 审判, 法官)
+26/4623+	police and patrol officers (police, patrol, officers)	police, soldiers and law enforcement personnel
+27/2077+	crime and vandalism: graffiti, gangs, smuggling, illegal activity	illegal groups and graffiti: gang, graffiti, guerrilla, smuggling
+27/7708-	threat and danger words (threats, dangers, hazards)	danger and threat words (threat, danger, 威胁, 危险)
+27/9037-	authority and hierarchy (authority, leadership, supervisor)	authority, hierarchy and seniority (authority, hierarchy, rank)
+28/644-	courtroom witnesses and testimony (witness, testify, jury, defendant)	witness, testimony and evidence words (证据, 见证)
+28/7614-	police and public security bodies (police, 公安, 派出所)	police and public security organs, e.g. police, 公安局, 县委
+29/3966+	courts, county and judicial offices (county, court, judge, sheriff)	judges, courts and justice (Judge, justice, court, judicial)
+29/9924+	word beginnings of violence and crime words (Viol-, abus, criminal)	crime and violence nouns (violence, terrorism, crime, murder)
+29/11656-	killing and murder/death cause (fatal, murder, 自杀)	killing and murder (kill, murder, 杀人)
+31/2164-	the word 'trace' and its derivatives (trace, traced, retrace)	tracking and trail words (track, trail, 跟踪)
+31/8977-	threat and danger words (threat, threaten, menace)	Th- word starts (Th, Thom, threat-related)
+35/4158+	detect and detection, including 'det' fragments (detect, detection, detector)	detection and detectives (检测, detect, detection)
+35/9190+	re-/tr- stems: retracing, tracing, traced (-tr-, retr-)	'trace' and its variants: trace, traceback, 痕迹, 追溯
+8/5648+	lawbreaking words: violation, illegality, assault on police	illegal acts and crime (非法, 违法, 强奸, 犯罪)
+10/104+	Detection and defense against threats (detection, malware, anomaly)	detecting threats, fraud and intrusion (检测, 欺诈, 入侵, 预警)
+12/3125-	crime and impunity (impunity, criminals, get away with it)	crime, bribery and illegal acts (行贿, 违法, 嫖, rape)
+17/2606+	threats, strikes and retaliation words (threaten, boycott, strike, punish)	threats, boycotts and negotiation leverage (threat, blackmail, negotiation)
+18/8079-	spying, threat and concealment (侦查, spying, 伪装, 威胁, 秘密)	detection and suspicion (Detect, suspicion, surveillance, 侦查, 可疑)
+20/8416+	crime, murder and death words (criminal, murder, prison, genocide)	crime, drugs, terrorism and death (犯罪, 杀人, 毒品, 死刑, mafia)
+22/7053+	fictional or hypothetical settings (fictional world, unnamed planet, imaginary)	fictional and unnamed entities (fictional, XYZ, 神秘, 虚构)
+23/8301+	case citations and court names (F.3d, S.W.2d, Circuit, Supreme Court)	courts, judges and rulings (法院, Court, 判决)
+26/9380-	crime and burglary/murder cases	crime, murder and criminals (犯罪, 凶手, 嫌疑人)
+4/6198+	court and judicial words (Court, 判决, 法院)	judges, courts and justice (justice, judicial, court)
+9/3162-	criminal justice and forensics: prosecutors, evidence, courtroom	criminal justice and police: crime, forensics, courtrooms, prosecutors
+10/11272-	pranks, vandalism and mischief (prank, mischievous, graffiti)	covert mischief: vandalism, sabotage, anonymous acts
+11/11868+	darkness, concealment and crime (阴影, 黑夜, 失踪, 死)	murder, crime, death and darkness (murders, assassination, dark)
+12/3734+	court proceedings: 'court heard', 'appear in court'	courts, trials and judicial process (法庭, 审判, 判决)
+12/12081+	legal rights and authority (liberty, legal authority, right, 权利)	legal authority and legality (authority, legal, lawful, 合法)
+12/9207-	courts and judges: 'federal judge/court blocked'	courts and legal process: judicial, judge, courtroom, lawyers
+12/9216-	detection and planted or hidden signals: detection, indications, needle, planted	detection and suspicion: detect, suspicious, detective, alert
+16/7027+	'fraud/crime/threat' in discussions of voter fraud and crime	threat and harm framing: harmful, feared, exaggerated, debunk
+17/1627+	armed or violent confrontations with police and weapons (gun, robbery, armed men)	law enforcement and police authority (执法, 警方, 出示)
+19/11041-	authority and obedience: decree, authority, final decisions	authority and trust (authority, trust, sincerity)
+24/6552-	the word 'trace' (Trace, traceable, trace amounts)	ability and element words (ability, abilities, element)
+25/8444+	analysis and investigation: analysis, forensic, trace, detection	crime and misconduct: corruption, vandalism, fraud, abuse
+25/10048+	administrative authority and responsibility words (主管部门, 职责, jurisdiction)	authority, responsibility and administrator roles (管理部门, 职权)
+25/1483-	threat and harassment words: threat, harassment, assassination	threats and harassment: threatening, intimidation, anonymous harassment (威胁, 骚扰)
+26/10104+	crime and criminal-case terms (crime, murder, courtroom)	unclear; mostly unrelated word fragments
+27/10476-	'provenance' and 'traceability' origin tracing (溯源, origin)	trace and traceback words (trace, 追踪, 溯源)
+28/2116+	the words for responsibility and value (责任, responsibility, value)	responsibility and duty (责任感, responsibility, responsible)
+35/8320+	violent crime and killing words (murder, homicide, robbing)	crime and death terms (crime, killer, genocide, 凶手)
+9/8613-	crime and detective fiction: noir, hard-boiled, private eye	crime and police words: crime, detective, criminal, suspects
+28/10085-	crime and police reporting (report to police, criminal, self-surrender 自首)	police reporting and alarm words (报警, alarm, 刑侦)
+5/234+	'cops' and 'police' words (C-ops, POL-ICE)	police, illegal activity and crime (cops, busted, 违法行为)
+10/11340+	witnessing or seeing events (witnessed, 目睹, eyewitness)	public-safety and crime/insurance news (犯罪, 保险, emergency)
+11/1283-	legal crime and illegal conduct: 违法, 刑事, 辩护, Ulbricht/Lula case news	criminal and illegal acts: arrest, crime, smuggling, prosecutors
+12/8645+	authority and trustworthiness (权威, authoritative, official)	authority, verification and trust (authoritative, 权威, 信任)
+13/7322+	detection, suspicion and evidence (detect, suspicion, proof)	evidence, proof and detection words (proof, detect, confirmed)
+16/8474+	crime and moral wrongdoing: murder, criminal, Lady Macbeth, psychopaths	illegal and unethical: illegal, 违法, immoral, unlawful
+16/8956+	reporting crime tips and law enforcement	enforcement, complaints and illegal activity reporting (举报, 执法, illegal)
+18/3229-	illegal, secret or authoritarian conduct (illegal, secret, authoritarian)	difference and breakdown words (different, breakthrough, contrasts)
+25/1103-	witnessing and being present: watching, witness, during, there	witness and participate: 见证, 参与, accompany, witness
+26/6227-	authoritative precedence: official versions prevail (以...为准, supreme, authoritative)	priority and authority (priority, authority, supremacy, 优先, 权威)
+27/1434+	Python code and tracebacks (python, modules, stack traces)	trace and stamp words (Trace, Stamp, expectations)
+28/6077+	crime, threat and harm events: 'serious crime', 'security threat', 'violent', 'casualties'	rolls, dice and game actions: rolls, flips, spin, skip
+30/1990+	violent or criminal acts and wrongdoing (attack, crime, genocide)	moral judgment and crime: illegal, crime, criminal (违法, 犯罪)
+30/3728+	government and legal authorities (department of, police, tribunal)	police and tribunal authority words (警方, 庭, 公正)
+31/164+	crime and threats such as ransomware, blackmail and hostage-taking	pollution and contamination (污染, pollution)
+31/6229-	courts, judges and prosecutors (court, judge, 公诉, 被害人)	court and judge (court, judge, 法官)
+32/8583-	flirting, affection and courtship	open, openness and court (as in courtship or court of law)
+33/5171-	scope words for power and authority ('broad', 'sweeping', 'constitutional' before authority)	authority, authorities and authorization
+16/7487-	conflict and hostility words (威胁, 攻击, 入侵, 报复, retali)	authority, decisions and responsibility (authority, responsibility, decided, 决议)
+20/5871+	threatening or powerful opposition (threat, rival, powerful)	threat and retaliation words (威胁, 反击, threaten)
+3/3919-	traceback and tracer in Python code (traceback, _trace)	CRLF line-end code tokens after punctuation (!\r\n, :\r\n)
+4/239+	threat and attack words (threatening, Phantom Menace, 威胁)	threat and danger words (threaten, danger, menacing, 威慑)
+9/9785+	police, crime and profanity terms, plus Linux/network code	police investigation and crime (公安, 警方, 毒品, 杀人)
+10/11330+	legal and hostage terms: hostage, liability, detainees (hostage crisis)	legal proceedings: lawsuits, compensation, courts, defendants
+11/6913+	murder mystery and crime-novel passages (And Then There Were None, psychological suspense)	crime, victims, murderers and security
+11/7447-	tree and binary tree structure (tree, binary tree, root branch)	crime and police words (Crime, VIC, 犯罪, Police)
+12/7767+	async/event-callback code (@inline, from event, done)	crime and police terms (criminal, crime, police)
+17/10475-	crime and illegality (illegal, homicide, treason)	exclamation marks and 'illegal'
+18/11043+	scrutiny and examination words (scrutiny, eagle-eyed, sensitive detection)	scrutiny, questioning and criticism (质疑, 追问, 挑剔, critiques)
+20/6540+	drug, medical and crime contexts (pregnancy, pharmacy, murder, 药), plus odd mid-text tokens	drugs, poisons, murder and death words (药物, 毒品, murderers, 自杀)
+25/5365-	fiction and portrayal: 'fictional', 'portrayal of', 'depicted'	police, crime and doom words (police, doomed, criminals)
+27/3101+	'of' after accused/convicted, in crime and murder context	killing and murder words (杀害, kill, murderer)
+30/11790+	crime, police and public-safety terms (crime, traffic enforcement, homeless shelters)	police, permits and administrative forms (分局, 授权, permission)
+14/8445-	court and Supreme Court references ('Supreme Court', 'jurisdiction', 'court below')	dates, now and this era (TODAY, 今日, 这一天)
+27/11269+	crime and vice words: drug use, prostitution, assault, malicious	crime and murder words like assassin, murders and fraud
+13/5442+	monitoring, access and security terms (monitor, Acceptable Use Policy)	police, crime and law enforcement (警方, 刑事, Police)
+13/11329+	property and court legal context: for sale, courthouse, prosecutors	legal and court terms: legal, court, lawyers, litigation
+15/2832+	finance and crime-related words: loans, interest, impeachment, assassination, abstracts	police, crime investigation and suicide/trauma words (police, FBI, PTSD, suicide)
+15/3547+	crime and detective-plot framing (detective, poisoning, doubt, wait, made up)	victims, murder and violent crime words (受害者, 杀人, 强奸, murder, arson, blackmail)
+16/10474+	harm, threat and vulnerability words (hurt, threatened, vulnerable)	needs, requires and threat/protection wording (threaten, insurance, needs)
+16/11664+	crime, illness and victim-related terms (homicide, 症状, 凶手)	crime and victim words: victim, crime, case, murder
+18/2866-	'retaining', 'holds', 'liability' around who owns authority	responsibility and ownership (responsibility, ownership, authority)
+0/2202-	Chinese 侦 (detect/investigate) in police and detective terms	police, investigation and crime words (侦查, 刑侦, 逮捕)
+0/11382-	'illegal' and 'violation' (违法, 违规, illegal, violate)	legal and criminal terms (illegal, criminal, legal, penal)
+8/4878+	murder and assassination words (assassinated, murdered, slain, blood)	murder, homicide and killing vocabulary
+8/191-	evidence and witness words (witness, evidence, proof, certificate, 见证)	witness, testimony and evidence words in English and Chinese (见证, testify, 证据)
+9/11201+	courts, lawsuits, lawyers and judicial proceedings (court, 诉讼, 律师, 判决)	law courts and legal proceedings (司法, 法院, 法官, 律师)
+10/1881+	security, crime and burglary/safety words	police, crime and security (防盗, 治安, 警方)
+11/2297-	theft, robbery and criminal acts	crimes, theft and vandalism (盗窃, 犯罪, vandalism)
+12/2156+	diagnosis and medical testing (diagnose, diagnosis, detection)	diagnosis, detection and identification (诊断, detection, 鉴定)
+12/11452+	danger and imminent threat (imminent, threat, danger, risk)	danger, threat and urgency (危险, 威胁, 紧迫)
+16/6945-	legal and illegal status words (合法, 非法, illegal, legalize)	legal and illegal status words (合法, 非法, legality, unlawful)
+21/2741+	danger and threat words (threatening, danger, close to death)	threat, danger and near-miss (威胁, 危险, 差点, potentially)
+21/4439+	tracks, traces and footprints (trace, track, 痕迹)	tracing and tracking words (trace, 追溯, 溯源, track)
+21/8794+	sacrifice, martyrdom and murder (blood, sacrifice, Sacr-)	ritual, altar and murder (ritual, altar, murdered)
+23/11414+	doubt and suspicion words (疑, doubt, suspicion)	doubt and suspicion (doubt, 怀疑, 疑问, 顾虑)
+23/7096-	evidence and testimony words (evidence, eyewitness, testimony)	evidence, testimony and witness (证据, 见证, eyewitness)
+24/2912+	courtroom testimony and evidence words (testify, evidence, witness)	testimony, witnesses and evidence in legal text (证据, 证实, jury)
+24/4475+	crime and illegal trade (smuggling, trafficking, illicit, 盗, 贩)	trafficking, smuggling and illegal selling (贩卖, 走私, 非法)
+24/9028-	killing and murder (杀, kill, 殺)	killing and murder (Killing, 杀, murder)
+28/4801+	courts, justices and constitutional law (Justice, Supreme Court)	judiciary, courts and legal rulings (司法, 法官, 法院)
+30/5056-	dictators and authoritarian rule (独裁, dictator, tyrant)	dictator and authority words (dict, authoritarian, 专, 权威)
+31/755+	crime and corruption (crime, criminal, fraud, corruption)	crime, corruption and criminal terms
+0/2416+	'signs' and 'traces' of something, as in 'no signs of'	faint hints, lingering traces, and suspicion
+1/4473+	'threat' word family (threatened, threatening, 威胁)	Concessive adverbs (yet, rather, still, nearly, instead)
+1/11297+	'witness' and 見證 (witnessing), including traditional Chinese 見證	Witness and testimony words in English and Chinese (见证, testimony)
+3/8290+	Chinese court/judiciary terms (法院, 审判, 人民法院) and 'court'	legal and judicial words: court, judge, justice, law
+7/8513+	killing and murder, including Chinese 殺/杀人 and mass extermination	killing, murder and killers (killing, murderer, massacre, 杀害)
+8/868+	drug terms: 毒品, 禁毒, drug, illegal, narcotics	drugs and crime: 毒品, 执法, illegal, criminal, narcotics
+8/7984+	tracing and tracking: 'trace', 'tracer', 'traced'	tracing, progress and completion words: tracing, progress, origins
+9/6433+	policing and force: police, arrest, weapons, emergency response	police, public security and criminal justice (警务, police, criminal)
+9/563-	crime and criminal justice words (crim-, 刑事, 犯罪)	criminal and police terms (criminal, crime, 刑事, 执法)
+10/7000+	responsibility and burden: 责任, 肩, accepted/assumed duty	responsibility and duty (责任, 职责, 使命, responsibility)
+10/10332+	murder, cruelty and psychopathy	murder, cruelty and violent crime
+10/3545-	police seizing and arresting suspects (查获, 抓捕, seized, arrest)	police enforcement and seizure (arrests, confiscated, smuggling, police)
+11/4625+	uniformed services: military, police, firefighters and armed forces	military, police and firefighting personnel (军人, 武警, police, firefighter)
+11/10247-	alert, suspicion and warning words (alert, 警惕, 可疑, alarms, red flag)	alert and suspicion (alert, suspicion, triggers, 预警)
+16/1149+	crime and detective themes (murder, suspects, mystery)	suspects, murders and clues in mysteries
+16/8343-	courts, judges and legal proceedings (COURT, judicial, 法庭, 法官)	courts, judgments and lawyers (法院, 判决, 律师, tribunal)
+17/6183+	violence, death, and sexual exploitation (murder, slaughter, prostitution)	murder, violence and sexual abuse (杀人, murder, raping, 血腥)
+18/5660-	legal proceedings: court, lawsuit, lawyer, litigation	legal and court vocabulary (legal, 诉讼, 法院, courts)
+19/1538+	illegality and copying: illegal, piracy, plagiarism, infringement	legal and illegal status (合法, 违法, 非法)
+19/2324-	'responsibility' and 'shoulder the burden' in personal-duty text	responsibility words (责任, responsibility, 承担)
+21/9271-	Nevada and Macau gambling, casinos (Nevada, 澳门, 博彩)	Nevada, Macau casinos and Ruby/gem code
+24/12089+	investigation and police involvement (investigate, police, complaints)	investigation and concern, contacting authorities (调查, 介入)
+25/2768+	drunk driving and police enforcement (DUI, breathalyzer, police)	law and legal terms (法律, 违法, legal, police)
+26/594+	traffic and road-police terms (交通, traffic, 交警, roads)	police and traffic enforcement (police, 警察, 违规)
+27/1367+	courtroom roles: judge, witness, juror	defence and opposing parties in a dispute
+28/6692+	detection, diagnosis and screening (diagnostic, detection, 诊断)	detecting and diagnosing (检测, 诊断, detection)
+28/6986+	object detection terms: detector, bbox, detections, YOLO	detection, bounding boxes and detector outputs
+28/9802+	'under/close/intense scrutiny' before the word scrutiny	scrutiny, examination and inspection words
+29/8380-	crime, criminal justice and prisons (crime, criminal, prison, convict)	crime, prisons and punishment (犯罪, 监狱, 刑事)
+29/10051-	the word 'crime' and related offence terms	crime and offence words (crime, 犯罪, 罪, sin)
+32/7391+	crime and criminology words: crime, criminologists, forensic, felony	crime, criminal justice and forensics (犯罪, 刑事, 刑侦)
+32/10623-	police and law enforcement (law enforcement, 警察, 执法)	law and legal terms (law, 法律)
+33/8284+	violent crimes, killings and murder charges (murder, homicide, 杀人)	pre-, want, cold and gang words (unclear)
+35/4789+	'court' and 庭/院 (court, courtroom, tribunal)	unclear 'c' fragments and tidy/arrange words (整理, 上学)
+0/5656-	'court' in court names (Supreme Court)	dash plus conjunction after a clause (—but, —as)
+1/9339-	Chinese police and public-security terms (公安, 公安局, FBI)	police and crime nouns (民警, 警察, 犯罪, 侦查, 逮捕)
+2/7820+	legal trials, courts and acquittals (trial, retrial, mistrial, acquitted)	courts, prosecutors, judges and criminal cases (court, 庭审, convicted)
+8/1850+	'threat' and 'promise' words, esp. 'threatened with'	promises, futures and threats
+8/8000+	traces, footprints and marks left behind (痕迹, 足迹, trace)	traces, evidence and footprints (痕迹, 证据, 足迹, trail)
+8/11496-	harm, danger and threat (damage, hostile, criminals, poisoned)	danger, threat and protection (threat, protected, risk)
+9/748+	homicide and victim cases (murder, Trayvon Martin, Meredith Kercher)	crime, police and victims (criminal, victim, prosecutors)
+9/5156+	courts, judges and juries (Men jury, 陪审, 庭审)	courts and legal officials: courtroom, judicial, lawyers, prosecutors
+9/4720-	Supreme Court and judicial appointments (justices, court, confirmed, nominations)	courts, judges and legislative bodies (judiciary, senators, 法官, 立法)
+10/11079-	Chinese police and public security (警察, 公安, 治安)	police and public security (公安, Police, Security)
+11/11487-	gun threats and coercion (gun to the head, threat of force)	threats, blackmail and intimidation (威胁, 威慑, blackmail)
+12/11027+	rule-breaking words: illegal, penalty, prohibited, violation	violation and illegality: illegally, violation, 违规, 违法
+13/1798+	court appearances and medical/judicial proceedings (appeared in court, 提堂, Patients)	courtroom, prosecutor and recording/examination terms (庭审, 法庭, interrogation)
+14/5182+	police, detectives and criminal-investigation terms (侦查, 刑警, 公安)	police, detectives and crime (警方, 侦查, FBI, 嫌疑人)
+14/10643-	police, criminal and public security terms (警务, CCTV, police)	police, criminal justice and prisons (警察, 监狱, criminal, NYPD)
+15/12102-	crime and suspicion words (suspect, culprit, 嫌疑, 作案)	accusation and suspicion words (suspect, accused, 嫌疑, 冤)
+16/1214+	court and judicial words (合肥市人民法院, court, 管辖, 案件)	court rulings and judicial decisions (判决, 裁定, 受理, 审理)
+16/8471+	law and legal prohibition: illegal, outlawed, legal age, laws	legal and illegal status words: illegal, legal, 违法, 合法
+16/9732+	detection and monitoring of suspicious activity (检测, 监控, 报警, suspicious)	suspicion and detection: 可疑, detected, flagged, 嫌疑人
+16/9711-	observation and detection: sightings, monitoring, alarms	detection and observation outcomes (detections, sightings, alarms)
+16/10197-	scrutiny, debate and questioning: 质疑, debate, scrutiny, controversy, challenge	questioning and debate: questioned, debate, scrutiny, controversy, doubts
+16/11599-	crime victims, perpetrators and harm (poisoning, victim, casualty)	crime, victims and police reporting (受害者, 报警, 犯罪, 诈骗)
+17/824+	playful pranks and jokes: 'prank', 'haunt', 'sneaky', 'funny'	jokes, fun and humor: prank, playful, funny, joking, 开玩笑
+17/6182+	words of wrongness and violation (illegal, forbidden, violate, destruction)	violation and illegality (违反, violate, illegal, 非法)
+18/2585+	credit and attribution: 'courtesy', 'thanks', 'licensed', copyright	copyright, courtesy and contributor credit (版权, 感谢, Courtesy)
+18/7264-	attacks, murder and crime (murder, attack, menace)	stealing, kidnapping and malicious attacks
+22/11272+	words for falsehood, malice and insult (falsely, slander, treason)	crime, illegality and condemnation (违法, crimes, punishable, 侮辱)
+23/2730+	'bore/borne/bear' in 'bears out / borne out' (verified), and witnessing 'bears witness'	witness, testimony and bearing (见证, 证), plus 'bears' forms
+23/7166-	legal profession and court terms (lawyer, court, law)	legal profession and court terms (law, lawyers, judicial)
+23/9131-	'responsibility/duty' words (responsibility, 责任, responsible for)	responsibility and duty: 负责, 确保, 责任, 义务
+25/9295+	threat, fight and defense (threat, battle, War of the Worlds)	threat, defense and intimidation (威胁, 保卫, scary, against)
+25/10903-	suspicion and suspect words (suspect, suspicion, detective)	suspicion and suspicious words (suspect, suspected)
+26/3919+	protest and injustice (protest, injustice, 抗议)	police, government and corporate authority (police, government)
+26/10659+	legal and statutory terms (herein, provision, authority)	meanings of 'authority' and 'courts' (unclear)
+26/11003+	assigned areas, territory and responsibility (assigned, 辖区, 分管)	responsibility and assignment (负责, responsibility, 管辖)
+26/11160+	appellate courts and judges (court, appeal, judicial)	courts, judges, rulings and judiciary (法院, 判决, 审判)
+27/621+	court proceedings and trials (courtroom, trial, tribunal, charged)	trials, courts and juries (trial, 审判, 法庭, jury)
+27/5215+	role and responsibility nouns, e.g. 'role', 'job', 'responsibility'	role, duty and responsibility words (职责, role, duties, mission)
+27/3929-	GPS, radar and monitoring technology (GPS, radar, surveillance, sensors)	navigation and radar systems (导航, navigation, 雷达)
+27/7315-	theft, murder and crime (stolen, murder, confiscated)	stealing, killing and theft (偷, 杀害, 盗)
+28/4488+	crime, prosecution and arrest in news (crimes, arrested, held, court)	people and group nouns (人物, 人群, 群体, 人口)
+28/2157-	legal proceedings and litigation (lawsuit, court, attorney)	legal and court vocabulary (legal, court, lawsuits)
+28/7823-	traces and disappearance (踪迹, 无踪)	trace and hearing words (trace, 痕迹, 听说)
+29/1859-	'lower/supreme court' and court-system references	court and judiciary (法院, 人民法院)
+30/1744+	crime, police and law enforcement terms (犯罪, 民警, 办案, 刑事)	regulation and policing words (reg, 监管, 警, 政)
+30/6691+	Satellite and radar remote sensing imagery (RADARSAT, satellites, GIS)	Satellites, remote sensing and radar (卫星, 遥, Sentinel, sat)
+30/10308+	electromagnetic, radar and radio terms (电磁, 雷达, 无线电, 辐射)	electromagnetic and radar terms (electromagnetic, radar, 辐射)
+30/11134+	telemetry and tracing tokens (Sentry, tracer, Datadog, sampling, spans)	trace spans and sampling (Span, traces, sampling)
+30/1657-	radar and electronic detection	radar countermeasures (counter, signature, jam)
+32/9193+	crime and criminal activity (crimes, criminal, terrorism)	attack and threat-related terms like attack, poison, malware
+32/11355+	criminal gangs and organized crime (mafia, yakuza, mob)	organized crime and gangs (crime, mob, gang)
+33/7907+	police and policing terms (police, PC, constable)	DC/DI/DS police ranks and abbreviations
+34/6485-	responsibility and duty words (责任, responsibility, 职责)	responsibility, duty and liability (责任, 承担, duty)
+35/6583+	crime and criminal-law words (crime, 犯罪, 刑事)	word fragments for 'crime' and 'time'
+5/7372+	detective fiction, Sherlock Holmes and crime (侦, 医)	crime, detectives and criminals (detective, crime, 刑事)
+9/8356+	court cases, judges and judicial proceedings (appellate, judicial, court)	courts, lawyers and judicial process (法院, 律师, litigation)
+10/9745+	crime, illegal acts and victims (犯罪, 违法, illegal, victim)	clinics, farms and institutions (诊所, farms, hospital)
+12/6262-	detective, crime and mystery fiction terms (detective, suspect, mystery)	investigation and crime-solving words (investigation, detective, police)
+12/10328-	organized crime and illicit trade (gangs, criminals, prostitution, illegal, underworld)	criminal and fraud nouns (criminals, thieves, murderers, addicts, scams)
+13/12141-	court citations and judicial references (U.S. reports, court going to rule)	legal and judicial terms: courts, lawyers, litigation (法院, 法官, 诉讼)
+14/6523+	violence and crime words (murder, deadly, blackmail, sinister, illegal)	verification, protection and safety verbs/nouns (验证, 保护, 确保)
+14/10406+	traces and detection of evidence (fossil, dating, detect, forensic)	forensic evidence and investigation words (证据, 取证, 侦查, detection)
+16/7342-	verification, witnessing and trust-checking (verify, witnesses, transparency)	distrust and suspicion (distrust, suspicious, skeptic, verify)
+17/622+	suspicion, suspects and murder-mystery plot	suspicion, risk and allegations (可疑, 风险, 嫌疑)
+18/4831+	dark, twisted and murderous content (twisted, perverse, sinister)	danger, murder and crime (危险, 杀人, homicide, creepy)
+18/5406+	detection and evidence (detect, evidence, sightings, track)	detection, confirmation and suspicion (detect, confirm, suspicious)
+22/3767-	police and public security: 警方, 公安, police	police and circles: 民警, 派出所, radius, circle, diameter
+23/4108+	words of deserving attention or scrutiny (attention, deserves, merits)	attention, consideration and scrutiny (attention, 的关注, scrutiny)
+23/4433+	government, police and judicial institutions (government, police, judiciary, hospitals)	doctors, hospitals, police, prosecutors and judges (医院, 警察, 法官, 检察官)
+23/11771-	crime and criminals in news text (perpetrators, burglary, fraud)	crime terms: crime, robbery, theft, criminal suspects
+24/8082-	court filings and litigation terms (docket, filed, petitioner, 诉讼)	court and litigation words (court, 法院, 庭审, filing)
+26/977-	hostage and bank robbery situations: hostage, ransom, gunmen, kidnapping	escape and negotiation after a standoff: escape, surrender, negotiate
+27/4134+	violent crime: bombings, robberies, assassinations, terror	murder, assassination and crime words
+27/900-	submission to authority or orders (obey, follow, submit to)	authority, authorities and rules (权威, 当局, 规则)
+27/10281-	Chinese and English words for influence, authority and credibility	influence, authority and reputation words (影响力, authority)
+28/3522-	eyewitness and observer terms (目击者, 亲眼, witnesses)	witness and testimony words (目击, testimony, 见证)
+29/9596+	intelligence and threat terms (threat intelligence, 情报)	intelligence and cyber threat (intelligence, 智能, Cyber)
+30/4967+	cybersecurity threats and malware	cyber threats and attacks (cyber, threats)
+30/7578+	cybersecurity threats and scams (malicious, phishing, fraud, 诈骗)	security and threat words (secur, threat, enum)
+31/7665-	'judge/court' in legal contexts, especially three-judge panels	court and judiciary (court, judge, 法院, 审判)
+33/7994+	police and law-enforcement roles (sheriff, patrol, cops, 公安)	police and officers (police, 警察, 民警)
+4/2656+	crime investigation verbs: discovered, found, suspect	crime and suspicion words: 作案, 嫌疑人, malware, arson
+4/11086+	testimony and eyewitness words, including 目击 and 亲眼	witness and testify vocabulary (witness, testimony, 见证)
+6/8970+	verdicts, rulings and sentences handed down; crime and court outcomes	crime, prosecution, cases and criminal matters (刑, 案件, 犯罪)
+6/9304-	legal proceedings: judicial, court, constitutional, procedure	court and legal nouns (courts, lawyers, trial, tribunal)
+8/10526+	crime and criminal-law terms (DUI, DWI, misdemeanor, criminal, 违反)	legal and criminal justice words (prosecution, statutes, courtroom, police)
+9/2408+	courtyard and 天井/庭院 (inner courtyard) in Chinese and English	gardens, courtyards and neighbourhood spaces (庭院, 花园, 邻居, 围墙)
+9/3009+	'import' and code delimiters in Python import lines	police and crime-report terms (policemen, felony, narcotics)
+9/12226+	tear gas, riots and clashes with police	police, protesters and arrests (police, protesters, arrests)
+9/9057-	school shootings and gun violence: Sandy Hook, semi-automatic, shooting	police, crime and gun violence: police, violence, criminal, homicide, gun
+9/12061-	legal profession and courts (lawyer, clinic, Article, litigation)	legal and court words (legal, attorney, judicial, court)
+10/11269+	crime, gangs and police (Crips, Bloods, 吸毒)	crime, street and criminal topics
+10/3763-	police and assassination references (JFK, police, 警察)	assassination, sniper, police and security topics
+11/51-	hierarchical authority and leadership, 'leader', 'alpha', 'hierarchical'	authority, discipline and parenting (authority, discipline, 服从, 班主任)
+12/1499+	government authority and law enforcement (政府, 当局, 执法)	police, government and enforcement (警察, 公安, 政府, 税收)
+12/6229+	law, courts and legal rulings (judicial, statute, constitution)	crime and criminal acts: burglary, victim, crime
+12/8446+	crime and kidnapping: killed, kidnapped, detectives, hostages, murder	ratios and proportions: 比例, 比率, Ratio, 百分
+12/502-	crime, prosecution and persecution (criminal, condemned, arrested, smuggling)	crime and legal accusation (criminal, convicted, illegal, prison)
+12/718-	imaging and scanning technology (radar, MRI, ultrasound)	detection and imaging (radar, MRI, scanner)
+13/2117+	recording and detection verbs (record, detect, leave traces)	recording, detecting and measurement: record, detection, capture
+13/2971+	suspicion and preliminary inquiry: reasonable suspicion, probable cause, preliminary hearing	preliminary investigation and suspicion (初步, 侦查, 疑)
+13/8347+	legal accusation and court-disclosure terms (指控, 披露, 证据, indictment, affidavit)	criminal prosecution and court proceedings (起诉, legal, prosecutors, courtroom)
+14/1030+	law enforcement and crime: police, arrests, criminal cases, legal violations	unclear; mostly generic clause starters and adjectives (honoring, steward, responsiveness)
+14/7988+	violation, police and crime terms (警方, trespass, 违法)	violation and wrongdoing (violates, 违反, illegally, 不应该)
+14/9099+	government, police and federal authority words (government, police, federal)	officials and departments: supervisors, staff, personnel (上司, 官员, department)
+14/8443-	crime and accident news with losses and victims (事发, 受害人, 报警)	crime incidents, police reports and victims (报案, 事发, 嫌疑人, victims)
+16/10770+	crime and victimhood: criminal, crimes, 被害, 违法, vandalism	formal disposition words: mandated, diagnosis, prescribed, remedy
+17/2761+	legal and court names and titles (Hon., Circuit Court, Macomb Circuit Court)	programming and digital terms (编程, 程序员, number and % tokens)
+17/3926+	crime, drug and criminal-charge words (knew, steal, charged)	crime, suspects, police and prosecution nouns
+17/8982-	legal status of vice and gambling words (illegal goods, gambling, nefarious)	legal versus illegal status: 合法, 非法, illegal, unlawful
+17/11459-	danger, fear and threat: 风险, risks, 危险, 害怕, scary, threat	risk and warning: risk, dangers, warning, threat, fears
+18/1610+	illegal or covert acts: smuggling, illicit trade, clandestine activity	secrecy and illegality: covert, hidden, illicit, illegally
+18/4969+	credibility and authority words (credible, legitimacy, authority)	authority, validity and reputation words (权威, validity, reputable)
+18/479-	crime, scandal and wrongdoing: scandal, genocide, illegal, unlawful	contributions, achievements and crimes: contributed, 成就, 罪, 功劳
+19/3355-	problem, risk and threat words (problem, threat, risk)	problems, threats and obstacles (challenge, danger, risk)
+20/11183-	praise of staff courtesy and kindness (courteous, sincere, kindness)	praising courtesy, kindness and professionalism of service
+21/2537+	legal authority and jurisdiction (Congress's power, authority, legitimate)	authority, rights and sovereignty (权力, 主权, 授权, 合法)
+21/6409+	illegal and harmful wrongdoing: illegal, dangerous, worse, violating	negative harm words: harmful, toxic, illegal, fatal
+21/2403-	pressure, spotlight and responsibility	responsibility, blame and pressure (责任, 压力, responsibility)
+23/6067+	moral and responsibility words in Chinese and English (责任, 大国, 尊严)	responsibility, duty and dignity (责任, responsibility, dignity)
+23/8109+	street-level crime and prostitution (street, prostitute, gang, illegal)	dirty street crime and prostitution (street, dirty, prostitution)
+23/8473+	verbs of witnessing or accompanying a past experience (陪伴, saw her through)	witnessing and memories (见证, witness, 回忆)
+23/5379-	crime, drugs and prevention in policy text	crime, threat and danger (犯罪, 危害, 威胁, 毒品)
+24/4171+	crime and war-crime contexts (crimes against humanity, criminal, extradition)	commerce and pricing terms (price, payments, coupon, cheapest)
+24/6052+	authority, rule and legitimacy words, including 'their authority'	authority, legitimacy and leadership words (权威, 合法性, 统治)
+24/11327-	witnessing and seeing with one's own eyes (witnessed, watched, eyes)	visible, plain and open-to-view words (公开, 可见, openly, witness)
+25/1483+	crime words: criminal, police, robbery, drug crime (犯罪, 抢劫)	Asia and lunar/moon terms (亚洲, Lunar)
+25/11943-	police and tear gas in protest contexts	police and law enforcement (警察, cops, deployed)
+26/2005+	government and officials: 政府, scientists, authorities, police reports	authorities and national governments (Israel, China, Japan, 教育部)
+26/6757+	crime and offender terms: suspects, fraud, illegal acts, perpetrators	perpetrators, offenders, and crime-related names (merges, Mercy, histories)
+26/7382+	OCR, text detection and extraction in code and CV text	detection and recognition (detection, 识别, OCR)
+26/7938+	fraud, detection and prevention: fraud, detector, -proof, 欺诈	detection and prevention: detection, prevention, 防治, 预防, warning
+26/11740+	criminal violence and murder/crime words (murder, mur-, 刑事, 违法)	unclear; weak legal/print tokens, little theme
+26/457-	crime, theft and evil intent (crime, conspiracy, villain)	crime and fraud (犯罪, 诈骗, 违法)
+26/2704-	crime and punishment words: guilty, convicted, punished, offenses	crime and offence words: crimes, offenders, violations, 犯罪
+27/2470+	people present at or witnessing an event (witness, attend, audience)	witnesses, attendance and audience (見證, 出席, 到場)
+27/9299+	police, arrest and investigation (arrest, eyewitness, police)	unclear: synthesis and synthetic terms (synth, 合成)
+27/7294-	crime scene and accident location phrases ('at the scene', crime scene)	the word 'scene' and crime-scene nouns
+28/7909+	'federal' before 'court' or 'judge' in US legal news	court and judge words: court, judge, judicial, tribunal
+28/8621+	'be' before 'traced' or 'attributed' in passive phrases	trace and attribute words: trace back, 追溯, 溯源
+28/8321-	fighting crime and combating criminals (fight, combat, against crime)	crime, criminals and wrongdoing (犯罪, 违法, 邪恶)
+28/9882-	illegal and criminal acts (illegal, murder, adultery, secret)	unclear: fragments with no clear theme
+29/5741+	Crime and criminal law (murder, criminal, 刑法, 犯罪, 死刑)	Probability, density and crime-adjacent terms (概率, density, FBI)
+29/569-	government, authorities and bureaucracy (notify authorities, the state)	official, government and authority words
+29/5186-	court and prosecution terms (法院, defendant, prosecutor, charged)	court, courtroom and judicial nouns
+29/10309-	courts, witnesses and evidence (subpoena, witness, testimony)	parameters and introduced or produced items (param, introduced, produced)
+30/4579-	lawsuit filings and court proceedings (诉讼, 起诉, 法院, 立案)	complaints and suspicions: 诉, 投诉, suspicion
+30/9353-	detectives, police and noir crime fiction	detection and private-investigator words (detect, private)
+31/3374-	jurisdiction and court authority, as in which court has jurisdiction	competence and competition words
+31/4977-	crime and criminal words: murder, victim, illegal	'commit' as next word (commit, committed)
+31/7650-	crime and misconduct: reckless, illegal, cruel, charges of perjury and murder	charges and accusations: 'charge', 'target'
+32/5475+	court and judicial setting: courts, appeals, county and circuit courts	unclear; mostly technical nouns (bid, Portrait, IPT)
+33/266-	'tracer' and 'tracking' words (tracers, tracking, traces)	tr- word fragments (tr, trunk), weakly
+33/8171-	crime and incident words: crime, vandalism, homicide, incidents	unclear: 'cr' and 'bi' word starts, 'crack', 'Fir'
+33/12162-	illegal acts and wrongdoing (illegal, violated, kill, corruption, 违法)	'commit' and suicide/crime words (committed, commit, 自杀, 犯)
+34/5668+	court and courthouse words (court, 法院, 法庭, 诉讼)	unclear: mixed nouns (ksen, Sheep, GraphQL, 羊毛)
+35/819+	witness and testimony words, esp. 'w' in witness	witness, testimony and attestation words (见证, 目睹)
+13/8576+	suspicion, detection and clues in investigative text	detection, identification and suspects (detected, identifying, 嫌疑人)
+14/5104+	eyewitness and observer words (observer, voyeur, witnessing)	witnessing and watching events (目睹, 观察, 见证)
+18/2576-	blame and responsibility words (blame, liability, culpable)	responsibility and blame (responsibility, guilt, liability)
+18/11407-	legal and criminal investigation (police, prosecutor, courtroom)	legal proceedings and courtroom (法庭, 审判, 律师)

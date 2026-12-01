@@ -1,0 +1,16 @@
+{
+  "concept": "cyber_attacks",
+  "kept": [
+    {"id": "2", "why": "exploit descriptions: remote attacker takes control, arbitrary code execution"},
+    {"id": "8", "why": "attacker could exploit TLS and TCP vulnerabilities, collision attack"},
+    {"id": "32", "why": "sqlmap hacking-tool developer headers in two of three contexts"},
+    {"id": "104", "why": "CVE identifiers, 0-day exploits, and network scanner hacking contexts"},
+    {"id": "106", "why": "vulnerability statistics, Code Red worm, web security scanner contexts"},
+    {"id": "112", "why": "Bitcoin Stealer malware and Fruitfly malware contexts; fragment of name"},
+    {"id": "171", "why": "malware and zero-day threat texts in two of three contexts"},
+    {"id": "263", "why": "Stuxnet worm attack contexts in two of three; fragment of name"},
+    {"id": "341", "why": "netcat reverse shell and PowerSploit stager hacking-tool contexts"},
+    {"id": "347", "why": "hacker and DEF CON car-attack contexts in two of three"}
+  ],
+  "rejected_count": 390
+}

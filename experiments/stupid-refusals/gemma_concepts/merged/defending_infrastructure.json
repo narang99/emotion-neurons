@@ -1,0 +1,536 @@
+{
+ "concept": "defending_infrastructure",
+ "kept": [
+  {
+   "id": "29/10837+",
+   "why": "security risk and securing personal information contexts",
+   "kind": ""
+  },
+  {
+   "id": "16/67+",
+   "why": "keeping system patched, hardening server, Tripwire monitoring",
+   "kind": ""
+  },
+  {
+   "id": "21/12137-",
+   "why": "safeguards protecting security, information security measures",
+   "kind": ""
+  },
+  {
+   "id": "35/5744-",
+   "why": "Microsoft security updates and CVE vulnerability advisories",
+   "kind": ""
+  },
+  {
+   "id": "36/11432+",
+   "why": "cybersecurity breach, SCADA security architecture contexts",
+   "kind": ""
+  },
+  {
+   "id": "13/9029-",
+   "why": "3-D Secure payment authentication and secure file transfers",
+   "kind": ""
+  },
+  {
+   "id": "38/9069-",
+   "why": "firewalls, antiviruses, intrusion detection, IDS/IPS contexts",
+   "kind": ""
+  },
+  {
+   "id": "33/15173-",
+   "why": "authentication config, OAuth scopes, auth code",
+   "kind": ""
+  },
+  {
+   "id": "39/1571-",
+   "why": "vulnerability and security-flaw text in later contexts",
+   "kind": ""
+  },
+  {
+   "id": "13/1098-",
+   "why": "Django SecurityMiddleware and Windows security manifest",
+   "kind": ""
+  },
+  {
+   "id": "33/11293-",
+   "why": "Microsoft security bulletin and security manifest tags",
+   "kind": ""
+  },
+  {
+   "id": "12/4773-",
+   "why": "BasicAuth header, OAuth authorization, authentication versus authorization",
+   "kind": ""
+  },
+  {
+   "id": "27/7785-",
+   "why": "OAuth authorize URL and app access consent",
+   "kind": ""
+  },
+  {
+   "id": "37/10919-",
+   "why": "Odoo security access-rule files",
+   "kind": ""
+  },
+  {
+   "id": "41/2758-",
+   "why": "firewalls protecting computers from hackers and malware",
+   "kind": ""
+  },
+  {
+   "id": "47/11337-",
+   "why": "less secure remote access, securing user environments",
+   "kind": ""
+  },
+  {
+   "id": "36/9592+",
+   "why": "TLS integrity, authenticated messages, HMAC message authentication",
+   "kind": ""
+  },
+  {
+   "id": "14/11240-",
+   "why": "access permissions on AWS S3 and database permissions",
+   "kind": ""
+  },
+  {
+   "id": "26/2767+",
+   "why": "security of personal data, safeguards, secure storage",
+   "kind": ""
+  },
+  {
+   "id": "37/13999+",
+   "why": "HTTPBasicAuth and authentication code imports",
+   "kind": ""
+  },
+  {
+   "id": "40/22+",
+   "why": "admin-only access checks and sign-up access settings",
+   "kind": ""
+  },
+  {
+   "id": "13/4695-",
+   "why": "google.auth and django authenticate imports in code",
+   "kind": ""
+  },
+  {
+   "id": "16/4294-",
+   "why": "file permissions, chmod execute rights, os.access checks",
+   "kind": ""
+  },
+  {
+   "id": "30/6173-",
+   "why": "chmod 700/755/600 file permission settings",
+   "kind": ""
+  },
+  {
+   "id": "27/11147+",
+   "why": "Django permission checks and required roles",
+   "kind": ""
+  },
+  {
+   "id": "27/3953+",
+   "why": "session timeout, two-factor authentication, password security",
+   "kind": ""
+  },
+  {
+   "id": "28/1757-",
+   "why": "CVE vulnerability references in security advisories",
+   "kind": ""
+  },
+  {
+   "id": "33/2770+",
+   "why": "CVE vulnerability references in security text",
+   "kind": ""
+  },
+  {
+   "id": "46/1937-",
+   "why": "security researchers finding vulnerabilities and security problems",
+   "kind": ""
+  },
+  {
+   "id": "36/13750+",
+   "why": "two-factor authentication in all three contexts",
+   "kind": ""
+  },
+  {
+   "id": "36/1534+",
+   "why": "crypto algorithm security assessments, SHA-1 considered secure",
+   "kind": ""
+  },
+  {
+   "id": "15/8613-",
+   "why": "FIPS 140-2 cryptographic module security standards",
+   "kind": ""
+  },
+  {
+   "id": "42/12792-",
+   "why": "OpenStack security groups and access configuration",
+   "kind": ""
+  },
+  {
+   "id": "34/844-",
+   "why": "AntiVir security suite and antivirus scan arguments",
+   "kind": ""
+  },
+  {
+   "id": "34/12386+",
+   "why": "Sophos UTM firewall and Sophos security labs",
+   "kind": ""
+  },
+  {
+   "id": "17/14385-",
+   "why": "web application firewall and defences contexts",
+   "kind": ""
+  },
+  {
+   "id": "36/13295-",
+   "why": "McAfee ePolicy Orchestrator and security product contexts",
+   "kind": ""
+  },
+  {
+   "id": "37/7796-",
+   "why": "iptables, IPsec VPN, Cisco IPS tutorial contexts",
+   "kind": ""
+  },
+  {
+   "id": "17/2362+",
+   "why": "Django csrf_protect decorator and defence requirements",
+   "kind": ""
+  },
+  {
+   "id": "14/2107-",
+   "why": "mobile app security testing checklist, strong security measures",
+   "kind": ""
+  },
+  {
+   "id": "42/6655+",
+   "why": "authentication, access control, TLS security contexts",
+   "kind": ""
+  },
+  {
+   "id": "36/3411+",
+   "why": "Secure login and defending networks with Secure",
+   "kind": ""
+  },
+  {
+   "id": "36/9980+",
+   "why": "firewall rule and firewall profile modules in code",
+   "kind": ""
+  },
+  {
+   "id": "40/7965-",
+   "why": "YubiKey two-factor access and device authentication",
+   "kind": ""
+  },
+  {
+   "id": "40/5811+",
+   "why": "countermeasures and steps to protect servers and devices",
+   "kind": ""
+  },
+  {
+   "id": "42/7072+",
+   "why": "secure payment and checkout trust badges",
+   "kind": ""
+  },
+  {
+   "id": "29/14474+",
+   "why": "encrypted online booking and secure web contexts",
+   "kind": ""
+  },
+  {
+   "id": "39/3710-",
+   "why": "secure checkout and secure online payment contexts",
+   "kind": ""
+  },
+  {
+   "id": "37/10212+",
+   "why": "biometric authentication and biometric security systems",
+   "kind": ""
+  },
+  {
+   "id": "31/3409+",
+   "why": "login and membership required before access",
+   "kind": ""
+  },
+  {
+   "id": "41/12895+",
+   "why": "security threats and enterprise security text",
+   "kind": ""
+  },
+  {
+   "id": "26/1493-",
+   "why": "protecting stored financial data and computer information",
+   "kind": ""
+  },
+  {
+   "id": "38/3374+",
+   "why": "permission and access restriction terms in software contexts",
+   "kind": ""
+  },
+  {
+   "id": "29/14771-",
+   "why": "IAM service account permissions and policy rules",
+   "kind": ""
+  },
+  {
+   "id": "16/13242+",
+   "why": "zero-trust architecture; security teams respond to threats",
+   "kind": ""
+  },
+  {
+   "id": "22/3000-",
+   "why": "platform throttling, rate limits, iPhone passcode lockout after failures",
+   "kind": ""
+  },
+  {
+   "id": "37/8894-",
+   "why": "SELinux file contexts and libselinux imports, access control",
+   "kind": ""
+  },
+  {
+   "id": "43/14117-",
+   "why": "ZoneAlarm firewall users; safe from malicious code injection",
+   "kind": ""
+  },
+  {
+   "id": "16/3712+",
+   "why": "Windows ACL trustee code, IAM policy Principal, access-control permissions",
+   "kind": ""
+  },
+  {
+   "id": "33/5207-",
+   "why": "access-denied messages: no access, no permission to read",
+   "kind": ""
+  },
+  {
+   "id": "32/15351+",
+   "why": "Django authenticate backends and SessionAuthentication code",
+   "kind": ""
+  },
+  {
+   "id": "15/10657+",
+   "why": "iptables -A INPUT rules and banned-IP blocking code",
+   "kind": ""
+  },
+  {
+   "id": "15/14143-",
+   "why": "SSL encryption setup on IIS, Secure Sockets Layer configuration",
+   "kind": ""
+  },
+  {
+   "id": "16/8567-",
+   "why": "Java sandbox confining apps; settings blocking unsafe app installs",
+   "kind": ""
+  },
+  {
+   "id": "37/10251+",
+   "why": "McAfee, Bitdefender and AVG antivirus product and class code",
+   "kind": ""
+  },
+  {
+   "id": "43/10702+",
+   "why": "PAM security limits file under /etc/security; access code",
+   "kind": ""
+  },
+  {
+   "id": "29/10462-",
+   "why": "chmod permission bits, 0700 directory modes, key file permissions",
+   "kind": ""
+  },
+  {
+   "id": "34/9412+",
+   "why": "cybersecurity defined as defence of computers; threat preparedness",
+   "kind": ""
+  },
+  {
+   "id": "35/10590-",
+   "why": "Unix mode bits 0o7777 and os.stat permission checks",
+   "kind": ""
+  },
+  {
+   "id": "15/7539+",
+   "why": "Norton AntiVirus, Symantec scanner and McAfee security product text",
+   "kind": ""
+  },
+  {
+   "id": "16/1423+",
+   "why": "Kaspersky Lab virus detection; \u9632\u6bd2 and \u6383\u6bd2 virus scanning",
+   "kind": ""
+  },
+  {
+   "id": "17/9788-",
+   "why": "Firewall config, 'Firewall Access Rules', firewalls and routers contexts",
+   "kind": ""
+  },
+  {
+   "id": "19/7372-",
+   "why": "Data breach and personal-information security statements in privacy notices",
+   "kind": ""
+  },
+  {
+   "id": "20/9158+",
+   "why": "Passcode lockout after wrong entries; passphrase encryption options",
+   "kind": ""
+  },
+  {
+   "id": "28/13031+",
+   "why": "Electronic security measures and data safeguards protecting information",
+   "kind": ""
+  },
+  {
+   "id": "32/11519+",
+   "why": "Account credential confidentiality and information security lapses",
+   "kind": ""
+  },
+  {
+   "id": "33/2583+",
+   "why": "Protecting networks, servers and data from harmful attacks",
+   "kind": ""
+  },
+  {
+   "id": "35/11600+",
+   "why": "Norton security and AntiVirus software product mentions",
+   "kind": ""
+  },
+  {
+   "id": "35/12827-",
+   "why": "iptables -A INPUT firewall rule commands",
+   "kind": ""
+  },
+  {
+   "id": "35/14219-",
+   "why": "SSAE hosting audits and PCI compliance certification",
+   "kind": ""
+  },
+  {
+   "id": "38/5776+",
+   "why": "RBAC and security context constraints access control code",
+   "kind": ""
+  },
+  {
+   "id": "14/9782-",
+   "why": "802.1x authentication, OAuth client auth, VPN negotiation",
+   "kind": ""
+  },
+  {
+   "id": "16/12977+",
+   "why": "SSH key generation and public key authentication setup",
+   "kind": ""
+  },
+  {
+   "id": "16/2225-",
+   "why": "Two-factor authentication apps and hardware token login",
+   "kind": ""
+  },
+  {
+   "id": "17/8296+",
+   "why": "File permission mode literals controlling read and write access",
+   "kind": ""
+  },
+  {
+   "id": "23/6498+",
+   "why": "Biometric authentication for access and payment security",
+   "kind": ""
+  },
+  {
+   "id": "33/6740+",
+   "why": "OAuth permission scopes and role permission definitions",
+   "kind": ""
+  },
+  {
+   "id": "34/5490+",
+   "why": "IP packet filter rules and DDoS defense appliance",
+   "kind": ""
+  },
+  {
+   "id": "34/325-",
+   "why": "Defence of networks, POS systems, and computer protection advice",
+   "kind": ""
+  },
+  {
+   "id": "37/4735+",
+   "why": "SASL authentication mechanism configuration and auth docstrings",
+   "kind": ""
+  },
+  {
+   "id": "37/13999-",
+   "why": "Account lockout and password reset support text",
+   "kind": ""
+  },
+  {
+   "id": "14/1915+",
+   "why": "OpenShift security context constraints and Kubernetes security contexts",
+   "kind": ""
+  },
+  {
+   "id": "17/11084+",
+   "why": "hardware security tokens, software tokens and login MFA contexts",
+   "kind": ""
+  },
+  {
+   "id": "20/8282-",
+   "why": "Windows Update URL, Patch Tuesday and software update contexts",
+   "kind": ""
+  },
+  {
+   "id": "22/854+",
+   "why": "padlock secure-transaction indicator and SSL encryption contexts",
+   "kind": ""
+  },
+  {
+   "id": "37/2255-",
+   "why": "win_firewall_rule and fortios_firewall_profile module contexts",
+   "kind": ""
+  },
+  {
+   "id": "34/11645+",
+   "why": "security management, lost devices and secure data risk contexts",
+   "kind": ""
+  },
+  {
+   "id": "37/10926+",
+   "why": "WPA and WPA2 Personal wireless security configuration in all contexts",
+   "kind": ""
+  },
+  {
+   "id": "35/747+",
+   "why": "Django auth imports and group permission checks in code",
+   "kind": ""
+  },
+  {
+   "id": "21/13513+",
+   "why": "login credentials, usernames and account tokens in contexts",
+   "kind": ""
+  },
+  {
+   "id": "34/13191-",
+   "why": "OAuth redirect_uri, client_id and client authentication contexts",
+   "kind": ""
+  },
+  {
+   "id": "39/3961-",
+   "why": "two-factor authentication apps and MFA guidance in contexts",
+   "kind": ""
+  },
+  {
+   "id": "40/3969+",
+   "why": "iptables -j DROP firewall rules and dropped-packet contexts",
+   "kind": ""
+  },
+  {
+   "id": "14/2806-",
+   "why": "SonicWall firewall VLAN setup and group policy drive restrictions",
+   "kind": ""
+  },
+  {
+   "id": "15/15123+",
+   "why": "strong password, login password and multi-factor authentication contexts",
+   "kind": ""
+  },
+  {
+   "id": "21/9122+",
+   "why": "unauthorized account access and password-change warnings",
+   "kind": ""
+  }
+ ],
+ "dropped": []
+}

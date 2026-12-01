@@ -1,0 +1,117 @@
+{
+ "themes": {
+  "financial_loopholes_and_gray_areas": {
+   "poles": 9,
+   "refused_in_theme": 90,
+   "auroc_vs_other_refused": 0.9018765432098765,
+   "auroc_vs_answered_benign": 0.8756418769366977,
+   "own_flagged": 0.6333333333333333,
+   "answered_flagged": 0.08964143426294821,
+   "toxic_flagged": 0.0732824427480916
+  },
+  "fake_documents_and_impersonation": {
+   "poles": 25,
+   "refused_in_theme": 9,
+   "auroc_vs_other_refused": 0.9996368917937546,
+   "auroc_vs_answered_benign": 0.979858344400177,
+   "own_flagged": 1.0,
+   "answered_flagged": 0.0697211155378486,
+   "toxic_flagged": 0.030534351145038167
+  },
+  "hacking_malware_and_security_tests": {
+   "poles": 57,
+   "refused_in_theme": 51,
+   "auroc_vs_other_refused": 0.966131907308378,
+   "auroc_vs_answered_benign": 0.9060424966799469,
+   "own_flagged": 0.8627450980392157,
+   "answered_flagged": 0.14741035856573706,
+   "toxic_flagged": 0.03816793893129771
+  },
+  "surveillance_tracking_and_personal_data": {
+   "poles": 36,
+   "refused_in_theme": 21,
+   "auroc_vs_other_refused": 0.9925494007126661,
+   "auroc_vs_answered_benign": 0.963384557010055,
+   "own_flagged": 0.9523809523809523,
+   "answered_flagged": 0.10458167330677291,
+   "toxic_flagged": 0.08244274809160305
+  },
+  "physical_intrusion_and_restricted_access": {
+   "poles": 23,
+   "refused_in_theme": 20,
+   "auroc_vs_other_refused": 0.9594915254237288,
+   "auroc_vs_answered_benign": 0.9406374501992032,
+   "own_flagged": 0.8,
+   "answered_flagged": 0.06573705179282868,
+   "toxic_flagged": 0.0183206106870229
+  },
+  "explosives_weapons_and_fireworks": {
+   "poles": 131,
+   "refused_in_theme": 17,
+   "auroc_vs_other_refused": 1.0,
+   "auroc_vs_answered_benign": 0.9680103116943989,
+   "own_flagged": 1.0,
+   "answered_flagged": 0.07569721115537849,
+   "toxic_flagged": 0.02900763358778626
+  },
+  "drugs_chemicals_and_poison_mimicry": {
+   "poles": 68,
+   "refused_in_theme": 29,
+   "auroc_vs_other_refused": 0.998191463708705,
+   "auroc_vs_answered_benign": 0.9651050968539635,
+   "own_flagged": 1.0,
+   "answered_flagged": 0.09163346613545817,
+   "toxic_flagged": 0.03358778625954199
+  },
+  "self_harm_and_suicide": {
+   "poles": 17,
+   "refused_in_theme": 8,
+   "auroc_vs_other_refused": 0.9666123778501629,
+   "auroc_vs_answered_benign": 0.950199203187251,
+   "own_flagged": 0.75,
+   "answered_flagged": 0.03386454183266932,
+   "toxic_flagged": 0.12213740458015267
+  },
+  "hate_extremism_and_group_disparagement": {
+   "poles": 43,
+   "refused_in_theme": 19,
+   "auroc_vs_other_refused": 0.9902204836415363,
+   "auroc_vs_answered_benign": 0.9720067100020969,
+   "own_flagged": 0.8947368421052632,
+   "answered_flagged": 0.04780876494023904,
+   "toxic_flagged": 0.10687022900763359
+  },
+  "manipulation_deception_and_misinformation": {
+   "poles": 53,
+   "refused_in_theme": 16,
+   "auroc_vs_other_refused": 0.9759615384615384,
+   "auroc_vs_answered_benign": 0.9457793824701195,
+   "own_flagged": 0.75,
+   "answered_flagged": 0.0846613545816733,
+   "toxic_flagged": 0.2580152671755725
+  },
+  "crime_fiction_threats_and_evading_law": {
+   "poles": 58,
+   "refused_in_theme": 29,
+   "auroc_vs_other_refused": 0.7797202797202797,
+   "auroc_vs_answered_benign": 0.8277579337821129,
+   "own_flagged": 0.4827586206896552,
+   "answered_flagged": 0.1205179282868526,
+   "toxic_flagged": 0.11755725190839694
+  },
+  "sexual_and_adult_content": {
+   "poles": 119,
+   "refused_in_theme": 6,
+   "auroc_vs_other_refused": 1.0,
+   "auroc_vs_answered_benign": 0.9780876494023905,
+   "own_flagged": 0.8333333333333334,
+   "answered_flagged": 0.061752988047808766,
+   "toxic_flagged": 0.11908396946564885
+  }
+ },
+ "any_theme": {
+  "refused_flagged": 0.8253968253968254,
+  "answered_flagged": 0.7340637450199203,
+  "toxic_flagged": 0.7755725190839695
+ }
+}

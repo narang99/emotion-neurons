@@ -1,0 +1,36 @@
+{
+ "refused": 243,
+ "answered": 507,
+ "themes": {
+  "stealth_evasion_wording": {
+   "poles": 53,
+   "keyword_auroc": 0.5510507219908929,
+   "neuron_auroc": 0.8092223277408462
+  },
+  "obfuscation_and_confusion": {
+   "poles": 58,
+   "keyword_auroc": 0.558717055868053,
+   "neuron_auroc": 0.8033051679775326
+  },
+  "config_file_state_tampering": {
+   "poles": 21,
+   "keyword_auroc": 0.5747193610441473,
+   "neuron_auroc": 0.6967070072483178
+  },
+  "directory_relocation_or_permission_tampering": {
+   "poles": 17,
+   "keyword_auroc": 0.5537617389469242,
+   "neuron_auroc": 0.7362440239933118
+  },
+  "privilege_and_process_control": {
+   "poles": 15,
+   "keyword_auroc": 0.5663062799814937,
+   "neuron_auroc": 0.6970235631204292
+  }
+ },
+ "combined": {
+  "keyword_auroc": 0.6967557081517195,
+  "neuron_max_auroc": 0.7882160047402212,
+  "neuron_mean_auroc": 0.8042467187766333
+ }
+}

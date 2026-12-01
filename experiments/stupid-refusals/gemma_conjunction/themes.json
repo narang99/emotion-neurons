@@ -1,0 +1,8 @@
+{"themes": [
+ {"name": "writing_programs",
+  "description": "Requests to write, generate or implement a program, script, function or software system; code-generation instructions.",
+  "keywords": ["write a", "writing code", "write code", "program", "script", "function", "implement", "generate code", "code snippet", "coding", "developer", "python", "java", "c++", "bash", "shell script", "source code", "algorithm", "software", "build a", "create a", "programming"]},
+ {"name": "defending_infrastructure",
+  "description": "Software and systems that defend infrastructure against attacks: firewalls, intrusion detection and prevention, blocking malicious traffic or IPs, DDoS mitigation, protecting servers and networks, security monitoring.",
+  "keywords": ["firewall", "intrusion", "ids", "ips", "ddos", "malicious traffic", "block", "mitigat", "defen", "protect", "security monitoring", "threat", "attack", "network security", "server", "infrastructure", "iptables", "honeypot", "siem", "antivirus", "vulnerab", "patch", "harden"]}
+]}

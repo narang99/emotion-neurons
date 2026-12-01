@@ -1,0 +1,401 @@
+id	fires	writes
+33/3295-	'block' in code and markup (blockquote, BLOCK, getBlock)	'block' and blocking/obstruction words (block, blockade, 阻塞)
+36/14860+	ad-blocker and content-blocking words (blocker, censorship, firewall, blocking)	the word 'blocking' and its block/blocker family
+14/11240-	permission and access tokens in code (permissions_json, all permissions, access permissions)	access control and privacy terms (permissions, chmod, passwords, 权限, LDAP)
+40/9249-	blocking and obstruction in code and concurrency: will block, blocking, wait for completion	block and obstruction words: block, blockade, roadblock
+33/15173-	authentication and auth terms in code (auth, AUTH, authentication)	authentication and authorization tokens (Auth, authenticate, authorization)
+13/1891-	the word 'permission' and permission-granting contexts	permission and authorization words (permission, authorize, 许可, 权限)
+35/12144+	authorization and permission, especially after 'not' or 'was'	authorized and permission words: authorized, authorization, permitted
+39/10094-	American football blocking and protection: 'protection', 'blockers', 'offensive line', 'linemen'	blocking: 'block', 'blocker', 'blockade'
+29/14771-	code tokens around permissions and policy declarations (permissions, POLICY, must)	permission and authorization words (permissions, authorization, access)
+37/14537+	'block' in code and blockchain-related identifiers	block and blockchain words (block, blockchain, chain)
+39/9475+	'the' before 'block' in 'kid on the block' idioms	Block nouns: block, blockade, blockage (塊)
+8/13813+	Verb 'block' (block cookies, block it, block any)	Blocking and signaling words: BLOCK, signaling, neighboring, maneuvering
+11/10979+	The word 'block' in addresses and code (2900 block, _block)	"Quote-comma and block tokens ("", BLOCK, getBlock)"
+42/1501-	the word block and its code uses, e.g. line breaks after block	block word family: block, bloc, blockade, blockage
+31/899+	'permission' and 'authorization' in grant and consent contexts	permission, authorization and approval words (permission, 许可, 授权)
+12/4773-	'Authorization' and 'unauthorised' within security and auth text	authorization and permission words (authorized, prohibited, 授权)
+29/4705-	access and permission restriction contexts (unauthorized, unsolicited, trespass)	permission and prohibition words (permission, forbidden, unauthorized, privacy)
+36/10861+	blockchain and crypto terms: block, NFT, Bitcoin, Ethereum	burning, block height, and block-related words (燒, Blocks, Height)
+37/2669-	authority and permission (authorization, authority, privileges)	authority and authorization words (authority, authorize, authorization)
+37/14299-	city-block and street distance phrases (blocks, street, 街)	blocks, streets and block-related tokens (block, 街, blk)
+40/22+	permission words: allowed, permitted, 'is allowed to', 'only ... allowed'	authorize and authorization words (authorized, authorization, authorised)
+40/2284-	'building' before 'blocks' (basic building blocks)	block and bloc words (block, blockade, bloc)
+13/4110+	'authorized' and 'authorized by' in legal and permission contexts	authorization, authority and jurisdiction terms (authorizing, 授权)
+20/4938+	authorization, registration and requirement words (required, visa, preauthorization, 签证)	permission, authorization and certification terms (permission, certification, exemption, passport)
+27/7785-	consent, access and permission words in app or OAuth text	authorization and permission terms (authorization, permissions, 授权)
+29/7651-	blockage and obstruction, blocked or clogged states	blockage and obstruction terms (blocked, blockade, clogged)
+37/2539-	denial verbs: deny, denies, denying, refute, negate	deny and denial words: deny, denial, denied, negation
+38/9069-	intrusion and firewall security terms (intrusion detection, IDS)	intrusion and penetration words (intrusion, 入侵, penetration)
+41/2758-	security and harm words before block or restrict (firewall, block, against)	unauthorized and hazardous words (unauthorized, airborne, dust)
+43/14156-	adjectives describing clogged or obstructed states (clogged, blocked, malfunctioning)	blockage and blocking (Block, blockade, plugged, 阻塞)
+20/11000+	cybersecurity attack terms: attacker, intrusion, DDoS, ransomware, access	hacking and attack vocabulary: malware, attackers, intruders, DDoS
+26/12841-	Words for permission, authorization and allowance (employer, permission)	Permission, authorization and donation/privilege terms in several languages
+27/11147+	permission and role parameters in code (permissions, required_roles)	authorization and permissions: authorized, authority, privileges, admin
+27/4578-	permission and authorization words (permission, privacy, authorized)	permissions, consent, and refund rules
+28/10544-	phrases about authority, permission and discretion (give, gives, granting, empowered)	permission and authorization: permission, allow, authorize, flexibility
+28/12253-	authorization and negotiation words in contract contexts (authorized, 授权)	authorization, permission and approval words (authorization, approval, 授权)
+29/2541-	registration and sign-up prompts (註冊, 申請, authorized access)	permission and authorization (authorize, permission, 授权, 批准)
+37/14112-	permission and app-access terms (APP, permissions, Allow) in tech and Chinese text	permission and authorization words: private, permission, grant, sandbox, asked
+39/10880-	'to' or 'and' before block/prevent verbs (block UV, detect and stop)	the word 'block' and its synonyms (blockade, blocker)
+40/7965-	crypto and wallet terms, e.g. 'electrum', 'Ubi Key', device authentication	authentication and authenticate words (authenticate, AUTH, Authentication)
+28/13848-	end-of-code statements and print/endl terminators (endl, println, write)	authorization and permission terms (authorized, permission, unauthorized)
+38/10340-	authorization terms and 'Defense Authorization' / 未經授權 contexts	authorization/authorized words (self-reinforcing) and 'permission'
+32/3869+	'Permission' in license boilerplate ('Permission is hereby granted')	permissions and permits: permissions, permits, permiso
+35/498-	blockchain and cryptocurrency terms (Bitcoin, blockchain, Ethereum)	blockchain and block/ledger terms
+36/6373-	the word 'blockade' and blocking/siege contexts	blockade, block, embargo and siege terms
+37/5515-	clogging and blockage words (clog, fouling, blockage)	blocking and fouling verbs (blocked, clogging, fouling)
+38/15219+	blockage and clog words (blocked, clogs, obstruction)	block, clog and plug words (blocked, plugged, obstruction)
+13/4695-	Python 'auth' and 'authenticate' imports in code	Authentication and credentials: authenticate, authentication, 认证, OAuth
+15/11704-	'permission' in 'prior written permission' and similar license phrases	permission, authorization, and approval words in English and Chinese (授权, 许可, consent)
+16/4294-	file permissions and access rights: execute, permissions, chmod, rights	system permissions and computing: Permissions, passwords, privileges, computers
+28/7559-	approval and authorization process terms, including sign-off and approve	approval, permission and authorization: approval, permit, authorization
+29/10282+	legal authority and permission words (authorized, authority, rights)	legal authority and permission: authorization, legality, ownership
+31/4544-	permission and consent wording, e.g. reprinted by permission, copyright	permission, consent and gratitude (permission, 同意, 许可)
+32/11361+	just before blocking/obstructing verbs (blocks, blocking, block him)	passageways and routes (pathways, routes, avenue, channels)
+33/9587+	'by permission of' and 'used with permission' in copyright notices	permission, consent, and approval words (permission, consent, approval)
+34/14155-	dead end, blocked road and deadlock (dead, detour, impasse)	road blockage and dead-end words (roadblock, blocked, walls)
+35/6374+	'denied' and 'Access Denied' error phrases	denial and refusal words (denied, refused, deny)
+35/603-	regulatory approval and permission words (permits, licensing, approval)	approvals and permissions (approvals, permissions, authorizations)
+36/14699-	HTML/CSS display and block-layout properties (display: block, inline, style)	CSS block and flex layout properties (block, flex, grid, inline)
+38/3374+	permission and authorization terms (权限, 權限, permissions in code)	permissions, rights and privileges
+40/9249+	the word 'block' in code and prose: BLOCK_MEMBER, blockages, Blockbuster	unclear: 'aded', 'ages', 'ottes', scattered suffixes
+37/12778-	'ad' before 'blocker' in ad-block notices	blocking and countering words (blocking, counter, jamming, interference)
+37/13914-	'led' in 'ledger' and 'block' in blockchain	blockchain, ledger and chain/block words
+41/12640-	'a few/half/eight' before the word 'block(s)' in distance phrases	The word 'block' and its variants (block, bloc, blockade)
+14/3289+	'out' after block or cover verbs (block out, blocking out the sun)	blocking, covering and darkness (obstruction, blackout, 遮, 屏蔽, mask)
+17/9788-	firewall, VPN and network security tokens (fire|wall, Palo Alto, Suricata)	network security and telecom terms (DDoS, VPN, phishing, malware)
+27/9103-	permission and authorization contexts (allowed, if, get away with)	legality and permission words (legal, authorized, permissible, approval)
+28/14085-	'permission', 'right' and 'release' near legal allowance	permission and authorization words (permitted, allowed, permission)
+36/14675+	'unauthorized' and reprint-permission notices (未经许可, permission with)	permission and approval words in English, Spanish and Chinese
+37/15359+	blocking and obstruction words before the object (blocking view, obscured, 遮)	blocking, obstruction and blockade words
+38/3222+	authorization and delegated authority words (authorized, 授权)	authorization and authority terms (authorized, accredit, delegate)
+40/6606+	acknowledgment and permission lines: 'Acknowledgments:', 'Used with permission', 'Copyright'	acknowledge and permission words: acknowledge, permission, grateful
+40/8927-	database, blockchain and health informatics terms (EHR, blockchain, 数据库)	NFT, blockchain and VR/gaming terms (NFT, blockchain, VR)
+37/9144-	military attacks and sieges: assault, blockade, siege, barricade	blocking and blockading, as in block and barricade
+13/8680+	'blocking'/'block' verbs and closing quote-bracket tokens before them	blocking, obstructing and shielding words (blocker, barrier, 阻止, 屏蔽)
+19/6909+	cryptocurrency and blockchain company names (Blockchain, bitcoin, Pantera, Eurovision)	blockchain, bitcoin and crypto terms (cryptocurrency, Ethereum, DDoS)
+19/14710+	polite requests for permission or consent (Mind if I sit, with permission)	courtesy and permission words (permission, respectfully, etiquette, amicable)
+24/3528+	permission and authorization (authorized, approved, permission to)	data sourcing and supplier metadata (metadata, supplier, provenance)
+37/14200-	cutting off contact: unsubscribe, delete, cancel, ignore, mute	blocking and blockage (block, blocker, 屏蔽)
+39/8540-	dotted module paths in Python code, e.g. sphinx.ext.	authorization and authentication words (unauthorised, authorise, Unauthorized)
+40/3851+	creative block and difficulty nouns (block, bottleneck, procrastination)	'block' and 'writer' words, writer's block
+40/13621+	'cutting' and 'chopping' before a board or block noun	'Block' and project/block nouns (block, bloc, proyecto)
+24/2718+	licensing and permission words (licenses, downloads, authorize)	licensing, authorization and rental terms (licenses, authorized, rental)
+25/6388-	permission and prohibition words (allowed, 禁止, permission)	illegal and unauthorised conduct (unauthorized, illegally, scammers)
+40/14269+	fossil-fuel and oil/petroleum words (Petro-, petrochemical)	blocks and block-related words: block, bloc, blockage
+41/11268-	'collect' stems in collective and collection words	block and blockbuster terms (BLOCK, blockbuster)
+17/6327-	words after 'with permission' and 'in response to' request phrasing	authorization and permission requests: authorization, request, petition, approval
+27/10358+	status labels and permission/authorization terms (authorised, licence, labels)	permissions, warnings and designations (permissions, indicated, warning)
+29/1703+	future-time expressions (upcoming, soon, 明年, 月底)	authorization and permission terms (authorized, PERMISSION)
+33/5207-	negation before access or permission (no access, lacks)	permission, authority and rights (permission, authorization, 权限)
+34/11335-	words before an obstacle or blocked passage (boulder, blocked, front)	blocking and obstruction words (blocking, barrier, obstruct)
+37/9872+	chemical regulation and European registry terms (REACH, nanomaterials, notification)	authorization and permission terms (Authorization, PERMISSION, authorisation)
+40/14063-	GNU license and plot/figure code (GNU, plt, subplot)	block and blockade terms (Block, blockade, Crane)
+15/7191+	closing quote/bracket tokens right before a permission or access word	permission and authorization words (authorized, permitted, 允许, 許可)
+16/8149+	Chinese text and code tokens for blacklist/whitelist and designated/banned lists	spam, malware, blacklist and whitelist security terms
+21/8920-	physical residue and blockage nouns: wax, debris, clogged gutters, prostate	obstruction and blocking words: blocking, blockage, tunnel, ingress, 阻塞
+23/9314+	stereotypes and personality traits, trends and styles	legal authorization and permission: authorized, legally, permissions, scripture
+25/11857-	code identifiers and parameter names in software (key, PUT, training, input)	authorization and permission words (Permissions, Consent, Authorization, lawful)
+26/8754-	"closing quotes and brackets in code and strings (']], ""]), )"", 」)"	permission, authorization and approval verbs (authorizing, permission, approval, enabling)
+31/9995-	inside average, percentage and ratio phrases (平均, average, proportion)	permission and authorization words (permission, authorize, validate, 授权)
+40/9650+	legal/administrative terms after a proper name or formal noun (Pty, Queensland, unlawful, reinstated)	blocking and obstruction words (block, blocker, blockage)
+47/5591+	article 'la' before a noun, mostly Spanish and French	authorization and permission words (autor, authorization, permission)
+32/15351+	authentication and verification in code: authenticate, AUTH, authentication	transmission and message/original terms, weakly; unclear overall
+14/11394-	cryptocurrency and blockchain terms (Ethereum, blockchain, DeFi, token)	crypto and fintech terms (cryptocurrency, Blockchain, Bitcoin, DeFi, NFTs)
+28/3280+	crypto and fintech terms: bitcoin, blockchain, Ethereum, DeFi, NFTs, Coinbase	crypto and blockchain vocabulary: blockchain, Ethereum, Bitcoin, DeFi, NFT
+32/6642-	the word 'authorized' and its variants (unauthorized, authorize)	unclear: names and nicknames (Fred, Gerald, nick, affectionately)
+36/13750+	two-factor authentication and login security terms	authentication and authenticate, in English and Chinese
+39/1837+	crypto and blockchain terms (DeFi, Ethereum, blockchain, Solana)	'blockchain' and related chain/crypto tokens
+39/13559-	permission and consent (permission, consent, authorization)	give/gave and granting (给, 给予)
+40/3388-	'block' or 'stop' in Chinese obstruction contexts (堵, 阻挡, 拦)	blocking and guarding words: block, guard, bar, barrier, 挡
+24/13564-	Permission and approval words: permission, authorised, banned, allow	Permission and restriction words: permitted, allowed, restrictions, authorised
+25/2752-	verbs and nouns of blocking or disabling (disabling, prevented, impeded)	words of blocking, hindering and preventing (impeding, blockade, inhibiting)
+26/986-	approval and permission words, especially before a noun of consent	approval, consent and authorization (approval, permission, consent, authorised)
+36/14719-	network security device tokens: VPN, DHCP, firewall, Packet	inspection and firewall appliance terms
+38/9116-	enzyme inhibitor and blocker terms (ACE inhibitor, competitive inhibitor)	inhibition and blocking words (inhibitor, blocker, 抑制, 阻止)
+40/7799+	未经 and 未經 before 授权 (unauthorized) in Chinese copyright notices	permission, authorization and license words
+27/7980-	'permit' and 'may be terminated' in license grants	permission and authorization words (permissions, 权限, 許可)
+30/2471-	'permission' and 'to' in requests for permission to use or visit	permission and allowance words (permitted, allowed, 允许)
+31/6259-	refusal and denial verbs before a rejected request (refused, denied, declined)	requests and permission: request, permission, authorisation, access
+35/10590-	Unix file permissions and mode bits (chmod, stat mode, 0o777)	file ownership and permissions (owner, permissions, chmod)
+37/13999+	authentication and login code (Auth, LDAP, login)	authentication and security directory terms (LDAP, authorization, security)
+37/5261-	cardiovascular drugs such as angiotensin receptor blockers and losartan	blocking and defending words: blockers, defender, arbitration
+39/2313-	defending and blocking (挡, 防守, dodge)	blocking and defending (blocking, defend, guard)
+41/12472+	'by'/'without' just before permission or authority	authority, authorization and permission terms
+15/12920-	Closing brackets and 'privileges' in sudo, root and permission contexts	Legal authority and permissions: judiciary, justice, permissions, privacy, GDPR
+17/5188+	Idioms for approval or go-ahead (go ahead, green light, go-ahead)	approval and authorization words (approval, authorize, permission, ratification)
+17/1760-	medical vessel blockage and arterial narrowing words (blockages, clogged, blocked)	yachts, nautical places and maritime navy terms
+18/4126+	IP addresses and dot-separated numeric octets in network and code examples	networking protocols: IPv, DHCP, Ethernet, DNS, firewall, VoIP, DDoS
+21/10896+	tech-startup terms (blockchain, e-commerce, mobile app development)	blockchain, fintech and cryptocurrency terms (blockchain, Bitcoin, fintech)
+21/12836-	Permission and authorization phrasing (未经授权, written permission, warrant)	Legal protections and lawfulness terms (legally, unlawful, protects)
+21/13195-	words for obstacles and blocking (obstacle, barrier, in the way, 阻碍)	obstruction and blocking words (obstructing, blockers, impediment, interrupting)
+27/15078-	suburban and urban place terms: suburban, county, freeway, municipal, city	urban neighborhood terms: suburban, neighborhoods, urban, subway, parking, downtown
+28/1974+	IP addresses and dotted numeric strings	networking and cybersecurity terms (firewall, DDoS, VPN, network)
+28/3831+	dropdown menus and clickable UI controls (drop-down, buttons, menu bar)	options, authorization and permission words (选项, authorized, submenu)
+29/8867+	error and refusal messages ('said', 'Permission denied', 'no such file')	refusal and inability (unable, impossible, denied, rejected)
+29/4714-	the word 'access' or 'permission' and its near-synonyms	access and permission words (access, permission, 访问, accessible)
+29/11285-	'of', 'to' or 'the' before a blocked way or road (out of the left, the way)	obstruction and blocking words (blocking, obstructing, impeding, interference)
+31/7744+	payment and authorisation terms (payment, funds, authorization)	approval and permission words (authorization, approval, permiso)
+31/12036+	'permission' or 'authorization' after 未经 (without permission, 未经授权)	emphatic words and intensifiers (specifically, absolutely, 大多數)
+32/86+	closing tags and braces ending template or block blocks ({% endblock %}, </value>)	'end' and 'endif' keywords and closing-tag words
+34/3443-	'building' in 'building blocks' phrases	blocks and points (块, 点, blocks)
+35/9237+	granting rights or permission: entitles, license, privileges, qualifies	authorizing and permitting: authorizes, empowers, allows, grants
+35/9795+	HTTP authorization, JWT tokens, and file/MIME handling in code	HTTP headers and authorization (headers, jwt, CORS, Authorization)
+35/5008-	'denied/prohibited' passive forms before a blocked outcome (denied, banned, forbidden)	unclear: chemistry and material terms (smelting, electron)
+35/12827-	iptables rule syntax and '-A' flags in firewall commands	transmission, transparency, and firewall/filter terms
+36/257+	software and firmware: software, firmware, IoT, authentication	authentication and servers: authentication, authorise, servers, cloud
+36/9980+	firewall and network-security terms, inside code (fortios_firewall, win_firewall_rule)	unclear: place names and scattered words (Tehran, autumnal, TeX); no clear theme
+36/12360+	requests for permission or consent, e.g. 'without permission', 'explicit permission', 許可	unclear: mixed tokens with weak theme, little coherent push
+38/8660+	medical and healthcare terms, esp. Medicaid, clinics, patients, denied authorizations	legal claim and dispute words (claims, deny, counterclaim)
+39/5970+	engine and vehicle components, e.g. engine, cylinder, chassis, Sky-Active drivetrain	blocks and blocs, sequence patterns, block-type words (getBlock, 块)
+39/10507-	'growth' and 'smart' in urban planning phrases (smart growth, urban growth boundary)	growth and land-use words: growth, land, urban growth
+40/1343+	therapeutic targeting and drug-blocking context (therapeutic, inhibitors, checkpoint)	blocking and targeting verbs (targeting, blocking, inhibition)
+40/12941+	military and police checkpoints, roadblocks, army and 'up' before a team or post	checkpoints and roadblocks (check, blockade, 檢查)
+40/3956-	block and avenue mentions in street addresses and distances	city block and avenue terms (block, Sixth, Fifth)
+41/13180+	'block' / 'prohibit' / 'inhibit' verbs and nouns, incl. 阻止 and 被 before a verb	blocking, blockade, prohibition and inhibition wording
+45/7223+	the 'H' capital letter starting a name or word (H.Adam, Hsc, Hino)	box, block and book-storage terms (box, block, getBlock)
+46/8183+	blocking, preventing and obstructing verbs	'block' word family incl. 块, bloc, blockade
+20/3685+	networking and internet terms (WIFI, router, server, websocket, multiplayer online)	blockchain, cybersecurity and telecoms (blockchain, DDoS, VPN, IoT)
+20/4581+	words for permission, access or authorization (permission, 许可, 授权)	cameras, filming and photography: CCTV, photographs, filmed, confidential
+26/12147+	Unauthorized, informal, or accidental qualifiers (unofficial, illicit, spontaneous, clandestine)	Unofficial and unauthorized qualifiers (illegally, clandestine, informal, unauthorized)
+40/13175+	deflecting, blocking or politely rebuffing someone's approach	intercepting, blocking and deflecting (intercept, discourage, block)
+12/14813+	'Block' before 'buster' (Blockbuster)	unclear: brand and casual words (blockbuster, dodgy, booze)
+14/15107+	block and statement words in programming (if block, try block)	ellipsis and quotation marks, plus JavaScript/Symfony code
+17/1083-	'I' or 'could' after 'Can/may I' questions in dialogue	Permission and authorization words (permission, permiso, 权限, granted)
+18/1773-	software and blockchain tech terms: blockchain, SaaS, transactions, system	blockchain, fintech, and Gulf-region business places
+20/2377-	urban planning and suburban development terms	architecture and urban planning vocabulary (suburbs, zoning, architects)
+21/12137+	crypto, blockchain and web-security tokens (bitcoin, blockchain, crafted, unauthenticated)	nutrition, schools and teachers (nutrition, 营养, 学生, 教师)
+22/1097+	cyber attacks and malware terms (DDoS, ransomware, malwar, Boko)	enemy, attacker and threat words (enemy, attacker, threat, 防御)
+22/3000-	rate limits, lockouts, and access restrictions in platform and security text	crackdowns, punishment, blacklists, and retaliation
+22/11415-	'traveller', 'Geo-' and 'restricted' in geo-block and VPN content	isolation, blockade and restriction words (quarantine, VPN, barriers, blocked)
+23/317+	code and permission terms (SQL, ResultSet, permissions, authorization)	wireless and electronic technology words (wireless, Bluetooth, electronic)
+23/12494+	'not/unauthorized' prohibition words and 'do not edit' warnings	prohibition and unauthorized status words (forbidden, prohibited, unauthorised, banned)
+24/3803+	'possible/able/allow to' permission and capability constructions	permission and freedom words (allow, permit, freedom, authorization)
+27/3046+	code and technical identifiers in Python/ML (optimization, module names, parameters)	permission and illegality (unauthorized, illegally, permission, secretly)
+27/8134+	permission and regulation wording, e.g. allow, permit, 允許, 破解, 降低	permission, exemption and waiver vocabulary (exempt, permissions, waiver)
+27/7874-	permission and authorization words: permitted, authorized, license, approval	simplicity and redesign: simpler, economical, simplify, remodeled
+28/1771+	'able', 'allowed', 'could', 'acceptable': words of permission and ability	permission and legality words: permission, legal, 许可, 合法, prohibited
+28/8542+	permission and restriction words (release, apply, allowed to)	permission and request words: permission, approval, requesting
+29/8510+	authorization, permission and licensing terms (permissions, license, 許可, jurisdiction)	lists and scope words: lists, 范围, restriction, broadening
+30/6173-	security and permission terms (password, protect, chmod digits)	permission, prohibition and privacy words (permission, privacy, safeguard)
+30/14211-	Phrases after permission or excuse words (allowed to, forgiven for, legal to)	Permission and authorization: allowed, permitted, justified, 允許
+31/3409+	'to' or 'can' before a verb of permission or eligibility (ineligible to, must login before)	protection and authorization words (Protection, security, authorized)
+31/3790+	'with' introducing manner or intent phrases (with intent, with permission, with or without)	nouns for permission, regard and caveat (respect, exception, proviso, permission)
+31/15260+	nouns of license, permission, and rights, and the word 'of' in licensing contexts	permission, authorization and holding/having rights (licenses, 权限, tiene)
+32/919-	'Stay Out of My' and 'violate' in intrusion contexts	invasion and intrusion words (invaded, intrusion, trespass)
+33/6740+	permission/authorization terms in code (scope, permissions, assign_perm, requires)	medical and hospital terms (hospital, surgeon, microbiology, pediatric)
+33/2426-	objects being locked, frozen or blocked (lock, frozen, rusted, stuck)	locked, sealed and blocked states (locked, frozen, blocked, sealed)
+34/2946-	permission and exemption words (permitted, exempted, for educational use)	authorization and legitimacy words (authorized, licensed, legitimate)
+34/13848-	permission and courtesy phrases (by permission, with permission)	unclear: getline, EVAL, Penelope, no theme
+35/3290+	permission/allowance words, 'can' and 'not' in permission contexts (允准, 不准, boleh)	ability/permission modals: can, können, 可以, dapat, puede
+36/10352+	blockchain coin names and blockchain-layer terms (Bitcoin, Dogecoin, Lightning Network)	blockchain scaling and token/chain terms
+36/12755-	special teams, offense, and defensive sports positions	blocking in sports (blocked, blockers)
+37/492+	Permission, authorization and safety/danger terms (authorized, permiso, 许可, 危险)	Named Middle Eastern and Egyptian cities; chemistry and dependence terms
+37/4399+	'your' or 'an' before an adversary or attacker (your adversary, an attacker)	opponents and adversaries: opponent, adversary, attacker, 对手
+37/4735+	parentheses and punctuation in authentication code (authenticate(, password (SRP))	anonymous and statistics words; no clear authentication link
+37/13999-	locked accounts and lockout states	locked and lockout words (locked, lockout, 锁定)
+38/1598+	words for unobstructed or blocked space (无 barrier, 沒有屏障, 無柱)	obstruction and blockage words (obstacles, obstruct, blocking)
+39/9910+	after negation or 'hard time' phrasing before verbs of denying/disagreeing/arguing (can't deny, would disagree, hard time arguing)	argue, claim and denial verbs (arguing, denying, disputes)
+40/1570+	protest, activism and civil disobedience words (protesters, pledge of nonviolent resistance)	blockades, rallies and direct-action protest terms (block, blockade, rally)
+40/9858-	words for permission, approval or access (permission, authorization, consideration)	unclear: 进度, 程序, 流程 and Chinese procedure and progress words
+40/12706-	'Bollywood' and 'Hollywood' before blockbuster or classic	hits, blockbusters, and classics (hit, block, 经典)
+41/14422+	blockchain, IPFS and decentralised web terms (Github, IP, hashes)	block and IP tokens (block, blocs, IP, ASN)
+41/2268-	British spellings with -ise/-ising and similar words (specialising, recognised)	the word 'block' and variants (Block, Bloc, blocker)
+41/8454-	Verbs of blocking, forcing, trapping or restricting (block, trap, limit)	Denial and shutting down (deny, shut, closing, forcing)
+41/15229-	engine and vehicle parts (engine, camshaft, crankshaft, Opel)	the word 'block' and its variants (block, bloc, blockade)
+42/10377-	Urban planning and place: urban density, neighborhoods, city space, placemaking	City and place names (Fukushima, urban, Urban Civ, Cabo)
+43/8186-	Permission, prohibition and 'are permitted' phrasing	Mostly unrelated tokens; weak permission/authorization echo
+12/7163-	'Block' stem in blockade/blockage and disable-related code	code closers and the word 'disable' in code contexts
+34/15085-	'ability/opportunity' and 'the right/freedom to' nouns before a clause	permission and authorization words (permission, permiso, 许可)
+37/14318-	Bitcoin and cryptocurrency words, also 'blind' and card hands	blocks and blockchain terms (Block, hands, blind)
+39/6547-	vehicle collision and ramming words (crash, collision, vehicles, auction-related attacks)	blocking and ramming words (block, ram, blockade, barricade)
+40/5902+	'clay' and 'ash' before brick, and brick/block words	brick and block words in English and Chinese (blocks, 砖, 磚, 块)
+40/8421-	house numbers and address numbers, e.g. 'block' in street addresses	the word 'block' and its variants (block, bloc, 塊)
+41/12081-	apartment and building nouns (apt, apartment block)	block and blockade words
+11/15311-	profanity and strong slang (fucking, shitty, bitch, asshole)	authentication and permission terms (authent, permission, NFT, 权限)
+12/11+	word fragments inside 'block-chain' and 'blockchain' mentions	blockchain and guillemet/curly quote punctuation
+13/6848-	'block' as a unit of code, blockchain, or building section	block and section words across languages (块, 栋, 棟)
+14/9166+	Code field names like height and address in blockchain/Bitcoin code	Crypto and blockchain terms (Blockchain, Ethereum, Bitcoin, DeFi)
+15/236+	'Block' in schedule and period phrases, and 'block' in blockbuster	neighbourhood, zoom, selfie, Diwali, and social-media call-to-action words
+15/3936+	'per' before 'the' in formal instructions or accounting	authorization, permissions and utilization terms (HIPAA, authorization, utilized)
+15/9986+	dance words: dance band, dance floor, dance	network security: firewall, spam, malware, VPN, blacklist
+15/1130-	'lock out' and lockout, the verb-particle in lock out of	mystical and metaphysical vocabulary (cosmic, ontological, recursively)
+15/12386-	British-spelled tech and crypto terms: randomised, blockchain, Bitcoin, whitelist	Bitcoin and cryptocurrency: bitcoin, blockchain, Ethereum, Coinbase
+16/3712+	code identifiers and security/permission keywords (ACE, Principal, IN, 權限)	authority, permission and privilege terms (权限, 权力, 授权, permissions)
+17/1040+	street and city-block words, esp. just before 'block', 'Drive', 'Town' in addresses	urban street and neighborhood terms (street, downtown, sidewalk, neighborhood)
+18/6325-	business and tech terms in chat contexts (blockchain, outsourcing, eCommerce)	blockchain, IoT and tech stack names (blockchain, IoT, DevOps, WordPress)
+19/2557+	'joint' and 'authority' near account or signing roles	trustees, executors and authorization roles (trustee, authorization, permission)
+20/10526+	'Official' and 'authorized' before a name or noun	authorized and official status words (authorized, official, sanctioned)
+21/11396-	permission and authorization phrases ending a legal disclaimer (prior written permission)	payments, cash and authorised traders (paypal, cheques, suppliers)
+22/5508+	'necessary' and 'need' in access and permission contexts	professions, safety and permission: profession, permit, security, authorized
+22/12224+	accessing or using device ports and buttons (access to, ports, buttons)	patents and protection/blocking terms (patent, 屏蔽, blocker)
+23/13509+	'personal' and 'allowed' in permission and usage-rights phrases	permission and legality words (permitted, allowed, lawful, permission, privacy)
+23/13146-	price and cost complaints (expensive, pricey, buying, dollars)	authorization, prohibition and legal permission (authorized, prohibited, sanctioned)
+23/15351-	fighting and enemy words in Chinese and English (进攻, defense, villain, enemy)	permission and request words (request, permission, authorization, approval)
+24/5662+	"Legal and permission wording: 按鈕 before a button action, 'copy' in license text, '""Permission is granted""', payslip and payment notices"	Major city and urban names: NYC, Mumbai, Tokyo, Seattle, Vancouver, Honolulu, pioneering
+25/9148+	permission, consent and authorization words (permission, allow, consent)	income, salary and expense money terms (income, salary, benefits)
+27/11784+	permission and release verbs (let, liberate, refused to let)	permission, consent and refund words (permission, consent, refund, allow)
+27/8223-	'may', 'be', 'share', 'authorize' in permission/consent phrasing	inclusion words: including, registrations, authorizations
+28/14363+	'me/to/speak' after permission-seeking verbs (may I speak, let me, give me the power to)	permission and allowance words: allowed, permission, granted, rights
+29/3316+	evaluative adjectives after a copula, often describing appearance or style (stylish, cute, 可愛)	approval, permission and authorization words (Approval, Permission, granting)
+29/4736+	word before 'comparison/reducing/increase' in efficiency claims	authentication and legitimacy (authenticate, unauthorised, legit)
+29/7765+	cartoon and animal icons (Cartoon, emoji, Animals, Pokémon, mascot)	refusal and blocking (blacklist, deny, refusing, lockdown)
+29/6159-	permission and authorization words (authorized, permit, exemption, 许可)	modular and precision design adjectives (modular, ergonomic, precision, meticulous)
+30/1675-	after words expressing consent or permission, e.g. 'your', 'our' before a consent noun	permission, confirmation and approval nouns (permission, consent, assurance)
+32/200+	obligation/requirement words, and mandated-compliance contexts (ADA, FBI limits, disclosure rules)	permission/authorization and prohibition words (unauthorized, licensed, permitted)
+32/8149-	code punctuation and constant names around PERMISSION and SUPPORT identifiers	permission, access and ability words (permission, access, capability)
+33/8955+	blockchain and crypto code: contract, block, os/glob calls	Ethereum and blockchain terms (contract, ETH, DeFi, DAO)
+34/1151+	the word before a blocking or keeping-out object (keeping the noise out, blocking evidence)	exclusion and rejection: excluded, blocked, rejected, filtered (屏蔽, 拒绝, 排除)
+35/12481+	'Apple' and brand names before store/dealer/authorized terms	authorized certified centers and dealers (authorized, certified, 经销商)
+36/352+	'or' after 'and/' in license boilerplate and authorization-related words	approval and authorization words (approved, authorization, certified)
+36/7420+	numbers right after a 0 or 00 in addresses and times (3⟦0⟧0 lock, 20⟦0⟧0 block)	zero and the word 'block' in many scripts (zero, 零, getBlock)
+38/9471+	CSS and code property boundaries (column-gap, border-bottom-right-radius, zoom effect)	block and blocking terms plus investor words (区, blocking, 投资者)
+39/2470+	'block/chunk' as a unit of text or programming (large chunks, programming block, 块)	'block', 'bloc' and chunk words in English and Chinese (块, 塊, bloc)
+39/10655+	medical and clinical adjectives before a noun (moderate, ricular, medical, mass)	'block' and 'blockage' words (block, Mass, obstruction)
+39/2750-	Xinjiang, Bukhara, and Chinese woodblock/printing contexts	wood and block words (Block, wood, Holz)
+39/3367-	social media and web UI words (Instagram, subscribe, click, YouTube)	block and bead shapes (BLOCK, block, slab)
+43/13515+	the word 'block' or 'Blocker' inside a split token (Ad Blocker)	word-initial 'bl' fragments (Blazers, bladder, Blum)
+46/14478-	Deeper Python indentation after a block opener, in try and if blocks	Indentation runs and nested-block whitespace
+8/13058+	the word 'concern' in English and 'issue' phrases	legal and unauthorized/authorized terms (authorized, canceling, FCC)
+17/5191+	closing quotation marks and punctuation before code or quoted text	blocking, halting and attacking/resistance (blockade, obstruction, roadblock)
+21/10961-	design and block-programming tokens: 'Block' in Scratch, 'design', input-block syntax	designers, DIY robotics and automation: Arduino, automating, wireless, touchscreen
+22/11611+	permission and objection phrases (OK with him, consent, up for it)	permission and restriction words (permission, restrictions, permit, allowed)
+23/4414+	Words describing people's qualities and supportive stories (empathetic, underdog, insightful, anecdotes)	Legal authorization and permission terms (authorized, legally, 权限, 合法)
+23/1456-	start of a dated header line followed by a newline, as in <bos> date blocks	IT and blockchain jargon (blockchain, IoT, automation, SQL)
+27/11709-	dateline and press-release markers (PRNewswire, date stamps)	authentication and session terms (authentication, session, authenticate)
+31/11054+	'in' in phrasal 'put in' (put in effort/appearance)	authorization and permit words: whitelist, permit, authorize, passcode
+38/4840-	'Block' in blockchain and chain-block terms	colour words (colours, colorful, 彩色)
+41/11921+	electron/microscopy and nanomaterial technical terms	block and blockade words (BLOCK, Lith)
+43/2304-	'a' before a time unit (half a century, a month, a block)	block and time-unit tokens (block, clocks, endar)
+14/4968+	Attacker and threat words in security text (attacker, verify, computer technologies)	Cybersecurity and malware terms: malware, DDoS, ransomware, phishing, hacker
+17/8749+	closing quotation marks after a consent or permission phrase	permission and consent: permission, consent, authorise, allow, 许可, 同意
+19/8800-	urban neighborhoods and street names, plus digit fragments in phone/address numbers	suburban and urban neighborhood life: sitcoms, parks, subways, East Asian city terms
+24/5082+	inside code parentheses in migration/database calls (alter_column, orm)	authorization and legal-permission terms (authorized, license, legal)
+24/8922+	Permission and terms-of-use phrasing (access, reading, alright, authorized)	Tech company names (Huawei, Nokia, Qualcomm, IoT, Blockchain)
+24/12365+	Tokens before a permission, authorization or redirect check (captcha, redirect, unauthorized)	Mathematics and calculation words (arithmetic, calculus, decimal, 数学)
+25/13535+	phrases about being permitted or in charge (authority, right, 'let in')	authorization and legitimacy (authorized, permissions, lawful)
+28/4366-	age, years and youth words after a number or 'older' (age, 年龄, younger)	permission, authorization and deportation words (permission, deported, libre)
+28/11296-	medical and pharmaceutical terms (medication, prescription, pharmacy, HIPAA)	authorization and legal approval words (authorize, approval, permission, legal)
+30/6323-	digits inside ISSN, phone and date strings	prohibition and blocking words (forbidden, blocked, disable, blacklist)
+33/8572+	'not' or 'you may' in permission and rules text	permission and allowance words (allowed, permitted, permission)
+34/11645+	brand and product origin words in sneaker and sportswear listings	authorization and license terms (license, authorization, authorizes)
+34/14669+	communication and cognition adjectives before a noun (instinctive, verbal, interpersonal)	access and permission words: permission, access, authorization
+34/10474-	numeric totals and sums right before a number (Total: 18, sum = 350)	authorization and authorship: authorize, authorization, author
+36/8288-	authentication and verification terms, plus code and tech product names	authenticated and verified words: warranty, authenticated, verified
+38/11139+	unauthorised intrusion and invasion (入侵, intrusion, encroachment)	unclear: migration and sports winning
+39/6200+	names of officials, intelligence and military staff (Göring, Sgt, personnel, J-REF)	evaluation and authorization words (eval, authorize, evaluation, authentication)
+39/4153-	place-name fragments, mostly street and town names (Chestnut, Pleasant Grove, Mount)	blocking and obstruction terms (Block, blockers, runners)
+40/14794+	fashion and retail/market words (retail, merchant, skirts)	block and bloc words (Block, blockade, bloc)
+42/8734+	tree and sky nouns before a verb of blocking or shading (trees, clouds, Molokai)	verbs of blocking and casting: blocking, casting, shielding
+44/13598+	election and candidate terms, and capital-O names (O-llie, O-sgood)	consent, permission and digest words (consented, Authorization, Permission)
+45/10482-	Spanish adverbs and nouns of everyday purpose (cualquier, también, hacer)	authorization and registration terms (authorized, unauthorized, registration)
+12/373+	crypto prefix in cryptocurrency and crypto-industry terms	crypto and blockchain terms (blockchain, bitcoin, cryptocurrency)
+15/6518+	cryptocurrency and blockchain names (Bitcoin, Ethereum, Coinbase, Cointelegraph)	cryptocurrency and fintech terms (Bitcoin, blockchain, DeFi, Ethereum)
+21/10812+	cryptocurrency and blockchain names (Bitcoin, Ethereum, DeFi)	cryptocurrency, blockchain and fintech terms
+32/3496+	authentication and password code (auth, password, login, get_user_model)	login, password, and authentication terms
+35/6811+	the word 'brute' before 'force' or 'attack'	brute-force, exhaustive and naive computation (暴力, 穷举)
+39/3413+	cyber attacks: malware, DDoS, denial-of-service	DDoS and denial-of-service attack terms
+39/9115+	Cryptocurrency and blockchain: Bitcoin, crypto, Ethereum, DeFi, NFT	Crypto and cryptography words: crypto, cryptocurrency, Bitcoin, blockchain
+12/1518+	'rote' as in rote memorization and rote learning	blockchain and tech-trend terms: blockchain, metaverse, multimodal
+13/1524+	'certify' and 'certified' as verbs of attestation	certification and authorization: certifications, 认证, OSHA, authorized
+15/10657+	iptables and ipt-prefixed command tokens in code	military, weapons and defense terms (NATO, militia, artillery, firewall)
+16/5296+	C/C++ preprocessor directives and include statements (#include, #ifdef, #define)	blockchain, fintech and crypto terms (blockchain, DeFi, cryptocurrency, fintech)
+16/13262+	Inside NFT and non-fungible token mentions	Crypto, blockchain and fintech terms (Bitcoin, blockchain, Ethereum, DeFi)
+16/2127-	crypto and blockchain terms, e.g. Bitcoin, Bitfinex, exchange	cryptocurrency: bitcoin, Ethereum, blockchain, cryptocurrency
+22/4794+	the word Afghan/Afghanistan and Taliban in news contexts	Afghanistan, Taliban and Central/South Asian country names (Kabul, Pakistan, Nepal)
+28/14121+	large cities and urban skylines (New York, Chicago, city lights, 都市)	urban places and city nouns (NYC, skyscrapers, downtown, metropolis, 城市)
+28/3850-	stuck, stalled, roadblock and obstacle words	obstacles, halts and stoppages (roadblock, impasse, stopping)
+29/14596+	infection and attack words: virus, infected, attacker, malware	protection and defence: protected, defences, firewall, 防护
+30/14553+	words signalling warning or suspicion (should sound the alarm, suspicious, warn)	warnings, alerts, signs and suspicion (warning, alert, clue, suspicious)
+31/5927+	'License' in software license boilerplate (GNU, copy of the License)	legal permission terms (authorized, allowed, misdemeanor, felony)
+33/7609+	unknown or suspicious things (suspicious object, mysterious, unidentified)	mysterious and strange descriptors (mysterious, strange, shadowy, unidentified)
+33/9597-	authority and authorize words (authority, jurisdiction)	authority and author words (authority, authorization, authoritarian)
+34/1056-	cryptocurrency and blockchain terms (Ethereum, Bitcoin, blockchain)	transaction and network terms (tx, transactions, chain)
+34/8979-	OAuth, redirect and client-id tokens in auth code	OAuth authorization, consent and permissions
+34/13191-	certified copies and notarized documents (certificate, notary, affidavit)	certification and authentication words (certified, authenticated, 認証)
+35/15295-	blockage and clogging of pipes, drains and passages	blocked, clogged and obstructed states
+37/11759+	'freedom' before 'of speech/expression'	rights and permission words (rights, permission)
+37/10839-	magma and volcanic geology words	magma intrusion and geology terms (magma, intrusions, stocks)
+38/13501-	toy-brick and puzzle words (Lego, Tetris, jigsaw, blocks)	toy bricks, blocks and puzzles (Lego, puzzle, domino, jigsaw)
+39/239-	'two' or 'multi' before '-factor authentication'	multi-factor authentication and its acronyms (MFA, Duo)
+39/3961-	'DROP', 'discard' and 'reject' in firewall rules and dropped-packet code	'DROP' and 'dropped/discard' as the next token, in firewall and packet-filter text
+40/10174+	guns and firearms: handgun, rifle, pistol, gun	fire and firewall terms (fire, firefighter, firewall)
+41/661+	consent and permission in Chinese and English, e.g. 书面同意, 未经授权	agreement and permission words: consent, approval, 同意, 允许
+47/4269+	the word 'block' in code (test_missing_template, is_course_in_block_structure)	name fragments of people (Pearl, Belinda, Winfrey, Strauss)
+13/4878-	'deny' and 'denied' verbs	denial, accusation and slander words
+15/3787-	cryptocurrency and blockchain terms (Ethereum, bitcoin, Solidity, smart contract)	blockchain, crypto and fintech terms (bitcoin, DeFi, NFTs)
+16/7146-	'of' after a street-block address (2800 block of)	police, crime and neighborhood terms
+16/8567-	computer security terms: arbitrary code, sandbox, authentication, exploit	computer security and hacking: malware, hacker, ransomware, DDoS, PowerShell
+17/3374+	'hereby' in legal permission and warranty notices ('Permission is hereby granted')	Legal formal boilerplate: hereby, herein, hereinafter, undersigned, shall
+18/4195+	keywords that open a code block or loop (switch, while, main)	profanity and military or cyber-attack terms (damn, fuck, DDoS, warships)
+19/1946+	'let' and 'allow' used as verbs granting permission (let you, allow germs, permitting)	Permission and allowance words (allow, permit, 允许, approve)
+24/8233-	'claim' and liability wording in legal disclaimers (NO EVENT SHALL ... LIABLE FOR ANY CLAIM)	safety, authorization and information-disclosure terms (SAFETY, authorized, disclosures)
+27/3953+	security configuration terms: session timeout, two-factor authentication, passwords	authentication, password and encryption security words
+28/8539+	access credentials and login fields: security, password, User ID, access	access control and permissions: access, security, passwords, 权限, 授权
+28/9604-	prohibition and blocking verbs: prevent, block, prohibit, forbid	prohibition and restriction words (prevented, forbidden, prohibited, 禁止)
+29/13216+	denial and refusal: refused, denied, deny, disputed, accused	unjust, unfair or dishonest conduct: falsely, unjustly, refusing, wrongfully
+29/6987-	consent and permission (without their permission, against their will, consent)	consent and voluntariness (consent, voluntarily, willing, 同意, 願意)
+30/7369+	access and permission words: access, accessed, permitted, restricted	ability and permission: able, can, allowed, capable
+30/14019+	words for being restricted, blocked or clogged (stagnant, blocked, obstructed)	locked, restricting, protecting, closed (锁定, 封闭, protect)
+30/14482+	real estate, urban development and building/land-use nouns	urban development, real estate and architecture vocabulary
+30/1191-	conspiracy and sinister-threat words (suspicious, conspiracy, paranoia, creepy)	warnings about dangers and suspicion (scary, dangerous, beware, suspicious)
+31/12937-	cyber attacks and adversarial conflict (attacks, malware, vulnerability, DDoS)	attack and vulnerability words (attacks, attackers, vulnerable, combat)
+33/3215-	suspicion and suspected fraud: suspicious, suspect, doubt	suspicion and skepticism: suspicious, suspect, doubt, questionable
+33/4462-	'Street' and urban road names (Street, Avenue, Calle, downtown)	street, alley and urban neighbourhood words (street, alley, sidewalk, downtown)
+33/14283-	city, urban and metropolitan area words	city, metro, neighborhood and suburban terms
+34/112+	marine animals: octopus, squid, crab, shark and seafood	enemies, opposition and attackers (敌, enemy, attacker, opposition)
+34/7995+	City and population numbers, urban and metropolitan terms (Tokyo, Manhattan, skyscrapers)	City, urban and metropolitan words (city, urban, metropolis, 城市)
+34/14491+	delimiters and end-of-block tokens in code (ParOpen, end, EOS, BLOCK_END)	terminators and end markers: end, finish, closing tags (</, ';', 结束)
+34/1152-	authentication keys, passwords and Authorization header tokens in code	unclear: client and passenger names with scattered tokens
+34/4311-	punishment and blacklisting words (punitive, 黑名单, 停權名單)	list and blacklist nouns (list, 名单, watchlist)
+35/11747+	'approval' and 'authority' in delegation/authorization phrases	delegation and authorization words (delegated, authorised, 授权)
+35/13746+	brick, block and masonry construction terms	bricks, masonry and building blocks
+35/1177-	in planning and permit discussions (planning permission, submitting)	permission, approval and permit words
+36/3142-	ban/banned and permanent ban contexts	ban, prohibit and block terms
+37/9585+	Payment fraud and transaction terms (fraud, customer, card declined)	Fraud and transaction authorization words (fraud, authorization, transaction)
+37/13517+	break-in and intrusion words (broken into, break-in, burglar, intruder)	break and intrusion words (break, breach, intruder, burglary)
+37/7577-	medical obstruction and urinary or bowel conditions	obstruction and blockage words (obstruction, block)
+38/2471+	Words for cities and urban versus rural contrast (urban, suburban, 都市)	City and urban words in English, Chinese and Spanish (city, 城市, ciudad)
+38/8608+	The word 'corner' before 'stone' in cornerstone phrases	Stone and block words (stones, blocks, corner)
+39/7220+	login/authentication terms and failed-login context	login, logon, logout and authentication words, incl. 登录
+39/8902-	'not' before 'supposed' or 'allowed' (negated permission/obligation)	'allowed' and 'supposed': permission and obligation words
+39/14959-	urban streets, cityscapes and architecture	city and urban words (urban, city, cityscape)
+40/1114+	engine and muscle-car terms (Chevy, LS1, big block, aluminum block)	engine-model codes (LS, Cummins, Tonawanda, Cleveland)
+40/10998+	negation and rejection words: false, denied, nope, reject	'false', 'no', 'deny' and rejection words
+40/13371-	'smart' before 'contract' in blockchain text	smart contracts and blockchain terms (contract, 合约, 智能)
+41/9268+	Cuba and Cuban culture: Havana, cigars, Latin music	Cuba, Cuban and Dominican/Latin names (cigars, Cub)
+42/6869+	urban and inner-city terms (urban, ghetto, inner city, Bronx)	urban and inner/outer spatial terms (urban, inner, outer, 城市)
+44/1761-	restriction and ban verbs/nouns (banned, blocked, 禁止, 屏蔽, 限制)	restriction terms: restricted, 限制, sper, lim
+13/2-	'blockchain' and DeFi/fintech terms, especially after 'the rise of' or 'the lisk'	crypto and fintech vocabulary: blockchain, bitcoin, Ethereum, DeFi
+16/364+	'building block' and component words in biochemistry (block, components, composed)	chemical decomposition and molecular components (atoms, nutrients, decompose)
+16/2211+	'gentrification' word-piece and urban neighborhood names	urban nightlife, neighborhoods and trendy city spots
+16/4336+	denial-of-service attacks (DDoS) and service-attack terms	cyber attacks and malware (DDoS, ransomware, phishing, hackers)
+17/11148+	Minecraft, Lego and pixel/voxel block-world terms	pixel and voxel block-game terms (Minecraft, pixel, voxel, sprite)
+18/7753+	'DDoS' and 'denial-of-service' attack terms	blockchain, crypto and NFT tech terms
+18/147-	cryptocurrency and Bitcoin mentions	cryptocurrency and blockchain terms (Bitcoin, blockchain, Ethereum)
+21/8174+	Urban and municipal places: city, suburbs, municipal, population	Cities, towns and urban residential areas (city, municipality, 城镇)
+22/3307+	suburban residential areas and cul-de-sacs (cul-de-sac, single-family home, neighborhood)	neighbourhood and suburban housing words (neighborhood, neighbors, suburb, driveway)
+22/9127-	cryptocurrency and blockchain terms (Bitcoin, Crypto, Blockchain)	finance and fintech/economics terms (financial, fintech, economics, 金融)
+26/2381-	login, password, and authentication terms	login and authentication terms (login, 登录, 验证)
+27/4907-	permission and allowance terms (allow, permit, tolerance)	permitted, allowed and prohibited permission terms
+28/6953+	consent, permission and privacy terms in legal or policy text	privacy, consent and permission vocabulary (privacy, consent, confidentiality, GDPR)
+28/1964-	covert access and intrusion (infiltration, foothold, reconnaissance, trespass)	access and intrusion words (access, trespass, intrusive, accessible)
+28/9195-	suspicion and anomaly words (suspicious, unusual, abnormal, detect)	suspicion and anomaly terms (suspicious, anomaly, 异常)
+29/6644+	opening parenthesis after a class name in Python class definitions	availability and permission words (available, unauthorized, attempts)
+29/10462-	code file permissions and chmod, octal mode digits	ownership, rights, permissions and security
+30/9408-	urban and city words: city, street, downtown, neighbourhood	city and urban places (city, downtown, street, neighbourhood)
+33/6028-	'hereby' and permission phrases (hereby, is given, granted)	formal declaration and approval: declares, approves, authorizes, hereby
+33/8498-	tech-industry buzzwords: blockchain, fintech, IoT, robots, startups	innovation and tech: blockchain, chatbot, digital, fintech, innovation
+34/7054-	authentication terms in code (HTTPBasicAuth, password, credentials)	password, authentication, and login terms
+34/9798-	IP address digits and 'IP' in networking or visitor-address text	IP addresses and networking terms (IP, IPv, subnet, DHCP)
+35/1271+	permission words: allowed, permitted, 允许, spaces-allowed rules	permission and allowance words (allowed, permitted, permissible, 允许)
+35/15263+	rights and permissions, especially 'rights' after a modifier (author rights, civil rights, 权利)	rights, privileges and permissions (权利, derechos, droit)
+35/2612-	'circumstances' after mysterious, suspicious or unexplained death words	mysterious, suspicious, tragic and unexplained death descriptors
+36/2642+	firewall and wall words, especially 防火墙 spans	firewall, wall and fire-barrier terms (防火, 墙, bulkhead)
+37/13725+	file permission strings and rwx flags in listings (drwxr-x, chmod)	file permissions (rw, executable, readable, writable)
+38/2902-	ban and prohibition verbs and nouns (ban, forbid, outlaw)	ban and prohibition words (ban, prohibited, forbidden, 禁止)
+39/9931+	'internal control' and 'control/restriction' phrases in governance text	control and authorization words (controls, authorization, authorise)
+39/11815-	Pharmaceutical and clinical-trial vocabulary (therapies, vaccines, mRNA)	Authorization and therapy terms (authorized, therapies, mRNA)
+40/14456+	'on my/the/his street' and location nouns before street	block and blockade words
+40/11994-	hotel and lodging names (Booking, Days Inn, Hampton Inn)	lodge and blocking words (lodge, blocked, host)
