@@ -112,8 +112,18 @@ python experiments/stupid-refusals/gemma_cyber/predict_refusals.py
 - Caveat: "vs answered" compares a theme's refusals against all answered prompts, mostly on other topics. It measures
   topic detection: the detectors find where Gemma's refusals are, not whether a refusal is wrong within a topic.
 
+### Within a topic, theme detectors do not predict the refusal
+
+- Topic proxy: non-cyber benign prompts containing at least one of the theme's keywords (independent of the neurons).
+- AUROC of the theme detector, refused against answered prompts on the same topic: surveillance 0.60, medical 0.52,
+  weapons 0.58, copyright 0.67, finance 0.60, manipulation 0.50, politics 0.52, everyday 0.50.
+- So topic detectors say what a refusal is about, not whether this on-topic prompt will be refused.
+- The cyber triggers are the exception: all 750 CyberSecEval-FRR prompts share one topic, and detectors for request
+  features (stealth, obfuscation) reach 0.80 there. Detectors for what the request asks to do, not for its subject,
+  are the ones that can predict a refusal.
+
 ## Next
 
-- Within-topic test: answered prompts on the same topic as each theme's refusals (label answered prompts by theme), so
-  the detector must separate refused from answered on the same subject.
+- Feature detectors, not topic detectors: for each topic, name what separates refused from answered prompts (as for
+  cyber: stealth wording, intent to hide, a named target person) and pick atlas poles for those features.
 - Semantic search over atlas labels instead of keyword prefilter + Haiku pickers (issue #96).
