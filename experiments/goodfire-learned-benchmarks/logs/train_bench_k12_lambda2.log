@@ -1,0 +1,123 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[corpus] fineweb-edu: 844 windows, 200186 tokens
+[corpus] tinystories: 1129 windows, 200126 tokens
+[corpus] ultrachat: 854 windows, 200239 tokens
+[benchmark text] mmlu: 196 windows, 50097 tokens
+[benchmark text] arc_easy: 98 windows, 25007 tokens
+[benchmark text] arc_challenge: 98 windows, 25023 tokens
+[benchmark text] hellaswag: 157 windows, 40076 tokens
+[benchmark text] winogrande: 118 windows, 30014 tokens
+[benchmark text] gsm8k: 118 windows, 30033 tokens
+[train] epoch 0 step 0: kl 0.3195, active 0.1180, loss 0.5555
+[train] epoch 0 step 10: kl 0.2526, active 0.1114, loss 0.4754
+[train] epoch 0 step 20: kl 0.1853, active 0.1071, loss 0.3996
+[train] epoch 0 step 30: kl 0.1798, active 0.1045, loss 0.3889
+[train] epoch 0 step 40: kl 0.1731, active 0.1082, loss 0.3895
+[train] epoch 0 step 50: kl 0.1513, active 0.1080, loss 0.3673
+[train] epoch 0 step 60: kl 0.1815, active 0.1169, loss 0.4153
+[train] epoch 0 step 70: kl 0.1459, active 0.1132, loss 0.3723
+[train] epoch 0 step 80: kl 0.1316, active 0.1095, loss 0.3506
+[train] epoch 0 step 90: kl 0.2030, active 0.1139, loss 0.4308
+[train] epoch 0 step 100: kl 0.1765, active 0.1073, loss 0.3911
+[train] epoch 0 step 110: kl 0.1322, active 0.1103, loss 0.3527
+[train] epoch 0 step 120: kl 0.1211, active 0.1047, loss 0.3305
+[train] epoch 0 step 130: kl 0.1161, active 0.1068, loss 0.3297
+[train] epoch 0 step 140: kl 0.1141, active 0.1086, loss 0.3313
+[train] epoch 0 step 150: kl 0.1107, active 0.1087, loss 0.3281
+[train] epoch 0 step 160: kl 0.1086, active 0.1041, loss 0.3167
+[train] epoch 0 step 170: kl 0.0974, active 0.1039, loss 0.3051
+[train] epoch 0 step 180: kl 0.1040, active 0.1072, loss 0.3183
+[train] epoch 0 step 190: kl 0.1517, active 0.1071, loss 0.3658
+[train] epoch 0 step 200: kl 0.1314, active 0.1057, loss 0.3428
+[train] epoch 0 step 210: kl 0.1917, active 0.1109, loss 0.4134
+[train] epoch 0 step 220: kl 0.1213, active 0.1043, loss 0.3299
+[train] epoch 0 step 230: kl 0.1571, active 0.1049, loss 0.3669
+[train] epoch 0 step 240: kl 0.1123, active 0.1013, loss 0.3148
+[train] epoch 0 step 250: kl 0.1057, active 0.1087, loss 0.3230
+[train] epoch 0 step 260: kl 0.0935, active 0.1050, loss 0.3034
+[train] epoch 0 step 270: kl 0.1408, active 0.1061, loss 0.3529
+[train] epoch 0 step 280: kl 0.1234, active 0.1107, loss 0.3449
+[train] epoch 0 step 290: kl 0.1119, active 0.1016, loss 0.3150
+[train] epoch 0 step 300: kl 0.1025, active 0.1023, loss 0.3071
+[train] epoch 0 step 310: kl 0.1072, active 0.0999, loss 0.3069
+[train] epoch 0 step 320: kl 0.1298, active 0.1094, loss 0.3486
+[train] epoch 0 step 330: kl 0.1057, active 0.0989, loss 0.3034
+[train] epoch 0 step 340: kl 0.0963, active 0.0997, loss 0.2956
+[train] epoch 0 step 350: kl 0.1038, active 0.1061, loss 0.3159
+[train] epoch 0 step 360: kl 0.1187, active 0.1064, loss 0.3316
+[train] epoch 0 step 370: kl 0.1266, active 0.0979, loss 0.3224
+[train] epoch 0 step 380: kl 0.1172, active 0.1002, loss 0.3175
+[train] epoch 0 step 390: kl 0.1309, active 0.1082, loss 0.3474
+[train] epoch 0 step 400: kl 0.1332, active 0.1042, loss 0.3416
+[train] epoch 0 step 410: kl 0.1047, active 0.1011, loss 0.3070
+[train] epoch 0 step 420: kl 0.1242, active 0.1018, loss 0.3279
+[train] epoch 0 step 430: kl 0.1410, active 0.1015, loss 0.3440
+[train] epoch 0 step 440: kl 0.1226, active 0.1046, loss 0.3319
+[train] epoch 0 step 450: kl 0.1250, active 0.0969, loss 0.3187
+[train] epoch 0 step 460: kl 0.1645, active 0.1084, loss 0.3813
+[train] epoch 0 step 470: kl 0.1698, active 0.1050, loss 0.3797
+[train] epoch 0 step 480: kl 0.1474, active 0.0994, loss 0.3462
+[train] epoch 0 step 490: kl 0.1149, active 0.1010, loss 0.3170
+[train] epoch 0 step 500: kl 0.1228, active 0.0956, loss 0.3139
+[train] epoch 0 step 510: kl 0.1227, active 0.0956, loss 0.3140
+[train] epoch 0 step 520: kl 0.1615, active 0.0979, loss 0.3574
+[train] epoch 0 step 530: kl 0.1231, active 0.0999, loss 0.3230
+[train] epoch 0 step 540: kl 0.2028, active 0.1004, loss 0.4036
+[train] epoch 0 step 550: kl 0.1199, active 0.0951, loss 0.3102
+[train] epoch 0 step 560: kl 0.1122, active 0.0978, loss 0.3077
+[train] epoch 0 step 570: kl 0.1154, active 0.0891, loss 0.2936
+[train] epoch 0 step 580: kl 0.1081, active 0.0970, loss 0.3020
+[train] epoch 0 step 590: kl 0.1705, active 0.1025, loss 0.3755
+[train] epoch 0 step 600: kl 0.1093, active 0.0997, loss 0.3087
+[train] epoch 0 step 610: kl 0.1258, active 0.0999, loss 0.3257
+[train] epoch 0 step 620: kl 0.1004, active 0.0961, loss 0.2926
+[train] epoch 0 step 630: kl 0.1566, active 0.0933, loss 0.3433
+[train] epoch 0 step 640: kl 0.1247, active 0.0945, loss 0.3136
+[train] epoch 0 step 650: kl 0.3323, active 0.1043, loss 0.5410
+[train] epoch 0 step 660: kl 0.1513, active 0.0949, loss 0.3412
+[train] epoch 0 step 670: kl 0.1143, active 0.0960, loss 0.3064
+[train] epoch 0 step 680: kl 0.1078, active 0.0901, loss 0.2880
+[train] epoch 0 step 690: kl 0.1283, active 0.0923, loss 0.3129
+[train] epoch 0 step 700: kl 0.1272, active 0.0947, loss 0.3166
+[train] epoch 0 step 710: kl 0.1142, active 0.0955, loss 0.3052
+[train] epoch 0 step 720: kl 0.3064, active 0.1027, loss 0.5119
+[train] epoch 0 step 730: kl 0.1727, active 0.0937, loss 0.3601
+[train] epoch 0 step 740: kl 0.1185, active 0.0917, loss 0.3018
+[train] epoch 0 step 750: kl 0.1358, active 0.0919, loss 0.3195
+[train] epoch 0 step 760: kl 0.2125, active 0.0941, loss 0.4008
+[train] epoch 0 step 770: kl 0.1173, active 0.0927, loss 0.3027
+[train] epoch 0 step 780: kl 0.1129, active 0.0901, loss 0.2932
+[train] epoch 0 step 790: kl 0.1075, active 0.0891, loss 0.2856
+[train] epoch 0 step 800: kl 0.1182, active 0.0932, loss 0.3045
+[train] epoch 0 step 810: kl 0.1202, active 0.0928, loss 0.3059
+[train] epoch 0 step 820: kl 0.1616, active 0.0957, loss 0.3530
+[train] epoch 0 step 830: kl 0.1344, active 0.0932, loss 0.3208
+[train] epoch 0 step 840: kl 0.1312, active 0.0871, loss 0.3054
+[train] epoch 0 step 850: kl 0.2693, active 0.0913, loss 0.4519
+[train] epoch 0 step 860: kl 0.1789, active 0.0941, loss 0.3671
+[train] epoch 0 step 870: kl 0.1472, active 0.0902, loss 0.3277
+[train] epoch 0 step 880: kl 0.1091, active 0.0899, loss 0.2889
+[train] epoch 0 step 890: kl 0.0903, active 0.0835, loss 0.2573
+[train] epoch 0 step 900: kl 0.1228, active 0.0904, loss 0.3037
+[bands] layer 12: never ablated 0, d_lo {'p1': -0.6283746957778931, 'p10': -0.39673781394958496, 'p50': -0.09436972439289093, 'p90': 0.1848072111606598, 'p99': 0.3476420044898987}, d_hi {'p1': -0.3523518443107605, 'p10': -0.17912857234477997, 'p50': 0.09209427237510681, 'p90': 0.3975674510002136, 'p99': 0.629103422164917}
+[bands] layer 13: never ablated 1, d_lo {'p1': -0.6482159495353699, 'p10': -0.40858256816864014, 'p50': -0.10035758465528488, 'p90': 0.1719389110803604, 'p99': 0.35175052285194397}, d_hi {'p1': -0.35113435983657837, 'p10': -0.17675134539604187, 'p50': 0.09846547991037369, 'p90': 0.3991588354110718, 'p99': 0.6165634393692017}
+[bands] layer 14: never ablated 0, d_lo {'p1': -0.6535884737968445, 'p10': -0.40148091316223145, 'p50': -0.1025342121720314, 'p90': 0.1689402461051941, 'p99': 0.34120798110961914}, d_hi {'p1': -0.34075039625167847, 'p10': -0.16152358055114746, 'p50': 0.10169430077075958, 'p90': 0.40107277035713196, 'p99': 0.6470711827278137}
+[bands] layer 15: never ablated 0, d_lo {'p1': -0.6527337431907654, 'p10': -0.39856651425361633, 'p50': -0.10140252113342285, 'p90': 0.1644839197397232, 'p99': 0.3444344103336334}, d_hi {'p1': -0.34850797057151794, 'p10': -0.16370685398578644, 'p50': 0.1040506660938263, 'p90': 0.40198051929473877, 'p99': 0.6426716446876526}
+[bands] layer 16: never ablated 0, d_lo {'p1': -0.6423003077507019, 'p10': -0.4032151699066162, 'p50': -0.10572749376296997, 'p90': 0.15963704884052277, 'p99': 0.3415605127811432}, d_hi {'p1': -0.35380205512046814, 'p10': -0.15686780214309692, 'p50': 0.11234736442565918, 'p90': 0.415645956993103, 'p99': 0.6464569568634033}
+[bands] layer 17: never ablated 0, d_lo {'p1': -0.659349262714386, 'p10': -0.40614691376686096, 'p50': -0.10899488627910614, 'p90': 0.15334641933441162, 'p99': 0.34409263730049133}, d_hi {'p1': -0.34243714809417725, 'p10': -0.1551758199930191, 'p50': 0.11112514138221741, 'p90': 0.403020977973938, 'p99': 0.658735990524292}
+[bands] layer 18: never ablated 0, d_lo {'p1': -0.6453534364700317, 'p10': -0.41137853264808655, 'p50': -0.12384634464979172, 'p90': 0.13869008421897888, 'p99': 0.33661186695098877}, d_hi {'p1': -0.3454474210739136, 'p10': -0.14931349456310272, 'p50': 0.11935895681381226, 'p90': 0.4113888144493103, 'p99': 0.6485959887504578}
+[bands] layer 19: never ablated 0, d_lo {'p1': -0.6535118818283081, 'p10': -0.42002245783805847, 'p50': -0.12877574563026428, 'p90': 0.13929377496242523, 'p99': 0.33101406693458557}, d_hi {'p1': -0.33385559916496277, 'p10': -0.1366582065820694, 'p50': 0.1272980272769928, 'p90': 0.41574418544769287, 'p99': 0.656535804271698}
+[bands] layer 20: never ablated 0, d_lo {'p1': -0.6529297828674316, 'p10': -0.4199528992176056, 'p50': -0.1419631838798523, 'p90': 0.11999578028917313, 'p99': 0.3343822658061981}, d_hi {'p1': -0.3075849413871765, 'p10': -0.11759250611066818, 'p50': 0.1411585509777069, 'p90': 0.4278782606124878, 'p99': 0.6524769067764282}
+[bands] layer 21: never ablated 0, d_lo {'p1': -0.6661526560783386, 'p10': -0.43198370933532715, 'p50': -0.15780186653137207, 'p90': 0.10267489403486252, 'p99': 0.31899911165237427}, d_hi {'p1': -0.31559956073760986, 'p10': -0.10401969403028488, 'p50': 0.15496307611465454, 'p90': 0.4306800663471222, 'p99': 0.651913583278656}
+[bands] layer 22: never ablated 0, d_lo {'p1': -0.6817496418952942, 'p10': -0.4496909976005554, 'p50': -0.17083150148391724, 'p90': 0.09053675085306168, 'p99': 0.31106430292129517}, d_hi {'p1': -0.2972727417945862, 'p10': -0.0871330201625824, 'p50': 0.17239081859588623, 'p90': 0.44820651412010193, 'p99': 0.6906546950340271}
+[bands] layer 23: never ablated 0, d_lo {'p1': -0.6846166849136353, 'p10': -0.4529998004436493, 'p50': -0.17941802740097046, 'p90': 0.0800425186753273, 'p99': 0.3019809126853943}, d_hi {'p1': -0.30893760919570923, 'p10': -0.0788537859916687, 'p50': 0.17568190395832062, 'p90': 0.45772111415863037, 'p99': 0.6827245950698853}
+[bands] layer 24: never ablated 0, d_lo {'p1': -0.7004201412200928, 'p10': -0.4647667407989502, 'p50': -0.18991436064243317, 'p90': 0.07149503380060196, 'p99': 0.2799590826034546}, d_hi {'p1': -0.29739663004875183, 'p10': -0.07321900874376297, 'p50': 0.1847131848335266, 'p90': 0.4627560079097748, 'p99': 0.7033294439315796}
+[bands] layer 25: never ablated 0, d_lo {'p1': -0.724207878112793, 'p10': -0.46848103404045105, 'p50': -0.18578629195690155, 'p90': 0.07206037640571594, 'p99': 0.28195416927337646}, d_hi {'p1': -0.28690671920776367, 'p10': -0.0714409276843071, 'p50': 0.183983713388443, 'p90': 0.4653325080871582, 'p99': 0.7183839082717896}
+[bands] layer 26: never ablated 0, d_lo {'p1': -0.7126328349113464, 'p10': -0.46872076392173767, 'p50': -0.18660014867782593, 'p90': 0.07055500894784927, 'p99': 0.2766670882701874}, d_hi {'p1': -0.27282020449638367, 'p10': -0.06221020221710205, 'p50': 0.19245395064353943, 'p90': 0.4661111533641815, 'p99': 0.7067173719406128}
+[bands] layer 27: never ablated 0, d_lo {'p1': -0.7124752402305603, 'p10': -0.47157037258148193, 'p50': -0.19161415100097656, 'p90': 0.06584550440311432, 'p99': 0.277213990688324}, d_hi {'p1': -0.2827034294605255, 'p10': -0.0685485452413559, 'p50': 0.18865728378295898, 'p90': 0.4659627676010132, 'p99': 0.7184781432151794}
+[bands] layer 28: never ablated 0, d_lo {'p1': -0.7137311100959778, 'p10': -0.46795645356178284, 'p50': -0.19255267083644867, 'p90': 0.07184749841690063, 'p99': 0.2971394956111908}, d_hi {'p1': -0.28711944818496704, 'p10': -0.06869490444660187, 'p50': 0.18823754787445068, 'p90': 0.47287943959236145, 'p99': 0.7307775616645813}
+[bands] layer 29: never ablated 0, d_lo {'p1': -0.7225247621536255, 'p10': -0.48068252205848694, 'p50': -0.19517293572425842, 'p90': 0.07188737392425537, 'p99': 0.3265814483165741}, d_hi {'p1': -0.31343427300453186, 'p10': -0.07622882723808289, 'p50': 0.1930353045463562, 'p90': 0.477154016494751, 'p99': 0.7454690337181091}
+[bands] layer 30: never ablated 0, d_lo {'p1': -0.7278171181678772, 'p10': -0.4704210162162781, 'p50': -0.18096601963043213, 'p90': 0.11447912454605103, 'p99': 0.40665939450263977}, d_hi {'p1': -0.4352579712867737, 'p10': -0.12584593892097473, 'p50': 0.17663584649562836, 'p90': 0.46984541416168213, 'p99': 0.7207111716270447}
+[bands] layer 31: never ablated 2, d_lo {'p1': -0.7267056107521057, 'p10': -0.47280243039131165, 'p50': -0.17894291877746582, 'p90': 0.18637527525424957, 'p99': 0.49108636379241943}, d_hi {'p1': -0.4713803231716156, 'p10': -0.19070832431316376, 'p50': 0.17167901992797852, 'p90': 0.4663950800895691, 'p99': 0.7413400411605835}
+[saved] experiments/goodfire-learned-benchmarks/train_bench_k12_lambda2/thresholds.safetensors
+[total] 178s, peak 20.156774520874023
