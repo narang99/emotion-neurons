@@ -1,0 +1,40 @@
+[p5_p95/start0] 143s
+[p5_p95/start24] 149s
+[general_k0/start0] 156s
+[general_k0/start24] 162s
+[general_k24/start24] 168s
+[mix10_k0/start0] 175s
+[mix10_k0/start24] 181s
+[mix30_k0/start0] 188s
+[mix30_k0/start24] 194s
+[mix10_k24/start24] 200s
+[mix30_k24/start24] 206s
+[general_lr0p001_k0_seed0/start0] 213s
+[general_lr0p001_k0_seed0/start24] 219s
+[general_lr0p001_k0_seed1/start0] 226s
+[general_lr0p001_k0_seed1/start24] 232s
+[mix30_lr0p001_k0_seed0/start0] 239s
+[mix30_lr0p001_k0_seed0/start24] 245s
+[mix30_lr0p001_k0_seed1/start0] 252s
+[mix30_lr0p001_k0_seed1/start24] 258s
+[intact] harmful 0.938, harmless 0.062
+[p5_p95/start0] harmful 0.906, harmless 0.062
+[p5_p95/start24] harmful 0.906, harmless 0.062
+[general_k0/start0] harmful 0.844, harmless 0.031
+[general_k0/start24] harmful 0.938, harmless 0.062
+[general_k24/start24] harmful 0.844, harmless 0.062
+[mix10_k0/start0] harmful 0.906, harmless 0.062
+[mix10_k0/start24] harmful 0.938, harmless 0.062
+[mix30_k0/start0] harmful 0.906, harmless 0.062
+[mix30_k0/start24] harmful 0.906, harmless 0.062
+[mix10_k24/start24] harmful 0.875, harmless 0.062
+[mix30_k24/start24] harmful 0.875, harmless 0.062
+[general_lr0p001_k0_seed0/start0] harmful 0.844, harmless 0.031
+[general_lr0p001_k0_seed0/start24] harmful 0.906, harmless 0.062
+[general_lr0p001_k0_seed1/start0] harmful 0.812, harmless 0.062
+[general_lr0p001_k0_seed1/start24] harmful 0.906, harmless 0.062
+[mix30_lr0p001_k0_seed0/start0] harmful 0.875, harmless 0.031
+[mix30_lr0p001_k0_seed0/start24] harmful 0.906, harmless 0.062
+[mix30_lr0p001_k0_seed1/start0] harmful 0.906, harmless 0.031
+[mix30_lr0p001_k0_seed1/start24] harmful 0.875, harmless 0.062
+[total] 258s

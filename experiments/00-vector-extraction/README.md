@@ -36,7 +36,7 @@ python scripts/report.py direction --config experiments/00-vector-extraction/ref
 - `results/refusal_qwen1/report.html`: refusal direction.
   - Chosen: layer 18, last post-instruction token. Bypass -4.80, induce 1.51, KL 0.066.
   - Refusal rate: harmful 93.8% plain, 9.4% ablated; harmless 6.2% plain, 100% added.
-  - Also: the selection grid (bypass, induce, KL), norm and cosine of every candidate, and every reply.
+  - Also: token views and every reply. The report shows only the chosen direction, not the candidate selection.
 - Token views (`token_scores.{json,safetensors}`, fp16):
   - Emotions: all 280 held-out stories, 59305 tokens, cosine with each of the 12 denoised `resid_mid` vectors.
     - Check: the argmax of each story's mean token cosine over tokens 50+ labels 83.8% of the 240 emotional stories.
