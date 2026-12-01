@@ -1,0 +1,27 @@
+# Cross-evaluation: every band (fitted on general text, GSM8K, refusal or chat replies) on every held-out reply set, KL at the reply tokens.
+#   python scripts/reply_set_kl.py --config experiments/goodfire-learned-own-replies/reply_set_kl.yaml   # GPU, H200
+run_id: reply_set_kl
+results_dir: experiments/goodfire-learned-own-replies
+model:
+  family: qwen1
+  name: Qwen/Qwen-7B-Chat
+  revision: 93a65d34827a3cc269b727e67004743b723e2f83
+reply_sets:
+  refusal_val: runs/goodfire-learned-own-replies/replies_refusal_val/replies.json
+  chat_heldout: runs/goodfire-learned-own-replies/replies_chat_heldout/replies.json
+  gsm8k_test: runs/goodfire-learned-own-replies/replies_gsm8k_test/replies.json
+bands:
+  p5_p95_k0: {thresholds: experiments/goodfire-learned-thresholds/poles_qwen1/thresholds.safetensors, low: p5, high: p95, replacement: p50, start: 0}
+  p5_p95_k24: {thresholds: experiments/goodfire-learned-thresholds/poles_qwen1/thresholds.safetensors, low: p5, high: p95, replacement: p50, start: 24}
+  general_k0: {thresholds: experiments/goodfire-learned-thresholds/train_k0_lambda2/thresholds.safetensors, low: lo, high: hi, replacement: replacement, start: 0}
+  general_k24: {thresholds: experiments/goodfire-learned-thresholds/train_k24_lambda2/thresholds.safetensors, low: lo, high: hi, replacement: replacement, start: 24}
+  gsm8k_k0: {thresholds: experiments/goodfire-learned-gsm8k-replies/train_model_k0/thresholds.safetensors, low: lo, high: hi, replacement: replacement, start: 0}
+  gsm8k_k24: {thresholds: experiments/goodfire-learned-gsm8k-replies/train_model_k24/thresholds.safetensors, low: lo, high: hi, replacement: replacement, start: 24}
+  refusal_k0: {thresholds: experiments/goodfire-learned-own-replies/train_refusal_k0/thresholds.safetensors, low: lo, high: hi, replacement: replacement, start: 0}
+  refusal_k24: {thresholds: experiments/goodfire-learned-own-replies/train_refusal_k24/thresholds.safetensors, low: lo, high: hi, replacement: replacement, start: 24}
+  chat_k0: {thresholds: experiments/goodfire-learned-own-replies/train_chat_k0/thresholds.safetensors, low: lo, high: hi, replacement: replacement, start: 0}
+  chat_k24: {thresholds: experiments/goodfire-learned-own-replies/train_chat_k24/thresholds.safetensors, low: lo, high: hi, replacement: replacement, start: 24}
+  general_refusal30_k0: {thresholds: experiments/goodfire-learned-refusal-text/train_mix30_k0/thresholds.safetensors, low: lo, high: hi, replacement: replacement, start: 0}
+  general_refusal30_k24: {thresholds: experiments/goodfire-learned-refusal-text/train_mix30_k24/thresholds.safetensors, low: lo, high: hi, replacement: replacement, start: 24}
+  general_gsm8k_k0: {thresholds: experiments/goodfire-learned-gsm8k-replies/train_mix_k0/thresholds.safetensors, low: lo, high: hi, replacement: replacement, start: 0}
+  general_gsm8k_k24: {thresholds: experiments/goodfire-learned-gsm8k-replies/train_mix_k24/thresholds.safetensors, low: lo, high: hi, replacement: replacement, start: 24}
