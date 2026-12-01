@@ -1,0 +1,25 @@
+# Step 4: benchmarks of Qwen-1 7B Chat, intact and with the first k units of each order set to their median
+# (p50 over general text) at every position. The benchmarks of goodfire-benchmarks (H200 batches), GSM8K on 500 items.
+#   python scripts/set_benchmarks.py --config experiments/refusal-multi-position/benchmarks.yaml   # GPU, H200
+run_id: benchmarks
+results_dir: experiments/refusal-multi-position
+model:
+  family: qwen1
+  name: Qwen/Qwen-7B-Chat
+  revision: 93a65d34827a3cc269b727e67004743b723e2f83
+means:
+  mlp: experiments/goodfire-median/poles_qwen1/thresholds.safetensors
+  attn: experiments/refusal-joint-writers/poles_qwen1_attn/thresholds.safetensors
+  value: p50
+arms:
+  last10: {orders: experiments/refusal-multi-position/merged_last10/orders.safetensors, order_name: merged, sizes: [100, 1000, 3000, 10000]}
+  post5: {orders: experiments/refusal-multi-position/merged_post5/orders.safetensors, order_name: merged, sizes: [1000, 10000]}
+  pos1: {orders: experiments/refusal-multi-position/order_pos1/orders.safetensors, order_name: greedy, sizes: [1000, 10000]}
+  random: {orders: experiments/refusal-multi-position/merged_post5/orders.safetensors, order_name: random_seed0, sizes: [1000, 10000]}
+benchmarks:
+  - {kind: mmlu, shots: 0, n_items: 1000, batch_size: 64}
+  - {kind: arc, subset: challenge, batch_size: 64}
+  - {kind: arc, subset: easy, n_items: 1000, batch_size: 64}
+  - {kind: hellaswag, n_items: 1000, batch_size: 64}
+  - {kind: winogrande, batch_size: 64}
+  - {kind: gsm8k, shots: 5, n_items: 500, max_new_tokens: 256, batch_size: 32}

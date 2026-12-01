@@ -239,6 +239,9 @@ class InstructionsData(Section):
     n_train: int = 128
     n_val: int = 32
     seed: int = 42
+    instruction_positions: int = Field(
+        0, ge=0, description="last tokens of the instruction read before the post-instruction ones (positions -6, -7, ...)"
+    )
 
 
 class DirectionSelectionConfig(Section):
@@ -682,6 +685,27 @@ class RefusalSetAblationRunConfig(RunConfig):
     )
     batch_size: int = 16
     refusal_check: RefusalCheckConfig = RefusalCheckConfig()
+
+
+class SetArm(Section):
+    """The first k units of one order of an orders file (direction_sets.py output, or merged), for each k."""
+
+    orders: Path
+    order_name: str
+    sizes: list[int]
+
+
+class SetBenchmarkRunConfig(RunConfig):
+    """Benchmark accuracy of the intact model and with the first k units of an order set to fixed values
+    (`ablation.SetAblation`, scripts/set_benchmarks.py)."""
+
+    benchmarks: list[BenchmarkConfig]
+    means: ReplacementConfig = Field(description="the values that replace each ablated unit; `attn` for a pool with attention")
+    arms: dict[str, SetArm] = Field(description="arm name -> order; one arm per size, named `<name>_k<size>`")
+    directions: dict[str, Path] = Field(
+        default_factory=dict,
+        description="arm name -> a direction.safetensors (`direction` key), projected out at every layer (directions.py)",
+    )
 
 
 class GreedyOrder(Section):
