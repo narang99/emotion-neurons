@@ -1,0 +1,11 @@
+pool: 100401 poles; columns: picks in top [100, 300, 1000] and median rank
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]Loading weights: 100%|██████████| 314/314 [00:00<00:00, 11779.96it/s]
+embeddinggemma-300m          writing_ | label:  42  77 138 med   1118 | context:  15  27  59 med   4920 | min:  24  43  82 med   3902
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]Loading weights: 100%|██████████| 314/314 [00:00<00:00, 4860.65it/s]
+embeddinggemma-300m          defendin | label:  38  59  82 med    190 | context:  22  35  53 med    844 | min:  37  57  65 med    222
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:15<00:15, 15.10s/it]Fetching 2 files: 100%|██████████| 2/2 [00:19<00:00,  8.71s/it]Fetching 2 files: 100%|██████████| 2/2 [00:19<00:00,  9.66s/it]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  40%|███▉      | 158/398 [00:00<00:00, 1534.60it/s]Loading weights:  96%|█████████▌| 381/398 [00:00<00:00, 1904.67it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 1910.07it/s]
+qwen3-emb-4b, no instruction writing_ | label:  43  76 123 med   2047 | context:   3   6  14 med  12504 | min:   7  11  30 med  10890
+qwen3-emb-4b, instruction    writing_ | label:  35  68 109 med   2504 | context:   5   9  24 med  12635 | min:   7  15  29 med  12002
+qwen3-emb-4b, no instruction defendin | label:  28  52  68 med    308 | context:  14  22  35 med   2808 | min:  21  31  44 med   2083
+qwen3-emb-4b, instruction    defendin | label:  42  62  79 med    176 | context:  22  34  56 med    840 | min:  33  51  60 med    462

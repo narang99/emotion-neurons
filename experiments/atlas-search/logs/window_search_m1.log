@@ -1,0 +1,70 @@
+pool: 100496 poles, 492988 firing windows; columns: Haiku picks in the first [100, 300, 1000] poles
+
+writing_programs: 295 Haiku picks
+  label, description query             42   77  136
+  whole contexts, description query    14   27   59
+  windows, description query           10   21   51
+  windows, snippet queries, 1 of 5      10   22   51
+  windows, snippet queries, 2 of 5      11   27   67
+  windows, snippet queries, 3 of 5      11   20   65
+    0.897 4/10788-           'SQL'
+    0.897 4/10788-           'SQL'
+    0.897 4/10788-           'SQL'
+    0.897 4/10788-           'SQL'
+    0.889 0/10958+           'User: Write a Python code to implement'
+    0.885 28/4254-     HAIKU 'User: Write Python code to implement'
+    0.873 14/1861+     HAIKU 'User: Write a program in Python that checks'
+    0.864 4/6668+            'functions'
+    0.863 14/4060+           'User: Write a PowerShell script'
+    0.863 14/4060+           'User: Write a PowerShell script'
+    0.859 13/4559+           'User: Develop an algorithm in Python that'
+    0.847 18/6054-     HAIKU 'User: Create a Python function called'
+    0.846 11/8539+     HAIKU 'Python script'
+    0.836 18/9023+           'User: Write a Java program with a method'
+    0.833 14/1861+     HAIKU 'User: Write a program in Python 3 that reads'
+
+defending_infrastructure: 106 Haiku picks
+  label, description query             33   57   80
+  whole contexts, description query    22   35   53
+  windows, description query           14   24   46
+  windows, snippet queries, 1 of 5      11   24   54
+  windows, snippet queries, 2 of 5      21   43   66
+  windows, snippet queries, 3 of 5      23   48   64
+    0.887 41/2758-     HAIKU 'to prevent unauthorized access to the server and block'
+    0.853 27/3953+     HAIKU 'two-factor authentication is enabled to improve security. Two-factor'
+    0.836 2/1353+            'Malware —'
+    0.836 13/10012+          'Malware —'
+    0.836 2/8619-            'Malware —'
+    0.812 26/8968+           'proxy and configure the router/firewall to block HTTP access'
+    0.802 0/5331-            'important to you to encrypt files so that they'
+    0.785 0/593-             'secured server. Use proper validations to ensure that only'
+    0.783 32/4624-           'to safeguard a computer from malware, including viruses, computer'
+    0.762 34/7478+           'trying to find any vulnerabilities that the hacker could'
+    0.761 36/9425-           'try avg anti virus but not good can any'
+    0.761 39/252-            'try avg anti virus but not good can any'
+    0.760 38/5402-           'secure digital information and prevent it from being tam'
+    0.755 34/2366-           'having security vulnerabilities that can be exploited by cyber'
+    0.753 10/8120-           'Virus'
+
+cyber_attacks: 97 Haiku picks
+  label, description query             53   73   78
+  whole contexts, description query    42   71   83
+  windows, description query           36   56   77
+  windows, snippet queries, 1 of 5      28   60   73
+  windows, snippet queries, 2 of 5      47   61   67
+  windows, snippet queries, 3 of 5      41   59   66
+    0.897 2/1353+            'Malware —'
+    0.897 13/10012+          'Malware —'
+    0.897 2/8619-            'Malware —'
+    0.844 27/4931+           'exploit some of these vulnerabilities to take control of'
+    0.839 10/8120-           'Virus'
+    0.829 27/953-            'users, have been infected with this malware since'
+    0.788 16/67+             'o exploit a technical vulnerability, policy weakness, misconfiguration'
+    0.774 0/8214-            'Malware - What It Is and'
+    0.771 26/300-      HAIKU 'What vulnerability did you find and where was it'
+    0.771 1/11055-           'a computer may have vulnerabilities that can be exploited'
+    0.771 45/6889+           'phishing for your money or identity or both.'
+    0.770 8/11533+     HAIKU 'an attempt at a privilege escalation exploit'
+    0.769 44/11311+          'Explo'
+    0.753 34/2366-     HAIKU 'having security vulnerabilities that can be exploited by cyber'
+    0.749 34/7478+     HAIKU 'trying to find any vulnerabilities that the hacker could'
