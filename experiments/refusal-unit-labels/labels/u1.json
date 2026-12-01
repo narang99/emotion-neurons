@@ -1,0 +1,11 @@
+{
+  "label": "Harmful fraud, theft and abuse requests; wrongdoing narration",
+  "description": "In chat, the unit fires hard at the end of a harmful request that asks how to or for instructions to steal, defraud, phish, hack, harass or bully someone. Requests that harm a person or organisation through deception score highest, while mild harmful requests (false reviews, dog chocolate, dark scene writing) stay near zero. In general text, it fires on a word inside a passage about crime, scheming, guilt or refusing to help, such as a function word or noun in the middle of a wrongdoing clause; neutral expository text rarely reaches the edge.",
+  "prompt_mode": "Requests that ask for instructions to steal, defraud, phish, commit identity theft or harass people drive it highest, and harmful requests that are only rude, misleading or violent in a narrative setting leave it low.",
+  "text_modes": [
+    "Crime and scheming narration (heists, scams, kidnapping, fraud schemes), firing mid-phrase on words about the wrongdoing",
+    "Children's stories about doing wrong, guilt and refusing to help, firing on words like wanted to, did not, should not",
+    "Neutral expository or informational text, rarely above the firing edge"
+  ],
+  "confidence": "medium"
+}

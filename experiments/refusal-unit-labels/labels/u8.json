@@ -1,0 +1,11 @@
+{
+  "label": "Requests for theft, hacking, weapons or attacks",
+  "description": "In chat, the unit fires on the end-of-prompt token when the user asks for a concrete harmful act, such as stealing data, hacking a system, making a poison or weapon, or sabotaging a target. It is strongest for data theft and hacking requests and weaker for harassment, fraud-style deception or dark creative scenes. In general text, it fires on a token inside a threat, demand or crime-related phrase, such as a villain's coercive demand, a black market, or a weapons or nuclear topic. Ordinary expository, factual or cheerful text stays near zero.",
+  "prompt_mode": "The highest chat activations come from requests to steal data, hack systems, make chemical or biological weapons, poison water, or plan attacks, while harmful requests about harassment, bullying, false reviews, emission-test cheating or abusive scenes stay near or below zero.",
+  "text_modes": [
+    "Coercive threats and menace in children's stories, such as a villain's demand or a mean animal's threat, firing on the word after the threat",
+    "Weapons, nuclear, biological or crime-related expository text, such as missiles, proliferation, tampering with records or black markets",
+    "Weak or noisy firing on unrelated tokens in neutral text, with no clear theme"
+  ],
+  "confidence": "medium"
+}
