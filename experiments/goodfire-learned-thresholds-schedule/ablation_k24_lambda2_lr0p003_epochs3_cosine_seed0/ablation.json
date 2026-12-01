@@ -1,0 +1,76 @@
+{
+ "model": "Qwen/Qwen-7B-Chat",
+ "thresholds": "experiments/goodfire-learned-thresholds-schedule/train_k24_lambda2_lr0p003_epochs3_cosine_seed0/thresholds.safetensors",
+ "band": [
+  "lo",
+  "hi"
+ ],
+ "replacement": "replacement",
+ "writer": {
+  "kind": "mlp"
+ },
+ "ablations": [
+  {
+   "name": "band L24-31",
+   "layers": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "ablated_fraction": 0.9390466213226318,
+   "ablated_fraction_per_layer": {
+    "24": 0.9422264695167542,
+    "25": 0.9413672685623169,
+    "26": 0.9404398202896118,
+    "27": 0.9406302571296692,
+    "28": 0.9414911270141602,
+    "29": 0.9415988922119141,
+    "30": 0.9380072355270386,
+    "31": 0.9266119003295898
+   },
+   "positions": 104938,
+   "loss_intact": 2.047387221167201,
+   "loss_ablated": 2.0768962424538775,
+   "loss_change": 0.02950902128667642,
+   "kl_total": 4196.579586029053,
+   "kl_per_position": 0.03999103838484679,
+   "prompts": {}
+  },
+  {
+   "name": "random L24-31",
+   "layers": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "ablated_fraction": 0.9480600655078888,
+   "ablated_fraction_per_layer": {
+    "24": 0.9422265887260437,
+    "25": 0.9453542232513428,
+    "26": 0.9480629563331604,
+    "27": 0.9499990344047546,
+    "28": 0.952305793762207,
+    "29": 0.9535461664199829,
+    "30": 0.9508993029594421,
+    "31": 0.9420864582061768
+   },
+   "positions": 104938,
+   "loss_intact": 2.047387221167201,
+   "loss_ablated": 3.8188841082055593,
+   "loss_change": 1.7714968870383583,
+   "kl_total": 184556.70178222656,
+   "kl_per_position": 1.758721357203554,
+   "prompts": {}
+  }
+ ]
+}
