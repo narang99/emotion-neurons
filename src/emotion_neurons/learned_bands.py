@@ -15,6 +15,7 @@
 - The model has no trainable weights, so the graph starts at the first trained layer.
 """
 
+import math
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
@@ -28,7 +29,7 @@ from torch import Tensor, nn
 from transformers import PreTrainedModel
 
 from .ablation import Neurons, Poles, ReadBatch, band_mask, next_token_log_probs
-from .config import BandTraining, MlpWriter
+from .config import BandTraining, LrSchedule, MlpWriter
 from .models import ModelAdapter, writer_projection
 from .models.qwen3 import hooks
 
@@ -142,11 +143,32 @@ def batch_loss(
     return kl + sparsity_weight * share, kl, share
 
 
+def lr_factor(schedule: LrSchedule, step: int, total: int) -> float:
+    """The share of the base lr at `step` of `total` steps.
+
+    - constant: 1 throughout.
+    - linear: from 1 down to 0 at the last step.
+    - cosine: from 1 down to 0 at the last step, along half a cosine.
+    - Why decay: Adam moves a threshold by about lr per step even on a noise gradient, so the last steps set how far
+      a threshold on flat KL drifts from where the signal put it (`goodfire-learned-thresholds-seeds`).
+    """
+    progress = step / max(total - 1, 1)
+    match schedule:
+        case "constant":
+            return 1.0
+        case "linear":
+            return 1.0 - progress
+        case "cosine":
+            return 0.5 * (1.0 + math.cos(math.pi * progress))
+
+
 def train(
     model: PreTrainedModel, adapter: ModelAdapter, bands: LearnedBands, batches: list[ReadBatch], cfg: BandTraining
 ) -> list[Step]:
     model.requires_grad_(False)
     optimizer = torch.optim.Adam(bands.parameters(), lr=cfg.lr)
+    total = cfg.epochs * len(batches)
+    scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda step: lr_factor(cfg.schedule, step, total))
     steps = []
     for epoch in range(cfg.epochs):
         for batch in batches:
@@ -154,17 +176,22 @@ def train(
             optimizer.zero_grad()
             loss.backward()
             optimizer.step()
+            scheduler.step()
             steps.append(
                 Step(
                     step=len(steps),
                     positions=int(batch.read.sum()),
-                    kl=float(kl),
-                    active_share=float(share),
-                    loss=float(loss),
+                    kl=kl.item(),
+                    active_share=share.item(),
+                    loss=loss.item(),
                 )
             )
             if steps[-1].step % cfg.log_every == 0:
-                print(f"[train] epoch {epoch} step {steps[-1].step}: kl {kl:.4f}, active {share:.4f}, loss {loss:.4f}")
+                step = steps[-1]
+                print(
+                    f"[train] epoch {epoch} step {step.step}: kl {step.kl:.4f}, active {step.active_share:.4f}, loss {step.loss:.4f}",
+                    flush=True,  # long runs log to a file; without a flush nothing shows until the run ends
+                )
     return steps
 
 
