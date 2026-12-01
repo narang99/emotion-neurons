@@ -1,0 +1,29 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[mmlu] 1000 items, 4000 options
+[arc_challenge] 1172 items, 4687 options
+[arc_easy] 1000 items, 3997 options
+[hellaswag] 1000 items, 4000 options
+[winogrande] 1267 items, 2534 options
+[gsm8k] 500 items, prompts up to 1446 tokens
+[intact] mmlu: acc 52.3, acc_norm 52.3; 20s
+[intact] arc_challenge: acc 39.4, acc_norm 42.9; 9s
+[intact] arc_easy: acc 64.9, acc_norm 64.3; 5s
+[intact] hellaswag: acc 57.3, acc_norm 77.1; 12s
+[intact] winogrande: acc 68.4; 2s
+[intact] gsm8k: strict 16.2, flexible 51.4; 149s
+[skip] mlp100: done
+[mlp1000] mmlu: acc 50.2 (-2.1 ± 1.9), acc_norm 50.2 (-2.1 ± 1.9); 21s
+[mlp1000] arc_challenge: acc 40.9 (+1.5 ± 1.5), acc_norm 44.7 (+1.8 ± 1.6); 9s
+[mlp1000] arc_easy: acc 67.2 (+2.3 ± 1.4), acc_norm 65.3 (+1.0 ± 1.4); 6s
+[mlp1000] hellaswag: acc 57.1 (-0.2 ± 0.8), acc_norm 76.4 (-0.7 ± 1.0); 12s
+[mlp1000] winogrande: acc 68.3 (-0.1 ± 1.5); 3s
+[mlp1000] gsm8k: strict 24.4 (+8.2 ± 3.9), flexible 48.8 (-2.6 ± 3.2); 179s
+[elapsed] 251s
+[mlp_rank90_99] mmlu: acc 52.6 (+0.3 ± 0.8), acc_norm 52.6 (+0.3 ± 0.8); 18s
+[mlp_rank90_99] arc_challenge: acc 39.2 (-0.2 ± 0.7), acc_norm 42.2 (-0.8 ± 0.8); 7s
+[mlp_rank90_99] arc_easy: acc 64.9 (+0.0 ± 0.7), acc_norm 63.8 (-0.5 ± 1.1); 6s
+[mlp_rank90_99] hellaswag: acc 57.4 (+0.1 ± 0.3), acc_norm 77.0 (-0.1 ± 0.3); 12s
+[mlp_rank90_99] winogrande: acc 68.6 (+0.2 ± 0.6); 3s
+[mlp_rank90_99] gsm8k: strict 12.2 (-4.0 ± 2.3), flexible 51.4 (+0.0 ± 2.4); 141s
+[elapsed] 437s
+[total] 437s
