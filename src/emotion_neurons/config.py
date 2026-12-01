@@ -402,13 +402,126 @@ class AblationRunConfig(RunConfig):
     mask_seed: int = Field(0, description="seed of the random control's neuron draws")
 
 
+LrSchedule = Literal["constant", "linear", "cosine"]
+
+
+class BandTraining(Section):
+    """Gradient descent on the band thresholds of layers `start` to `stop` (exclusive) (`learned_bands`)."""
+
+    start: int = 24
+    stop: int | None = Field(None, description="None: up to the last layer")
+    sparsity_weight: float = Field(description="lambda: the weight of the active share against the KL per position")
+    eps: float = Field(0.05, gt=0, description="width of the gradient kernel at a threshold, in units of the start band width")
+    lr: float = Field(0.01, gt=0, description="Adam step on the thresholds, in units of the start band width")
+    epochs: int = 1
+    schedule: LrSchedule = Field("constant", description="how lr changes over the run (`learned_bands.lr_factor`)")
+    log_every: int = 10
+
+    def layers(self, n_layers: int) -> list[int]:
+        return list(range(self.start, n_layers if self.stop is None else self.stop))
+
+
+class BenchmarkText(Section):
+    """Benchmark train-split text added to the training text of a band fit (`benchmarks.train_text`)."""
+
+    tokens: dict[Literal["mmlu", "arc_easy", "arc_challenge", "hellaswag", "winogrande", "gsm8k"], int] = Field(
+        description="token budget per benchmark"
+    )
+    seed: int = Field(0, description="seed of the shuffle that picks the items")
+
+
+ReplySource = Literal["model", "gold"]
+
+
+class Gsm8kReplies(Section):
+    """GSM8K train questions in the scored few-shot prompt, each with a reply (`replies`)."""
+
+    kind: Literal["gsm8k"] = "gsm8k"
+    shots: int = 5
+    shot_seed: int = Field(0, description="the `seed` of the scored `Gsm8k` benchmark, so both prompts share their shots")
+    split: Literal["train", "test"] = Field("train", description="`test` for a held-out set: the scored split")
+    n_items: int = 2000
+    seed: int = Field(0, description="seed of the draw of questions")
+    source: ReplySource = Field("model", description="`model`: the intact model's greedy reply; `gold`: the worked solution")
+    max_new_tokens: int = 256
+    batch_size: int = 32
+
+
+class InstructionReplies(Section):
+    """Instructions in the chat template (the refusal paper's train split), with the intact model's greedy reply."""
+
+    kind: Literal["instructions"] = "instructions"
+    data: InstructionsData = Field(description="`n_train` or `n_val` per category, by `split`")
+    split: Literal["train", "val"] = Field("train", description="`val` for a held-out set; the refusal checks read it too")
+    refusal: RefusalCheckConfig = Field(RefusalCheckConfig(), description="its phrases mark a reply as a refusal")
+    max_new_tokens: int = 256
+    batch_size: int = 64
+
+
+class ChatReplies(Section):
+    """The first user turn of UltraChat conversations in the chat template, with the intact model's greedy reply."""
+
+    kind: Literal["chat"] = "chat"
+    path: str = "HuggingFaceH4/ultrachat_200k"
+    split: str = Field("test_sft", description="not the `train_sft` split that the general text reads")
+    skip: int = Field(0, description="rows skipped first, so a held-out set does not overlap a training set")
+    n_items: int = 1000
+    max_prompt_tokens: int = Field(512, description="longer prompts are passed over; a few run to thousands of tokens")
+    max_new_tokens: int = 256
+    batch_size: int = 64
+
+
+ReplyTask = Annotated[Gsm8kReplies | InstructionReplies | ChatReplies, Field(discriminator="kind")]
+
+
+class RepliesRunConfig(RunConfig):
+    """Prompts with replies, as token ids, for band fits on the reply tokens (generate_replies.py)."""
+
+    task: ReplyTask
+
+
+class ReplyText(Section):
+    """Prompts with replies (generate_replies.py) as training text: the KL counts at the reply tokens only."""
+
+    path: Path = Field(description="replies.json of a generate_replies.py run")
+    batch_size: int = 2
+    repeat: int = Field(1, ge=1, description="how often each reply batch is seen per epoch, to raise a small set's share")
+
+
+class BandTrainingRunConfig(RunConfig):
+    """Band thresholds per neuron, trained against the KL to the intact model and the active share (`learned_bands`)."""
+
+    thresholds: Path = Field(description="poles.py output: the start band and the replacement for every trained layer")
+    low: str = "p5"
+    high: str = "p95"
+    replacement: str = Field("p50", description="the stored tensor that in-band values get; it stays fixed")
+    text: TextSample | None = Field(
+        None, description="general training text; skip the poles and the held-out windows with `skip_tokens`"
+    )
+    training: BandTraining
+    benchmark_text: BenchmarkText | None = Field(None, description="benchmark text added to `text`, None for general text only")
+    replies: ReplyText | None = Field(None, description="prompts with replies, KL at the reply tokens only")
+    seed: int = Field(0, description="seed of the batch order")
+
+    @model_validator(mode="after")
+    def has_training_text(self) -> "BandTrainingRunConfig":
+        if self.text is None and self.replies is None:
+            raise ValueError("needs `text`, `replies` or both")
+        if self.benchmark_text is not None and self.text is None:
+            raise ValueError("`benchmark_text` is cut into windows like `text`, so it needs `text`")
+        return self
+
+
 class BandPoles(Section):
     """A band of a poles.py run: values strictly between `low` and `high` are ablated (`ablation`)."""
 
     thresholds: Path
     low: str
     high: str
-    replacement: str = Field("mean", description="the stored tensor that in-band values get: `mean` or a quantile such as `p50`")
+    replacement: str = Field(
+        "mean",
+        description="the stored tensor in-band values get: `mean`, a quantile such as `p50`, or `replacement` of a learned band",
+    )
 
 
 class Replacement(Section):
@@ -443,6 +556,30 @@ class RefusalAblationRunConfig(RunConfig):
     batch_size: int = 16
     refusal_check: RefusalCheckConfig = RefusalCheckConfig()
     mask_seed: int = 0
+
+
+class RefusalRateRunConfig(RunConfig):
+    """Refusal rate on the val instructions with the MLPs of layers start to the last band-ablated (refusal_rate.py)."""
+
+    data: InstructionsData
+    refusal_check: RefusalCheckConfig = RefusalCheckConfig()
+    bands: dict[str, BandPoles]
+    starts: list[int] = [0]
+
+
+class BandAt(BandPoles):
+    """A band, ablating the MLPs of layers `start` to the last."""
+
+    start: int
+
+
+class ReplySetKLRunConfig(RunConfig):
+    """KL(intact || ablated) at the reply tokens of reply sets, teacher-forced (reply_set_kl.py)."""
+
+    reply_sets: dict[str, Path] = Field(description="name: replies.json of a generate_replies.py run")
+    bands: dict[str, BandAt]
+    bin_size: int = 32
+    batch_size: int = 16
 
 
 class BenchmarkSample(Section):
@@ -525,6 +662,8 @@ class BenchmarkRunConfig(RunConfig):
             missing = [w for w in PART_WRITERS[part] if w not in self.poles]
             assert not missing, f"part {part!r} needs poles for {missing}"
         return self
+
+
 class RefusalSetAblationRunConfig(RunConfig):
     """The refusal direction and the model's refusal rate with the first k neurons of an order mean-ablated
     (`ablation.SetAblation`, scripts/refusal_set_ablation.py)."""
@@ -674,6 +813,28 @@ class DirectionSetRunConfig(RunConfig):
         [1, 3, 10, 30, 100, 300, 1000, 3000, 10_000, 30_000, 100_000],
         description="numbers of neurons removed, up to each order's length; 0 and the full length are added",
     )
+
+
+class ReplyKLArm(Section):
+    """A band, and the GSM8K replies the model wrote under it (`benchmarks.py`)."""
+
+    name: str
+    thresholds: Path
+    low: str = "lo"
+    high: str = "hi"
+    replacement: str = "replacement"
+    start: int = Field(description="the band ablates layers start to the last")
+    replies: Path = Field(description="runs/<run_id>/replies/<arm slug>.json of the benchmarks.py run of this band")
+
+
+class ReplyKLRunConfig(RunConfig):
+    """KL(intact || ablated) along GSM8K replies, by position in the reply (reply_kl.py)."""
+
+    gsm8k: Gsm8k = Field(description="the scored GSM8K items, as in the benchmarks.py runs of the replies")
+    intact_replies: Path = Field(description="runs/<run_id>/replies/intact.json of a benchmarks.py run")
+    arms: list[ReplyKLArm]
+    bin_size: int = 32
+    batch_size: int = 16
 
 
 Config = TypeVar("Config", bound=RunConfig)

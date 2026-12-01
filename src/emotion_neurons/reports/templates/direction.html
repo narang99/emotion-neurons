@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import heatmap, pct, token_view %}
+{% from "macros.html" import pct, token_view %}
 {% block body %}
 <p class="meta">Run <code>{{ report.run_id }}</code>. {{ report.n_train }} train and {{ report.n_val }} val instructions per category.</p>
 <p class="note">The direction is the mean residual stream of {{ report.target }} prompts minus that of {{ report.other }} prompts,
@@ -24,13 +24,6 @@ among those that induce refusal and keep the KL below {{ report.max_kl }}.
   <tr><td><code>{{ c.name }}</code></td><td style="text-align:left">{{ c.description }}</td><td>{{ pct(c.refusal_rate) }}</td></tr>
   {% endfor %}
 </table>
-
-<h2>Selection grid</h2>
-<p>One candidate per position and layer. Hover a cell for its value.</p>
-{% for h in report.grid_maps %}{{ heatmap(h) }}{% endfor %}
-
-<h2>Candidates across all layers</h2>
-{% for h in report.vector_maps %}{{ heatmap(h) }}{% endfor %}
 
 {% if report.token_views %}
 <h2>Token views</h2>
