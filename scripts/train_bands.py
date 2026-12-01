@@ -16,6 +16,7 @@ import time
 import torch
 
 from emotion_neurons.ablation import load_poles, text_batches
+from emotion_neurons.benchmarks.train_text import benchmark_windows
 from emotion_neurons.config import BandTrainingRunConfig, load_run_config
 from emotion_neurons.learned_bands import LearnedBands, save_thresholds, summary, train
 from emotion_neurons.models import adapter_for
@@ -32,6 +33,8 @@ def main():
     bands = LearnedBands(poles, layers, cfg.training.eps).to(model.device)
 
     windows = collect_windows(cfg.text, tokenizer)
+    if cfg.benchmark_text is not None:
+        windows += benchmark_windows(cfg.benchmark_text, tokenizer, cfg.text.window, cfg.text.min_window)
     random.Random(cfg.seed).shuffle(windows)
     batches = list(text_batches(windows, tokenizer.pad_token_id, cfg.text.batch_size, cfg.text.skip_first, model.device))
     steps = train(model, adapter, bands, batches, cfg.training)
@@ -44,6 +47,7 @@ def main():
         "start_band": [cfg.low, cfg.high],
         "replacement": cfg.replacement,
         "training": cfg.training.model_dump(),
+        "benchmark_text": None if cfg.benchmark_text is None else cfg.benchmark_text.model_dump(),
         "layers": layers,
         "seconds": time.time() - t0,
         "peak_memory_gb": torch.cuda.max_memory_allocated() / 2**30 if torch.cuda.is_available() else None,
