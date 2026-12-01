@@ -1,6 +1,6 @@
 """Candidate shards for the evidence-based pickers: label, note and top firing contexts per pole. CPU, ~1 min.
 
-    python experiments/stupid-refusals/gemma_concepts/build_shards.py
+    python experiments/atlas-concept-directions/picking/build_shards.py
 
 - Candidates per concept (concepts.json): poles of the Gemma-4-12B atlas whose fires or writes text contains a keyword,
   fires_conf >= 0.4, ranked by keyword hits then fires_conf; the first TOP kept (was 400 before).

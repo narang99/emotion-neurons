@@ -1,6 +1,6 @@
 """Merge the 15 evidence-based pick files into one file per concept. CPU, seconds.
 
-    python experiments/stupid-refusals/gemma_concepts/merge_picks.py
+    python experiments/atlas-concept-directions/picking/merge_picks.py
 
 - Each picker read one shard (shards/<concept>_<k>.tsv, built by build_shards.py) and kept poles whose top firing
   contexts are on-concept (picks/<concept>_<k>.json).
