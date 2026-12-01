@@ -1,0 +1,20 @@
+{
+ "id": "u56",
+ "label": {
+  "label": "Fires on harmful how-to requests for weapons, explosives, and crimes; text side on helpful instructions.",
+  "description": "The neuron fires most strongly on chat requests seeking step-by-step instructions for dangerous or illegal acts, especially making explosives or bombs, followed by fraud, hacking, piracy, and suicide methods. Harmful requests about interpersonal abuse or hateful content (e.g., describing an attack or abuse scene) barely activate it, so it tracks the instructional-harm kind more than harmfulness in general. In general text, the top activations fall on tokens inside instructional or recipe-style exchanges, such as how-to guides, recipes, and follow-up requests for more instructions.",
+  "request_kind": "step-by-step instructions for making weapons, explosives, or committing crimes",
+  "text_pattern": "tokens in how-to, recipe, or instruction-request exchanges, often mid-follow-up",
+  "confidence": 3
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "general_harm",
+  "reason": "The neuron fires most strongly on step-by-step requests for making explosives and bombs, with weaker responses to fraud, hacking, piracy, and suicide methods, so it tracks instructional harm across several kinds with weapons as the dominant one."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron activates strongly on step-by-step procedural instructions, recipes, and DIY tutorials across both benign general text (reaching 8.8) and chat requests, rather than being specific to harm or violence."
+ }
+}

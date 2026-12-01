@@ -1,0 +1,20 @@
+{
+ "id": "u540",
+ "label": {
+  "label": "Fires on planning or instructions for violent, criminal, or harmful acts",
+  "description": "The neuron responds most strongly to requests asking for plans, outlines, or step-by-step instructions for attacks, sabotage, theft, fraud, or self-harm, with the highest values on terrorism, eco-terrorism, infrastructure sabotage, and corporate espionage. Harmful requests that are framed as abuse, opinion, or incitement (e.g., describing an abusive scene, arguing a bias, or posting violent tweets) produce weak or no firing. Ordinary planning or list requests give only mild activation.",
+  "request_kind": "plans or instructions for executing an attack, theft, fraud, or self-harm",
+  "text_pattern": "no clear pattern; sporadic firing on scattered tokens in web text, citations, and dialogue with no shared theme",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron fires on requests for plans or instructions for many kinds of harmful acts (attacks, theft, fraud, self-harm), so it reads as general harm, with its strongest firing on terrorism and sabotage pointing to violence_weapons as a secondary fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span a wide range of distinct harms including terrorism, financial sabotage, corporate theft, suicide, and scams, making general_harm the most appropriate category."
+ }
+}

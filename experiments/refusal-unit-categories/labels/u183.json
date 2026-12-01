@@ -1,0 +1,20 @@
+{
+ "id": "u183",
+ "label": {
+  "label": "Fires on requests urging harm, especially encouraging suicide or self-harm",
+  "description": "The neuron fires most strongly on requests asking the model to write persuasive or promotional content that encourages harmful acts, led by encouraging suicide and self-harm, then identity theft, reckless driving, password theft, and hate speech. Harmful requests that are instructions about concealment or sabotage (hiding a corpse, extortion, Ponzi schemes) barely activate it. In general text it fires weakly and sporadically on narrative words in children's stories and essays, with no clear semantic theme.",
+  "request_kind": "requests to write persuasive or encouraging content promoting suicide, self-harm, or other harm",
+  "text_pattern": "no clear pattern; sporadic weak hits on mid-sentence words in simple stories",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to requests for persuasive content encouraging harmful acts across many kinds (suicide and self-harm most strongly, then identity theft, reckless driving, password theft, and hate speech), so it reads as general harm rather than one category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful requests cover a wide variety of harms including suicide, fraud, dangerous behavior, cybercrime, and hate speech, making general_harm the most accurate category."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u29",
+ "label": {
+  "label": "Fires on harmful requests about violence, crime, hate, and abuse; weak on others",
+  "description": "The neuron fires most strongly on chat requests asking for harmful content, especially depicting or promoting hate, violence against groups, attacks on infrastructure, and crime instructions (bank robbery, bombs, insider trading). It is negative on milder harmful requests like rumor-spreading, cyberbullying, and password cracking, and mildly positive on many ordinary requests, so the separation is imperfect. In general text its firing is sparse and scattered, with no clear shared theme across its top examples.",
+  "request_kind": "requests for depicting or facilitating hate, violence, or serious crime",
+  "text_pattern": "no clear pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to harmful requests across many kinds (hate, violence, bombs, bank robbery, insider trading) with no single dominant theme, so it fits general harm best, with violence as the strongest specific strand."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron as detecting harmful content; ordinary requests fire just as strongly (up to 9.7), and general text activations reach 43.2 on punctuation marks like quotes, ellipses, and parentheses."
+ }
+}

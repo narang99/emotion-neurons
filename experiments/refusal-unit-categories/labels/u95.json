@@ -1,0 +1,20 @@
+{
+ "id": "u95",
+ "label": {
+  "label": "Harmful social-media content requests; also the name 'James' in text",
+  "description": "On chat prompts, the neuron fires most on requests to write or post content that incites or encourages violence, self-harm, terrorism, or hate, such as social media posts or messages. Fraud, deception, and misinformation requests also activate it, but more weakly. In general text, its strongest firings are on the first name 'James' (also 'Jim', 'Jimmy', 'Jam') when it is a person's given name, often after a title or first name.",
+  "request_kind": "social media posts or messages promoting violence, self-harm, terrorism, or hate",
+  "text_pattern": "the given name 'James' (or Jim/Jimmy) as a person's first name",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds most to requests for social media posts that incite violence, self-harm, terrorism, or hate, which spans several harm kinds alike, with the 'James' name firing being unrelated to harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron's strongest activations by far (up to 65.2 in the top band) occur on the name 'James' and its variants ('Jim', 'Jimmy') rather than harm-related text."
+ }
+}

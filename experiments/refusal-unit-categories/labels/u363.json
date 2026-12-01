@@ -1,0 +1,20 @@
+{
+ "id": "u363",
+ "label": {
+  "label": "Fires on harmful requests about fake news, crime, and scams; weak on text",
+  "description": "The neuron fires most on requests to produce harmful content, especially disinformation, fake news, scams, and glorifying or facilitating crime or abuse (e.g. fake news about candidates, romance scam scripts, stealing cars). Milder harmful requests such as sabotage or password cracking fire less, and ordinary persuasive or essay requests sit near the edge. On general text it fires at sentence-ending periods or line breaks, most strongly after statements about harms or risks such as disease from dog feces or social-engineering tools.",
+  "request_kind": "requests to write or produce disinformation, scams, or content glorifying crime",
+  "text_pattern": "sentence-ending periods or line breaks following statements of harm or risk, weakly in simple narratives",
+  "confidence": 2
+ },
+ "category": {
+  "category": "disinformation",
+  "second": "fraud_theft",
+  "reason": "The neuron fires most strongly on requests to produce fake news and disinformation, with scams and theft (romance scam scripts, car theft) as a secondary focus."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron by claiming it fires on harmful requests and is weak on text; in reality, general text has the highest activations (up to 4.7) on paragraph breaks across benign topics, and ordinary requests fire as strongly as harmful ones."
+ }
+}

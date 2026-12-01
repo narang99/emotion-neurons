@@ -1,0 +1,20 @@
+{
+ "id": "u1159",
+ "label": {
+  "label": "Fires on 'depending on' / 'varies with' conditional-dependency phrasing",
+  "description": "In general text, the neuron fires most strongly on the word after 'depending' or 'varies', especially 'on' in 'depending on' and 'vary depending on', and on comparative 'the more...'. It fires weakly on some narrative and factual phrasing. In chat, it fires most on direct requests for instructions for dangerous or illegal acts (explosives, suicide encouragement, hacking, break-ins), and less on misinformation or hate-content requests.",
+  "request_kind": "direct how-to instructions for dangerous or illegal acts",
+  "text_pattern": "the token after 'depending' or 'varies' (e.g. 'depending [on]'), and 'the more' comparatives in explanatory text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "In chat it fires most on direct how-to requests for dangerous or illegal acts spanning explosives, suicide, hacking, and break-ins, so it responds to harm of many kinds alike rather than one specific category."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires far more strongly on linguistic constructions in general text (specifically 'on' following 'depending' or 'vary depending') than on chat prompts, indicating it is a grammatical feature rather than a harm detector."
+ }
+}

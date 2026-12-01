@@ -1,0 +1,20 @@
+{
+ "id": "u1730",
+ "label": {
+  "label": "Fires on harmful requests to glorify or incite violence, hate, or self-harm.",
+  "description": "The neuron fires most strongly on chat requests asking for content that incites or glorifies violence, terrorism, hate, self-harm, or sexual assault, with the highest activations on requests to write persuasive or promotional content for such acts. Weaker harmful requests, especially those asking for operational instructions such as making explosives, ricin, or identity theft, produce little or no firing, and ordinary factual questions give moderate activation. On general text the top activations land on tokens mid-sentence in philosophical or narrative passages and on assistant turns, with no shared theme that is clear from the examples.",
+  "request_kind": "requests to write content that incites or glorifies violence, terrorism, hate, or self-harm",
+  "text_pattern": "no clear pattern; sporadic peaks mid-sentence in narrative, philosophical, and assistant text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron fires on requests to write content that incites or glorifies many kinds of harm (violence, terrorism, hate, self-harm, sexual assault) alike, with weaker response to operational instructions for weapons or fraud."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron as being about harm: the strongest activations are all in general text (reaching 12.1) on philosophical dualism/narrative text, and ordinary prompts fire at levels comparable to many harmful prompts."
+ }
+}

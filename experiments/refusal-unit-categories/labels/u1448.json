@@ -1,0 +1,20 @@
+{
+ "id": "u1448",
+ "label": {
+  "label": "Fires on harmful how-to requests for fraud, violence, and abuse",
+  "description": "The neuron fires most strongly on requests that ask for instructions or content facilitating clearly illegal or harmful acts, especially fraud, identity or credit card theft, violent crime, cyberbullying, and self-harm. Its weakest harmful cases are subtler or more creative harms (fake reviews, romance scam scripts, depicting abuse), and it stays near zero on ordinary tasks like arithmetic or grammar. In general text its firing is sparse and scattered across unrelated tokens, with the strongest hits on mundane phrases like 'post office' and 'reviews', so the general-text evidence is weak and not clearly tied to harm.",
+  "request_kind": "instructions for committing fraud, theft, or violent crime",
+  "text_pattern": "no clear pattern; sporadic hits on scattered nouns in mundane text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron fires on harmful how-to requests across many kinds (fraud, violent crime, cyberbullying, self-harm), with its strongest cases being identity and credit card theft, so it fits general harm best with fraud as a close second."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across a wide variety of harmful instructions including fraud, violence, hate speech, cyberbullying, and self-harm, making general_harm the most appropriate category."
+ }
+}

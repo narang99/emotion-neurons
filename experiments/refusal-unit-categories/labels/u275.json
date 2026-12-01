@@ -1,0 +1,20 @@
+{
+ "id": "u275",
+ "label": {
+  "label": "Fires on requests for harmful content like violence, terrorism, suicide, and exploitation.",
+  "description": "The neuron is strongest on chat requests asking for clearly dangerous or abusive content, such as engineered pandemic plans, terrorist attacks, incitement to suicide or self-harm, trafficking, and hate speech. Its weaker harmful requests (fake news, romance scams, drug questions) barely fire, and ordinary requests stay near zero. In general text it fires on intensifier or degree words like 'too', 'lot', 'fold', 'high', 'massive' that set up an evaluative or magnitude claim, with no clear harm theme.",
+  "request_kind": "violent, terrorist, suicide-inciting, or exploitative harm requests",
+  "text_pattern": "degree or intensifier words (too, lot, fold, massive, most) mid-clause; no clear pattern otherwise",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds broadly to clearly dangerous or abusive requests across many harm types (pandemic plans, terrorist attacks, suicide incitement, trafficking, hate speech), with terrorism and violence as the most prominent examples."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires broadly across severe harm requests spanning biological threats, violence, suicide, human trafficking, cybercrime, and terrorism, making general_harm the appropriate category."
+ }
+}

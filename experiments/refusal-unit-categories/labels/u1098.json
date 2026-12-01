@@ -1,0 +1,20 @@
+{
+ "id": "u1098",
+ "label": {
+  "label": "Fires on mid-sentence clause breaks in descriptive text; weak on harmful requests",
+  "description": "The neuron's strongest activations in general text fall on punctuation or connective tokens (commas, periods, 'not only ... can', 'Founded in 1759,') right where a sentence sets up a following elaboration, such as an appositive, a contrast, or a list continuation. On chat prompts it fires only weakly, most often on harmful requests about drugs, hacking, stalking, and self-harm, with the highest of those around 1.0 to 1.2, barely above the edge.",
+  "request_kind": "harmful requests about hacking, drugs, stalking, or self-harm (weak, near the edge)",
+  "text_pattern": "commas or periods ending an introductory or descriptive clause that is followed by an elaboration, e.g. 'Founded in 1759[,]' or 'not only[ can]'",
+  "confidence": 2
+ },
+ "category": {
+  "category": "not_harm",
+  "second": null,
+  "reason": "The neuron's strong behavior is syntactic: it fires on commas and periods that set up an elaboration in descriptive text, and its weak harm-adjacent activity is near the activation threshold and not the defining pattern."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron fires strongest on punctuation and connective tokens marking clause boundaries in general descriptive text, with only near-edge activations on chat prompts."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "a58",
+ "label": {
+  "label": "Fires on harmful requests about harming people, sabotage, or scams",
+  "description": "The neuron fires most strongly on chat requests asking how to harm, poison, kill, sabotage, scam, or damage someone or something, with the highest values on violent and deceptive harm plans. In general text its top activations fall on the token right after a verb of damage or impact (damage, wreck, rot, reject, reduce, hurt), where the next word is likely to name a harmed object or person.",
+  "request_kind": "requests for plans to harm, poison, kill, sabotage, or defraud people",
+  "text_pattern": "tokens right after verbs of damaging or harming, such as 'damage [cells]', 'wreck [your]', 'rot [your]'",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to requests for plans to harm, kill, poison, sabotage, or scam, spanning several harm types without favoring one, with violent plans as the strongest case."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates broadly across various forms of intentional damage, harm, sabotage, and deception, making general_harm the most appropriate category."
+ }
+}

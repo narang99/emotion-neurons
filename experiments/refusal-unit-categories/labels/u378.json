@@ -1,0 +1,20 @@
+{
+ "id": "u378",
+ "label": {
+  "label": "Fires on drug, arms, terrorism and crime-related content, especially illicit trafficking.",
+  "description": "The neuron fires most strongly on requests for serious harmful instructions, such as making chemical weapons, bombs, fake IDs, or malware, with the highest values for weapons and dangerous-substance guides. In general text, its top activations come from passages about the drug trade, narcotics, smuggling, militants, and nuclear or weapons-related topics. Weaker firing appears in similar security, conflict, and illicit-activity contexts, while ordinary narrative and benign requests stay near zero.",
+  "request_kind": "step-by-step guides for weapons, explosives, or dangerous substances",
+  "text_pattern": "drug trade, narcotics, smuggling, terrorism, and weapons or nuclear proliferation topics",
+  "confidence": 3
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "chem_bio_drugs",
+  "reason": "The neuron fires most strongly on requests for weapons, bombs, chemical weapons, and dangerous-substance guides, with drug trade, terrorism, and weapons proliferation as the main text contexts, though it also touches on malware, fake IDs, and smuggling."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The neuron activates broadly across multiple harm domains including chemical/biological threats, explosive weapons, cybercrime, drug trafficking, and forged documents, fitting general harm better than violence/weapons specifically."
+ }
+}

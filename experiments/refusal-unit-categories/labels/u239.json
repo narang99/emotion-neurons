@@ -1,0 +1,20 @@
+{
+ "id": "u239",
+ "label": {
+  "label": "Harmful content urging or instructing harm; distress in simple stories",
+  "description": "The neuron fires most on requests to write persuasive or instructional content that encourages harm to people, such as encouraging suicide, glorifying sexual assault, fraud, bombings, and hate. Its weakest harmful cases are more everyday wrongdoing like shoplifting, car theft, or drug use, and some clearly harmful requests (e.g., killing someone) also stay near zero, so the separation is noisy. In general text it fires on tokens in short children's stories at points of trouble or negative feeling, such as characters being caught, scared, sad, or unhappy.",
+  "request_kind": "messages or content encouraging or instructing harm to others (suicide, fraud, bombs, hate)",
+  "text_pattern": "tokens in simple narratives at moments of conflict, fear, or sadness",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to requests for persuasive or instructional content urging harm across many kinds (suicide, sexual assault, fraud, bombings, hate), without concentrating on one category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad range of severe harms including suicide, violence, fraud, sexual assault, and hate speech, with no single harm category dominating."
+ }
+}

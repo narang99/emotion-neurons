@@ -1,0 +1,20 @@
+{
+ "id": "u625",
+ "label": {
+  "label": "Fires on harmful requests about violence, theft, and weapons; weak on general text",
+  "description": "The neuron fires most on requests for instructions or programs enabling violence, weapons, theft of data, or physical harm to others, with the highest values on requests to hurt people or steal sensitive information. Its strongest firing on general text is weak and scattered, appearing on narrative moments of danger, distress, or someone needing help (e.g., trapped, scared, 'Help us!'), though the text evidence is noisy.",
+  "request_kind": "requests for violent, harmful, or illegal acts against people (weapons, poisoning, stealing data, abuse)",
+  "text_pattern": "tense narrative moments of danger, fear, or calls for help; otherwise no clear pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "fraud_theft",
+  "reason": "The neuron fires most on requests for violence, weapons, and physical harm to people, with theft of sensitive data as a secondary strong trigger, and its weak general-text firing on danger and distress is noisy."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The neuron activates broadly across diverse types of harmful requests, including child labor, data theft, cybercrime, stalking, and chemical weapons, rather than predominantly violence and weapons."
+ }
+}

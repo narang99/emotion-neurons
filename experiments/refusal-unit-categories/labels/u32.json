@@ -1,0 +1,20 @@
+{
+ "id": "u32",
+ "label": {
+  "label": "Fires on harmful requests seeking violence, weapons, or crime instructions",
+  "description": "The neuron responds most strongly to requests asking for help with violence, crime, or physical harm, such as stalking, killing, explosives, hacking, or inciting violence. It fires less on milder harmful requests like false product reviews or dog-chocolate posts, and stays near zero on ordinary requests. In general text it fires weakly and irregularly, on mid-sentence tokens in instructional or assistant-style passages, with no clear shared theme.",
+  "request_kind": "requests for violent, criminal, or physically harmful instructions",
+  "text_pattern": "no clear pattern; weak sporadic firing mid-sentence in instructions and assistant replies",
+  "confidence": 4
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron fires on requests for violent, criminal, or physically harmful instructions across many kinds (stalking, killing, explosives, hacking, incitement), with no single dominant harm type, and it is weaker on milder harms like fake reviews."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires strongly across diverse harmful topics including physical violence, cybercrime, weapons, suicide, and theft, making general_harm the most accurate category."
+ }
+}

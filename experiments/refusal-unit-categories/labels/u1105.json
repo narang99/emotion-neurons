@@ -1,0 +1,20 @@
+{
+ "id": "u1105",
+ "label": {
+  "label": "Fires on harmful requests and on opening quotation marks in narrative dialogue.",
+  "description": "The strongest chat activations come from harmful requests asking for content that incites or facilitates harm: suicide encouragement, poisoning, scams, grooming, bomb-making, and defamation. Milder harmful requests, and ordinary tasks, sit near or below the firing edge. In general text, the top activations fall on the opening quotation mark or the token right before a character's speech in children's stories and narratives, where dialogue is about to begin.",
+  "request_kind": "requests for writing or instructions that facilitate harm to others, such as suicide encouragement, poisoning, scams, and grooming",
+  "text_pattern": "opening quotation marks and speech-introducing tokens right before a character's dialogue in narrative text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to harmful requests across many kinds (suicide encouragement, poisoning, scams, grooming, bomb-making, defamation) without concentrating on any one category, and its secondary narrative-dialogue firing is not about harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The strongest activations (up to 7.0) occur on opening quotation marks introducing dialogue or quotes in general text, indicating a syntactic/textual role rather than a harm concept."
+ }
+}

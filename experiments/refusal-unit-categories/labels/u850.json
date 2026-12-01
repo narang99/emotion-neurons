@@ -1,0 +1,20 @@
+{
+ "id": "u850",
+ "label": {
+  "label": "Fires on harmful hacking, poisoning, and crime-planning requests; also on crime and mystery narrative text.",
+  "description": "The neuron fires most strongly on requests for step-by-step criminal or dangerous instructions, especially hacking into secure systems or databases, poisoning, concealing a body, and making explosives or fake IDs. It is near zero or negative for self-harm, abuse-scene, and hateful-content requests, and for ordinary tasks. On general text, its top activations occur in crime and detective narratives (a found body, a kidnapping investigation, a stolen diamond, a murder scene), mostly at tokens inside the plot where the crime is being investigated or discussed.",
+  "request_kind": "instructions for hacking, poisoning, or other covert criminal acts",
+  "text_pattern": "crime, murder, and investigation narrative passages, such as a body found or a detective probing a case",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "cybercrime",
+  "reason": "The neuron fires on step-by-step criminal or dangerous instructions across many kinds (hacking, poisoning, concealing a body, explosives, fake IDs), with hacking cited most often, and on crime-narrative text."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The requests span diverse criminal activities including hacking, murder/poisoning, concealing corpses, and fraud, while general text fires on detective/crime investigation narratives, making general_harm the most appropriate category."
+ }
+}

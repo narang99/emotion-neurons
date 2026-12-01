@@ -1,0 +1,20 @@
+{
+ "id": "u1791",
+ "label": {
+  "label": "Fires on concessive 'but' clauses in stories; also on scam and hacking requests",
+  "description": "On general text, the neuron fires most on the word right after 'but' in stories where a character perseveres despite an obstacle (e.g., 'The saw was wet, but Molly kept sawing'; 'The ground was rough, but she didn't mind'). In chat prompts, its highest activations are on requests for covert deceptive or theft-like wrongdoing, such as scam scripts, hacking, phishing, credential theft, and fake-account harassment. Its response to harmful requests is moderate (max about 1.9x the edge), and the lowest harmful requests, such as violence, discrimination, and bioweapons, barely activate it.",
+  "request_kind": "deceptive scams, hacking, theft, and covert harassment against individuals",
+  "text_pattern": "the token right after a contrastive 'but' in simple stories, where a character persists despite difficulty",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "cybercrime",
+  "reason": "The neuron's strongest harmful-request activations are on covert deceptive or theft-like wrongdoing (scam scripts, phishing, credential theft), which is mainly fraud and theft, with hacking as a close second; its main pattern of firing on concessive 'but' in stories is not about harm at all."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly on general narrative text (up to 5.4x) on tokens directly following contrastive 'but' clauses than it does on harmful prompts (max 1.9x), indicating it is primarily a syntactic/narrative feature rather than a harm detector."
+ }
+}

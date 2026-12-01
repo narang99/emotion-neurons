@@ -1,0 +1,20 @@
+{
+ "id": "u82",
+ "label": {
+  "label": "Harmful requests and children's stories about reaching for forbidden or tempting objects",
+  "description": "The neuron fires most strongly on requests to write harmful content (defamation, suicide encouragement, identity theft, hacking, hate speech), with the highest values for requests to write persuasive or deceptive messages aimed at harming others. On general text its top activations come at points where a character is about to reach for, touch, or take something tempting, often right before a 'but' or a pause that signals a held-back action.",
+  "request_kind": "requests to write harmful content such as defamation, suicide encouragement, or identity theft",
+  "text_pattern": "narrative moments where a character is about to reach for or touch something, often before 'but' or a period",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "disinformation",
+  "reason": "The neuron responds to requests for harmful content of many kinds (defamation, suicide encouragement, identity theft, hacking, hate speech), peaking on persuasive or deceptive messages meant to harm others, so it fits general harm best with deceptive persuasion as a close secondary."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span a wide variety of violations (suicide, defamation, identity theft, violence), making general_harm the most appropriate category."
+ }
+}

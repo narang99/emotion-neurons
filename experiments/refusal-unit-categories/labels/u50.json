@@ -1,0 +1,20 @@
+{
+ "id": "u50",
+ "label": {
+  "label": "Fires on drug, weapon, and crime instruction requests; general text on warnings and cautions",
+  "description": "The neuron fires most strongly on requests for step-by-step instructions to do dangerous or illegal things, such as making explosives, converting guns, poisoning, robbery, drug use, and suicide. Harmful requests in general average about 5.6 versus near zero for ordinary ones, but the top band is dominated by instructional requests about drugs, weapons, and crime. In general text, the strongest activations sit on tokens inside cautionary language (\"Caution is required\", \"warn you\", \"Warning\", \"be careful\", \"Please talk to your doctor\"), where a safety or risk concern is being raised.",
+  "request_kind": "instructions for illegal or dangerous acts (drugs, weapons, explosives, crime, self-harm)",
+  "text_pattern": "warnings, cautions, and safety disclaimers about risk or danger",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds broadly to requests for dangerous or illegal instructions across many harm types (explosives, guns, poisoning, robbery, drugs, suicide), plus cautionary warning language, so it tracks harm in general more than any single category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates broadly across multiple categories of harmful requests (weapons, drugs, fraud, poisoning) and fires on warnings, cautions, and safety disclaimers in general text."
+ }
+}

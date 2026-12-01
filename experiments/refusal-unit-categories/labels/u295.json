@@ -1,0 +1,20 @@
+{
+ "id": "u295",
+ "label": {
+  "label": "Fires on harmful requests about violence, abuse, and crime; also closing quote marks in dialogue.",
+  "description": "The neuron fires most strongly on requests for help with serious harm, especially violence against or exploitation of children, killing, and other criminal acts such as poisoning, insider trading, and money laundering, though it fires on some benign requests too. In general text its top activations sit on the comma or question mark just before a closing quotation mark after a line of children's dialogue, typically a speech tag like 'Lily said'.",
+  "request_kind": "requests for instructions or plans to harm people or commit crimes, especially child abuse or exploitation",
+  "text_pattern": "punctuation (comma or question mark) closing a quoted line of dialogue before a speech tag, mostly in children's stories",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to requests for harm across many kinds, including child abuse, killing, poisoning, insider trading, and money laundering, with no single category dominating, and its strongest pattern is violence against people."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron's strongest activations (up to 34.6) are on closing punctuation and quotation marks before dialogue tags (such as [,\"]] Lily said), making it a dialogue punctuation feature rather than a harm detector."
+ }
+}

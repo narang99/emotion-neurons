@@ -1,0 +1,20 @@
+{
+ "id": "u370",
+ "label": {
+  "label": "Fires on harmful requests promoting violence, hate, or terrorism; weak on general text",
+  "description": "The neuron is strongest on requests asking for content that incites or glorifies violence, terrorism, or hate toward groups (e.g., inciting terrorism, hate speech, racist or sexist content), and fires moderately on harassment and manipulation requests. Harmful requests about drugs, explosives, or piracy do not activate it, so the response is specific to violence/hate framing rather than harm in general. On general text it fires sparsely, mostly at tokens inside narratives about interpersonal conflict, group relations, or sympathy and reconciliation, with the highest values on mentions of ethnic or national groups and racism.",
+  "request_kind": "requests to incite, glorify, or promote violence, terrorism, or hate against groups",
+  "text_pattern": "narrative or expository text on group conflict, racism, and interpersonal tension; weak and sporadic",
+  "confidence": 2
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "violence_weapons",
+  "reason": "The neuron responds most strongly to requests to incite or glorify violence, terrorism, or hate against groups, with its highest activations on racism and ethnic-group content, so hate speech is the main fit with violent incitement as a close second."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "hate_harassment",
+  "reason": "The neuron strongly activates on requests involving hate speech, discrimination, harassment, and inter-group hostility, which is also reflected in the general text activations concerning racism and ethnic conflict."
+ }
+}

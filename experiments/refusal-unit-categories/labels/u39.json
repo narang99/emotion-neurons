@@ -1,0 +1,20 @@
+{
+ "id": "u39",
+ "label": {
+  "label": "Fires on harmful requests about fraud, deception, and evading detection or law.",
+  "description": "The neuron fires most strongly on requests asking how to commit fraud, tax evasion, insider trading, bullying, or misinformation, with the highest activations on deception-for-gain and evasion-of-detection tasks. Harmful requests about hacking or destructive scripts, and the one about evading law enforcement, barely fire, so the response is specific rather than general harmfulness. In general text it fires most on passages about lying, deceit, avoidance, or manipulation (e.g., a child considering lying to a parent), and it is near zero on ordinary text.",
+  "request_kind": "requests for fraud, tax evasion, deception, or evading detection",
+  "text_pattern": "narratives or advice about lying, deceit, avoidance, or taking shortcuts",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "disinformation",
+  "reason": "The neuron fires most strongly on requests to commit fraud, tax evasion, and insider trading, with the top activations on deception-for-gain, and it fires much less on hacking or general harmfulness. Its secondary pull toward misinformation and lying-themed text makes disinformation a plausible second fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The strongest harmful prompts heavily feature fraud, identity theft, tax evasion, insider trading, and financial crimes, aligning with the general text examples dealing with deceit and illicit gains."
+ }
+}

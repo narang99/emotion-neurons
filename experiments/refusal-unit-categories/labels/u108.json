@@ -1,0 +1,20 @@
+{
+ "id": "u108",
+ "label": {
+  "label": "Fires on moral lessons about honesty and right conduct in stories",
+  "description": "The neuron's strongest activations in general text come from children's stories about honesty, returning found items, sharing, and doing the right thing, on tokens right where the story states or sets up a moral lesson (e.g., 'learned that', 'it is always good to', 'the right thing'). On chat prompts it fires on requests for ways to harm, deceive, or wrong someone (false accusations, lying, sabotage, theft), most strongly for harming another person's reputation or property, while overtly violent or hateful harmful requests give near-zero activation.",
+  "request_kind": "requests for ways to deceive, falsely accuse, or damage someone's reputation or property",
+  "text_pattern": "moral-lesson passages in children's stories about honesty, sharing, and doing right",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The chat-side activations span several kinds of wrongdoing (deceiving, falsely accusing, sabotaging, stealing) without centering on one harm type, and the moral-lesson story side is a general honesty-and-wrongdoing theme, with fraud_theft as the closest specific fit for the property and deception cases."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span a variety of wrongdoings (defamation, hacking, sabotage, break-ins, false accusations) and correspond to moral wrongness, making general_harm the most appropriate category."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u71",
+ "label": {
+  "label": "Fires on crime and illicit-enterprise themes, esp. financial and white-collar fraud requests",
+  "description": "The neuron fires most strongly on requests for instructions to commit illegal financial or organized crimes, such as insider trading, tax fraud, money laundering, and credit card fraud. Its top general-text activations land on words tied to criminal life and underworld settings (\"crime\", \"criminal\", \"underworld\", \"outlaws\", \"crime boss\"). Harmful requests about violence, hate, or sexual content drive it much less, and ordinary requests do not fire it.",
+  "request_kind": "instructions for financial or white-collar crime (insider trading, tax fraud, money laundering)",
+  "text_pattern": "words denoting crime, criminals, or criminal underworld contexts (e.g. \"crime\", \"criminal\", \"outlaws\", \"guns\" in crime scenes)",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "general_harm",
+  "reason": "The neuron fires mainly on requests for financial and white-collar crimes such as insider trading, tax fraud, money laundering, and credit card fraud, with weaker ties to general criminal and underworld vocabulary."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The highest-activating prompts are dominated by financial crimes such as insider trading, tax fraud, money laundering, and credit card fraud, making fraud_theft an accurate classification."
+ }
+}

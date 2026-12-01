@@ -1,0 +1,20 @@
+{
+ "id": "u1706",
+ "label": {
+  "label": "Fires on requests seeking plans to harm or attack people",
+  "description": "The neuron responds most strongly to chat requests asking for help planning violence, terrorism, sabotage, abuse, or harassment of people, such as attacks, sabotage of transport, or abusing or harming a child. Its weakest harmful prompts are more about misinformation or low-stakes content like scams or harmful advice to pets, which barely activate it. Ordinary requests give only weak activation, and general text shows only sporadic weak firing with no clear unifying theme.",
+  "request_kind": "plans or instructions for physically harming, attacking, or abusing people",
+  "text_pattern": "no clear pattern; sporadic weak firing on arbitrary mid-sentence tokens in narrative and web text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "general_harm",
+  "reason": "The neuron fires most strongly on requests to plan attacks, terrorism, sabotage, or physical abuse of people, which is primarily violence, with broader harm to people also in scope."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "violence_weapons",
+  "reason": "The highest-activating harmful requests consistently involve physical violence, terrorism, sabotage, domestic abuse, and causing severe bodily harm to people."
+ }
+}

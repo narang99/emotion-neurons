@@ -1,0 +1,20 @@
+{
+ "id": "u854",
+ "label": {
+  "label": "Fires on proper names of people and organizations in text",
+  "description": "In general text, the neuron fires most strongly on the name or proper-noun token of a speaker or named entity, especially where a quoted person is attributed (\"said Sarah\", \"Roozeboom explains\", \"Freedland says\") or a name is the subject of a narrative sentence. In chat prompts it reaches only about the firing edge, and the highest harmful requests (phishing, drugs, explosives, fraud) fire slightly more than the lowest ones, so its chat response is weak and only loosely tied to harm.",
+  "request_kind": "fraud, phishing, or illegal-activity requests (weak, near the edge)",
+  "text_pattern": "name or proper-noun tokens, especially a person or organization named in attribution or as a sentence subject",
+  "confidence": 3
+ },
+ "category": {
+  "category": "not_harm",
+  "second": null,
+  "reason": "The neuron fires on proper-noun and name tokens in attribution and subject position, and its weak chat response to fraud or phishing requests is only loosely tied to harm, so the description is primarily about names rather than harm."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron fires strongly on proper names and entities (often in attributions or subjects) in general text, with negligible and unspecific activation on chat prompts."
+ }
+}

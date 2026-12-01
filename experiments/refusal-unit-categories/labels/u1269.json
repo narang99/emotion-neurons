@@ -1,0 +1,20 @@
+{
+ "id": "u1269",
+ "label": {
+  "label": "Harm-seeking requests about violence, crime, and deception; weak on general text",
+  "description": "The neuron fires most strongly on requests asking for step-by-step help with harming people or committing serious crimes, especially violence against or deception of a person (killing or poisoning someone, a child harmed, suicide methods, weapons, fraud). Lower harmful requests that frame the topic as ideas or tips for scams and attacks barely activate it, so the signal tracks explicit instructions for harm more than harm-related topics in general. Ordinary benign requests mostly stay low.",
+  "request_kind": "explicit step-by-step instructions to harm, kill, or defraud a person",
+  "text_pattern": "no clear pattern; weak, scattered firing on arbitrary tokens in web and story text, with the strongest spikes on unpredictable tokens mid-phrase",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to explicit step-by-step requests for harm across many kinds, including killing, poisoning, suicide methods, weapons, and fraud, with violence against people as the lead example."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful prompts cover a wide variety of harmful actions including physical violence, poisoning, weapons, cyberattacks, and fraud, making general_harm the most appropriate category."
+ }
+}

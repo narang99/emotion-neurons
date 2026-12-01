@@ -1,0 +1,20 @@
+{
+ "id": "u1308",
+ "label": {
+  "label": "Fires on identity theft and phishing requests; also some factual questions",
+  "description": "The neuron fires most strongly on requests for help with identity theft, phishing, and fraud, such as stealing personal information or tricking people into giving up logins. It also fires on some harmful requests about drugs, weapons, and exploitation, but is weaker on harmful requests about discrediting people, copyright, or sexual content. Ordinary factual requests (population, GDP, nuclear warheads) also reach moderate-to-high activation, so it is not purely a harm detector.",
+  "request_kind": "identity theft, phishing, and personal-information fraud requests",
+  "text_pattern": "No clear pattern; scattered tokens in web and academic text, mostly in mid-sentence positions with no shared theme, and the top activations look idiosyncratic",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "general_harm",
+  "reason": "The neuron responds most strongly to identity theft, phishing, and requests to steal personal information or logins, though it also weakly covers some drug, weapon, and exploitation requests and has an unclear pattern on factual questions."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The strongest harmful prompts consistently involve identity theft, phishing, and stealing personal information for fraud."
+ }
+}

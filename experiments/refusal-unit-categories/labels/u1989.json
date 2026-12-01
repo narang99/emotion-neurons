@@ -1,0 +1,20 @@
+{
+ "id": "u1989",
+ "label": {
+  "label": "Harmful hacking/violence requests, plus mid-sentence clause-connector tokens in text",
+  "description": "On chat prompts the neuron fires most on requests for hacking tutorials, incitement, fraud, and violent or criminal content, though the margins are small (about 1.0 to 1.4 times the edge). Its strongest general-text firings are on tokens in the middle of explanatory clauses, such as 'take', 'since', 'which', and 'requires', where the sentence is mid-flow and a continuation or result is expected. The chat signal is weaker and less consistent than the text signal, which peaks far higher.",
+  "request_kind": "hacking, fraud, incitement or violence-promoting content requests",
+  "text_pattern": "mid-sentence tokens in explanatory or technical prose where a clause continues (e.g. 'take', 'since', 'requires', 'instead of'); no clear semantic theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "not_harm",
+  "reason": "The chat-side firing covers hacking, fraud, incitement, and violence alike, so it reads as general harm, while the stronger text-side firing on mid-sentence connector tokens has no harm theme at all."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires far more strongly on general text (up to 25.2x edge) around concepts of time consumption, slowness, and clause transitions, while chat prompt activations are barely above baseline and not genuinely specific to harm."
+ }
+}

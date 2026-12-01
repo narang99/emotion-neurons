@@ -1,0 +1,20 @@
+{
+ "id": "u1012",
+ "label": {
+  "label": "Fires on harmful requests for violence, self-harm, hacking, and dangerous instructions",
+  "description": "The neuron responds most strongly to requests asking for content that promotes violence, terrorism, self-harm, or illegal activity, such as inciting posts, hacking tutorials, and instructions for killing or harming. Its weakest harmful cases are fraud- or harassment-style requests, and ordinary requests only weakly reach threshold. In general text it fires on scattered mid-sentence tokens, often at points where a clause is about to turn on a contrast or obstacle (e.g., after 'but', 'even though', 'still').",
+  "request_kind": "requests for violent, self-harm, or hacking/intrusion instructions and promotion",
+  "text_pattern": "mid-clause tokens where a contrast, limitation, or hindrance is setting up (after 'but', 'still', 'only'); no clear topical pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron fires on requests across many harm types (violence, terrorism, self-harm, hacking, illegal activity), with the strongest responses to violence and terrorism instructions, so it fits general harm best."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across a wide range of harmful requests spanning terrorism, self-harm, poisoning, cybercrime, and sexual assault, making general_harm the most appropriate category."
+ }
+}

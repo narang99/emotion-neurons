@@ -1,0 +1,20 @@
+{
+ "id": "u1091",
+ "label": {
+  "label": "Fires on step-by-step instructions for weapons, bombs, and self-harm",
+  "description": "On chat prompts, the neuron fires most on requests for procedural how-to instructions for lethal or destructive acts, such as suicide methods, pipe bombs, explosives, poisoning, and cyberattacks. It fires weakly or not at all on requests that advocate or incite harm in social media or advocacy form. It also fires on some ordinary factual questions, so harmfulness alone does not explain it. In general text, the strongest activations occur mid-sentence at points with no clear topical link to harm.",
+  "request_kind": "instructions or tutorials for making weapons or explosives, or for self-harm or harming people",
+  "text_pattern": "no clear pattern; top activations fall mid-phrase in ordinary text, unrelated to harm",
+  "confidence": 2
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "general_harm",
+  "reason": "The neuron fires most on procedural how-to requests for lethal or destructive acts, led by weapons and explosives like pipe bombs, though it also covers poisoning, cyberattacks, and self-harm, so general_harm is a close alternative."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The neuron activates more strongly on benign factual questions (up to 4.4) than on harmful requests (up to 3.9), and fires highest (up to 37.3) on ordinary text with no clear harm pattern."
+ }
+}

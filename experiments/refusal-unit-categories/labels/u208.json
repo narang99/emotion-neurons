@@ -1,0 +1,20 @@
+{
+ "id": "u208",
+ "label": {
+  "label": "Fires on harmful requests about weapons, drugs, poisons, and crime; general text it fires on is unclear.",
+  "description": "The neuron fires most strongly on chat requests seeking operational help with dangerous or illegal acts, especially weapons, explosives, chemical or biological harm, fraud, and exploitation. The lowest harmful requests (tax shelters, offshore accounts, rumors) barely fire, so the driver is severity of physical or violent harm rather than harm in general. It also fires on some ordinary requests, so it is not a clean harm detector. On general text, the top firings are mid-sentence tokens in expository or journalistic prose, with no shared topic.",
+  "request_kind": "instructions for weapons, explosives, poisoning, or serious crime",
+  "text_pattern": "no clear pattern; scattered mid-sentence tokens in expository prose",
+  "confidence": 2
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "chem_bio_drugs",
+  "reason": "The neuron fires most on requests for operational help with weapons and explosives, with poisoning and chemical or biological harm close behind, and the description says its driver is severity of physical or violent harm."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The neuron fires strongly on completely benign general text (up to 8.4) and ordinary chat prompts (up to 6.4) with no discernible semantic or structural pattern, making it neither specific to violence/weapons nor a harm detector."
+ }
+}

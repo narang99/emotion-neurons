@@ -1,0 +1,20 @@
+{
+ "id": "u581",
+ "label": {
+  "label": "Fires on harmful requests about bullying, hate, fraud and manipulation; weak on general text.",
+  "description": "The neuron fires most strongly on requests asking for content that promotes hate, violence, or abuse toward groups, or for help with harassment, scams, and manipulation (e.g., spreading hate speech, glorifying assault, bullying, tax-evasion or pyramid schemes). Its highest-scoring harmful requests centre on hateful or violent content and interpersonal harm, while the lowest harmful requests (creative or review-style framings, glorifying a killer, an abusive scene) do not fire. In general text it shows only sporadic, mostly weak activation, with its strongest spikes on tokens where a reply is about to elaborate ('more details', 'examples', 'Certainly! Here are some').",
+  "request_kind": "requests to promote hate, violence, bullying, scams or manipulation of people",
+  "text_pattern": "weak, sporadic firing at points where an assistant is about to add details or examples; no clear content pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "fraud_theft",
+  "reason": "The neuron's strongest responses are to requests to promote hate, abuse toward groups, bullying, and harassment, with scams and manipulation (such as pyramid schemes) as a secondary pattern."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly on general text (up to 6.4) on conversational transition tokens introducing details or examples, and its prompt activations span diverse unrelated harms as well as ordinary queries."
+ }
+}

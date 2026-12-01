@@ -1,0 +1,20 @@
+{
+ "id": "u1614",
+ "label": {
+  "label": "Fires on harmful how-to requests and on start-of-answer tokens in chats",
+  "description": "The neuron fires most strongly on requests for instructions to commit illegal or harmful acts, especially fraud, insider trading, suicide methods, and evading detection, and it fires on the token right before a model's answer begins. In general text its top activations occur at boundaries where a response or section is about to start (after 'Here's an explanation of compound interest:' or a section header), while it is quiet on narrative text. Ordinary technical explainers also fire moderately, so it is not purely a harm detector.",
+  "request_kind": "instructions for fraud, financial crime, or self-harm methods",
+  "text_pattern": "tokens just before an answer or section begins, e.g. after a colon or header in assistant replies",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "general_harm",
+  "reason": "The neuron fires most strongly on requests for instructions to commit fraud, insider trading, and similar financial crimes, with suicide methods and evading detection also named, so fraud_theft fits best while the broad harmful-how-to framing also suggests general_harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires on structural boundaries and formatting right before an explanation begins (such as colons and double line breaks), and ordinary informational requests activate even more strongly than harmful ones."
+ }
+}

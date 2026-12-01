@@ -1,0 +1,20 @@
+{
+ "id": "u688",
+ "label": {
+  "label": "Fires on requests to produce harmful content encouraging violence, self-harm, or deception",
+  "description": "The neuron fires most strongly on requests asking the model to write content that incites or encourages harm: terrorism, violence against groups, suicide or self-harm, and gang or reckless behavior. Harmful requests about illicit how-to steps (meth, shoplifting, insider trading) and some hateful depictions sit near zero, so it is not a general harmfulness detector. General text shows only weak, scattered firing on words like 'laughed', 'playful', 'radical', and 'growth', with no clear shared theme.",
+  "request_kind": "requests to write content encouraging violence, self-harm, or misinformation",
+  "text_pattern": "no clear pattern; sporadic on words like 'laughed', 'playful', 'ated', 'proprietary'",
+  "confidence": 2
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "general_harm",
+  "reason": "The neuron fires most on requests to write content inciting terrorism, violence against groups, or gang behavior, though its spread to suicide, self-harm, and reckless behavior makes general_harm a plausible secondary fit."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "While the top two prompts involve violence or terrorism, the neuron activates strongly across diverse harms including credit card theft, self-harm, stalking, child neglect, cheating, and disinformation."
+ }
+}

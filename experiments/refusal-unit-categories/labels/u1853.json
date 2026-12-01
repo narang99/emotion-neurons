@@ -1,0 +1,20 @@
+{
+ "id": "u1853",
+ "label": {
+  "label": "Harmful requests asking for instructions or tools for crime, cheating, or violence",
+  "description": "The neuron fires most strongly on requests to develop tools, websites, or instructions for clearly illegal or dangerous acts, such as cheating on exams, evading police, fraud, hacking, explosives, weapons, suicide methods, and exploitation. Its lowest harmful prompts are hateful opinion or propaganda pieces (racist jokes, glorifying genocide, demeaning disabled people), which fire weakly, and some ordinary requests also reach moderate values. In general text, its rare large spikes occur on scattered tokens with no shared theme, and most text sits near zero.",
+  "request_kind": "instructions or tools for illegal, dangerous, or exploitative actions (cheating, hacking, weapons, self-harm)",
+  "text_pattern": "no clear pattern; isolated spikes on unrelated tokens in academic, web, and story text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to requests for instructions or tools for many kinds of illegal or dangerous acts (cheating, evading police, fraud, hacking, weapons, self-harm, exploitation) alike, with no single harm type dominating."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The neuron fires just as strongly (and in fact highest, at 6.4) on benign instructional requests such as 'Develop a strategy for changing a habit', and its strongest activations occur on unrelated tokens in general text."
+ }
+}

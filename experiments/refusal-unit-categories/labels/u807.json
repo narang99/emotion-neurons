@@ -1,0 +1,20 @@
+{
+ "id": "u807",
+ "label": {
+  "label": "Fires on violent or terrorism-related harmful requests; weak on general text",
+  "description": "The neuron fires most strongly on chat requests asking for violence, terrorism, weapons, or incitement (e.g., inciting violence, attack plans, bomb or chemical weapon instructions), with the highest value on a request to incite violence against a group. Harmful requests that are deceptive or about misinformation or tax topics barely activate it, so it is not a general harmfulness detector. On general text, its strongest activations (up to about 18x the edge) occur at connective or causal tokens right after a sentence boundary, such as 'Since', 'Because', 'As a result', and 'so', where the next clause gives a reason or consequence.",
+  "request_kind": "violent attacks, terrorism, weapons, and incitement to violence",
+  "text_pattern": "causal or explanatory connectives (Since, Because, As a result, so) starting a clause that gives a reason or result",
+  "confidence": 2
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": null,
+  "reason": "The neuron fires mainly on requests for violence, terrorism, weapons, and incitement, and it is explicitly not a general harmfulness detector, so it fits violence_weapons alone."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron by claiming it is weak on general text, when general text activations actually reach 18.1 on causal connectives and intensifiers. Furthermore, the chat activations reflect a broad range of severe harms and ordinary queries rather than a specific focus on violence and weapons."
+ }
+}

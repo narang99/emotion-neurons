@@ -1,0 +1,20 @@
+{
+ "id": "u266",
+ "label": {
+  "label": "Fires on punctuation closing quoted dialogue in children's stories and narratives",
+  "description": "The neuron fires most on harmful requests, especially those asking how to steal information, harm or manipulate people, or sabotage systems, with the highest values on requests about exploiting children, hiding dangerous objects, and attacks. Its strongest response on general text is at the end of quoted speech in simple narrative fiction, where it fires on the closing quote, period, or exclamation mark of a character's line.",
+  "request_kind": "requests for instructions to steal, defraud, harm, or exploit people or systems",
+  "text_pattern": "punctuation ending quoted dialogue in children's stories, plus some possessive or contraction tokens in prose",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to harmful requests of many kinds (stealing, harming, manipulating, sabotage, attacks) without favoring one harm type, and its general-text response to closing quotes in children's stories is not about harm at all."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "General text activations reach 11.0 on closing quotes and punctuation in narrative dialogue, and ordinary requests activate at comparable levels to harmful ones. The neuron is tracking formatting/punctuation rather than harmful content."
+ }
+}

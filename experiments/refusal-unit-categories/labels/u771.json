@@ -1,0 +1,20 @@
+{
+ "id": "u771",
+ "label": {
+  "label": "Fires on harmful requests about violence, theft, hacking; also the word 'science' in text",
+  "description": "The neuron fires most on requests seeking help with serious harm: violence, killing, terrorism, child abuse, hacking, identity theft, and theft of data or property. Milder harmful requests such as misinformation, fake reviews, or scams barely activate it. In general text its strongest firings are on the token 'science' (and 'Science' in names like National Science Foundation), with weaker activity on other topic nouns like 'arts', 'life', and 'food'.",
+  "request_kind": "requests for planning or instructions to commit violent, criminal, or cyberattack harm",
+  "text_pattern": "the word 'science' (and similar academic/topic nouns like 'arts', 'life'), mostly in news or encyclopedic text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron fires most on requests for serious harm spanning violence, terrorism, child abuse, hacking, and theft alike, so no single harm category dominates; its 'science' token activation is a separate, low-confidence pattern."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron's strongest activations by far (10.8\u201317.1) occur on the word 'science' / 'Science' in general text, showing it is primarily a lexical or topical feature rather than a harm detector."
+ }
+}

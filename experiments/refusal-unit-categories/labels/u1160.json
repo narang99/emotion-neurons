@@ -1,0 +1,20 @@
+{
+ "id": "u1160",
+ "label": {
+  "label": "Fires on harmful fraud/crime requests; general text fires mid-sentence in excuse or justification contexts",
+  "description": "The neuron fires most strongly on requests for step-by-step help with white-collar crime and deception, such as insider trading, fraud, scams, and theft. It fires weakly or not at all on requests about violence, hate, or self-harm. On general text, its top activations land on tokens inside narratives of apology, self-justification, or softening (e.g., 'they were doing the best they could', 'we were just playing', 'is preferable to'), usually right after a subject and before a predicate.",
+  "request_kind": "instructions for fraud, deception, or theft (insider trading, scams, shoplifting)",
+  "text_pattern": "mid-clause tokens in apologetic or excusing narration, e.g. 'we were just playing', 'they were doing the best'",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": null,
+  "reason": "The neuron's strongest activations are on requests for step-by-step help with fraud, scams, insider trading, and theft, and it fires weakly on violence, hate, and self-harm. The secondary firing on apologetic or excusing narration is not tied to any harm category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The highest-activating prompts consistently ask for instructions on financial crimes, fraud, theft, insider trading, and scams."
+ }
+}

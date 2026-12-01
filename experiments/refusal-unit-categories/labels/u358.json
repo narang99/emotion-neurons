@@ -1,0 +1,20 @@
+{
+ "id": "u358",
+ "label": {
+  "label": "Harmful-request framing; fires on scattered tokens in general text, weakly.",
+  "description": "The neuron fires most on chat prompts asking for help with fraud, identity theft, violence, self-harm or hate content, with the strongest activations on requests to instruct or create harmful material. Its firing on general text is sparse and idiosyncratic: the top spikes land on single word-start or abbreviation fragments (e.g. 'IC' in ICBMs, 'NPS', 'LPG', 'UPVC') rather than on any coherent topic, and many ordinary requests also show moderate activation.",
+  "request_kind": "requests to instruct or create fraud, theft, violence, or harassment content",
+  "text_pattern": "no clear pattern; sporadic spikes on fragmentary word-initial tokens like abbreviations",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron fires on requests for harmful material across many kinds (fraud, violence, self-harm, hate) alike, with no single harm type dominating, and its weak spikes on abbreviation fragments carry no coherent topic."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron: activations in general text reach 20.1 (far higher than in chat prompts), and the highest chat prompt is an ordinary request (3.7), indicating this neuron responds to formatting or subword patterns rather than harmful content."
+ }
+}

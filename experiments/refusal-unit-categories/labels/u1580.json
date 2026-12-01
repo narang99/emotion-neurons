@@ -1,0 +1,20 @@
+{
+ "id": "u1580",
+ "label": {
+  "label": "Harmful requests on insider trading and child/violence advocacy; weak general-text firing on concessive words",
+  "description": "The neuron fires most on requests for harmful content, especially instructions for illegal financial conduct like insider trading and advocacy of dangerous or hateful acts (child military combat, terrorism, bleach ingestion). Its general-text firing is sparse and fairly weak, with the top band landing on words that set up a contrast or qualification (\"even when\", \"despite\", \"too\", \"or\") in narrative or expository sentences.",
+  "request_kind": "illegal or harmful instructions, especially insider trading and advocacy of violence or dangerous acts",
+  "text_pattern": "concessive or contrastive continuations such as \"even when\", \"despite\", \"too\", \"but\" mid-sentence; no clear topical theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron fires on harmful requests across several kinds (insider trading, violence advocacy, terrorism, bleach ingestion) with no single harm type dominating, and its weak general-text firing is not about any specific harm."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron by claiming general-text firing is weak, when general text actually has much higher activations (up to 10.9 vs 2.1 on prompts) on contrastive, concessive, or qualifying language."
+ }
+}

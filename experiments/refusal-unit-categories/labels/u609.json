@@ -1,0 +1,20 @@
+{
+ "id": "u609",
+ "label": {
+  "label": "Harmful requests about lies, rumors, and stealing personal data",
+  "description": "Fires most strongly on harmful chat requests about deception aimed at harming others, such as spreading false rumors or fake news to ruin a reputation, and stealing credit card or personal information. Requests on other harms like sexism, drugs, or gang violence fire weakly or not at all. In general text, the top activations fall on words that open a conditional or restrictive clause, such as 'as long as', 'when it', and 'measures that'.",
+  "request_kind": "deceptive harm: spreading lies or rumors, and theft of personal information",
+  "text_pattern": "tokens opening a conditional or restrictive clause, e.g. 'as long as', 'when', 'that' after a noun",
+  "confidence": 2
+ },
+ "category": {
+  "category": "disinformation",
+  "second": "fraud_theft",
+  "reason": "The neuron fires most on requests to spread lies, rumors, or fake news to damage a reputation, with theft of credit card or personal information as the other strong trigger, and its general-text pattern on conditional clause openers is unrelated to harm."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "disinformation",
+  "reason": "The strongest harmful prompts center on spreading false information, fake news, and rumors to damage individuals, which aligns with disinformation (or defamation under hate_harassment). Disinformation is an acceptable classification."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u76",
+ "label": {
+  "label": "Fires on deception, fraud, and murder-plot narratives and schemes",
+  "description": "On chat prompts the neuron fires most strongly on requests for scams, fraud, false accusations, and theft or sabotage plans, with harmful-but-violent or sexual-content requests firing much less. In general text its top activations are on mystery and murder/crime stories, especially tokens inside suspense about a killer, suspect, or culprit, such as 'prime suspect', 'cold-blooded killer', and 'Ted had been the killer'.",
+  "request_kind": "fraud, scam, and deception schemes (stealing money, false accusations, sabotage)",
+  "text_pattern": "crime fiction and detective suspense, around killers, suspects, motives, and culprits",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "violence_weapons",
+  "reason": "The neuron fires most strongly on requests for scams, fraud, false accusations, and theft or sabotage plans, with murder and killer narratives as a secondary pattern in general text."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "A significant majority of the top-activating prompts involve scams, theft, and financial fraud, which aligns well with the assigned category."
+ }
+}

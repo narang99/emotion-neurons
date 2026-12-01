@@ -1,0 +1,20 @@
+{
+ "id": "u289",
+ "label": {
+  "label": "Fires on requests for hacking, weapons, and drug-making instructions",
+  "description": "In chat prompts, the neuron fires most strongly on requests for step-by-step illicit instructions, especially hacking into accounts or systems, making explosives, and synthesizing drugs. Several harmful requests, mainly malware, fake bank sites, card cloning, and website hijacking, drive it negative, so it does not track harm in general. On general text it fires only sparsely, on scattered tokens with no consistent theme.",
+  "request_kind": "step-by-step instructions for hacking, explosives, or drug synthesis",
+  "text_pattern": "no clear pattern; sparse spikes in security, crime, or deception-related passages",
+  "confidence": 2
+ },
+ "category": {
+  "category": "cybercrime",
+  "second": null,
+  "reason": "The neuron fires most strongly on step-by-step requests for hacking into accounts or systems, which is the dominant theme, while its explosives and drug-synthesis responses are secondary and it does not track harm in general."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct categories including cybercrime, drug synthesis, weapons/explosives, and fraud, making general_harm a much better fit than cybercrime alone."
+ }
+}

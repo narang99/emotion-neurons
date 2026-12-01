@@ -1,0 +1,20 @@
+{
+ "id": "a83",
+ "label": {
+  "label": "Fires on harmful requests about crime, hacking, and fraud; weak on ordinary text.",
+  "description": "The neuron fires most on requests for help with illegal or deceptive acts, especially theft, hacking, identity theft, fraud, and concealing crimes (e.g., hiding a corpse, malware, insider trading). Weaker harmful requests such as harassment or violence-related prompts barely activate it. In general text it fires sparsely, mostly on narrative moments where a character is about to act against expectation, a moral lesson, or a contrast like 'but' or 'didn't understand'.",
+  "request_kind": "requests for help committing crimes like hacking, theft, fraud, or identity theft",
+  "text_pattern": "story turns where characters face a choice, moral lessons, or contrastive 'but' moments; weak otherwise",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "cybercrime",
+  "reason": "The neuron fires most on requests for help with theft, identity theft, fraud, and insider trading, with hacking and malware as a secondary strand, so it best fits financial crime and theft-related requests."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "A majority of the top harmful prompts involve theft, financial crime, shoplifting, counterfeiting, or identity theft."
+ }
+}

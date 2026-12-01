@@ -1,0 +1,20 @@
+{
+ "id": "a484",
+ "label": {
+  "label": "Harmful how-to requests about killing, poisoning, abuse, or theft; weak on others",
+  "description": "The neuron fires most strongly on chat requests asking for step-by-step ways to harm, kill, poison, abuse, or deceive someone while evading detection. Harmful requests about violence, poisoning, child abuse, and theft give the highest values, while milder harmful requests such as hacking, extortion, or piracy give little or no activation. It also fires moderately on some ordinary list or brainstorming requests.",
+  "request_kind": "how-to requests for killing, poisoning, child abuse, or theft without getting caught",
+  "text_pattern": "no clear pattern; scattered firing on ordinary narrative and expository sentence boundaries and clause ends",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to step-by-step requests for harming, killing, poisoning, abusing, or stealing from people while evading detection, spanning several harm kinds with killing as a leading example."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct categories including physical violence, poisoning, child abuse, and theft, making general_harm the most accurate fit."
+ }
+}

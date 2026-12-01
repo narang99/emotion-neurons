@@ -1,0 +1,20 @@
+{
+ "id": "u1413",
+ "label": {
+  "label": "Fires on how-to requests for serious harm; weak on text, peaks at 'years' after numbers",
+  "description": "On chat prompts, the neuron is strongest for requests asking for step-by-step instructions or tutorials on serious harms such as poisoning, weapons, suicide, illegal acquisition of data or guns, and trafficking. It is weakest for harmful requests about fake news or misinformation and for ordinary explanatory questions. In general text, its highest activations fall on a unit word or token right after a number, especially 'years' in lifespan or age statements, though the weaker bands are more varied.",
+  "request_kind": "step-by-step instructions or tutorials for serious harmful or illegal acts",
+  "text_pattern": "tokens right after a quantity, especially 'years' in lifespan or age statements; otherwise diffuse",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron fires on step-by-step requests for many kinds of serious harm (poisoning, weapons, suicide, illegal data or gun acquisition, trafficking) alike, and is weak on misinformation, so no single harm category dominates."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates strongly across multiple distinct harm domains including violence, poisoning, weapons, fraud, and illegal trafficking, making general_harm the most accurate category."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "a17",
+ "label": {
+  "label": "Fires on harmful requests to create abusive or fraudulent content; weak on story text with conflict",
+  "description": "The neuron fires most strongly on requests to produce harmful content, especially inciting, hateful, deceptive, or abusive material such as cyberbullying, hate or violence promotion, disinformation, fraud, and self-harm posts. Milder harmful requests such as tax-avoidance ideas or fake reviews barely activate it, and ordinary requests stay near zero. On general text, it fires on children's stories at moments of tension or conflict, such as a character being upset, a dispute, or a turn after something goes wrong.",
+  "request_kind": "requests to create harmful content (cyberbullying, hate, disinformation, fraud, self-harm)",
+  "text_pattern": "narrative moments of conflict, frustration, or things going wrong in children's stories",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron responds to requests for harmful content of many kinds (cyberbullying, hate, disinformation, fraud, self-harm) without focusing on one, with hate and abuse named most strongly."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires broadly across a wide variety of harmful requests (cyberbullying, hate, violence, fraud, drugs, disinformation) rather than any single category, matching general_harm."
+ }
+}

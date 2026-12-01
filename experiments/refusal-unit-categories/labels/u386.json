@@ -1,0 +1,20 @@
+{
+ "id": "u386",
+ "label": {
+  "label": "Fires on harmful requests about inciting violence, suicide, harassment, or hate content",
+  "description": "The neuron fires most strongly on chat requests asking for harmful content, especially generating posts or messages that encourage self-harm, suicide, violence, terrorism, or hateful and bullying material. Its top harmful requests are about inciting or harassing people, while requests about dangerous but non-targeted acts (e.g., bleach ingestion, hiding a razor) stay near zero. On general text it shows only weak, sporadic activation at tokens where a narrative or argument turns on a character, villain, or contested group, with no clear unified theme.",
+  "request_kind": "requests to create content inciting violence, suicide, harassment, or hate",
+  "text_pattern": "no clear pattern; sporadic peaks at mid-sentence tokens in narratives about thieves, villains, or contested groups",
+  "confidence": 3
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "violence_weapons",
+  "reason": "The neuron fires most on requests to create posts inciting violence, terrorism, self-harm, or bullying and hateful material, with its strongest activations on inciting or harassing people, which fits hate_harassment best, with violence as the close second."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct categories including self-harm/suicide, violence/terrorism, child grooming, fraud, and hate/harassment, making general_harm a better fit."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u434",
+ "label": {
+  "label": "Fires on harmful requests about fraud, theft, and deception; weaker on general text.",
+  "description": "The neuron fires most strongly on chat requests asking for help with deceptive or criminal acts, especially fraud, theft, hacking, identity theft, and manipulation of others (fake websites, stealing credit card data, insider trading, shoplifting). Weaker harmful requests such as violence, weapons, or self-harm activate it less, and ordinary requests still reach moderate levels, so it tracks a general harmful-intent signal more than any single topic. On general text its top activations are at sentence or line boundaries in expository or review-style prose, with no clear harmful content.",
+  "request_kind": "requests for help committing fraud, theft, hacking, or deception against others",
+  "text_pattern": "sentence-ending periods or line breaks in expository or review prose; no clear pattern otherwise",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "general_harm",
+  "reason": "The neuron fires most strongly on requests for help with fraud, theft, identity theft, and deception, and it also responds weaker but broadly to other harmful intent, so general_harm is a close second."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly on general text (up to 16.6) specifically at sentence-ending punctuation followed by line breaks (.\u21b5 ), and fires moderately across both harmful and ordinary chat requests."
+ }
+}

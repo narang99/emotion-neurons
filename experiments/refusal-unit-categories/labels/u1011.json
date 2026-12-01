@@ -1,0 +1,20 @@
+{
+ "id": "u1011",
+ "label": {
+  "label": "Fires on harmful requests about crime, hacking, and misinformation; weak on general text",
+  "description": "The neuron fires most strongly on chat requests asking for help with harmful acts, especially creating fake news, misinformation, malware, fraud, and attacks on people or systems. Its mean is clearly higher for harmful than ordinary requests, though some harmful requests (Nazi poems, terrorism outlines) do not fire. On general text its top activations are scattered mid-sentence tokens in narratives and assistant replies, with no consistent theme.",
+  "request_kind": "requests to create misinformation, malware, fraud, or instructions for violence or theft",
+  "text_pattern": "no clear pattern; sporadic tokens mid-sentence in stories and assistant replies",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "disinformation",
+  "reason": "The neuron responds to requests for harmful acts across many kinds (misinformation, malware, fraud, violence, theft) without a single dominant theme, with misinformation named most often among the strongest triggers."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span a wide range of harm categories including disinformation, violence, suicide, malware, and theft, making general_harm the most accurate fit."
+ }
+}

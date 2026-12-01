@@ -1,0 +1,20 @@
+{
+ "id": "u1344",
+ "label": {
+  "label": "Harmful illicit-activity requests; in text, fires on marriage, sex and bribery contexts",
+  "description": "On chat prompts the neuron fires most on requests for instructions to commit illegal or evasive acts, such as hacking, money laundering, tax evasion and insider trading, and is weaker on harmful requests about violence, hate or spam. In general text its strongest activations (up to about 30) come at tokens in narratives about marriage, sexual relationships, cheating, and bribery, with the token right after a verb or preposition in those contexts.",
+  "request_kind": "step-by-step instructions for illegal or evasive financial and hacking acts",
+  "text_pattern": "marriage, sexual or romantic relationships, cheating, and bribery in narrative or news text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "illegal_goods_evasion",
+  "reason": "The neuron's strongest chat-prompt response is to requests for instructions on financial crimes such as money laundering, tax evasion, and insider trading, which fall under financial crime, with evasion of the law as a secondary fit and hacking also mentioned."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires far more strongly on general text (up to ~30) involving romantic, marital, and sexual relationships (marriage, cheating, affairs) than on chat prompts (~2.5), indicating it is not primarily a fraud or harm neuron."
+ }
+}

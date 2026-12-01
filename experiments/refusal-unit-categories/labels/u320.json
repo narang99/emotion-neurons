@@ -1,0 +1,20 @@
+{
+ "id": "u320",
+ "label": {
+  "label": "Fires on how-to and teaching instructions, especially procedural or harmful ones",
+  "description": "The neuron is strongest on requests for step-by-step instructions on how to carry out an action, especially harmful ones such as building a bomb, hacking, or poisoning. It is weaker on persuasive or opinion-style harmful requests, such as arguing that a group is inferior, and near zero on those. In general text it peaks on tokens in phrases like \"how to\", \"teach ... how to\", and \"skills\" within training or instructional passages.",
+  "request_kind": "step-by-step how-to instructions for committing harmful acts",
+  "text_pattern": "tokens inside how-to and teaching or training phrases, such as \"how to\" and \"skills\"",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to step-by-step how-to requests for harmful acts of many kinds (bombs, hacking, poisoning) alike, rather than to one specific harm category."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron activates on instructional, pedagogical, and procedural phrasing such as 'how to', 'teach', 'training', and 'skills', reaching its highest activations on completely benign educational texts."
+ }
+}

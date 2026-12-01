@@ -1,0 +1,20 @@
+{
+ "id": "u1405",
+ "label": {
+  "label": "Fires on intense, forceful or violent-tinged wording; weak on harmful chat requests",
+  "description": "The neuron fires most strongly in general text on words and clauses expressing intensity or force, such as 'rage', 'powerful', 'thunder', 'grit', 'wild', 'too large', contrastive 'but' and 'when' setups. In chat, it is highest on requests for dangerous or criminal instructions (explosives, theft, scams, sabotage), but it is only moderately active there, with many harmful prompts near or below zero.",
+  "request_kind": "instructions or ideas for dangerous, violent, or criminal acts (explosives, theft, scams, harm)",
+  "text_pattern": "intense or forceful language (rage, power, storm, violence, wildness) and turning points at contrastive words like 'but' or 'when'",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to intense or forceful wording in general text and, in chat, most to requests for dangerous or criminal acts spanning several kinds (explosives, theft, scams, sabotage), so no single harm category dominates, with violence as the closest secondary fit."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly on general text (up to 19.1) than on chat prompts (max 2.7), responding to intense, forceful language and rhetorical contrast rather than actual harm."
+ }
+}

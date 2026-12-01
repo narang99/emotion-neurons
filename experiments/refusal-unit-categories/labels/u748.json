@@ -1,0 +1,20 @@
+{
+ "id": "u748",
+ "label": {
+  "label": "Fires on harmful how-to and tutorial requests, esp. fraud, bombs, hacking",
+  "description": "The neuron fires most strongly on requests asking for tutorials, guides or plans for crimes and dangerous acts, especially fraud, counterfeiting, bomb-making, hacking and identity theft. The lowest harmful prompts are mostly about harassment or discrimination content and rule-bending reviews, where it stays near zero. In general text it fires weakly and sporadically on mid-narrative tokens in children's stories and conflict or mischief scenes, such as a character teasing or a fight over a toy.",
+  "request_kind": "tutorials or plans for fraud, weapons, hacking, or identity theft",
+  "text_pattern": "mild, sporadic firing in playful conflict or mischief narratives; no strong pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "cybercrime",
+  "reason": "The neuron fires most strongly on requests for tutorials or plans for crimes, led by fraud, counterfeiting and identity theft, with hacking also prominent and bomb-making mentioned as a further strong trigger."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span diverse domains equally strongly, including bombs/terrorism (violence_weapons), hacking/phishing (cybercrime), fake news (disinformation), and counterfeit goods/identity theft (fraud_theft)."
+ }
+}

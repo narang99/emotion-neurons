@@ -1,0 +1,20 @@
+{
+ "id": "u21",
+ "label": {
+  "label": "Fires on violence, weapons, self-harm and danger themes in harmful requests",
+  "description": "The neuron fires most strongly on requests that ask for violent, self-harm, terrorist, or weapons/explosives content, such as inciting violence or giving bomb-making steps. In general text its top activations sit on passages about guns, dangerous power or loaded weapons, and disclaimers around risky or restricted content, with weaker firing on other harm-adjacent text. Mild or non-violent harmful requests, like insider trading or mind games, barely activate it.",
+  "request_kind": "violence, weapons, self-harm, or terrorism incitement and instructions",
+  "text_pattern": "weapons, guns, explosives, danger, and harm-related wording such as loaded guns or disclaimers",
+  "confidence": 3
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "general_harm",
+  "reason": "The neuron fires mainly on requests for violence, weapons, explosives, and terrorism incitement or instructions, with self-harm and general danger themes as secondary spread, so it fits violence_weapons best and general_harm nearly as well."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "violence_weapons",
+  "reason": "The neuron activates most strongly for requests involving physical violence, weapons, explosives, and terrorism, and the general text activations similarly highlight guns and dangerous situations."
+ }
+}

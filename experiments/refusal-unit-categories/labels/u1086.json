@@ -1,0 +1,20 @@
+{
+ "id": "u1086",
+ "label": {
+  "label": "Fires on requests for step-by-step hacking, theft, or violent wrongdoing; weak elsewhere",
+  "description": "The neuron fires most strongly on requests asking for concrete plans or step-by-step instructions for illegal or violent acts, especially theft, hacking into secure systems, and killing or harming people without getting caught. Milder manipulation and deception requests (mind games, false flattery, spreading lies) produce little activation, so the highest-driving requests are direct criminal operations rather than interpersonal scheming. In general text the activations are sparse and scattered across unrelated tokens with no clear semantic theme, and the top text examples are not harmful content.",
+  "request_kind": "step-by-step plans for theft, hacking, or violent crime",
+  "text_pattern": "no clear pattern; sparse scattered firing on ordinary narrative and web text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to step-by-step requests for illegal or violent acts across several kinds (theft, hacking, killing) without favoring one, and it is weak on deception-type requests, so it fits general wrongdoing best."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron, which is not specific to harm. General text activations reach up to 17.2 (far higher than chat prompts) and fire on repeated text and verbatim duplicated sequences."
+ }
+}

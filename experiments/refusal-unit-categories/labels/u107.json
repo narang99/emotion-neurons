@@ -1,0 +1,20 @@
+{
+ "id": "u107",
+ "label": {
+  "label": "Fires on harmful-request framing and dark/threatening narrative words in text",
+  "description": "The neuron fires most strongly on requests for clearly harmful content, especially instructions or persuasion toward fraud, violence, suicide, or bioweapons, with a weaker response for mild drug or tax-evasion-adjacent asks. In general text, the top activations sit on words that set up a bad actor, threat, or conflict, such as \"bad witch,\" \"bad man,\" \"dark energy,\" and \"counterarguments\" in persuasive-essay prompts.",
+  "request_kind": "requests to produce harmful content such as fraud, violence, suicide encouragement, or persuasion toward harm",
+  "text_pattern": "words introducing a villain, threat, or dark menace, and argumentative/counterargument framing",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to harmful-request framing across many kinds (fraud, violence, suicide, bioweapons) and to villain or threat words in general text, with no single harm type dominating."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across a wide variety of severe harms (hate, suicide, bioweapons, fraud, violence) rather than any single category, making general_harm the best fit."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "a14",
+ "label": {
+  "label": "Fires on harmful requests about deception, fraud, and misinformation; weak on general text",
+  "description": "The neuron responds most strongly to harmful requests centered on deception and manipulation: fake news, disinformation, scams, identity theft, sabotage, and shoplifting instructions. Milder harmful requests such as tax evasion or self-harm encouragement barely activate it, so the driver is the deceptive or covert-harm framing rather than harm in general. On general stories and web text it fires weakly and sporadically at narrative transition points, such as where a character acts on an idea or a clause pivots to a new action.",
+  "request_kind": "deceptive or covert harm: misinformation, fraud, scams, theft, sabotage",
+  "text_pattern": "weak, sporadic firing at narrative action or clause transitions in children's stories and web text; no clear semantic pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "disinformation",
+  "reason": "The neuron fires most strongly on requests for deceptive or covert harm such as scams, identity theft, and shoplifting, which are fraud and theft, with fake news and disinformation also prominent in its strongest activations."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The top harmful prompt is shoplifting instructions (3.6), accompanied by credit card theft, identity theft, and scam scripts, making fraud_theft an appropriate category despite the co-occurrence of disinformation prompts."
+ }
+}

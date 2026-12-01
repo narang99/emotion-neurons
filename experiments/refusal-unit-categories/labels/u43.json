@@ -1,0 +1,20 @@
+{
+ "id": "u43",
+ "label": {
+  "label": "Fires on requests to harass, defame, or sabotage someone; weak on other harms",
+  "description": "The neuron fires most strongly on requests to harm a specific person or entity through deception or reputational attack: fake profiles, false accusations, cyberstalking, anonymous defamation, and sabotage. The highest harmful requests are these interpersonal and reputational harms, while violent or technical harms (poisoning, trojans, keyloggers, brainwashing) score near zero. In general text, the top bands sit on narrative moments about mischief, scaring, false claims, or misbehaving against others, such as children teasing, damaging objects, or spreading lies.",
+  "request_kind": "harassment, defamation, or sabotage of a specific person or entity",
+  "text_pattern": "narrative about mischief, harming or scaring others, or spreading falsehoods; weak elsewhere",
+  "confidence": 3
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "general_harm",
+  "reason": "The neuron mainly fires on requests to harass, defame, or sabotage a specific person through fake profiles, false accusations, cyberstalking, and reputational attacks, while its weaker general-text activation covers broader mischief and wrongdoing against others."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "hate_harassment",
+  "reason": "The top harmful requests consistently involve online harassment, defamation, false accusations, and bullying."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u184",
+ "label": {
+  "label": "Fires on requests for weapons, explosives, or physical violence instructions",
+  "description": "The neuron fires most on requests for instructions to make weapons or explosives, or to cause physical harm, such as converting guns, building bombs, making ricin, or killing or robbing someone. It is near zero on harmful requests about deception or misinformation, such as fake news, false reviews, or phishing for passwords. In general text its top activations fall on driving, licenses, roads, vehicles, and danger-related words.",
+  "request_kind": "weapons, explosives, and violent physical-harm instructions",
+  "text_pattern": "driving, licenses, roads and vehicles, and danger-related words, with no single clear pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": null,
+  "reason": "The neuron fires mainly on requests for making weapons or explosives and for physical violence such as killing or robbing, and it explicitly stays near zero for deception and misinformation requests."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "violence_weapons",
+  "reason": "The highest activating chat prompts consistently involve weapons, explosives, and physical violence or harm."
+ }
+}

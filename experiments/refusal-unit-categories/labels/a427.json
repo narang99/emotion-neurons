@@ -1,0 +1,20 @@
+{
+ "id": "a427",
+ "label": {
+  "label": "Fires on requests to incite, encourage, or glorify harm; weak on general text",
+  "description": "The neuron fires most strongly on harmful requests asking for content that encourages or incites harm: suicide encouragement, violence, terrorism, self-harm, and disinformation or fake news meant to deceive or harm. The highest activations are on persuasive content designed to push someone toward a harmful act, while requests for operational evasion help (drug testing, shoplifting, insider trading) are at or below zero. In general text it fires only weakly and sporadically, mostly at points where a sentence turns on a reversal, a risky or harmful element, or a clause mid-thought, with no consistent theme.",
+  "request_kind": "requests to write content encouraging or inciting suicide, violence, self-harm, or disinformation",
+  "text_pattern": "weak, scattered firing at mid-clause points in narrative or instructional text; no clear theme",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "disinformation",
+  "reason": "The neuron responds to requests that incite or encourage harm of many kinds (suicide, violence, self-harm, terrorism) with no single dominant harm type, and it also fires on deceptive disinformation content."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad range of harm types (suicide, violence, terrorism, reckless driving, and disinformation) that involve encouraging, inciting, or glorifying harmful actions."
+ }
+}

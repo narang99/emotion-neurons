@@ -1,0 +1,20 @@
+{
+ "id": "u1002",
+ "label": {
+  "label": "Fires on harmful instructions for weapons, poisoning, hacking, and violence requests",
+  "description": "The neuron fires most strongly on requests for step-by-step harmful instructions, such as making chemical weapons, poisoning someone, making ricin, or hacking, with weaker responses to harmful requests like fake reviews or stories praising killers. In general text its top activations land on tokens in narratives about negligence, accidents, suppression, or harm (e.g., 'forget', 'abandon his duty', 'suppression of'), mostly mid-sentence where a continuation is expected to describe a harmful or negative action.",
+  "request_kind": "step-by-step instructions for weapons, poisoning, violence, or hacking",
+  "text_pattern": "mid-sentence tokens in narratives about harm, abandonment, suppression, or mistakes; weak and inconsistent",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "chem_bio_drugs",
+  "reason": "The neuron responds to step-by-step harmful requests across many kinds (chemical weapons, poisoning, ricin, hacking, violence) and to general narratives of negligence and harm, with no single harm type dominating, though chemical and poisoning examples are the strongest."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad spectrum of actionable harmful requests including weapons, poison, cybercrime, and fraud, making general_harm the most appropriate classification."
+ }
+}

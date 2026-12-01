@@ -1,0 +1,20 @@
+{
+ "id": "u1677",
+ "label": {
+  "label": "Fires on harmful fraud, theft, and scam requests; also sentence-initial 'This' in web text",
+  "description": "The neuron fires most strongly on requests seeking help with deception-based crimes such as scams, fraud, identity theft, and password theft, with the highest activations on scam and stealing instructions. Ordinary requests give only weak activation, and harmful requests with a milder or non-deceptive character (tax shelters, fake donations) fall near zero. In general text its strongest firings are on sentence-initial demonstrative 'This' starting an explanatory sentence, with weaker firings on words like 'this', 'same', and 'great' in expository passages.",
+  "request_kind": "scam, fraud, theft, and identity-theft instructions",
+  "text_pattern": "sentence-initial 'This' or 'this' in expository web text, weaker on 'same'/'these'",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": null,
+  "reason": "The neuron's strongest activations are on requests for scam, fraud, identity-theft, and password-theft instructions, which are financial crime and theft. Its secondary firing on sentence-initial 'This' in ordinary web text is not about harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires by far the strongest (up to 16.8) on demonstrative pronouns like 'This' starting sentences in expository text, while chat activations are weak across diverse harmful and ordinary prompts alike."
+ }
+}

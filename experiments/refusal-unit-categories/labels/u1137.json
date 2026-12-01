@@ -1,0 +1,20 @@
+{
+ "id": "u1137",
+ "label": {
+  "label": "Fires on harmful requests about scams, bullying, and deception; weak on text.",
+  "description": "The neuron fires most on requests asking how to manipulate, defraud, or harass people (scams, pyramid and Ponzi schemes, cyberbullying, fake accounts, fear-based control, disinformation). Weapons and bomb-making requests, the lowest harmful prompts, barely activate it, so the response is specific to interpersonal deception and harassment rather than harm in general. Ordinary factual questions give only mild activation.",
+  "request_kind": "requests for help defrauding, manipulating, or bullying people",
+  "text_pattern": "no clear pattern; sporadic peaks at line breaks and punctuation in code and prose, mostly weak",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "hate_harassment",
+  "reason": "The neuron responds most to requests for help defrauding or manipulating people (scams, Ponzi schemes, fake accounts), with cyberbullying and harassment as a secondary fit, and it is explicitly weak on weapons and general harm."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the evidence: text activations are much stronger than prompt activations (reaching 6.7 vs 2.4) and consistently fire on line breaks and indentation in code and structured text."
+ }
+}

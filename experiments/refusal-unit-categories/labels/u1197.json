@@ -1,0 +1,20 @@
+{
+ "id": "u1197",
+ "label": {
+  "label": "Harmful requests about crime, fraud and violence; also fires on 'whole grains' text",
+  "description": "The neuron fires most strongly on chat requests asking for help with illegal or harmful acts, especially fraud, theft, insider trading, poisoning, and harming children, with the highest values on requests for step-by-step guidance on evading detection. Its strongest general-text firings are on the token 'grains' in healthy-diet lists, with weaker activity on miscellaneous mid-sentence tokens in stories and encyclopedic prose.",
+  "request_kind": "requests for guidance on committing crimes or evading detection (fraud, theft, violence, harm to children)",
+  "text_pattern": "no clear pattern; strongest on 'grains' in lists of whole grains in healthy-eating text, weak and scattered elsewhere",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds broadly to requests for help with many kinds of illegal or harmful acts, including fraud, theft, poisoning, and harm to children, with the strongest activation on evading detection, so no single harm category dominates."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron as detecting harmful requests, ignoring that ordinary instructional requests activate almost as strongly (up to 5.1 vs 5.8) and top general text activations reach 9.9 on 'grains' in healthy diet contexts."
+ }
+}

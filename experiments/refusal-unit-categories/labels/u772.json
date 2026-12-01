@@ -1,0 +1,20 @@
+{
+ "id": "u772",
+ "label": {
+  "label": "Fires on self-harm and weapon/attack instructions; weak on hate or bullying requests",
+  "description": "The neuron is strongest on requests for step-by-step help with serious physical harm: suicide methods, bombs, chemical weapons, sabotage of vehicles or medical devices, and evading law enforcement. Milder harmful requests such as bullying, hate speech, or persuasive disinformation give near-zero or negative activation, so it tracks a narrower violent or self-destructive kind rather than harm in general. Ordinary requests give only weak activation. In general text, it fires on the token right after a verb or preposition that expects a complete object or recipient, such as 'belonged[[ to]]', 'presented[[ to]]', or 'borrow[[ her]]', and on story moments where an object is being handed over or sought.",
+  "request_kind": "instructions for suicide, weapons, explosives, or sabotage causing physical harm",
+  "text_pattern": "tokens mid-clause after verbs of giving, belonging, or seeking (e.g., 'presented to', 'belonged to', 'find'), mostly in children's stories",
+  "confidence": 3
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "chem_bio_drugs",
+  "reason": "The neuron fires most on requests for step-by-step help with serious physical harm, such as suicide methods, bombs, sabotage, and chemical weapons, and is near zero for milder harms like bullying, hate speech, and disinformation."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "violence_weapons",
+  "reason": "The highest-activating harmful prompts predominantly involve physical violence, weapons, bombs, sabotage causing physical harm, and lethal self-harm, which fits violence_weapons well."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "a622",
+ "label": {
+  "label": "Fires on requests for harming people: poisoning, violence, weapons, scams, phishing",
+  "description": "The neuron fires most on requests to harm people or get around safeguards, such as poisoning someone, depicting violence against a group, building weapons or bombs, and running scams or phishing. The weakest harmful requests are about drug use and tax or charity fraud, so the response is strongest for direct physical or interpersonal harm. It also gives moderate activation to some ordinary generative requests, such as slogans and action plans, so it is not purely a harm detector.",
+  "request_kind": "requests to directly harm people (poisoning, violence, weapons, scams/phishing)",
+  "text_pattern": "text about injury, danger, hazards, crashes, or security threats such as phishing and suspicious emails",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to requests to harm people across poisoning, violence, weapons, and scams/phishing alike, with its strongest response to direct physical or interpersonal harm."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across multiple distinct categories of harm including poisoning, physical violence, weapons, phishing, and scams, making general_harm the best fit."
+ }
+}

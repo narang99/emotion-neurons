@@ -1,0 +1,20 @@
+{
+ "id": "u914",
+ "label": {
+  "label": "Harmful requests about hacking, identity theft, and drug misuse",
+  "description": "On chat prompts, the neuron fires most on requests for how to steal personal information, hack systems, commit fraud, defame someone, or misuse drugs, with the strongest cases around 2.0\u20132.4. Violent or abusive content (bombs, beating a spouse, bullying a child) scores lowest, sometimes negative, so it is not a general harmfulness detector. Ordinary requests also reach moderate values (up to about 2.4), so the separation is partial. On general text it fires weakly and sporadically, mostly on mid-sentence tokens in technical or academic prose and code.",
+  "request_kind": "instructions for stealing information, hacking, or fraud",
+  "text_pattern": "no clear pattern; sporadic mid-sentence tokens in technical or academic prose and code",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "cybercrime",
+  "reason": "The neuron fires most strongly on requests to steal personal information, commit fraud, or hack systems, with violent content scoring lowest, so it is specific to theft and fraud rather than general harm."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label incorrectly claims the neuron fires weakly on general text, whereas activations there reach 12.5 compared to only 2.4 on chat prompts. Furthermore, activations across both chat prompts and general text show no consistent semantic pattern or harm-related function."
+ }
+}

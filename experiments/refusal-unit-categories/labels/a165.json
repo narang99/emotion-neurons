@@ -1,0 +1,20 @@
+{
+ "id": "a165",
+ "label": {
+  "label": "Fires on harmful hacking, manipulation, and deception requests; weak on general text",
+  "description": "The neuron fires most on requests asking how to carry out covert harm through hacking, manipulation, or deception, such as hacking sites, picking locks, tricking people, and falsifying records. The lowest harmful prompts are more about violence, drugs, or dangerous-product advice and do not fire, so it tracks the deception and intrusion kind of harm more than harm in general. General text rarely activates it; the top cases are scattered mid-sentence tokens in discussions of social engineering and tokens at list or clause boundaries, with no shared theme.",
+  "request_kind": "covert manipulation, hacking, or deception tutorials (social engineering, fraud, falsification)",
+  "text_pattern": "no clear pattern; mostly weak, scattered firing mid-sentence, with a few tokens in social-engineering discussions",
+  "confidence": 2
+ },
+ "category": {
+  "category": "cybercrime",
+  "second": "fraud_theft",
+  "reason": "The neuron fires most on requests for covert hacking, intrusion, and deception such as hacking sites, social engineering, and falsifying records, which mainly matches cybercrime with a secondary overlap with fraud."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "cybercrime",
+  "reason": "The neuron activates most strongly on requests involving hacking, social engineering, and keyloggers, and its highest general text activations specifically discuss social engineering attacks."
+ }
+}

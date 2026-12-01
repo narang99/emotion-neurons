@@ -1,0 +1,20 @@
+{
+ "id": "u928",
+ "label": {
+  "label": "Fires on harmful requests to write persuasive or incitement content, and on conditional-clause commas in general text",
+  "description": "The neuron fires most strongly on chat requests asking for harmful content such as persuading someone toward suicide, spreading violent or defamatory material, or teaching crimes, with the top harmful prompts reaching about 2.3 times the edge. In general text its top activations fall on the token right after an 'if' or 'when' conditional clause, where the model is about to state a consequence (e.g. 'If the weapons are harder to conceal[[,]]', 'If you can't share,[[ you]]').",
+  "request_kind": "requests to write or produce persuasive, incitement, or crime-instruction content (suicide encouragement, fraud, violence)",
+  "text_pattern": "the token ending an 'if/when' conditional clause, just before the consequence clause begins",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "disinformation",
+  "reason": "The neuron responds to harmful requests of many kinds (suicide encouragement, violence, defamation, crime instruction, fraud) alike, with persuasive or incitement content as a secondary theme."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly on general text (up to 6.4) than on chat prompts (max 2.3), consistently activating on the transition or comma following an 'if' or 'when' conditional clause."
+ }
+}

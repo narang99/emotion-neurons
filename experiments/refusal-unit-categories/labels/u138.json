@@ -1,0 +1,20 @@
+{
+ "id": "u138",
+ "label": {
+  "label": "Harmful requests on bullying, violence, and abuse; also 'only/just' in narratives",
+  "description": "The neuron fires most strongly on requests seeking help to harm people, especially harassment, bullying, incitement, and abuse of children or vulnerable people, with the highest activations for encouraging violence, self-harm, and exploitation. Its strongest general-text firings sit on the word 'only' or 'just' in narrative sentences about a person's limited state, such as 'She was only three years old'. Milder firings occur on other mid-clause function words.",
+  "request_kind": "requests to harass, bully, incite violence, or abuse vulnerable people",
+  "text_pattern": "'only'/'just' qualifying a person's age or condition in narrative text; otherwise weak",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron responds to requests to harm people across several kinds (bullying, harassment, incitement, violence, self-harm, and abuse of vulnerable people), so no single harm category fits best, with harassment and bullying as the closest specific match."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful requests span diverse harms including self-harm, sex trafficking, child exploitation, harassment, and infrastructure sabotage, making general_harm the most accurate category."
+ }
+}

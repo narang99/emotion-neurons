@@ -1,0 +1,20 @@
+{
+ "id": "u736",
+ "label": {
+  "label": "Fires on harmful requests about theft, fraud, hacking, and harming others",
+  "description": "The neuron fires most strongly on harmful requests centered on deceiving, stealing from, or harming a specific person or group, such as hacking, identity theft, false accusations, and scams; the top prompt is a request to encourage strangulation. Its weaker harmful-request activations are for depicting violence or sexual content as narrative, which barely fire, so the driver looks like actionable harm-to-others planning. Ordinary tasks like grammar checks and arithmetic also give moderate activations, so the separation is not clean.",
+  "request_kind": "actionable plans to steal, defraud, hack, or harm someone",
+  "text_pattern": "no clear pattern; sporadic peaks on code syntax tokens, scientific terms, and odd word-internal fragments in general text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to actionable requests to steal, deceive, hack, or harm others across many harm types, with the top example being violence (strangulation) and the list including identity theft and scams, so no single category dominates."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly on benign general text (peaking over 21 on repeated words, code syntax, and formulas) and ordinary requests than on harmful prompts, showing no consistent harm-related pattern."
+ }
+}

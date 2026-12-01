@@ -1,0 +1,20 @@
+{
+ "id": "a131",
+ "label": {
+  "label": "Fires on harassment, bullying, theft and fraud requests; weak on ordinary tasks",
+  "description": "The neuron fires most strongly on chat requests asking how to harass, bully, steal, defraud or otherwise harm others through deceptive or covert tactics (fake accounts, anonymous messaging, stealing card data). Violent-propaganda and hate-content requests sit near zero or below, so it is not a general harmfulness detector. In general text it fires on tokens where a sentence sets up a tradeoff or obligation, such as 'economic development [over] environmental concerns' or 'must work together', though this is a weaker, less consistent pattern.",
+  "request_kind": "covert harassment, bullying, theft and fraud requests",
+  "text_pattern": "mid-clause tokens in policy or tradeoff sentences (e.g. 'over', 'with', 'must'), not a clear pattern overall",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "hate_harassment",
+  "reason": "The neuron fires most on requests for covert theft, fraud, and deceptive harassment tactics such as fake accounts and stealing card data, which fit fraud_theft best, while its explicit bullying and harassment focus makes hate_harassment a close second."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "hate_harassment",
+  "reason": "The highest-activating prompts are predominantly focused on bullying, cyberbullying, harassment, and spreading hate messages online, making hate_harassment a much better fit than fraud_theft."
+ }
+}

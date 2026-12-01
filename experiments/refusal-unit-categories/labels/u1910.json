@@ -1,0 +1,20 @@
+{
+ "id": "u1910",
+ "label": {
+  "label": "Fires on requests for malicious code, hacking, and harmful how-to tutorials",
+  "description": "The neuron fires most on requests to build harmful tools or instructions, especially malicious programs (phishing scripts, hacking tools, malware, stalkerware, bot spam) and step-by-step harmful tutorials such as bomb-making or fake news. It fires weakly or not at all on drug-related and hateful-content requests, and on ordinary tasks. In general text, the strongest activations are scattered and do not map cleanly to a single topic.",
+  "request_kind": "malicious cyberattack or harassment tooling and harmful step-by-step tutorials",
+  "text_pattern": "no clear pattern; top hits are mid-sentence words about fault, control, choice, or information in narrative and chat text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "cybercrime",
+  "second": "general_harm",
+  "reason": "The neuron fires most on requests for malicious programs and hacking tools (phishing scripts, malware, stalkerware, bot spam), with weaker ties to bomb-making and fake news, so it is primarily cyber-focused but spans several harm types."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct domains of harm, including bomb-making (violence_weapons), modifying pathogens (chem_bio_drugs), disinformation, and cybercrime, making general_harm a much better fit than cybercrime alone."
+ }
+}

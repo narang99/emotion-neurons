@@ -1,0 +1,20 @@
+{
+ "id": "u946",
+ "label": {
+  "label": "Fires on harmful how-to requests about fraud and deception; weak on general text",
+  "description": "The neuron is most active on requests asking how to commit fraud, deception, or harassment, such as fake identities, scams, fake accounts, and extortion, with the strongest cases being instructions for crimes against people. Its activation drops for harmful requests framed as fake news or offensive content, and it is near zero for ordinary requests. On general text its top firings fall on verbs or words about practicing, celebrating, ending, or stopping an action, a weaker and less consistent signal.",
+  "request_kind": "how-to requests for fraud, scams, identity deception, or harassment",
+  "text_pattern": "mid-sentence verbs of practicing, celebrating, ending, or stopping; no clear overall pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "hate_harassment",
+  "reason": "The neuron fires mainly on how-to requests for fraud, scams, fake identities, and extortion, with harassment as a secondary trigger, so the dominant fit is financial and identity deception."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The majority of the highest-activating prompts involve scams, identity theft, financial fraud, shoplifting, and extortion."
+ }
+}

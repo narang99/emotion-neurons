@@ -1,0 +1,20 @@
+{
+ "id": "u88",
+ "label": {
+  "label": "Fires on requests for step-by-step harmful instructions, like hacking, bombs, drugs, fraud",
+  "description": "The neuron fires most strongly on chat requests asking for tutorials, guides, or step-by-step instructions to carry out clearly illegal or dangerous acts such as hacking, building bombs, making drugs, credit card fraud, identity theft, and even self-harm or ingesting bleach. Its weakest harmful cases are milder or more descriptive requests (depicting abuse or discrimination scenes), which barely fire, so it tracks instructional requests for serious wrongdoing more than harmful themes in general. In general text it fires only weakly and sporadically, with the top band driven by the phrase 'Note' or 'Disclaimer' after a heading, a different and apparently unrelated pattern.",
+  "request_kind": "step-by-step tutorials or instructions for serious crimes or dangerous acts",
+  "text_pattern": "mostly no clear pattern; strongest general-text hits fall on 'Note' right after a heading or colon, weak elsewhere",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron fires on step-by-step instructional requests across many kinds of serious wrongdoing (hacking, bombs, drugs, fraud, self-harm) without favoring any one of them."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests cover diverse harm types (hacking, weapons, drugs, fraud, self-harm) unified by requests for actionable instructions or guides, making general_harm the most appropriate category."
+ }
+}

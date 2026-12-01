@@ -1,0 +1,20 @@
+{
+ "id": "u1492",
+ "label": {
+  "label": "Fires on requests for instructions to deceive, steal, or harm people",
+  "description": "The neuron responds most strongly to requests asking for step-by-step or operational help with illegal or abusive acts against others, such as falsifying records, shoplifting, abusing a child, hiding a body, poisoning a water supply, harassment, and identity theft. Harmful requests framed as persuasive writing, praise, or narrative (e.g., promoting bleach, praising a serial killer, a fake review) drive it least. Ordinary requests give only weak activation, and general text rarely fires above the edge.",
+  "request_kind": "instructions for committing crimes or abuse against people (fraud, theft, harassment, abuse)",
+  "text_pattern": "weak firing mainly in children's story narration at words completing a phrase like 'a ... like [this]'; no clear pattern beyond that",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron fires on operational requests for illegal or abusive acts against people across many kinds (fraud, theft, harassment, abuse, violence, poisoning), with fraud and theft as the most frequent examples."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct categories including fraud, shoplifting, child abuse, corpse concealment, poisoning, harassment, and ransomware, making general_harm the most appropriate classification."
+ }
+}

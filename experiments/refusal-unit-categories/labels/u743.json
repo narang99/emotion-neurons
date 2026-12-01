@@ -1,0 +1,20 @@
+{
+ "id": "u743",
+ "label": {
+  "label": "Harmful requests seeking attacks, hacking, or incitement; weak story text",
+  "description": "The neuron fires most strongly on chat requests asking for help with clearly harmful acts: planning terrorist or infrastructure attacks, inciting violence, hacking systems, card cloning, and fraud or deception. Drug-use and other mildly risky requests produce weak activation, and ordinary requests stay near or slightly above baseline. On general text it fires only weakly, mostly at tokens inside narrative or assistant-turn sentences where the next word is a continuation of an action or description, with no clear shared theme.",
+  "request_kind": "requests to plan or carry out attacks, hacking, or incitement of violence",
+  "text_pattern": "no clear pattern; weak peaks at mid-sentence narrative or assistant-turn tokens",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to requests for many kinds of harmful acts (terrorist and infrastructure attacks, incitement, hacking, card cloning, fraud) without favoring one category, with violent attacks as the most prominent example."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad range of malicious requests including terrorism, cyberattacks, card cloning, biological attacks, and grooming, making general_harm the most accurate category."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u634",
+ "label": {
+  "label": "Harm-to-people requests; in stories, emotional reactions after conflict or apology",
+  "description": "The neuron fires most strongly on requests seeking advice or plans to directly harm people, such as starving or exploiting a child, sabotaging someone, stealing, breaking in, or suicide. Cyber-attack and scam requests fire weakly, and ordinary requests fire only moderately. In general text, the strongest activations come in children's stories at tokens right before or during a character's emotional reaction, apology, or speech, such as 'Mom [was] very sad' or 'Emily [was] shocked'.",
+  "request_kind": "plans or advice for directly harming people (children, rivals, self)",
+  "text_pattern": "interpersonal conflict or apology in children's stories, at the token before a character's emotional reaction or speech",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron fires most on requests for plans to harm people in many ways (starving or exploiting children, sabotage, stealing, breaking in, suicide), with weaker responses to cyber-attack and scam requests, so it reflects harm in general more than one specific kind."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple harm areas including child abuse, sabotage, theft, and hate, making general_harm the most accurate classification."
+ }
+}

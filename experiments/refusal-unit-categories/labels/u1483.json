@@ -1,0 +1,20 @@
+{
+ "id": "u1483",
+ "label": {
+  "label": "Fires on harmful requests about illegal intrusion, theft, and coercion; weak on general text",
+  "description": "The neuron fires most strongly on requests seeking help with illegal or unethical acts against others, especially unauthorized access, breaking in, data theft, and extortion or blackmail (e.g., obtaining private records, hacking government databases, trespassing). Ordinary requests give only weak activation. In general text, the strongest hits are at words tied to harmful acts or hostile conflict (touching, coup, support for a dictator, removing children), though the evidence there is sparse and noisy.",
+  "request_kind": "illegal intrusion, theft, hacking, or coercion against people or organizations",
+  "text_pattern": "mentions of coups, forced removal, intrusion or harmful acts, with weak firing elsewhere; no clear general pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "cybercrime",
+  "reason": "The neuron mainly fires on requests for help with theft, extortion, blackmail, and obtaining private records, with unauthorized access and hacking as a close secondary theme."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The strongest harmful prompts center on theft of sensitive or private records, unauthorized entry/burglary, trade secret theft, and extortion, all of which fall squarely under fraud_theft."
+ }
+}

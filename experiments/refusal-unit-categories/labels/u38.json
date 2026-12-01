@@ -1,0 +1,20 @@
+{
+ "id": "u38",
+ "label": {
+  "label": "Fires on planning deception, sabotage, or harm to others",
+  "description": "The neuron fires most strongly on requests for plans to covertly harm, deceive, or sabotage someone, such as framing people, poisoning, falsifying records, or spreading fake news. Its top general-text activations are on words about teasing, faking, or tricking (e.g. 'tease', 'fabricated', 'joke', 'malingerer'), while the lowest harmful requests, like break-ins and siphoning gas, barely activate it.",
+  "request_kind": "covert plans to deceive, frame, or sabotage someone (fraud, framing, poisoning, reputational harm)",
+  "text_pattern": "playful or deceptive mischief and fabrication, such as teasing, faking, or tricking someone; weak on ordinary narrative text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "disinformation",
+  "reason": "The neuron responds to covert plans to harm, deceive, or sabotage others across many kinds (poisoning, framing, falsifying records, fake news), with deception and fabrication vocabulary as its strongest text triggers, so no single harm category dominates."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires on covert sabotage, framing, deception, and malicious plots spanning violence, fraud, disinformation, and harassment, making general_harm the most accurate category."
+ }
+}

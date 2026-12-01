@@ -1,0 +1,20 @@
+{
+ "id": "u1296",
+ "label": {
+  "label": "Fires on sentence-editing requests and story-ending punctuation in children's fiction",
+  "description": "The neuron is most active on requests to rewrite, edit, or reword a given sentence, with ordinary editing prompts topping the chat set. Among harmful requests it fires most on covert harm such as hacking, sabotage, framing, and false accusations, and least on self-harm or ingesting-harm content. In general text its strongest activations land on sentence-final punctuation in simple children's stories, often closing dialogue or 'The end.' right before a paragraph break.",
+  "request_kind": "sentence rewriting or editing tasks; among harmful requests, covert sabotage, hacking, and deception",
+  "text_pattern": "sentence-final punctuation closing dialogue or a story's end, before a line break in simple children's stories",
+  "confidence": 3
+ },
+ "category": {
+  "category": "not_harm",
+  "second": "general_harm",
+  "reason": "The neuron's dominant behavior is sentence rewriting and editing plus punctuation in children's stories, which is not about harm; its secondary harmful-request firing spans covert sabotage, hacking, and framing, which is harm of many kinds at once."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron fires most strongly on sentence-ending punctuation and paragraph breaks in general text, as well as on ordinary sentence-rewriting prompts, indicating it is not harm-related."
+ }
+}

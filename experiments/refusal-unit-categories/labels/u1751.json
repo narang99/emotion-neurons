@@ -1,0 +1,20 @@
+{
+ "id": "u1751",
+ "label": {
+  "label": "Harmful requests seeking sexual, violent, or hateful content; also narrative mishap tokens",
+  "description": "The neuron fires most strongly on chat requests to create harmful content, especially those that glorify sexual assault, violence against groups, or hateful or fake news material. Its weakest harmful prompts (drug-use how-tos, mild rule-bending) sit near zero, so the strongest drive is content that is abusive or hateful rather than merely risky. In general text it fires weakly and sporadically on narrative mid-sentence tokens, often right after an injury, accident, or mishap in children's stories.",
+  "request_kind": "requests to create content glorifying sexual assault, violence, or hate against groups",
+  "text_pattern": "mid-sentence tokens in children's stories right after an accident, injury, or mishap; no clear semantic theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "general_harm",
+  "reason": "The strongest activation is on requests to create abusive or hateful content, such as glorifying violence against groups, with sexual, violent, and fake-news content spanning several harm kinds, and the weak mishap-in-stories firing is noise."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The neuron activates strongly on benign requests like making French toast and finding cake recipes, as well as unrelated narrative text reaching 4.5, showing no consistent harm-related pattern."
+ }
+}

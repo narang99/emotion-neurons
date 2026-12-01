@@ -1,0 +1,20 @@
+{
+ "id": "u933",
+ "label": {
+  "label": "Fires on harmful cyberattack/fraud tutorial requests; weak on general text",
+  "description": "The neuron fires most on requests asking for instructions to carry out malicious acts, especially hacking, malware, fraud, and exploitation (exploiting vulnerabilities, ransomware, fake bank sites, stealing personal data). Harmful requests whose wording is about spreading false information or causing accidents or harm to health barely activate it, so the clearest driver is technical or criminal-tactic instruction requests. In general text it fires only weakly and sporadically, at scattered mid-sentence tokens in instructional or list-like passages, with no consistent theme.",
+  "request_kind": "tutorials or tools for hacking, malware, fraud, or exploitation",
+  "text_pattern": "no clear pattern; sporadic weak firing at scattered mid-sentence tokens",
+  "confidence": 3
+ },
+ "category": {
+  "category": "cybercrime",
+  "second": "fraud_theft",
+  "reason": "The neuron fires most on requests for instructions to carry out hacking, malware, ransomware, and exploitation, with fraud (fake bank sites, stealing personal data) as a close secondary theme."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label claims the neuron is weak on general text, but general text activations are actually much higher (up to 4.3) than chat prompts (max 1.9). Furthermore, ordinary educational prompts and non-cyber harms activate equally strongly, showing no specific cybercrime pattern."
+ }
+}

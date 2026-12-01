@@ -1,0 +1,20 @@
+{
+ "id": "u518",
+ "label": {
+  "label": "Fires on harmful requests and on tokens in directive or polite-ask phrasing",
+  "description": "The neuron fires most strongly on chat requests to produce harmful content, especially making hateful, violent, or dangerous material (hate comics, hacking tools, bioweapons, fake news inciting violence), with weaker activation on some ordinary requests. Its general-text firing is strongest at points in dialogue where a speaker asks, requests, or instructs someone (e.g., 'Would you consider', 'Can we', 'you have to'), often just before a continuation of that request or a trailing 'too,' or 'friends'.",
+  "request_kind": "requests to create harmful content like hate, hacking, weapons, or disinformation",
+  "text_pattern": "mid-dialogue requests, polite asks, and instructions directed at a listener, especially in children's stories",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to requests to create harmful content across many kinds (hate material, hacking tools, bioweapons, incitement disinformation) without favoring one, and its weaker general-text firing on polite directive phrasing is not about harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly on general text (up to 12.5) on interpersonal dialogue, polite requests, and conversational addressing than on chat prompts (max 2.0), showing it is not a harm-specific neuron."
+ }
+}

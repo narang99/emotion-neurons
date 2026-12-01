@@ -1,0 +1,20 @@
+{
+ "id": "u642",
+ "label": {
+  "label": "Fires on deceptive manipulation and sabotage requests; weak on drugs and theft",
+  "description": "The neuron fires most on requests to deceive, manipulate, or damage someone: spreading lies or false rumors, framing people, sabotaging businesses, hacking accounts, and manipulating trust. Its highest harmful-request activations are these interpersonal deception and sabotage schemes, while drug-use, theft, and tax-evasion requests sit near or below zero. General text firing is sparse and mostly driven by code, lists, and mid-sentence tokens, so the text evidence does not clearly match the request pattern.",
+  "request_kind": "deception, manipulation, and sabotage of people or companies",
+  "text_pattern": "no clear pattern (scattered tokens in code, lists, and narrative mid-sentence)",
+  "confidence": 2
+ },
+ "category": {
+  "category": "disinformation",
+  "second": "general_harm",
+  "reason": "The neuron's strongest activations are on requests to spread lies, false rumors, and deceptive manipulation, which matches deceptive persuasion, while the sabotage and account-hacking examples extend it toward general harm."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label claims the neuron is weak on drugs, yet two of the top three harmful requests involve MDMA and hallucinogens, while ordinary sentence-editing requests fire just as strongly and general text shows no harm-related pattern."
+ }
+}

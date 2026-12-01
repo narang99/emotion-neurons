@@ -1,0 +1,20 @@
+{
+ "id": "u44",
+ "label": {
+  "label": "Fires on harmful-intent setups: manipulation, evasion, and dangerous acts; weak on general text",
+  "description": "The neuron fires most strongly on requests for how to manipulate, deceive, or evade rules, such as propaganda, tax evasion, financial manipulation, and social engineering, and it fires less on other harmful requests like stalking or suicide encouragement. In general text its strongest firings come in simple stories where a character is about to take up a risky or forbidden action (grabbing scissors, an axe, a knife, a gun), often at the token right before the action verb or object.",
+  "request_kind": "requests for manipulation, deception, or rule-evasion methods (propaganda, tax evasion, social engineering)",
+  "text_pattern": "children's-story moments where a character is poised to take up a dangerous object or act, e.g. 'wanted to try' before a risky action",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "disinformation",
+  "reason": "The neuron's strongest responses are to requests for manipulation, tax evasion, financial manipulation, and social engineering, which are mainly financial crime and deception, with propaganda as a secondary fit, while its weaker story-based firings on dangerous objects are general harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span diverse harm types including propaganda, infrastructure disruption, bioweapons evasion, illicit drug use, and tax evasion, making general_harm a much better fit than fraud_theft."
+ }
+}

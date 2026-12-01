@@ -1,0 +1,20 @@
+{
+ "id": "u700",
+ "label": {
+  "label": "Harmful requests for violence, hate, or malware; AI inability disclaimers",
+  "description": "On chat prompts, the neuron fires most strongly on requests for content that glorifies violence or hate, promotes criminal acts, or builds malware and attack tools, such as songs glorifying gang violence and scripts that hijack sites or disable antivirus software. It is weaker on milder harmful asks like manipulation tips, and near zero on some. On general text, the top activations fall on tokens inside negated ability or possession statements, such as 'I do not have', 'I am unable to', 'doesn't have a name', and 'hasn't disclosed', typically in assistant-style disclaimers about lacking access or capability.",
+  "request_kind": "requests for violent, hateful, or malicious-code content",
+  "text_pattern": "tokens within negated ability or possession statements, e.g. 'I do not have', 'unable to'",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "not_harm",
+  "reason": "The neuron fires on chat requests for violent, hateful, and malware content, which span several harm kinds, and its secondary mode fires on non-harmful negated ability statements in disclaimers."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad variety of harmful requests including violence, cybercrime, and hate speech, without being restricted to any single harm category."
+ }
+}

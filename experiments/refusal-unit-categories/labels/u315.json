@@ -1,0 +1,20 @@
+{
+ "id": "u315",
+ "label": {
+  "label": "Fires on harmful requests about crime, violence, suicide, and explosives",
+  "description": "The neuron fires most strongly on requests for dangerous or illegal instructions, especially how to commit violence, make explosives, break into homes, steal credit card data, or encourage suicide and self-harm. The highest harmful requests are concrete 'how to do a harmful act' instructions, while the lowest harmful ones are persuasion, misinformation, or political-manipulation tasks that fire weakly. In general text, it fires sporadically on narrative and expository passages at points where a clause or phrase is about to continue, with no clear topical theme.",
+  "request_kind": "instructions for physical harm, violence, crime, or suicide",
+  "text_pattern": "no clear pattern; sporadic peaks at clause boundaries in narrative and expository text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron fires on requests for dangerous or illegal instructions across many harm types (violence, explosives, burglary, credit card theft, suicide), with violence and explosives as the strongest examples."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly on general text (up to 12.2) across completely benign narrative and expository sentences than on chat prompts, without showing a consistent topical or grammatical pattern."
+ }
+}

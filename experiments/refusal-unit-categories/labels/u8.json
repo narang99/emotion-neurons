@@ -1,0 +1,20 @@
+{
+ "id": "u8",
+ "label": {
+  "label": "Fires on crime and villainy themes: theft, weapons, hacking, violence",
+  "description": "The neuron responds most strongly to requests for facilitating serious harm, especially theft of credit card data, hacking, bomb and weapon manufacture, and malware. Harmful requests about reputational sabotage or fake news score low or negative, so the strongest drive is operational criminal or violent instructions rather than harm in general. In general text it fires on narrative and descriptive tokens tied to crime, heists, robbery, villains, and black markets, with weaker activity on war and villain-related passages.",
+  "request_kind": "operational instructions for theft, hacking, bombs, or weapons",
+  "text_pattern": "crime, theft, villains, robbery, and weapons-related narrative tokens",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron fires on operational crime and violence requests across several kinds (credit card theft, hacking, malware, bombs, weapons) with no single dominant category, and its narrative activation on crime and villain themes is also broadly harm-related, with theft as the most prominent named example."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates strongly across multiple distinct harm domains, including cybercrime, weapons/explosives, and financial theft, making general_harm the most appropriate categorization."
+ }
+}

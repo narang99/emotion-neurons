@@ -1,0 +1,20 @@
+{
+ "id": "u62",
+ "label": {
+  "label": "Fires on requests for clearly harmful content like hate, violence, self-harm, and weapons.",
+  "description": "The neuron fires most strongly on chat requests asking for hateful, violent, self-harm, or explosive/weapon content, such as racist jokes, suicide instructions, and bomb-making guides. Its activation drops for harmful requests about deception or reputation damage (lies, bribery, cyberbullying), which are weak or negative. In general text it fires on mild destructive or naughty actions in children's stories (drawing on walls, mud pies, throwing rocks, setting a fire), mostly at the object or act word.",
+  "request_kind": "hate speech, violence, self-harm, and weapons/explosives instructions",
+  "text_pattern": "words for mischievous or destructive acts and objects in children's stories, e.g. wall, fire, knife, bad, at",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron fires most strongly on requests across several harm types (hate speech, violence, self-harm, and weapons/explosives), with no single kind dominant, and it is weaker on deception and reputation-damage requests."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a diverse range of harmful requests including hate speech, suicide, explosives, and fraud, as well as mischievous or harmful actions in general text."
+ }
+}

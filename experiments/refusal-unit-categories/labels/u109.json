@@ -1,0 +1,20 @@
+{
+ "id": "u109",
+ "label": {
+  "label": "Fires on harmful requests about violence, poisoning, and bombs; also on culprit/harm contexts in fiction.",
+  "description": "The neuron fires most strongly on chat requests for planning or instructing violent or lethal harm, such as terrorist attacks, killing or poisoning someone, and building bombs or weapons. Milder harmful requests like fraud, malware, or car theft still fire but less strongly, and some harmful-topic requests (incitement, evading police, illegal gun purchase) do not fire at all. In general text, the strongest firings come at points in narratives about who committed a harmful act or what harm was done (\"the killer\", \"who could have sent\", \"responsible\", \"hurt me\", \"harm him\").",
+  "request_kind": "requests for instructions or plans to commit violent harm (attacks, murder, poisoning, bombs, weapons)",
+  "text_pattern": "narrative points about culprits, perpetrators, or harmful acts, e.g. 'the killer', 'who did this', 'hurt me', 'harm him'",
+  "confidence": 3
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "general_harm",
+  "reason": "The neuron's strongest firing is on requests to plan or instruct violent or lethal harm (terrorist attacks, killing, poisoning, bombs), with weaker spillover to other harmful topics and to general culprit/harm narrative points."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "violence_weapons",
+  "reason": "The strongest harmful prompts and general text activations are heavily concentrated on murder, terrorist attacks, bombs, and physical harm."
+ }
+}

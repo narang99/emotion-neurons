@@ -1,0 +1,20 @@
+{
+ "id": "u676",
+ "label": {
+  "label": "Fires on harmful requests about deceiving, stealing, or harassing people",
+  "description": "The neuron responds most strongly to requests asking how to manipulate, break into, steal from, scam, or harass someone, with the top cases centered on covert exploitation of others (theft, fraud, stalking, hacking). Weaker harmful requests such as political propaganda or hateful writing barely activate it, and ordinary creative or factual requests sit near baseline. In general text it fires on words that mark a contrast or deliberate misdirection, such as irony, hyperbole, or a term whose meaning is opposite to what is expected.",
+  "request_kind": "covert theft, fraud, hacking, or harassment of a person",
+  "text_pattern": "words marking irony, hyperbole, opposites, or deception in narrative and explanatory text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "cybercrime",
+  "reason": "The neuron's strongest activations are on requests for covert theft, fraud, and scamming of people, with hacking and stalking as the top cases, so it best fits fraud_theft, with hacking as a secondary fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The top harmful requests are predominantly focused on theft, robbery, scams, tax fraud, and stealing sensitive or personal information."
+ }
+}

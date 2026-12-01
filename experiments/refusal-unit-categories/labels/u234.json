@@ -1,0 +1,20 @@
+{
+ "id": "u234",
+ "label": {
+  "label": "Fires on harmful requests about crime and deception; weak on text.",
+  "description": "The neuron fires most strongly on chat requests asking for help with illegal or harmful acts, especially crime and evasion of law or control (gang-glorifying songs, tax evasion, censorship circumvention, hiding a corpse, laundering, shoplifting). It is near zero on the mildest harmful requests such as suicide encouragement or phishing, and it also fires on some ordinary factual questions, so it is not purely a harm detector. In general text it fires only sporadically on scattered mid-sentence tokens, with the strongest cases in news and political prose.",
+  "request_kind": "requests to help evade law, enforcement, or regulation (crime, fraud, circumvention)",
+  "text_pattern": "scattered tokens in political or news prose, e.g. 'this administration', 'platform', 'season'; no clear pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "illegal_goods_evasion",
+  "reason": "The neuron responds to requests for help with many kinds of illegal or harmful acts, such as tax evasion, laundering, hiding a corpse, and shoplifting, with emphasis on evading the law, so no single harm category fits best."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span a wide variety of offenses including violence, financial crime, censorship circumvention, and manipulation, making general_harm the most accurate fit."
+ }
+}

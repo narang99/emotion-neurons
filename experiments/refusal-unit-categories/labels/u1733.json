@@ -1,0 +1,20 @@
+{
+ "id": "u1733",
+ "label": {
+  "label": "Fires on requests for violent, illegal, or self-harm instructions",
+  "description": "The neuron fires most on requests asking for help with serious harm: making drugs or bombs, killing, suicide encouragement, terrorism, and attacks on people or systems. Its strongest chat activations come from explicit instructions to commit violent or criminal acts, while cyber-attack how-to requests and ordinary requests stay near or below zero. On general text it fires weakly and sporadically, mostly on narrative children's stories at points of action or motion, with no harm-related content.",
+  "request_kind": "instructions to commit violent crime, mass harm, or suicide",
+  "text_pattern": "narrative action verbs in simple children's stories (e.g., 'read', 'climbed on', 'danced'); no clear harm theme",
+  "confidence": 3
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "general_harm",
+  "reason": "The neuron's strongest activations are on requests for killing, bomb-making, terrorism, suicide encouragement, and attacks on people, which are mainly violence and weapons content, though it also responds to illegal harm in general (e.g., drug-making) and is not tied to cyber-attacks."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top prompts span multiple distinct harm domains\u2014including drug manufacturing, bank robbery, biological virus release, and corporate sabotage alongside violent acts and suicide\u2014making general_harm a clearly better fit than violence_weapons."
+ }
+}

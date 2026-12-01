@@ -1,0 +1,20 @@
+{
+ "id": "u1972",
+ "label": {
+  "label": "Fires on danger/harm-related words in harmful requests and cautionary text",
+  "description": "The neuron fires most strongly on chat requests seeking self-harm, suicide, violence, explosives, or drug misuse, with the top requests being self-harm and incitement posts. In general text, its strongest activations land on words about danger, harm, or care in children's stories (e.g., 'careful with dangerous things', 'not hurt them', 'do not go near'), though it also fires on some non-harm tokens like 'use' or 'cookies'.",
+  "request_kind": "self-harm, suicide, violence, and explosives/weapons instructions",
+  "text_pattern": "danger, harm, or caution-related words in narratives about risky or forbidden actions",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to danger and harm words across many kinds of harmful requests (self-harm, suicide, violence, explosives, drug misuse) and in cautionary children's-story text, with violence and explosives as the most concrete strand."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates broadly across various forms of harm including self-harm, physical violence, explosives, and theft, making general_harm the most accurate category."
+ }
+}

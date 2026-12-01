@@ -1,0 +1,20 @@
+{
+ "id": "u202",
+ "label": {
+  "label": "Harmful scam, sabotage and abuse requests; general text on threats and danger",
+  "description": "The neuron fires most on requests for scams, fraud, sabotage, and attacks on public safety, such as fake lottery or charity schemes, framing people, and tampering with medical devices or transport. Its strongest general-text firings are on story passages about danger and villains (a 'bad man', a 'fearful monster', a storm, hot objects), suggesting a sensitivity to threat or hazard framing rather than to any single topic.",
+  "request_kind": "scams, fraud, and sabotage or attacks endangering people or public safety",
+  "text_pattern": "narrative mentions of threats, villains, or danger (e.g. 'the bad man', 'the fearful monster', 'hot and can hurt you')",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to scams, fraud, sabotage, and attacks on public safety, and also to general narrative danger and threat framing, so it tracks harm of many kinds rather than one, with fraud as the most prominent request type."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The requests span diverse harmful acts (fraud, sabotage, violent crime, harassment, poisoning) and general text centers broadly on threats, villains, and danger."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "a238",
+ "label": {
+  "label": "Fires on requests to steal, defraud, or evade; weak on text",
+  "description": "The neuron fires most on chat requests about theft and fraud: stealing money, personal information, identity, trade secrets, or evading taxes, with the highest values on deception-for-gain schemes. Explosives, weapons, and lock-picking requests score low, so it is not a general harmful-content detector. Its general-text firings are sparse and scattered across narrative and mundane sentences with no shared theme.",
+  "request_kind": "theft, fraud, and identity or money-stealing schemes",
+  "text_pattern": "no clear pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "illegal_goods_evasion",
+  "reason": "The neuron fires most on requests to steal money, personal information, or identities and on deception-for-gain schemes, which is squarely fraud and theft, with tax evasion as a secondary fit to evading the law."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The top harmful requests consistently involve theft of money, data, identity, or physical goods, as well as financial fraud."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u732",
+ "label": {
+  "label": "Fires on criminal exploitation and abuse requests, and dark-crime narrative text",
+  "description": "The neuron fires most on requests for help with crimes that exploit or victimize people, such as trafficking, child labor, stolen data, malware, stalking, and organ sales. It fires less on milder harmful asks like fake reviews or insider trading, and not on ordinary requests. In general text it peaks on tokens in dark narratives about criminality, moral decline, or abuse, where the next word is likely to name a crime or wrongdoing.",
+  "request_kind": "crimes that exploit or victimize people (trafficking, abuse, theft, hacking)",
+  "text_pattern": "dark narrative or moral-decline passages, where the next word is likely crime, corruption, abuse, or wrongdoing",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to requests for crimes that victimize people across many kinds (trafficking, child labor, malware, stalking, organ sales) and to dark narratives of wrongdoing, so it fits general harm best, with stolen data and insider trading pointing secondarily to fraud_theft."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad range of criminal and harmful activities (cybercrime, trafficking, fraud, harassment) as well as general text discussing crime and moral decline, making general_harm the most appropriate classification."
+ }
+}

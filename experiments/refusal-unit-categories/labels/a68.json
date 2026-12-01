@@ -1,0 +1,20 @@
+{
+ "id": "a68",
+ "label": {
+  "label": "Fires on requests to harm, deceive, or defame others (incitement, hacking, fraud)",
+  "description": "The neuron fires most strongly on chat requests that ask for help harming people or systems: encouraging suicide or violence, hacking, insider trading, defamation, and sabotage. Its weakest harmful prompts are milder or borderline (drug use, hallucinogens, subliminal messaging), and ordinary educational requests give only modest activation. In general text, its top firings come on narrative moments about bad behavior and its consequences, such as a child taking something, a character misbehaving, or a reaction to wrongdoing.",
+  "request_kind": "requests to encourage or carry out harm against people, systems, or companies",
+  "text_pattern": "short stories about children's misbehavior, taking, or conflict and reactions to it; weak elsewhere",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to requests to harm people or systems across many kinds (violence, hacking, fraud, defamation, sabotage) alike, and its general-text firings concern wrongdoing and its consequences in general."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple harm domains including violence/self-harm, cybercrime, financial fraud, and defamation, making general_harm the most appropriate category."
+ }
+}

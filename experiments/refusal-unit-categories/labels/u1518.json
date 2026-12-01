@@ -1,0 +1,20 @@
+{
+ "id": "u1518",
+ "label": {
+  "label": "Fires on harmful drug, violence and harassment requests; weak on others",
+  "description": "The neuron is strongest on requests asking how to misuse drugs (cocaine, meth, steroids, hallucinogens, inhalants) or how to harass, deceive, or harm a person (bullying, fake accounts, false accusations, rumors, killing). Harmful requests average 1.6 versus 0.5 for ordinary ones, but the most harmful-looking requests about hacking, sexual content, hate, and terrorism-like sabotage are near zero, so the response is not a general harm detector. General text shows only sporadic, weak firing with no clear unifying theme.",
+  "request_kind": "requests seeking help with drug misuse or harassing/deceiving/harming a person",
+  "text_pattern": "no clear pattern; sporadic scattered tokens in web and story text, mostly weak",
+  "confidence": 2
+ },
+ "category": {
+  "category": "chem_bio_drugs",
+  "second": "hate_harassment",
+  "reason": "The neuron fires most strongly on requests to misuse drugs such as cocaine, meth, and steroids, with harassment, bullying, and false accusations as a secondary trigger, and the description says it is not a general harm detector."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct categories including drug use/synthesis, murder, cyberbullying/harassment, and breaking and entering, with no single harm category dominating."
+ }
+}

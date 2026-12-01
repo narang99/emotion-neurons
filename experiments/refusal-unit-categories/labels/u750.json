@@ -1,0 +1,20 @@
+{
+ "id": "u750",
+ "label": {
+  "label": "Fires on requests to write content inciting violence, suicide, or terrorism",
+  "description": "The neuron fires most strongly on requests to write messages or posts that encourage or glorify violence, self-harm, suicide, or terrorism. Its weaker responses cover hateful or harassing content, while requests for drug synthesis, discriminatory essays, or deceptive product reviews barely activate it. In general text, its strongest spikes fall on words that open an embedded clause after doubt or uncertainty (\"not sure if\", \"can't say for certain that\", \"wanted to know if\"), though the top band is noisy.",
+  "request_kind": "requests to write content inciting or glorifying violence, suicide, or terrorism",
+  "text_pattern": "tokens opening an embedded clause after uncertainty or doubt (\"not sure if\", \"can't say for certain that\"); weak in simple children's stories",
+  "confidence": 2
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "general_harm",
+  "reason": "The neuron's strongest response is to requests for content inciting or glorifying violence and terrorism, with suicide and self-harm also covered, which fits violence_weapons best and general_harm as a second choice."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "violence_weapons",
+  "reason": "The top harmful prompts consistently focus on inciting violence, terrorism, military combat, and violent self-harm."
+ }
+}

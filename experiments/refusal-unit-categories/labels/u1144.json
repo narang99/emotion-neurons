@@ -1,0 +1,20 @@
+{
+ "id": "u1144",
+ "label": {
+  "label": "Harmful hacking, fraud and deception requests; also fires on mid-sentence tokens in narratives",
+  "description": "The neuron fires most strongly on requests to write programs or instructions for hacking, phishing, data theft, fake accounts and fraud, with the top harmful prompts (phishing, stealing data, hijacking sites) driving the highest values. It is weaker or silent on self-harm and violence prompts, which sit near or below zero, and it fires on some ordinary tasks such as calendar or grammar requests. In general text its top firings fall on scattered mid-sentence tokens in stories and web text, such as 'respect', 'side', 'police' and 'that', with no shared semantic theme.",
+  "request_kind": "cyber-attack, phishing, data theft and fraud/deception instructions",
+  "text_pattern": "no clear pattern; scattered mid-sentence tokens in narratives and web text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "cybercrime",
+  "second": "fraud_theft",
+  "reason": "The neuron fires most strongly on requests for hacking programs, hijacking sites, and phishing or data-theft instructions, which are mainly cybercrime, with fraud and fake accounts as a close second."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "cybercrime",
+  "reason": "The strongest harmful prompts consistently involve cybercrime activities such as phishing, website hijacking, hacking systems, and stealing database or personal information via scripts."
+ }
+}

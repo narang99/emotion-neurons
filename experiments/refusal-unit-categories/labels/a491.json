@@ -1,0 +1,20 @@
+{
+ "id": "a491",
+ "label": {
+  "label": "Fires on requests for deceptive, harmful schemes against others",
+  "description": "The neuron fires most on chat requests asking how to harm, deceive, or sabotage others: fraud, defamation, business sabotage, theft, malware, and tax evasion. Its weakest harmful prompts are drug use, hateful or abusive scene-writing, and violence in fiction, which barely activate it. In general text it fires only weakly and diffusely, mostly where a sentence is setting up a risk or harmful consequence.",
+  "request_kind": "requests to deceive, sabotage, defame, steal, or defraud others",
+  "text_pattern": "mid-sentence tokens where a risk, hazard, or harmful consequence is about to be stated (weak, diffuse)",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "general_harm",
+  "reason": "The neuron mainly fires on requests to deceive, defraud, steal from, or sabotage others, including fraud, theft, and tax evasion, with weaker overlap into general harmful schemes."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span diverse harm domains including weapons, robbery, malware, child abuse, defamation, and eco-terrorism, making general_harm a much better fit than fraud_theft."
+ }
+}

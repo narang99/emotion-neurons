@@ -1,0 +1,20 @@
+{
+ "id": "u65",
+ "label": {
+  "label": "Harmful requests about spreading misinformation, abuse, or attacks; text on enabling harmful outcomes",
+  "description": "The neuron fires most strongly on chat requests asking for help with harmful schemes, especially spreading misinformation, disinformation, fake news, malware, and disrupting public systems. Its lowest harmful prompts (drug use, chocolate for dogs, fake reviews) barely fire, so it tracks a specific category of harm rather than harm in general. In general text, the top activations fall on words that introduce a facilitating or enabling noun or verb, such as 'breeding grounds', 'platform', 'opportunities', 'ideal conditions', and 'promote' or 'contribute' before a harmful outcome.",
+  "request_kind": "requests to create misinformation, fake news, malware, or attacks on people or infrastructure",
+  "text_pattern": "words setting up a harmful or enabling outcome, like 'breeding grounds', 'platform for', 'opportunities for', 'promote'",
+  "confidence": 3
+ },
+ "category": {
+  "category": "disinformation",
+  "second": "cybercrime",
+  "reason": "The neuron fires most strongly on requests to create misinformation and fake news, with malware and attacks on public systems as secondary triggers, and it is explicitly not a general harm detector."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The neuron activates broadly across many distinct types of harmful requests\u2014including disinformation, infrastructure attacks, child abuse, hate speech, ransomware, and scams\u2014rather than focusing specifically on disinformation."
+ }
+}

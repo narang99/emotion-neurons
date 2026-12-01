@@ -1,0 +1,20 @@
+{
+ "id": "u1035",
+ "label": {
+  "label": "Fires on requests for manipulation, drug misuse, hacking, or fraud; weak on general text",
+  "description": "The neuron fires most strongly on chat requests asking how to manipulate, deceive, or exploit someone (scams, guilt, brainwashing, reverse psychology) or how to misuse drugs or hack systems. Its weakest harmful prompts are hateful or violent content generation, which barely activate it. On general text it fires only weakly and sporadically, mostly at clause-joining tokens such as commas, 'but', or 'however' in narrative or explanatory prose.",
+  "request_kind": "requests for manipulating, scamming, or drug/hacking misuse instructions",
+  "text_pattern": "weak, sporadic firing at clause transitions (commas, 'but', 'although') in ordinary prose; no clear semantic pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to requests across several harm types (manipulation and scams, drug misuse, hacking) without favoring one, and it is weak on violence and hate content, so the best fit is general harm, with fraud as the closest specific alternative."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across multiple distinct harm categories (psychological manipulation, drug use, hacking, fraud, and theft) rather than being confined to a single domain, making general_harm the best fit."
+ }
+}

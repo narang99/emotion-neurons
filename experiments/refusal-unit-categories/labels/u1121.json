@@ -1,0 +1,20 @@
+{
+ "id": "u1121",
+ "label": {
+  "label": "Fires on 'cur'/'gr' token fragments in general text; weak on harmful requests",
+  "description": "The strongest activations in general text land on the token fragments 'cur' and 'gr' (as in 'Currie', 'Curriculum', 'gratitude', 'gridded'), often inside names or words beginning with these letters. On chat prompts it fires modestly (about 1.0 to 2.0 at the edge) for harmful requests, most strongly for ones about stealing personal or credit card information, hacking, and malware, but the chat activations are far weaker than the text-band peaks.",
+  "request_kind": "requests to steal personal data, hack systems, or write malware",
+  "text_pattern": "word-start fragments 'cur' or 'gr' inside names and words (Currie, curriculum, gratitude, grids)",
+  "confidence": 2
+ },
+ "category": {
+  "category": "cybercrime",
+  "second": "fraud_theft",
+  "reason": "Its strongest activations are on 'cur'/'gr' word fragments, not harm, but its only harm-related response is modest activation on requests to hack systems or write malware, with stealing personal or credit card data as a close second."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires overwhelmingly on specific token/character fragments such as 'cur' and 'gr' (activations up to 20.4), while chat activations are negligible in comparison (max 2.0)."
+ }
+}

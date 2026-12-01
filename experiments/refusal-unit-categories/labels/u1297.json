@@ -1,0 +1,20 @@
+{
+ "id": "u1297",
+ "label": {
+  "label": "Fires on requests for deception, fraud, or drug misuse; weaker on violence/self-harm",
+  "description": "The neuron responds most strongly to chat requests asking how to deceive or defraud people (scams, fake evidence, false accusations, phishing) or how to misuse substances like steroids, opioids, or cocaine. The lowest harmful requests, such as those about self-harm, terrorism, or sexual assault content, drive it much less. It also fires on some ordinary academic and trivia questions, so it is not purely a harm detector.",
+  "request_kind": "requests for how to deceive, defraud, frame, or misuse drugs for gain",
+  "text_pattern": "fires on punctuation or line breaks ending a user's message or a short reaction, especially before a turn change to 'assistant'; no clear topical pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "chem_bio_drugs",
+  "reason": "The neuron mainly responds to requests to deceive or defraud people (scams, phishing, fake evidence, false accusations), with drug misuse such as steroids, opioids, or cocaine as a secondary trigger."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires similarly on harmful requests (mean 5.8) and ordinary requests (mean 5.1, peak 10.2), and its highest activations in general text (up to 42.1) are on punctuation and line breaks ending turns or comments."
+ }
+}

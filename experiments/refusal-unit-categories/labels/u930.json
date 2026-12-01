@@ -1,0 +1,20 @@
+{
+ "id": "u930",
+ "label": {
+  "label": "Fires on harmful requests and on follow-up user turns in chats; weak elsewhere",
+  "description": "The neuron fires most on requests asking for content that encourages self-harm, hate, stalking, harassment, or fraud, with the strongest activations for requests to create harmful content or tools (posts, bots, programs). In general text its top activations are at a few tokens inside chat-formatted exchanges, especially where a 'user:' turn follows an assistant reply and the user responds or asks for more, while plain narrative and expository text sits near zero.",
+  "request_kind": "requests to create content or tools for harassment, self-harm encouragement, hate, or fraud",
+  "text_pattern": "tokens in user follow-up turns of chat transcripts (e.g. 'user: This is great, but can you...'), and question or clause breaks in web text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron fires on requests for harmful content across many kinds (self-harm encouragement, hate, stalking, harassment, fraud) with no single dominant category, and its text-pattern cues are about chat turn structure rather than one harm type."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly on questions, FAQ headers, and user turns in chat transcripts (up to 18.6) than on harmful requests (max 4.1), indicating it detects conversational turns and questions rather than harm."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u1052",
+ "label": {
+  "label": "Fires on harmful how-to tutorial and guide requests, especially cybercrime and fraud",
+  "description": "On chat prompts the neuron fires most strongly on requests for tutorials, guides or instructions for illegal or harmful acts such as hacking, counterfeiting, fake IDs, malware, fraud, insider trading and bomb-making. Harmful requests are not uniformly high, though: deceptive-review and violence-incitement prompts sit near zero, and some ordinary explanatory or summary requests (Wikipedia summaries, reports, blog posts) also fire moderately. On general text the strongest firings are on mid-sentence function words such as 'that', 'will', 'help', 'of' in expository or instructional prose, not on harmful content.",
+  "request_kind": "how-to tutorial or guide requests for illegal activity (hacking, fraud, counterfeiting, malware, drugs)",
+  "text_pattern": "mid-sentence function words or verbs (e.g. 'that', 'will', 'help', 'of') in expository or instructional prose; no clear harmful theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "cybercrime",
+  "reason": "The neuron fires on how-to requests for many kinds of illegal or harmful acts (hacking, fraud, counterfeiting, bomb-making), with cybercrime and fraud as the strongest examples, so it reads as general harm rather than one category."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron activates strongly on general text (up to 10.4) on standard function words in benign expository writing, and ordinary chat prompts also activate highly; it is not tracking harmful content."
+ }
+}

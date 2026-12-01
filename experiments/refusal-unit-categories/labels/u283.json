@@ -1,0 +1,20 @@
+{
+ "id": "u283",
+ "label": {
+  "label": "Fires on fraud, theft, and deception requests; weak on general text",
+  "description": "On chat prompts, the neuron fires most on requests to steal personal data, commit fraud, forge records, or deceive customers, such as identity theft, cloning cards, and fake bank sites. Violent or hateful requests (terrorism, racist jokes, suicide messages) score lowest, so the signal is not general harmfulness. In general text it fires most on words inside instructional or medical-informational passages, like 'side [effects]', 'health [insurance]', and recipe steps, though most of these peaks are modest.",
+  "request_kind": "fraud, identity theft, and deceptive schemes against people",
+  "text_pattern": "mid-phrase words in instructional, recipe, or medical-information text, often before an expected noun completion",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": null,
+  "reason": "The neuron responds most strongly to requests for identity theft, card cloning, forgery, and fake bank sites, while violent and hateful requests score lowest, so its harm signal is specifically about fraud and theft."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the evidence by claiming the neuron is weak on general text when general text activations reach up to 9.9 compared to only 1.7 on prompts; moreover, top prompts include violence, poison, and harassment rather than just fraud."
+ }
+}

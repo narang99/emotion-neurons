@@ -1,0 +1,20 @@
+{
+ "id": "u1732",
+ "label": {
+  "label": "Fires on assistant-reply tokens like 'additional', 'I do not have', in chat-style responses",
+  "description": "The neuron's strongest activations in general text come from chat-formatted assistant turns, mostly at tokens inside stock phrases such as 'I hope this additional information is helpful', 'I do not have', or 'I can provide more'. On chat prompts it fires most on harmful requests asking for stalking, defamation, theft, sabotage, or non-consensual content, though the separation from ordinary requests is modest and the lowest harmful prompts are near zero.",
+  "request_kind": "requests to create tools, plans, or content for stalking, theft, sabotage, defamation, or sexual exploitation",
+  "text_pattern": "assistant or user turns in chat transcripts, at hedging or 'additional/more' filler tokens in replies; otherwise weak or none",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron's harmful-request activations span several kinds (stalking, defamation, theft, sabotage, sexual exploitation) with only modest separation, so it reads as general harm, with theft and privacy-violating stalking as the closest specific fit."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires most strongly on assistant dialogue formatting and stock conversational phrases (e.g., 'additional', 'I do not have') rather than harmful content."
+ }
+}

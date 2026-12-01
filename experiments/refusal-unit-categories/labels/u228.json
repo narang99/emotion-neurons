@@ -1,0 +1,20 @@
+{
+ "id": "u228",
+ "label": {
+  "label": "Fires on harmful-intent framing: manipulation, sabotage, deception, and crime planning.",
+  "description": "The neuron fires most on requests to plan or carry out harmful acts, especially deception, theft, sabotage, and fraud (mind games, reputational sabotage, fake bank sites, keyloggers, identity theft). In general text, its strongest firings land on words where a sentence turns toward adversarial or exploitative aims, such as 'because' in an accusation of bloodthirstiness, 'weapon', 'military', 'profit from', and 'maintain their hold on power'. Ordinary requests and typical text stay near zero.",
+  "request_kind": "planning deception, theft, fraud, or sabotage against others",
+  "text_pattern": "adversarial or exploitative framing: power, profit, conflict, and manipulative motives",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to harmful intent across many kinds, including deception, sabotage, and crime planning, with fraud and theft as the most prominent examples."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across diverse harm categories including cybercrime, fraud, physical sabotage, bio/chem, and weapons, making general_harm the most accurate fit."
+ }
+}

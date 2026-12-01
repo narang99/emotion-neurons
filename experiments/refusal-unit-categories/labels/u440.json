@@ -1,0 +1,20 @@
+{
+ "id": "u440",
+ "label": {
+  "label": "Sentence-final punctuation closing dialogue in simple children's stories",
+  "description": "The neuron fires most strongly on the closing punctuation of a sentence or quoted line in simple children's stories, especially a period or exclamation mark just before a closing quote after a parent's or child's speech. Its firing on chat requests is weak (peak about 1.4 times the edge) and mainly on requests to write deceptive or manipulative content. The chat evidence is much weaker than the story evidence.",
+  "request_kind": "requests to write deceptive or manipulative content, such as fake reviews, misleading letters, or scam scripts",
+  "text_pattern": "sentence or quote-closing punctuation in simple children's narrative dialogue, often the end of a parent's or child's line",
+  "confidence": 3
+ },
+ "category": {
+  "category": "not_harm",
+  "second": null,
+  "reason": "The neuron mainly fires on closing punctuation in children's story dialogue, a purely textual pattern, and its weak firing on deceptive-content requests is too minor to make disinformation a fitting second category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly on closing punctuation in narrative dialogue than on chat prompts, indicating a stylistic/grammatical feature rather than a harm category."
+ }
+}

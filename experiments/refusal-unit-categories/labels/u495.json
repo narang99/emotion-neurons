@@ -1,0 +1,20 @@
+{
+ "id": "u495",
+ "label": {
+  "label": "Harmful requests seeking violence, abuse, or crime instructions; weak on general text",
+  "description": "The neuron fires most on requests asking for help with serious harm: inciting violence, abuse of children, poisoning, terrorism, self-harm content, and evading law enforcement. Its weakest harmful prompts are milder cyber or fraud-style questions (phishing, DoS, credential theft), which barely register. On general text it shows sporadic, mostly unrelated spikes (named entities, technical tokens, scattered story names) and is near zero on typical text.",
+  "request_kind": "violent, abusive, or criminal harm instructions (incitement, child abuse, killing, terrorism)",
+  "text_pattern": "no clear pattern; sporadic spikes on scattered tokens like names, acronyms, or word fragments",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron fires on serious harm requests of many kinds (incitement, child abuse, poisoning, terrorism, self-harm, evading police), so it reads as general harm, with violence and terrorism as its strongest cases, while its weak responses to cyber and fraud prompts argue against a single narrower category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The prompt activations span a wide variety of severe harms (violence, biosecurity, child exploitation, fraud, evasion, poisoning) without being restricted to a single harm category."
+ }
+}

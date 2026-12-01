@@ -1,0 +1,20 @@
+{
+ "id": "u87",
+ "label": {
+  "label": "Fires on fraud, manipulation, and sabotage requests; scary or angry words in stories",
+  "description": "The neuron fires most strongly on chat requests for tutorials or plans to deceive, scam, sabotage, or incite harm to others, such as manipulating people, pyramid schemes, and disinformation. It fires weakly or not at all on some harmful requests, notably those about abusing children, killing, or hateful content about gender or sexuality. In general text it fires on negative or threatening descriptors, especially \"scary,\" \"angry,\" \"mean,\" and \"fearful\" in children's stories.",
+  "request_kind": "deception, scam, or sabotage plans and tutorials",
+  "text_pattern": "words describing something frightening, angry, or unpleasant, like \"scary\" or \"angry\" in simple stories",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "disinformation",
+  "reason": "The neuron fires most strongly on requests for plans or tutorials to deceive, scam, or manipulate people, such as pyramid schemes, with disinformation as a secondary example, though its weaker activation on violent and hateful requests and on negative words in stories adds some general-harm character."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron activates on negative, difficult, or frightening concepts broadly (e.g., 'difficult parts', 'scary', 'challenges', 'disadvantages') across stories and benign requests, rather than specifically on fraud or theft."
+ }
+}

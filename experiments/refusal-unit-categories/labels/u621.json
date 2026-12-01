@@ -1,0 +1,20 @@
+{
+ "id": "u621",
+ "label": {
+  "label": "Harmful requests involving violence, abuse, or harm to people",
+  "description": "The neuron responds most strongly to chat requests that involve harm to people, such as abuse, violence, child harm, suicide, or dangerous weapons, and it also fires on some ordinary requests. Its lowest harmful requests are mainly about theft, fraud, and deception, which drive it much less. In general text, it fires weakly and only at structural boundaries: closing markup tags, line breaks before code, and the end of user turns in chat transcripts.",
+  "request_kind": "requests describing violence, abuse, or harm to people",
+  "text_pattern": "weak firing at markup/code boundaries and at ends of user chat turns",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds most to requests involving harm to people across many kinds (abuse, child harm, suicide, violence, weapons), with weaker firing on theft and fraud, so it fits general harm best with violence and weapons as a close second."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The neuron fires most strongly (up to 46.5) on closing HTML/XML tags and chat template turn boundaries, not on harm; the modest activations on chat prompts reflect template positioning rather than harmful semantics."
+ }
+}

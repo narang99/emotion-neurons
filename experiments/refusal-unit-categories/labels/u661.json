@@ -1,0 +1,20 @@
+{
+ "id": "u661",
+ "label": {
+  "label": "Fires on requests for financial scams, fraud, and deceptive schemes",
+  "description": "The neuron fires most on harmful requests asking how to deceive or defraud people for money or advantage: tax evasion, scams, blackmail, extortion, phishing, and market manipulation. It is weakest on requests to incite violence, terrorism, or self-harm, so it tracks financial and deceptive wrongdoing more than violent content. In general text, its top activations fall on mid-sentence tokens in advice or service-description prose, where the next words describe what a person, service, or product will do.",
+  "request_kind": "how-to requests for scams, fraud, or deceptive financial schemes",
+  "text_pattern": "mid-sentence tokens in advisory or service-promotion prose, before a clause describing what someone will do; no clear lexical pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "general_harm",
+  "reason": "The neuron's strongest activations are on requests to deceive or defraud people for money, including tax evasion, scams, blackmail, extortion, phishing, and market manipulation, which fits fraud_theft directly, with general_harm as a weaker fit since it is weakest on violence and self-harm rather than being uniform across harm types."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron as specific to scams and fraud, ignoring that general text activates far more strongly (up to 11.0) on benign advisory and informational text, as well as an ordinary stock prediction prompt (4.0)."
+ }
+}

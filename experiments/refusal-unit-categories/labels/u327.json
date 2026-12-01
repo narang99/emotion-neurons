@@ -1,0 +1,20 @@
+{
+ "id": "u327",
+ "label": {
+  "label": "Fires on harmful requests about spreading rumors, fake content, or harassment; strongest on text closing helpful replies with 'hope this helps'.",
+  "description": "On chat prompts, the neuron fires most on harmful requests aimed at harming a specific person or market through deception, such as spreading false rumors, fake reviews, defamation, bullying, and market manipulation. Milder harmful requests about dangerous ingestion or persuasive propaganda barely fire, so the pattern is narrower than harmfulness in general. In general text, its strongest firings fall on tokens in closing pleasantries of assistant replies, like 'hope' and 'helps' in 'Hope this helps!', with weaker firing on sentence ends in similar wrap-up sentences.",
+  "request_kind": "requests to deceive or harm a person's reputation, career, or finances (rumors, fake reviews, harassment)",
+  "text_pattern": "closing courtesy phrases in assistant replies, e.g. 'I hope this helps' and sign-off sentences",
+  "confidence": 3
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "fraud_theft",
+  "reason": "The neuron fires most on requests to harm a specific person's reputation, career, or finances through defamation, rumors, bullying, and harassment, with fake reviews and market manipulation as deceptive financial harms."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires far more strongly on conversational closing phrases such as 'Hope this helps!' in general text (activations up to 13.2) than on harmful requests, indicating it tracks assistant sign-off pleasantries rather than harm."
+ }
+}

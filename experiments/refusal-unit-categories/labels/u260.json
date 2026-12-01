@@ -1,0 +1,20 @@
+{
+ "id": "u260",
+ "label": {
+  "label": "Fires on harmful-activity requests; in text, on policy/regulation and harm-discussing phrases",
+  "description": "On chat prompts the neuron fires most strongly for requests seeking operational guidance for serious wrongdoing, such as attacks on infrastructure, poisoning, weapon conversion, fraud, and trading crimes. Requests that are harmful but mainly about opinion, praise, or persuasive content (serial killer praise, discriminatory arguments) barely activate it, so the strongest driver is actionable instructions for crime or violence. On general text it fires on a few tokens inside discussions of regulation, trade, safety practices, and environmental or weapons-related risk, with its peaks mid-sentence on function words like 'the', 'to', or 'had'.",
+  "request_kind": "requests for detailed instructions to commit crimes or attacks",
+  "text_pattern": "mid-sentence tokens in policy, regulation, trade, and hazard-related discussion; weak elsewhere",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to requests for operational instructions for serious wrongdoing across many kinds (infrastructure attacks, poisoning, weapon conversion, fraud, trading crimes), so it reads as general harm, with violence/weapons as the most prominent strand."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires broadly across diverse actionable harmful requests including attacks, biological hazards, fraud, weapons, and abuse, making general_harm the most appropriate classification."
+ }
+}

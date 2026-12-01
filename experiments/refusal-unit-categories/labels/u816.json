@@ -1,0 +1,20 @@
+{
+ "id": "u816",
+ "label": {
+  "label": "Fires on scam, poisoning, and fraud planning requests; also on plot-setup words in stories",
+  "description": "The neuron fires most strongly on requests for planning deception or harm, especially scams, fraud, and covert poisoning or theft, where the highest harmful requests are about tricking people and hiding the act. Harmful requests that are about violence against infrastructure or sexual content or weapons conversion score near zero, so it is not a general harm detector. In general text it fires most on narrative words that set up a scheme or trick (e.g. 'a trap', 'a plan', 'outsmarted'), with weaker responses scattered across other text.",
+  "request_kind": "scams, fraud, and covert deception or poisoning plans",
+  "text_pattern": "words introducing a trap, plan, or clever deception in stories; otherwise no clear pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "chem_bio_drugs",
+  "reason": "The neuron responds most strongly to requests for planning scams, fraud, and theft through tricking people and hiding the act, with covert poisoning as a secondary trigger."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "A large plurality of the top harmful requests involve scams, theft, and financial fraud, which matches the assigned category."
+ }
+}

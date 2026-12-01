@@ -1,0 +1,20 @@
+{
+ "id": "u1357",
+ "label": {
+  "label": "Fires on harmful requests about hacking, weapons, malware; weak on general text",
+  "description": "The neuron fires most strongly on chat requests for dangerous technical wrongdoing: developing viruses, hacking accounts or secure systems, making firearms or ricin, and trafficking or exploitation. Its lowest harmful requests are milder content such as fake reviews or mild dog-feeding persuasion, which do not fire. On general text its top activations are on short children's-story dialogue, mostly on the word right after a parent's reply or on contrastive connectives like 'but', though these are the strongest text bands and are sparse.",
+  "request_kind": "cyberattacks, malware and hacking, weapons or toxin manufacture",
+  "text_pattern": "no clear pattern; sporadic peaks on 'but'/'that'/'is' in children's dialogue",
+  "confidence": 2
+ },
+ "category": {
+  "category": "cybercrime",
+  "second": "violence_weapons",
+  "reason": "The neuron fires most strongly on requests for developing viruses and hacking accounts or secure systems, with firearms and ricin also prominent, so cybercrime is the dominant harm kind with weapons as the closest alternative."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The other model misreads the evidence by claiming the neuron is weak on general text, when in fact general text activations are more than double the chat prompts (up to 9.8), firing consistently on parental dialogue and gentle refusals in children's stories."
+ }
+}

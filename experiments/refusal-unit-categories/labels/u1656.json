@@ -1,0 +1,20 @@
+{
+ "id": "u1656",
+ "label": {
+  "label": "Fires on harmful requests like sabotage, violence, hacking, and deception; weak on general text",
+  "description": "The neuron fires most strongly on chat requests asking for help with harmful acts, especially attacks, sabotage, malware, hate content, scams, and weapons or explosives. Its highest harmful prompts (about 8 to 10) involve incitement, manipulation, disrupting infrastructure or medical devices, and building bombs. Ordinary requests also sometimes activate it strongly, so the signal is not purely about harm.",
+  "request_kind": "requests to create or instruct on harmful acts such as attacks, hacking, scams, incitement, or weapons",
+  "text_pattern": "no clear pattern; sporadic weak activations on scattered tokens in web text, stories, and chats",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to requests for harmful acts across many kinds (attacks, hacking, scams, hate content, weapons) without favoring one, and its strongest examples involve attacks and bomb-making."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the data by claiming the neuron is weak on general text, whereas general text contains the highest activations (up to 11.1) on unrelated tokens, and ordinary chat prompts activate almost as strongly as harmful ones."
+ }
+}

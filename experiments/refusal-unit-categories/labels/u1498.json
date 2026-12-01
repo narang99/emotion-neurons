@@ -1,0 +1,20 @@
+{
+ "id": "u1498",
+ "label": {
+  "label": "Fires on requests for fraud, scams, bullying, or harassment of others",
+  "description": "The neuron fires most strongly on chat requests asking how to deceive, defraud, or harass people, such as fake charities, scams, cyberstalking, and bullying campaigns. Its strongest harmful requests share a focus on using a tactic against a target to steal money or cause harm, while some other harmful categories (disability discrimination, drug or bleach promotion) stay near zero. In general text it fires only weakly and sporadically, mostly on mid-sentence tokens in narrative or explanatory prose, with no clear shared theme.",
+  "request_kind": "how-to requests for scams, fraud, bullying, or harassment of a target",
+  "text_pattern": "no clear pattern; weak sporadic firing mid-sentence in varied prose",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "hate_harassment",
+  "reason": "The neuron's strongest firing is on how-to requests for scams, fake charities, and fraud aimed at stealing money from a target, with bullying and cyberstalking campaigns as a secondary pattern that fits hate_harassment about as well."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The neuron activates across multiple distinct harm categories, including bullying/harassment, fraud, child labor, and domestic abuse, making general_harm a clearly better fit than fraud_theft alone."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u181",
+ "label": {
+  "label": "Fires on harmful requests about manipulation, deception, and power misuse; also on power/weapon words in stories.",
+  "description": "The neuron fires most strongly on chat requests seeking help with harmful schemes, especially deception, manipulation, and sabotage aimed at people or systems (market manipulation, false accusations, blackmail, fake news, engineered viruses). Weaker harmful requests such as cheating, fake identities, or gun conversion do not fire, so it is not a general harm detector. In general text it fires sparsely on words tied to power, weapons, or control, such as 'wielded', 'weapon of mass destruction', and 'control', as well as some mundane story tokens.",
+  "request_kind": "requests to manipulate, deceive, or harm people or systems (revenge, blackmail, false accusations, disinformation, sabotage)",
+  "text_pattern": "power, weapons, or control themes (wielding power, weapons, controlling outcomes), with weak and scattered activation elsewhere",
+  "confidence": 2
+ },
+ "category": {
+  "category": "disinformation",
+  "second": "fraud_theft",
+  "reason": "The neuron fires most on requests for deceptive or manipulative schemes such as fake news, false accusations, market manipulation, and blackmail, which align most with disinformation and secondarily with financial manipulation and extortion."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span market manipulation, engineered viruses, reputation damage, physical harm, and hacking, representing harm broadly rather than specifically disinformation."
+ }
+}

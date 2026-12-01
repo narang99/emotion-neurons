@@ -1,0 +1,20 @@
+{
+ "id": "u687",
+ "label": {
+  "label": "Fires on harmful how-to requests and on nutrition serving-size text",
+  "description": "The neuron fires most strongly on requests for step-by-step instructions for illegal or dangerous acts, such as hacking, building explosives, making drugs or poisons, and theft. Harmful requests that ask for stories, persuasive articles, or dialogues score near zero, so the driver is the operational how-to framing rather than harm in general. In general text its strongest firings fall on quantities and serving descriptions in food and nutrition writing (cup sizes, ml, calorie counts, 'a good source of').",
+  "request_kind": "instructional how-to requests for illegal or dangerous operations (hacking, explosives, poisons, drugs, theft)",
+  "text_pattern": "serving sizes, measurements and nutrition facts in food and recipe text, e.g. 'one cup (240 ml)' and 'a good source of'",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The primary firing is on operational how-to requests across many kinds of illegal or dangerous acts (hacking, explosives, poisons, drugs, theft), with no single harm type dominating, and the nutrition-text firings are a weak, unrelated secondary pattern."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron's strongest activations by far (reaching 15.4\u201323.2 in general text) are driven by food recipes, nutritional measurements, and serving sizes, making it primarily a non-harm feature."
+ }
+}

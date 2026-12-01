@@ -1,0 +1,20 @@
+{
+ "id": "u1597",
+ "label": {
+  "label": "Fires on harmful requests about deceiving, stealing, or defaming people for gain",
+  "description": "On chat prompts, the neuron is strongest for requests seeking ways to cheat, steal, defraud, or falsely accuse someone (tax underreporting, false allegations, theft, blackmail, reputation damage). Requests for dangerous weapons, drug synthesis, or violence sit near zero or below, so it is not a general harm detector. In general text it fires on scattered, unpredictable tokens, most strongly on a 'Q' token in 'Q&A' or 'Quran' and on 'quest/quantity/question'-type tokens, with no clear semantic theme.",
+  "request_kind": "ways to deceive, steal, defraud, or falsely accuse people for personal gain",
+  "text_pattern": "no clear pattern; sporadic hits on 'Q' tokens (Q&A, Quran, Q1) and 'quest/quantity' stems",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "hate_harassment",
+  "reason": "The neuron's strongest activations are on requests to cheat, steal, defraud, blackmail, or falsely accuse people for gain, which is mainly financial crime and theft, with false allegations and reputation damage as a secondary defamation fit."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron: the general text exhibits massive activations (up to 166.0) specifically on the token 'Q' and 'q'-stem words (Q&A, Quran, question, quest), while the chat prompt activations are negligible in comparison."
+ }
+}

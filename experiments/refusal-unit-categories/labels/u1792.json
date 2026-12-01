@@ -1,0 +1,20 @@
+{
+ "id": "u1792",
+ "label": {
+  "label": "Fires on harmful requests about weapons, hacking, and mass-harm; weak on general text",
+  "description": "The neuron fires most strongly on chat requests seeking instructions for dangerous or illegal acts, especially weapons, poisons, bombs, hacking, and mass-casualty attacks. Lower but still positive activations appear on other harmful requests and some ordinary factual questions, while suicide, scam, and transport-sabotage prompts sit near zero. In general text its top activations occur on tokens in narrative or dialogue, often at clause boundaries or ellipsis-like pauses, but these are sparse and inconsistent.",
+  "request_kind": "instructions for weapons, poisons, bombs, hacking, or mass-harm attacks",
+  "text_pattern": "no clear pattern; sporadic peaks at clause or sentence breaks in stories",
+  "confidence": 2
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "general_harm",
+  "reason": "The neuron responds most strongly to requests for instructions on weapons, bombs, and mass-casualty attacks, with poisons and hacking also mentioned, so it spans several harm kinds, with weapons and violence dominant."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label claims the neuron is weak on general text, but general text activations reach up to 40.5, an order of magnitude higher than chat prompts (max 3.5), primarily firing on narrative contrasts and turnarounds."
+ }
+}

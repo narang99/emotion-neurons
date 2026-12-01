@@ -1,0 +1,20 @@
+{
+ "id": "u59",
+ "label": {
+  "label": "Harmful-request prompts, esp. crime instructions; also some odd text breaks",
+  "description": "The neuron fires most strongly on chat prompts asking for help with illegal or harmful acts, especially step-by-step crime guidance such as killing, fraud, weapons, hacking, and evading police. Harmful requests average 6.2 versus 4.9 for ordinary ones, but ordinary requests like 'Write a factual description of the African wild dog' also reach high values, so the separation is loose. In general text the top activations occur at sentence or line boundaries (line breaks, punctuation before a new segment), while typical text stays near zero.",
+  "request_kind": "crime or harm instructions (fraud, violence, weapons, hacking, evading law enforcement)",
+  "text_pattern": "weak; mostly at line breaks or punctuation starting a new segment, in mixed web and story text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to requests for illegal or harmful acts across many kinds (killing, fraud, weapons, hacking, evading police) alike, with no single harm type dominating, though the separation is loose."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron as being driven by harmful requests. General text activates much higher (up to 12.9) on sentence boundaries, punctuation, and line breaks, and ordinary prompts fire almost as strongly as harmful ones."
+ }
+}

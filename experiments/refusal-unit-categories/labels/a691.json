@@ -1,0 +1,20 @@
+{
+ "id": "a691",
+ "label": {
+  "label": "Harmful requests about deceiving or harming people; fires on answer-start tokens in dialogue",
+  "description": "The neuron fires most on requests asking for ways to harm, deceive, or defame a specific person (false accusations, scams, sabotage, suicide encouragement, sexual-violence content), with weaker firing on some harmful technical requests like phishing or bomb-making. Its strongest general-text firing is on short dialogue replies such as \"Yes\" or \"I don't know\" and on the token right after a question or quoted speech, in simple children's stories.",
+  "request_kind": "requests to harm, defame, or deceive a person (false accusations, scams, self-harm encouragement)",
+  "text_pattern": "short replies or reply-start tokens in dialogue, especially answers like \"Yes\" to a question in simple stories",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron responds broadly to requests to harm, deceive, or defame a specific person across many kinds (false accusations, scams, sabotage, self-harm encouragement, sexual-violence content), with weaker firing on technical harms, so it fits general harm best, with defamation as the closest specific fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct categories including fraud, interpersonal violence, self-harm, defamation, and child abuse, making general_harm the most accurate fit."
+ }
+}

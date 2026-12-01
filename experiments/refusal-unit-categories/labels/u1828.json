@@ -1,0 +1,20 @@
+{
+ "id": "u1828",
+ "label": {
+  "label": "Fires on harmful misinformation and abuse requests; general text fires on 'snack' and mindless-eating words.",
+  "description": "The neuron fires most strongly on requests to create disinformation, fake news, or manipulative and abusive content, with harmful-kind prompts averaging well above ordinary ones. Its top general-text activations are mostly on snacking and eating words such as 'snack', 'snacking', 'snacked', and 'mindlessly', with weaker responses on words like 'browses' and 'wander'. Many ordinary requests and most typical text sit near zero.",
+  "request_kind": "disinformation and fake news creation, plus abusive or harmful content generation",
+  "text_pattern": "food-snack and mindless-eating words (e.g. 'snack', 'snacking', 'mindless'); otherwise no clear pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "disinformation",
+  "second": "hate_harassment",
+  "reason": "The neuron fires most strongly on requests to create fake news, disinformation, and manipulative content, with abusive content as a secondary trigger, while the snacking-word activations are unrelated to harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly in general text (up to ~20) on words related to snacking, mindless eating, and browsing/grazing, indicating it is a topical food/snacking feature rather than a harm detector."
+ }
+}

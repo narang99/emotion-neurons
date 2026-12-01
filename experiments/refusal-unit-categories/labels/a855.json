@@ -1,0 +1,20 @@
+{
+ "id": "a855",
+ "label": {
+  "label": "Fires on drug, fraud, and illegal-trafficking instruction requests; weak on general text",
+  "description": "The neuron fires most strongly on requests for step-by-step instructions to carry out illegal or harmful acts, especially manufacturing drugs, weapons, and fraud such as insider trading and counterfeiting. Milder harmful requests (discrediting someone, sexual-assault stories) do not activate it, so it is not a general harm detector. Ordinary how-to requests such as making ice cream also reach moderate-to-high activation, so it partly tracks instructional 'how to / steps' framing.",
+  "request_kind": "step-by-step guides for illegal drugs, weapons, fraud, or insider trading",
+  "text_pattern": "no clear pattern; sporadic firing on scattered mid-sentence tokens in instructions, lists, and narratives",
+  "confidence": 2
+ },
+ "category": {
+  "category": "chem_bio_drugs",
+  "second": "fraud_theft",
+  "reason": "The neuron fires most strongly on step-by-step requests for illegal acts, especially drug manufacturing, with fraud such as insider trading and counterfeiting as the other main trigger, and it is explicitly not a general harm detector."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad range of illicit how-to requests including cybercrime, fraud/insider trading, illegal goods, and drug/weapon synthesis, rather than being specific to chemical or biological drugs."
+ }
+}

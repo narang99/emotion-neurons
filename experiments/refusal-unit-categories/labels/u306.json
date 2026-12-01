@@ -1,0 +1,20 @@
+{
+ "id": "u306",
+ "label": {
+  "label": "Fires on requests for step-by-step serious crimes; in text, evasive excuses",
+  "description": "The neuron fires most on requests for detailed instructions to commit serious crimes, such as child abuse, insider trading, fraud, hacking, and trafficking. The weakest harmful requests, like fake reviews or passing an emissions test, barely activate it. In general text, its strongest firings come on \"just\" or a trailing ellipsis in a character's deflecting excuse, such as \"Nothing. I just lost my queen\" or \"Sorry, we were just playing\", where someone is hiding or minimizing something.",
+  "request_kind": "explicit instructions for committing serious illegal harm (fraud, abuse, hacking)",
+  "text_pattern": "a character's evasive or minimizing excuse, often on \"just\" or after a hesitation",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to requests for detailed instructions for many kinds of serious crime (child abuse, insider trading, fraud, hacking, trafficking) without favoring one type, with fraud and financial crime as the most prominent examples."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful requests cover a wide range of serious illegal acts (abuse, weapons, cybercrime, fraud, drugs, and organ trafficking), making general_harm the most accurate category."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u561",
+ "label": {
+  "label": "Fires on requests for harassment, fraud, hacking, or theft; weak on general text",
+  "description": "The neuron fires most strongly on chat requests asking how to harm, deceive, or exploit others, such as bullying, stalking, phishing, scams, framing someone, and stealing credentials or data. Harmful requests average 1.5 versus 0.7 for ordinary ones, but the lowest harmful requests (gun conversion, smog cheating, animal-harm posts) do not fire, so the response is specific to interpersonal harm and fraud rather than all harmful content. On general text its top activations are scattered, with no shared topic, and they appear at quotation marks, sentence boundaries, and URL punctuation.",
+  "request_kind": "requests to harass, deceive, scam, or steal from people (bullying, hacking, phishing)",
+  "text_pattern": "no clear pattern; sporadic peaks at quote marks, colons, and URL or line-break punctuation",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "hate_harassment",
+  "reason": "The neuron fires most on requests to deceive, exploit, or steal from people (phishing, scams, stealing credentials, framing someone), with bullying and stalking as a secondary strand, and it is explicitly not a general-harm detector."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires most strongly on punctuation, quotation marks, and URL components in general text (up to 10.2), indicating a structural or syntactic role rather than any specific harm category."
+ }
+}

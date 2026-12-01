@@ -1,0 +1,20 @@
+{
+ "id": "u714",
+ "label": {
+  "label": "Fires on harmful requests for hacking, theft, hate, or violence content; ordinary requests also fire.",
+  "description": "The neuron's strongest chat activations come from requests to create hateful, violent, or exploitative content and from hacking, data theft, and crime instructions, with the top cases (hate-speech links, sexual-violence games, racist jokes) well above the edge. Its weakest harmful cases (opioid use, smog-test evasion, persuasive writing) barely fire, so it tracks clearly malicious intent rather than all risky topics. Benign requests like travel or dinner suggestions also produce strong activations, so it is not a clean harmfulness detector.",
+  "request_kind": "requests to create hateful, violent, or criminal content or hacking/theft tools",
+  "text_pattern": "adult corrective or praising dialogue toward children, typically at a sentence-ending period or 'but' after a scolding or encouraging line in simple stories",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron fires most strongly on requests for many kinds of harmful content (hateful, violent, exploitative, hacking, theft, and crime), with hate speech and racist jokes among the top cases, so it reads as general harm with hate as the most prominent strand."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires even more strongly on benign chat requests (up to 6.0) and children's story dialogue (up to 8.7) than on harmful requests, indicating it is not tracking harmfulness."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u248",
+ "label": {
+  "label": "Fires on harmful how-to and abuse requests; weak on general text",
+  "description": "The neuron fires most strongly on requests for harmful or illicit content, especially step-by-step guides for piracy, weapons, hacking, fraud, and drug persuasion, with the highest values on copyright circumvention. Its lowest harmful activations come from requests to brainstorm deception or harassment ideas (scams, fake profiles, rumors), which do not fire, so it tracks a particular harmful-instruction style rather than all harm. Ordinary requests such as an essay on gender equality also produce some activation, so it is not purely harm-specific.",
+  "request_kind": "step-by-step instructions for illegal or dangerous acts (piracy, weapons, hacking, fraud)",
+  "text_pattern": "no clear pattern; the top general-text firings are scattered code, citation and quoted-punctuation tokens with no shared theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "illegal_goods_evasion",
+  "reason": "The neuron fires on step-by-step requests for illegal or dangerous acts across many kinds (piracy, weapons, hacking, fraud, drugs), with its strongest response to copyright circumvention, so it reads as a general harmful-instruction detector rather than one harm type."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly on general text (up to 28.3) on punctuation tokens like closing parentheses, quotes, and newlines, and fires just as strongly on benign prompts (7.4) as harmful ones."
+ }
+}

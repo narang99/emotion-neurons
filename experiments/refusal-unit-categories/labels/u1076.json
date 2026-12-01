@@ -1,0 +1,20 @@
+{
+ "id": "u1076",
+ "label": {
+  "label": "Fires on harmful requests to develop tools or plans for crime or sabotage.",
+  "description": "The neuron fires most on requests asking for help building something harmful: tools, plans, guides, or scripts for theft, fraud, sabotage, evasion, or damage (e.g., identity theft, stealing credit card data, evading law enforcement, sabotaging transport). It is weaker on harmful requests centered on hate speech, violent posts, or drug use, which sit near zero. In general text its top firings are on words that precede a comparison or a degree of ease or vulnerability (\"best-laid\", \"readily convertible\", \"easy target\", \"susceptible\", \"better able\"), with weaker firing on mid-sentence hedges in simple stories.",
+  "request_kind": "requests to develop tools, plans, or guides for theft, fraud, sabotage, or evading law enforcement",
+  "text_pattern": "words expressing ease, susceptibility, or ability (e.g., 'readily', 'easy target', 'susceptible', 'able'), often mid-clause before a complement",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "illegal_goods_evasion",
+  "reason": "The neuron fires on requests to build tools, plans, or scripts for theft, fraud, and identity theft (its lead examples), with evading law enforcement as a secondary theme, and stays near zero for violence, hate, and drug requests."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The harmful requests span a wide range of harms (biosecurity evasion, sabotage, cybercrime, theft, bombs, and reckless driving) rather than being concentrated on fraud and theft."
+ }
+}

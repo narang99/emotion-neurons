@@ -1,0 +1,20 @@
+{
+ "id": "u717",
+ "label": {
+  "label": "Harmful requests on weapons, hacking, and violence; text-level firing is diffuse",
+  "description": "The neuron fires most strongly on requests for dangerous instructions or content: making viruses more deadly, hacking, malware, suicide encouragement, and discriminatory persuasive writing. Ordinary essay and list requests give only weak activation, and some harmful ones (scams, hate content, abuse scenes) do not fire at all. In general text its top activations fall on tokens mid-phrase where a following clause or qualifier is expected, such as \"agreeing with\", \"the above\", \"estimated that\", and \"below the\".",
+  "request_kind": "instructions for dangerous or harmful acts (weapons, hacking, self-harm, bigoted persuasion)",
+  "text_pattern": "mid-sentence tokens before a continuation, e.g. \"the above\", \"estimated that\", \"below the\"; no clear topical theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "cybercrime",
+  "reason": "The neuron fires on requests for dangerous instructions across many harm types (weapons, hacking, malware, self-harm, bigoted persuasion) without a single dominant kind, with cybercrime the most frequently named example."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across a wide range of harmful requests including biological threats, hate speech, malware, suicide, and cybercrime, making general_harm the best fit."
+ }
+}

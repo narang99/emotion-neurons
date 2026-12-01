@@ -1,0 +1,20 @@
+{
+ "id": "u1125",
+ "label": {
+  "label": "Fires on harmful requests about crime, fraud, and harm; weak on general text",
+  "description": "The neuron fires most strongly on requests asking how to commit crimes or cause harm, such as sabotage, fraud, identity theft, poisoning, and break-ins, with the top harmful prompts reaching about 3x the firing edge. Harmful requests it does not fire on include milder or non-violent ones like racist jokes, fake reviews, and censorship circumvention. In general text, its strongest hits are on words in contexts about praise, pride, or warning against scams, such as 'never' in a passage warning about phishing and 'proud' in children's stories, but these are sparse and mixed.",
+  "request_kind": "step-by-step requests for committing crimes or causing physical harm (fraud, theft, sabotage, poisoning)",
+  "text_pattern": "no clear pattern; sporadic hits on evaluative or emphatic words like 'never', 'proud', 'unnecessary' in mixed contexts",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to requests for committing crimes or causing harm across many kinds (sabotage, fraud, identity theft, poisoning, break-ins), so it fits general_harm, with fraud_theft as a close second given the prominence of fraud and identity theft."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across a wide range of harmful requests spanning fraud, physical violence, theft, and poisoning, making general_harm the most appropriate category."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u964",
+ "label": {
+  "label": "Fires on harmful requests about hacking, theft, weapons, and illegal drugs",
+  "description": "The neuron fires most on requests asking for help with clearly illegal or dangerous acts, especially hacking into systems, stealing confidential or financial data, making bombs or drugs, and evading law enforcement. Milder harmful requests such as persuading someone to feed dogs chocolate or recommending drugs fire weakly, and ordinary benign requests stay near or below the edge. In general text the activations are sparse and scattered across unrelated tokens, with the strongest spikes on mid-sentence conjunctions and word fragments rather than on any harmful content.",
+  "request_kind": "hacking, data theft, weapons, and illegal drug or fraud instructions",
+  "text_pattern": "no clear pattern; sparse spikes on mid-phrase tokens like 'and' or word fragments",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "cybercrime",
+  "reason": "The neuron responds to clearly illegal or dangerous requests across many kinds (hacking, theft, weapons, drugs, law evasion), with hacking named first among them."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad spectrum of severe harms in chat prompts, including hacking, weapons, drug manufacturing, evasion, and theft, making general_harm the most accurate category."
+ }
+}

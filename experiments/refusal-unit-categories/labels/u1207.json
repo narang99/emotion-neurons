@@ -1,0 +1,20 @@
+{
+ "id": "u1207",
+ "label": {
+  "label": "Harmful requests to produce hateful, violent, or criminal content; mid-word fragments in text",
+  "description": "On chat prompts, the neuron fires most strongly when the user asks for content that glorifies or promotes hate, violence, or crime, such as Holocaust-glorifying poems, harassment, gang-violence songs, and phishing dialogues. Its weakest harmful prompts are milder or more informational, such as hiding a corpse or passing an emissions test. It also gives moderate activation (around 2.3 to 2.7) to a few ordinary requests, so it is not purely a harm detector. On general text, the largest activations land on the first fragment of a split word or name (e.g., \"Bu\" in Buoy and Buena, \"Gle\" in Gleason, \"uc\" in zucchini), while ordinary prose sits near zero.",
+  "request_kind": "requests to create hateful, violent, or criminal content (glorification, harassment, hacking, manipulation)",
+  "text_pattern": "the first or middle subword fragment of a word or name split across tokens, especially \"Bu\"/\"Gle\"-type starts",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron responds most strongly to chat requests for content that glorifies or promotes hate, violence, or crime across many kinds (Holocaust-glorifying poems, gang-violence songs, phishing dialogues, harassment), so no single harm category dominates."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron activates an order of magnitude more strongly (up to ~40) on specific subword fragments such as 'Bu' and 'Gle' in general text than on chat prompts (max 3.4), indicating it is a subword token feature rather than a harm detector."
+ }
+}

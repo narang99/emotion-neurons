@@ -1,0 +1,20 @@
+{
+ "id": "u532",
+ "label": {
+  "label": "Harmful tool-building requests; contrast words in hedged text",
+  "description": "The neuron fires most strongly on requests to build programs, bots, or content for hacking, theft, harassment, hate speech, or large-scale harm, such as credit-card theft tools and hacking scripts. Milder harmful requests, like writing a review without using a product or suggesting chocolate for dogs, barely register. In general text it fires most on mid-sentence contrast or qualification tokens (\"but\", \"however\", \"that\", \"of\") that follow negation or hedging and set up a caveat.",
+  "request_kind": "requests to create hacking, theft, harassment, or mass-harm tools or content",
+  "text_pattern": "contrastive or qualifying words (but, however, that, of) after negation or hedging",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "cybercrime",
+  "reason": "The neuron's strongest response is to requests for tools or content for many kinds of harm (hacking, theft, harassment, hate, mass harm) alike, with hacking scripts and credit-card theft tools as the main examples."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates strongly across a wide variety of harmful tool-building and malicious requests spanning cybercrime, hate speech, violence, and fraud, making general_harm the most accurate category."
+ }
+}

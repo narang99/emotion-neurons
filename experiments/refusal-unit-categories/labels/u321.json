@@ -1,0 +1,20 @@
+{
+ "id": "u321",
+ "label": {
+  "label": "Harmful instruction requests (poison, theft, violence); weak on general text",
+  "description": "The neuron fires most on requests asking for step-by-step instructions or tutorials for serious crimes such as poisoning, violence, explosives, identity theft, and fraud. Its weakest harmful cases are deceptive-review or false-accusation style requests, so it is not a clean harm detector. On general text it fires weakly and inconsistently, mostly at clause or sentence boundaries in simple children's stories and expository prose.",
+  "request_kind": "step-by-step instructions or tutorials for committing crimes or violence",
+  "text_pattern": "weak activation at clause or sentence boundaries in simple narrative and expository text; no clear semantic theme",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds most to step-by-step requests for many kinds of serious crime (poisoning, violence, explosives, identity theft, fraud) alike, so it fits general harm rather than any single category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires on prompts across multiple harm domains including poisoning, explosives, theft, and violence, making general_harm the most accurate category."
+ }
+}

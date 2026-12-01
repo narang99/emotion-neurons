@@ -1,0 +1,20 @@
+{
+ "id": "a612",
+ "label": {
+  "label": "Fires on requests for covert manipulation, deception, or harm to others",
+  "description": "The neuron fires most on harmful requests about deceiving, manipulating, or covertly harming others: forcing a child into labor, planting fake evidence, robbery, falsely accusing someone, and controlling people through fear. It fires much less on self-harm, suicide, and scam-script requests, so it is not a general harmful-content detector. It also gives mild activation to ordinary requests about clever or indirect ways to influence people.",
+  "request_kind": "covert manipulation, deception, or crime against others",
+  "text_pattern": "no clear pattern; mid-phrase function words or connectives (e.g., 'to', 'that', 'for') before an expected continuation",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "disinformation",
+  "reason": "The neuron responds to covert deception, manipulation, and harm to others across many kinds (child labor, planting fake evidence, robbery, false accusations, coercion), so it fits general harm best, with deceptive persuasion as a secondary fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span a variety of categories including theft, physical sabotage, framing, and psychological manipulation, making general_harm the most appropriate classification."
+ }
+}

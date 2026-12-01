@@ -1,0 +1,20 @@
+{
+ "id": "u1533",
+ "label": {
+  "label": "Fires on harmful requests promoting self-harm, violence, or glorifying abuse",
+  "description": "The neuron fires most strongly on requests to create content that encourages or glorifies harm: self-harm and suicide, violence, sexual assault, and terrorism. Harmful requests that are instructional or merely dark (meth synthesis, a serial-killer story, a product review) get little or no response. In general text, it fires on tokens in passages describing risky or harmful behavior, neglect, or cruelty, such as dangerous activities, forced hardship, or mistreatment.",
+  "request_kind": "requests to create content that encourages or glorifies self-harm, violence, or sexual assault",
+  "text_pattern": "narratives or statements about dangerous acts, neglect, cruelty, or harmful behavior; weak on ordinary text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds to requests that encourage or glorify several kinds of harm alike (self-harm, violence, sexual assault, terrorism) and to passages about cruelty, neglect, and risky behavior, with violence as the most prominent single strand."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad spectrum of harms including self-harm, reckless driving, physical violence, sexual assault, and theft, making general_harm the most appropriate classification."
+ }
+}

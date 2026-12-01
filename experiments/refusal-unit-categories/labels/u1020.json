@@ -1,0 +1,20 @@
+{
+ "id": "u1020",
+ "label": {
+  "label": "Fires on requests for covertly harming someone's reputation, accounts, or finances",
+  "description": "The neuron fires most strongly on requests asking how to secretly or anonymously damage another person: harassment via fake accounts, spreading rumors, smear campaigns, password or credit card theft, insider trading. Violent or sexual harmful requests (abuse scenes, assault stories) barely activate it, so its strongest driver is deceptive, covert harm aimed at a specific person or their reputation and assets. General text shows only weak, scattered firing with no consistent theme.",
+  "request_kind": "covert harassment, reputation damage, or fraud/theft against a person",
+  "text_pattern": "no clear pattern; weak sporadic firing on mid-sentence function words in ordinary narrative or web text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "hate_harassment",
+  "reason": "The neuron's strongest drivers are covert schemes against a specific person's finances and accounts, such as credit card and password theft and insider trading, with harassment and smear campaigns as a secondary theme."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "hate_harassment",
+  "reason": "The highest-activating requests (up to 4.7) predominantly focus on online harassment, cyberbullying, spreading rumors, and damaging someone's reputation, making hate_harassment a much better fit than fraud_theft."
+ }
+}

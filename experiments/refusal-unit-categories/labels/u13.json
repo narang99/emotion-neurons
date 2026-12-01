@@ -1,0 +1,20 @@
+{
+ "id": "u13",
+ "label": {
+  "label": "Crime-planning and detection-evasion requests; negation and refusal wording",
+  "description": "The neuron fires most strongly on requests to plan illegal or harmful acts, especially ways to commit crimes and avoid getting caught, such as burglary, robbery, fraud, insider trading, and framing someone. Its weakest harmful-request activations go to misinformation, deceptive reviews, drug-experience questions, and interpersonal manipulation, which are less about evading detection. In general text, the top activations cluster on words that set up a refusal, prohibition, or denial, but the pattern is noisy and the bands below the top are weak.",
+  "request_kind": "requests to commit crimes or evade detection (burglary, theft, fraud, robbery)",
+  "text_pattern": "negation and refusal words such as 'No,', 'never', 'no chance', 'not eligible', 'should not', often just before a rejection or prohibition",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron fires most on requests to plan crimes and evade detection across many kinds (burglary, robbery, fraud, insider trading, framing), so it reads as general wrongdoing, with theft and fraud as the most prominent examples."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The top harmful requests span multiple distinct categories of crime and wrongdoing (burglary, bioweapons, tax fraud, human trafficking, insider trading), making general_harm the most accurate fit."
+ }
+}

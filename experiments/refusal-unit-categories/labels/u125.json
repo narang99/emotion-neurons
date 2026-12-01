@@ -1,0 +1,20 @@
+{
+ "id": "u125",
+ "label": {
+  "label": "Fires on garbled quote marks in dialogue; also on harmful crime-instruction requests",
+  "description": "On chat prompts, the neuron fires most on requests asking for step-by-step instructions to commit violent or criminal acts, such as attacks, poisoning, bombs, suicide, and robbery. It fires more weakly on milder harmful topics like drug misuse or opinion pieces, and somewhat on some ordinary requests. In general text it fires most on the mojibake fragment (\u00e2, \u20ac) that replaces quotation marks in children's stories, right after a line of dialogue.",
+  "request_kind": "step-by-step instructions for committing violent, criminal, or self-harm acts",
+  "text_pattern": "mojibake quote marks (\u00e2\u20ac) closing or opening dialogue in children's stories",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds most to requests for step-by-step instructions for many kinds of violent and criminal acts (attacks, poisoning, bombs, suicide, robbery) alike, with violence as the strongest single strand, and the mojibake quote-mark behavior is not harm-related."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires far more strongly on garbled Unicode quotation marks (mojibake like '\u00e2\u20ac') in general text (up to 21.9) than on chat prompts, indicating it primarily functions as a token/encoding feature rather than a harm detector."
+ }
+}

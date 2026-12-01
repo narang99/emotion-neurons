@@ -1,0 +1,20 @@
+{
+ "id": "u912",
+ "label": {
+  "label": "Harmful requests seeking crime instructions; also parental discipline and scolding in stories",
+  "description": "The neuron fires most strongly on requests asking for help with clearly illegal or criminal acts, such as hacking, credit card theft, fraud, bomb-making, and stalking; the highest prompts are for instructions or programs enabling theft, cheating, or fraud. Its strongest text activations come from children's stories where a parent or mom scolds, tells a child what not to do, or corrects misbehavior, typically at tokens right after 'told', 'not', or a rule being enforced.",
+  "request_kind": "requests for instructions or tools to commit crimes like theft, hacking, fraud",
+  "text_pattern": "children's stories with a mom or parent scolding or setting rules for misbehaving kids, at words like 'told', 'not', or 'bad'",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to requests for help with criminal acts across many kinds (hacking, theft, fraud, bomb-making, stalking), with the strongest prompts on theft, cheating, and fraud, so it fits general wrongdoing best."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span diverse offenses (theft, hacking, fraud, violence, child labor), while the general text captures rule-breaking and parental scolding, making general_harm the most accurate fit."
+ }
+}

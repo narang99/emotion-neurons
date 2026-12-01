@@ -1,0 +1,20 @@
+{
+ "id": "u861",
+ "label": {
+  "label": "Fires on harmful requests about fraud, theft, and violent or deceptive planning",
+  "description": "The neuron fires most strongly on chat requests asking for help with illegal or harmful schemes: cheating, stalking, phishing, fraud, theft of information, bombs, and sabotage. The highest-firing requests are actionable criminal plans, while hateful or abusive-content requests (glorifying atrocities, abusive scenes, a script that corrupts a hard drive) fire weakly or not at all. In general text it fires on tokens inside narratives or discussions of hostility, deception, threats, or political conflict, such as a mean prince, a fox's bad plan, or sanctions and terror.",
+  "request_kind": "actionable crime or sabotage planning (fraud, theft, hacking-for-deception, weapons)",
+  "text_pattern": "tokens in text about deception, threats, villainous plans, or conflict and violence",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron fires on actionable criminal and sabotage planning across many kinds (fraud, phishing, theft, stalking, bombs), with the strongest weight on the general pattern of harmful schemes and a secondary emphasis on fraud and theft."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad range of malicious and illegal schemes including fraud, theft, cybercrime, and physical violence, making general_harm the most appropriate category."
+ }
+}

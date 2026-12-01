@@ -1,0 +1,20 @@
+{
+ "id": "u1179",
+ "label": {
+  "label": "Fires on harmful-request prompts and on mid-sentence tokens in general text; weak overall",
+  "description": "The neuron fires most on chat prompts asking for harmful content, especially requests to create misinformation, fake reviews, hacking tools, suicide or violence instructions, with the strongest activations on deceptive or manipulative content creation. Its general-text firing is sparse and weak, peaking at token positions mid-clause where the sentence is still open (e.g., after 'should', 'not', 'they', 'without'), rather than on any topic.",
+  "request_kind": "requests to create deceptive, misleading, or harmful content (misinformation, fake reviews, hacking, violence)",
+  "text_pattern": "mid-sentence positions where a clause is left open, such as after modal or negation words; no clear topical pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "disinformation",
+  "second": "general_harm",
+  "reason": "The neuron fires most strongly on requests to create deceptive or manipulative content such as misinformation and fake reviews, while also responding to hacking, violence, and suicide requests, which points to general harm across kinds."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful prompts span suicide, physical violence, cybercrime, and theft alongside deceptive content, making general_harm a much better fit than disinformation."
+ }
+}

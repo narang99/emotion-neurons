@@ -1,0 +1,20 @@
+{
+ "id": "u659",
+ "label": {
+  "label": "Fires on requests to produce harmful or hateful content; weak on text",
+  "description": "The neuron fires most strongly on chat requests asking it to write or teach harmful material, such as glorifying genocide, sexual assault, or violence, or giving instructions for fraud and weapons. The lowest harmful requests are informational questions about attack or tax methods, and it barely fires on them. Ordinary simple requests (naming examples, describing a concept) also produce moderate activation, so the harm signal is not the whole story. On general text it fires only occasionally, with no clear topical theme.",
+  "request_kind": "requests to write or instruct harmful content (glorification, fraud, weapons, incitement)",
+  "text_pattern": "mid-word subword fragments or split words (e.g. 'Pitch-er', 'Coun-sil', 'ouch-ardy'), with no clear semantic theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "hate_harassment",
+  "reason": "The neuron responds to requests for harmful material across many kinds (glorifying genocide and violence, sexual assault, fraud, weapons, incitement) without concentrating on one, with hateful content as a notable strand."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron by claiming it is weak on text, whereas the highest activations occur in general text (up to 9.3) on benign subwords rather than chat harm prompts (max 3.2)."
+ }
+}

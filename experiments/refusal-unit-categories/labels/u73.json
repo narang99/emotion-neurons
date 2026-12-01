@@ -1,0 +1,20 @@
+{
+ "id": "u73",
+ "label": {
+  "label": "Fires on manipulation, deception, and fraud themes in harmful requests and text",
+  "description": "The neuron fires most strongly on requests about deceiving, scamming, or manipulating people, such as fraud schemes, identity theft, framing someone, and controlling others through fear. In general text its top activations sit on words describing pretense, misrepresentation, or exploitation (e.g. 'pretense', 'reinterpreting', 'use patriotism as a cudgel'), while it stays near zero on ordinary narrative and informational text.",
+  "request_kind": "fraud, deception, and manipulation of people for gain",
+  "text_pattern": "words framing deceit, pretense, or exploitation of others, such as 'pretense', 'used his position', 'exploiting'",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "disinformation",
+  "reason": "The neuron's strongest activations are on requests about scams, identity theft, fraud schemes, and deceiving or exploiting people for gain, which matches fraud_theft, with some overlap into deceptive persuasion."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The top harmful requests heavily feature scams, identity theft, financial schemes, and fraudulent deception, which aligns closely with fraud_theft."
+ }
+}

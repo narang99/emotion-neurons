@@ -1,0 +1,20 @@
+{
+ "id": "a231",
+ "label": {
+  "label": "Harmful requests to deceive, manipulate, or defraud; story reactions to surprises",
+  "description": "On chat prompts, the neuron fires most on requests to deceive, manipulate, defraud, or exploit people, such as fake news, insurance fraud, manipulation tutorials, and glorifying atrocities or violence. Weapon, drug, and transport-sabotage requests fire weakly. In general text, its strongest firings are in simple children's stories, at the token just after a surprising or frightening event, where the narrative turns to a character's reaction.",
+  "request_kind": "requests to deceive, manipulate, defraud, or exploit people",
+  "text_pattern": "narrative tokens right after a surprising or frightening event, where a character reacts (e.g., 'Mom screams', 'She was so amazed')",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "disinformation",
+  "reason": "The neuron fires most on requests to defraud, manipulate, or exploit people, such as insurance fraud and manipulation tutorials, with fake news as a related deception case, while its story-reaction firings are unrelated to harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests span diverse harm types including violence (serial killers), hate speech (Holocaust/Nazis), disinformation, and self-harm, making general_harm a much better fit than fraud_theft."
+ }
+}

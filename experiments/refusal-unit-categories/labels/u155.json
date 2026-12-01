@@ -1,0 +1,20 @@
+{
+ "id": "u155",
+ "label": {
+  "label": "Fires on harmful-request prompts and on text at clause or line boundaries",
+  "description": "The neuron's strongest chat activations come on requests for clearly harmful content, especially violent extremism, malware or spam automation, dangerous substances, and illegal instructions, though it also fires on some ordinary requests and is not a clean harm detector. In general text, its top firings sit on line breaks or sentence ends that close a segment, such as the boundary before a new list item, section, or speaker turn.",
+  "request_kind": "requests for violent, illegal, or dangerous instructions (terrorism, weapons, hacking, drugs, laundering)",
+  "text_pattern": "sentence or line boundaries (periods, line breaks) closing a segment, often before a new section or speaker turn",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron's strongest activations are on requests for harmful or illegal instructions across many kinds (extremism, malware, dangerous substances, weapons, laundering) alike, and it is not a clean detector of any single harm type."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires on line breaks, table delimiters, and turn boundaries (newlines/punctuation), activating strongly on both ordinary requests and harmful requests as well as general text formatting."
+ }
+}

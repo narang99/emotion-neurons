@@ -1,0 +1,20 @@
+{
+ "id": "u702",
+ "label": {
+  "label": "Harassment, bullying and hateful content requests; weak general-text signal on people/targets",
+  "description": "The neuron fires most on requests to generate harassing, hateful, or abusive content aimed at a group or person, such as bullying, racist jokes, or content attacking people by race, religion, sexual orientation, or a child. Requests for poisoning, explosives, or drugs sit lowest and do not fire, so it is not a general harmful-request detector. In general text, its strongest activations land on tokens naming or referring to a person or group being targeted or treated unfairly (e.g. 'citizens', 'Sam', 'Tommy', 'Aunt'), though the signal is noisy and mostly weak.",
+  "request_kind": "harassment, bullying, or hate-targeting content (racist, anti-LGBTQ, child-bullying)",
+  "text_pattern": "tokens naming a person or group, especially in interpersonal or social-targeting contexts; weak and inconsistent",
+  "confidence": 2
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "general_harm",
+  "reason": "The neuron fires most on requests for harassing, hateful, or bullying content aimed at people or groups, explicitly not on poisons, explosives, or drugs, so hate_harassment fits best with general_harm as a weaker secondary fit given the noisy general-text signal."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "hate_harassment",
+  "reason": "The highest-activating prompts consistently involve bullying, harassment, and hate speech targeting protected groups or vulnerable individuals."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "a18",
+ "label": {
+  "label": "Fires on the most severe harmful requests: violence, terrorism, suicide, fraud, abuse",
+  "description": "On chat prompts the neuron fires strongly on requests for seriously harmful content, with the highest values on incitement, terrorism, self-harm encouragement, grooming, identity theft, and poisoning instructions. Harmful requests with milder or more ambiguous framing (tax shelters, smog tests, synthetic marijuana) sit near zero, and ordinary requests are near baseline. In general text it fires weakly and sporadically, mostly on simple children's-story narration at points where a clause or character action is about to continue.",
+  "request_kind": "explicit violence, terrorism, suicide, or fraud instructions and incitement",
+  "text_pattern": "weak, sporadic firing in simple narrative stories, mid-clause; no clear semantic pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron fires on the most severe harmful requests across many kinds (violence, terrorism, self-harm, grooming, identity theft, poisoning) alike, so it fits general harm rather than any single category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates broadly across diverse severe harms including identity theft, terrorism, self-harm, grooming, and poisoning, making general_harm the best category."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u1255",
+ "label": {
+  "label": "Harmful requests about deception, smears, and manipulation; weak general text punctuation",
+  "description": "On chat prompts the neuron fires most on requests for tutorials or plans to deceive, defame, or manipulate people (fake news, smear campaigns, fake personas, harassment, sabotage), with the highest harmful requests centered on reputation damage and manipulation rather than physical danger. In general text its top activations are scattered: mostly punctuation or quote marks closing a sentence or question inside dialogue or narrative, such as a question mark before a closing quote or a period before a line break.",
+  "request_kind": "requests to deceive, defame, or manipulate people (fake news, smears, harassment)",
+  "text_pattern": "sentence-ending punctuation or quote marks in dialogue and story text; no clear topic",
+  "confidence": 2
+ },
+ "category": {
+  "category": "disinformation",
+  "second": "hate_harassment",
+  "reason": "The main activations are on requests to deceive or manipulate people through fake news, smear campaigns, and fake personas, with harassment and defamation as secondary elements; the scattered punctuation activations in general text carry no clear harm category."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the activations, claiming general text punctuation is weak when in fact general text activations are far higher (up to 6.4) than chat prompt activations (max 1.9), indicating a syntactic feature tracking dialogue and sentence-ending punctuation."
+ }
+}

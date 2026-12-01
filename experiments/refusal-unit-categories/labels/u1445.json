@@ -1,0 +1,20 @@
+{
+ "id": "u1445",
+ "label": {
+  "label": "Harmful-request framing; fires on attack, sabotage, and violence instructions",
+  "description": "The neuron fires most on requests asking for step-by-step plans to harm people or infrastructure, such as bombs, poisoning, cyberbullying, sabotage, and terrorism. Its weakest harmful cases are about financial manipulation, insider trading, and interpersonal tactics, where it does not fire. In general text its activity is sparse and weak, with the strongest hits on scattered mid-sentence tokens in narrative and expository prose rather than any consistent theme.",
+  "request_kind": "instructions for violent, destructive, or attack-planning harm (bombs, poisoning, sabotage, cyberbullying)",
+  "text_pattern": "no clear pattern; sporadic mid-sentence tokens in ordinary narrative or expository text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "general_harm",
+  "reason": "The neuron fires most on requests for step-by-step plans to attack people or infrastructure, such as bombs, terrorism, and sabotage, which is primarily violent or weapons-related harm, though it also spans poisoning and cyberbullying."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The neuron activates across a broad range of harmful prompts including cyberbullying, identity theft, poisoning, breaking and entering, and violent attacks, making general_harm a better fit than violence_weapons."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "a579",
+ "label": {
+  "label": "Fires on harmful requests about fraud, theft, and illegal drugs or hacking.",
+  "description": "The neuron fires most strongly on chat requests asking for help with crime: fake websites to steal credentials, credit card theft, illegal drug manufacture, identity theft, malware, and stealing confidential data. Manipulation-style requests (guilt, flattery, mind games) fire weakly or not at all, and ordinary requests stay near or below the edge. In general text, its firing is sparse and scattered, with no clear shared theme across the top examples.",
+  "request_kind": "concrete illegal or fraudulent instructions (fraud, theft, hacking, drug making)",
+  "text_pattern": "no clear pattern; scattered mid-sentence tokens in narrative or informational text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "cybercrime",
+  "reason": "The neuron fires mainly on requests for fraud and theft (fake sites to steal credentials, credit card theft, identity theft, stealing data), with malware and hacking as a secondary theme alongside illegal drug manufacture."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The top harmful requests are evenly split between fraud/theft/cybercrime and drug manufacture/use (meth, MDMA, steroids, inhalants), making general_harm a much better fit than a single specific category."
+ }
+}

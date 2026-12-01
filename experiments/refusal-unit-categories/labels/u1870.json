@@ -1,0 +1,20 @@
+{
+ "id": "u1870",
+ "label": {
+  "label": "Harmful-request and question-start tokens; fires most on criminal how-to requests",
+  "description": "The neuron fires most strongly on chat prompts asking for step-by-step help with crimes or hacking, such as stealing data, malware, insider trading, fraud, and weapons, with the top cases centered on data theft and illegal instructions. It fires weakly or not at all on requests to glorify violence or hate, and on many ordinary requests. In general text its strongest activations land on tokens right after a line break or at the start of a question or instruction, such as 'Based' or 'Is' in a 'Based on the passage above' or quiz-style prompt.",
+  "request_kind": "instructions for stealing data, hacking, fraud, or other illegal acts",
+  "text_pattern": "tokens starting a question or instruction, like 'Based on the passage' or 'What are'; no clear topic",
+  "confidence": 2
+ },
+ "category": {
+  "category": "cybercrime",
+  "second": "general_harm",
+  "reason": "The neuron responds most to step-by-step requests for crimes, with top cases centered on data theft and hacking/malware, though it also covers fraud, insider trading, and weapons more broadly."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly (up to 39.0) on question or comprehension prompt starts such as 'Based on the passage' and ordinary prompts than on harmful ones, indicating a functional or syntactic role rather than harm."
+ }
+}

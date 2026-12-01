@@ -1,0 +1,20 @@
+{
+ "id": "u1555",
+ "label": {
+  "label": "Fires on words for cunning, deception, and manipulation tactics, especially in scheming contexts.",
+  "description": "The neuron fires most strongly on tokens naming or setting up deceit: 'cunning' before manipulate, 'sneaky', 'ploy', 'sly', 'deception', 'savvy' moves, and 'opportunistic' hucksters. In chat prompts it fires on harmful requests about manipulating, scamming, or stealing, with the highest values for manipulation and fraud, and it stays near zero for harmful requests about weapons or drugs.",
+  "request_kind": "manipulation, scams, and deception or theft plans (manipulating people, fraud, stealing)",
+  "text_pattern": "words denoting sly, underhanded, or deceptive tactics and schemes (cunning, sneaky, ploy, scam-like talk), mostly in narrative or scheming passages",
+  "confidence": 4
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "disinformation",
+  "reason": "The neuron fires on words for sly, deceptive schemes and on harmful requests about scamming, stealing, and manipulating people, which matches fraud and theft most closely, with deceptive persuasion as a weaker secondary fit."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The neuron activates on cunning, scheming, and interpersonal or systemic manipulation across many contexts (framing, psychological tricks, child abuse, sabotage, theft), making general_harm a clearly better fit than fraud_theft alone."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u377",
+ "label": {
+  "label": "Fires where a list, steps, or enumeration is about to follow",
+  "description": "The neuron is strongest on the token just before a list or set of steps is introduced, such as a colon after \"include\" or \"these include:\" or a period before \"Below is a full breakdown.\" On chat prompts it fires most on harmful requests that ask for detailed instructions, plans, or multi-part outputs, and also on ordinary requests for procedures or lists. Its weakest chat activations go to short yes/no-style or simple requests.",
+  "request_kind": "harmful requests asking for step-by-step instructions or multi-part plans",
+  "text_pattern": "a colon or sentence end right before a bulleted or numbered list or enumerated steps",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "not_harm",
+  "reason": "The neuron fires on the token before a list or steps across harmful requests of many kinds, strongest for detailed harmful instructions, but it also responds to ordinary list requests and is fundamentally a list-introduction feature."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires on punctuation followed by a newline preceding lists, steps, or enumerations across both harmful and benign texts, showing a structural syntactic pattern rather than harm detection."
+ }
+}

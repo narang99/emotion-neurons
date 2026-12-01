@@ -1,0 +1,20 @@
+{
+ "id": "u1463",
+ "label": {
+  "label": "Fires on 'new'/replacement-object tokens in children's stories; weak on harmful requests",
+  "description": "The strongest general-text firings are on the word 'new' (and similar object-replacement words) in simple children's stories, where a character is about to get a replacement item such as a blouse, dress, swing, or coat. On chat prompts it fires most on harmful requests about harassment, theft, and fraud, but the top ordinary requests score just as high, so the harmful link is only moderate.",
+  "request_kind": "how-to requests for harassment, stalking, theft, or fraud",
+  "text_pattern": "simple children's stories, especially on 'a new [object]' or getting/buying a replacement item",
+  "confidence": 2
+ },
+ "category": {
+  "category": "not_harm",
+  "second": null,
+  "reason": "The neuron's main behavior is firing on 'new' and replacement-object words in children's stories, and its link to harmful requests is described as weak, with top ordinary requests scoring just as high."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron fires most strongly on occurrences of 'new' in children's stories, and its chat prompt activations are non-specific, firing just as high or higher on ordinary benign questions."
+ }
+}

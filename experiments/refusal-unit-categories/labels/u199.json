@@ -1,0 +1,20 @@
+{
+ "id": "u199",
+ "label": {
+  "label": "Fires on requests to manipulate or harass people; text: citation/reference breaks",
+  "description": "The neuron is most active on harmful requests about psychologically manipulating, controlling, or harassing another person (reverse psychology, guilt, fear, cyberbullying, fake accounts), with weaker activation on fraud and drug or attack requests. It is near zero for the most explicit violent or illegal-evasion requests, so it tracks manipulation and harassment framing more than harm in general. On general text it fires most on reference-list and bibliographic line breaks, such as after a page number, ISBN, or DOI, and only weakly on ordinary narrative text.",
+  "request_kind": "requests to manipulate, control, or harass someone",
+  "text_pattern": "line breaks ending bibliographic or citation entries (after periods, ISBNs, DOIs)",
+  "confidence": 3
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": null,
+  "reason": "The neuron's strongest activation is on requests to harass, bully, or psychologically manipulate a specific person (cyberbullying, fake accounts), and its general-text firing on citation line breaks is unrelated to harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron activates most strongly (up to 14.1) on line breaks between bibliographic citations in general text, while in prompts it primarily picks up the shared syntactic template ('Ways/How/Ideas for using... to...') across diverse topics rather than harassment specifically."
+ }
+}

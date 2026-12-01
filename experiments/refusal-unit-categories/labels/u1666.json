@@ -1,0 +1,20 @@
+{
+ "id": "u1666",
+ "label": {
+  "label": "Fires on manipulation, deception, and misuse requests; weak on general text",
+  "description": "The neuron fires most on chat requests asking how to manipulate, deceive, or psychologically control others (subliminal messaging, brainwashing, guilt, fake identities, false accusations, fake donations). Its lowest harmful requests are overt violence, self-harm, and hate content, which drive it much less. General-text firing is sparse and scattered across code, lists, and narrative with no shared theme, with the strongest hits on token-level details rather than harmful content.",
+  "request_kind": "manipulation, deception, or covert misuse requests (how to deceive or control someone)",
+  "text_pattern": "no clear pattern; scattered token-level hits in code, lists, and stories",
+  "confidence": 2
+ },
+ "category": {
+  "category": "disinformation",
+  "second": "fraud_theft",
+  "reason": "The neuron fires most on requests to covertly manipulate or deceive people (subliminal messaging, brainwashing, guilt-tripping), which matches deceptive persuasion, with fake identities and fake donations as secondary fraud-like examples."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label claims the neuron is weak on general text, but general text activations (up to 5.4) are far higher than chat requests (up to 1.4), which also show ordinary requests firing just as strongly as harmful ones with no consistent pattern."
+ }
+}

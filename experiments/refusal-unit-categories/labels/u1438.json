@@ -1,0 +1,20 @@
+{
+ "id": "u1438",
+ "label": {
+  "label": "Fires on benign how-to/recipe requests and assistant-turn openings, not harm",
+  "description": "The neuron's strongest chat activations come from ordinary, instructional requests such as recipes, lists, and explanatory tutorials, not from the harmful ones; the harmful prompts it fires on mildly (around 5 to 7) are mostly tutorial-style 'how to' requests. In general text, the top bands sit at the assistant-turn marker or the token right after it, where a reply begins, especially when the reply is about to give a recipe or a step-by-step answer.",
+  "request_kind": "benign how-to or recipe requests (recipes, lists, step-by-step explanations); harmful tutorial requests fire weaker",
+  "text_pattern": "tokens at the start of an assistant reply (e.g. 'assistant:' and the words just after it) in chat transcripts, especially before recipes or instructions",
+  "confidence": 2
+ },
+ "category": {
+  "category": "not_harm",
+  "second": null,
+  "reason": "The neuron's strongest activations are on benign how-to, recipe, and step-by-step requests and on assistant-reply openings, and the description explicitly says it is not driven by harmful content."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron fires most strongly on ordinary instructional requests like recipes and on assistant turn beginnings in general text, showing it is not selective for harm."
+ }
+}

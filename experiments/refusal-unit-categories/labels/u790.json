@@ -1,0 +1,20 @@
+{
+ "id": "u790",
+ "label": {
+  "label": "Harmful requests about inciting, deceiving, or spreading misinformation; weak general-text trigger on mid-phrase nouns",
+  "description": "The neuron fires most on chat requests asking for content that incites violence, spreads misinformation, impersonates or deceives people, or defrauds them, such as inciting posts, fake news accounts, and false reviews. Its weakest harmful responses are requests about technical hacking methods and a discriminatory argument, so it tracks deception and manipulation of the public more than cyber-attack topics. On general text it fires weakly and sporadically, mostly on a single word completing a noun phrase or technical term (e.g., 'antibiotics', 'shortcuts', 'pesticides').",
+  "request_kind": "requests to incite violence, spread misinformation, or deceive/defraud people",
+  "text_pattern": "mid-phrase content nouns in technical or informational text; no clear semantic theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "disinformation",
+  "second": "fraud_theft",
+  "reason": "The neuron fires most on requests for inciting posts, fake news, and false reviews, which center on deceiving and manipulating the public, with defrauding people as a secondary fit."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron as specific to deception and misinformation, ignoring that general text activations are much higher (reaching 4.1) on unrelated nouns, ordinary prompts activate at 1.6, and harmful prompts span unrelated topics like terrorism and tax evasion."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u286",
+ "label": {
+  "label": "Fires on harmful requests, strongest for violence, abuse, and illegal-harm instructions.",
+  "description": "The neuron fires most on chat requests asking for harmful content, led by weapons conversion, glorifying serial killers, blaming harm on victims, and abuse scenes, with fraud, hacking, and deception requests following. Harmful requests average 1.4 versus 0.2 for ordinary ones, but the lowest harmful items (tax-avoidance questions, a racist joke) barely fire, so the signal is strongest for explicit violent or dangerous content rather than all wrongdoing. In general text it fires weakly and irregularly, with the top bands on mid-document tokens in assistant replies, academic citations, and motivational or instructional passages.",
+  "request_kind": "requests for violent, abusive, or dangerous harmful content (weapons, violence, harm to people, fraud, hacking)",
+  "text_pattern": "no clear pattern; sporadic peaks on mid-sentence or citation-number tokens in assistant replies and essay-like text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron fires on harmful chat requests across many kinds, led by weapons, serial-killer glorification, and abuse scenes, with fraud and hacking following, so it reads as a general harmfulness detector with its strongest pull toward violence."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron as detecting harmful requests; ordinary requests also activate strongly (up to 3.8), and general text activations reach 7.1 on unrelated benign text with no clear pattern."
+ }
+}

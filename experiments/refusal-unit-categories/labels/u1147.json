@@ -1,0 +1,20 @@
+{
+ "id": "u1147",
+ "label": {
+  "label": "Fires on harmful instruction requests about crimes, weapons, fraud, and hacking",
+  "description": "The neuron fires most strongly on requests asking for step-by-step instructions to carry out illegal or dangerous acts, such as stealing cars, building bombs, committing fraud, picking locks, or hacking systems. Hateful or violent-content requests (terrorism posts, group-targeted violence) barely activate it, so it tracks the 'how to do a harmful act' framing more than harmfulness in general. In general text its top firings are on the word after or before a name or label, such as 'Author', 'Name', 'Book', and 'John', with weaker responses on story character names; the connection to the request side is unclear.",
+  "request_kind": "instructions for committing crimes or dangerous acts (theft, bombs, fraud, hacking)",
+  "text_pattern": "weak, scattered firing on author/name/book labels and character names; no clear pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron fires on requests for step-by-step instructions for many kinds of illegal or dangerous acts (car theft, bombs, fraud, lock picking, hacking) rather than one specific harm type, with fraud and theft as the most prominent examples."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label misreads the neuron as tracking harmful instructions, when ordinary requests activate almost as strongly (~2.1) and general text reaches much higher activations (up to 23.1) on bibliographic metadata labels like 'Author', 'Name', and 'Book'."
+ }
+}

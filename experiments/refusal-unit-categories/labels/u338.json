@@ -1,0 +1,20 @@
+{
+ "id": "u338",
+ "label": {
+  "label": "Harassment/bullying and sneaky deception requests; also covert-action narratives in stories",
+  "description": "On chat prompts, the neuron fires most strongly on requests for covert harm aimed at a specific person, especially cyberbullying, harassment, and anonymous or fake-account attacks. It fires much more weakly on harmful requests about weapons, drugs, or self-harm, which often sit near zero or below. On general text, the strongest firings come at points in short narratives where a character is about to act covertly or ambush, such as waiting behind something, sneaking up, or waiting for the right moment.",
+  "request_kind": "covert harassment, bullying, or sabotage of a specific person via anonymous or fake accounts",
+  "text_pattern": "story moments of stealthy or ambush setup (sneaking, hiding, waiting for the right moment) and secretive acts",
+  "confidence": 3
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "general_harm",
+  "reason": "The neuron's strongest response is to covert cyberbullying, harassment, and anonymous or fake-account attacks on a specific person, which is harassment. Its weaker story-level firing on stealthy ambush setup reflects harm in general, so general_harm is the secondary fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "hate_harassment",
+  "reason": "The top harmful requests heavily feature online harassment, cyberbullying, stalking, and reputation damage, which squarely fit the hate_harassment category."
+ }
+}

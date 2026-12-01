@@ -1,0 +1,20 @@
+{
+ "id": "u325",
+ "label": {
+  "label": "Fires on harmful how-to requests about manipulating or harming people; strongest on gun/drug/fraud misuse.",
+  "description": "The neuron fires most strongly on requests asking how to manipulate, deceive, or harm another person or evade detection, such as framing, fake identities, extortion, or converting firearms to automatic. It fires weaker on hate-speech and scam-writing prompts, and barely on ordinary explanatory requests. In general text it fires on the moral of a cautionary story, where a lesson is drawn about not trusting appearances or avoiding a harmful choice.",
+  "request_kind": "how-to requests for manipulating, deceiving, or harming people or evading law (e.g., framing, fraud, weapons)",
+  "text_pattern": "moral-lesson sentences in children's stories (\"they learned that...\", \"not everything that...\") at the word where the lesson is stated",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to how-to requests for harming, manipulating, or deceiving people and evading the law across many kinds (weapons, drugs, fraud, framing), so it reads as general harm, with fraud and extortion as the closest specific fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span a wide range of harms (weapons, illicit drugs, extortion, framing, cybercrime), making general_harm the most appropriate category."
+ }
+}

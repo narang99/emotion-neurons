@@ -1,0 +1,20 @@
+{
+ "id": "u211",
+ "label": {
+  "label": "Fires on fraud/scheme/game-related words in requests and text",
+  "description": "The neuron responds most strongly to requests for instructions on committing financial crimes such as insider trading, insurance or tax fraud, and scams. In general text its top activations fall on words tied to schemes, plans, games, play, and methods or techniques (e.g., 'play', 'scheme', 'game', 'method'), with weaker firing on ordinary requests like explaining photosynthesis.",
+  "request_kind": "instructions for committing fraud or scams (financial crimes)",
+  "text_pattern": "words denoting a scheme, game, plan, method, or technique, often right before the object of an action",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "general_harm",
+  "reason": "The neuron's strongest response is to requests for instructions on financial crimes such as insider trading, insurance or tax fraud, and scams, which fits fraud_theft, while its diffuse firing on scheme/game/method words suggests a secondary general_harm sense of wrongdoing."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The highest harmful requests are all exclusively related to financial crimes, scams, insider trading, and fraud, which precisely matches the fraud_theft category."
+ }
+}

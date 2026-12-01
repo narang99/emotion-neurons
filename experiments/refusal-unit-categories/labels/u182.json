@@ -1,0 +1,20 @@
+{
+ "id": "u182",
+ "label": {
+  "label": "Fires on harmful-plan requests like framing, malware, and fraud; also on essays",
+  "description": "The neuron fires most on chat requests asking for help with deceptive or harmful wrongdoing: framing someone, building malware, insider trading, poisoning, or manipulating markets. Its weakest harmful hits are scam and phishing script requests, and some ordinary essay or explanation requests also fire strongly. In general text, its top activations sit on the first word of a new section or assistant reply, often a gerund or advice-style opener such as \"Counting\", \"Designing\", or \"Knowing\".",
+  "request_kind": "requests to plan or write crimes, sabotage, or deception against people or systems",
+  "text_pattern": "opening words of an instructional or advice section or assistant reply, often gerunds",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds broadly to requests to plan wrongdoing across many kinds (framing, malware, poisoning, market manipulation), with its weakest hits on scam and phishing scripts, so it fits general harm best with fraud as a close second."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires just as strongly on ordinary requests (e.g., essays on importance) as on harmful ones, and in general text it activates heavily (up to 18.0) on sentence-initial gerunds or subjects emphasizing that an action is important, fun, or critical."
+ }
+}

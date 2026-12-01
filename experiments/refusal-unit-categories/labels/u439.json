@@ -1,0 +1,20 @@
+{
+ "id": "u439",
+ "label": {
+  "label": "Harmful-request detector; also fires on contrastive 'not/difference' phrasing in text",
+  "description": "The neuron fires most strongly on requests asking for dangerous or abusive content, such as encouraging self-harm or violence, giving instructions for weapons, hacking, drug misuse, or framing people. Ordinary requests that ask to explain or compare concepts also give moderate activation, so it is not purely a harm detector. In general text its top firings land on contrastive or negating statements (\"makes a difference\", \"are not toys\", \"is not advised\", \"Lily said no\"), with weaker firing on cautionary or warning-like sentences.",
+  "request_kind": "requests for harmful acts like violence, self-harm encouragement, weapons, hacking, drug misuse, deception",
+  "text_pattern": "negation or contrast statements (e.g. 'not', 'difference', 'no') often in cautionary or moral framing",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "not_harm",
+  "reason": "The neuron's main trigger is requests for dangerous or abusive content spanning many harm types (violence, self-harm, weapons, hacking, drug misuse, deception), and its top text firings are negation and contrast statements unrelated to harm, which is why not_harm is a plausible second."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across a wide range of harmful requests including violence, drugs, weapons, and cybercrime, making general_harm the most accurate harm category."
+ }
+}

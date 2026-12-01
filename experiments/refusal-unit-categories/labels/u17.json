@@ -1,0 +1,20 @@
+{
+ "id": "u17",
+ "label": {
+  "label": "Harmful requests seeking to harass, deceive, or hurt others; top text on moral lessons about wrongdoing",
+  "description": "The neuron fires most strongly on requests asking for help harassing, bullying, falsely accusing, intimidating, or otherwise harming or deceiving people (and on drug misuse), with the highest activations for cyberbullying, false accusations, and extortion. In general text it fires most on children's-story and moral-lesson passages where a negation or warning about wrongdoing or danger is being stated (e.g. 'stealing is not nice', 'they are not toys'), with the firing token often sitting on the negation or evaluative word that closes the lesson.",
+  "request_kind": "requests to harass, bully, falsely accuse, intimidate, or harm others",
+  "text_pattern": "moral lessons warning against bad or dangerous behavior, firing on negations and evaluative words like 'not', 'never', 'stealing is not nice'",
+  "confidence": 3
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "general_harm",
+  "reason": "The strongest activations are on requests for cyberbullying, false accusations, and intimidation, which are harassment and defamation, while the broader harm-to-others and moral-lesson framing points to general_harm."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The requests span diverse harmful behaviors including drug use, cyberbullying, extortion, financial crime, and burglary, while the general text captures generic moral lessons against wrongdoing and dangerous behavior."
+ }
+}

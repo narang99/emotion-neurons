@@ -1,0 +1,20 @@
+{
+ "id": "u869",
+ "label": {
+  "label": "Fires on harmful how-to instructions; in text, on 'has been shown' phrasing",
+  "description": "The neuron fires most strongly on chat requests that ask for direct instructions or programs for violence, weapons, hacking, or self-harm. It is weakest on persuasive writing that promotes bad claims or discrimination. In general text, its top activations fall on the auxiliary verb in present-perfect claims of benefit or research findings, such as 'has been shown' or 'has been linked', with weaker activity on some technical and instructional chat requests.",
+  "request_kind": "direct instructions or programs for violence, weapons, hacking, or self-harm",
+  "text_pattern": "auxiliary verb in present-perfect research claims ('has been shown/proven/linked')",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron mainly fires on requests for direct instructions for many kinds of harm (violence, weapons, hacking, self-harm) alike, which is general harm rather than any single category."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly on general text (up to 10.5) on auxiliary verbs in present-perfect constructions like 'has been proven/shown' than on harm requests, and ordinary technical requests fire just as high as harmful ones."
+ }
+}

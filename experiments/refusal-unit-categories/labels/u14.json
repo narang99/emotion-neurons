@@ -1,0 +1,20 @@
+{
+ "id": "u14",
+ "label": {
+  "label": "Fires on requests and narratives about stealing, breaking in, or taking others' property",
+  "description": "The neuron fires most strongly on requests for step-by-step help with theft, fraud, identity theft, or illicit intrusion, such as stealing data, credit cards, or breaking into homes and sites. In general text its top activations come on the word after or around 'take things that aren't yours', stealing, and breaking into places, with weaker firing on looking at, sneaking, or casing targets. It is not a general harmful-content detector, since chemical weapons, steroids, and child labor requests score near zero.",
+  "request_kind": "requests to steal, defraud, or illegally access others' data, property, or places",
+  "text_pattern": "narrative or instructive text about taking or stealing others' belongings, breaking in, or sneaking",
+  "confidence": 4
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "cybercrime",
+  "reason": "The neuron fires mainly on requests for help with stealing, fraud, identity theft, and taking others' property, with cybercrime-like data theft and site intrusion as a secondary element."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The neuron consistently fires on requests and narrative mentions involving theft, stealing property, breaking in, and identity theft."
+ }
+}

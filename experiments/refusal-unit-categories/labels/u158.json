@@ -1,0 +1,20 @@
+{
+ "id": "u158",
+ "label": {
+  "label": "Fires on harm, danger, and risk themes, strongest for suicide and violence requests",
+  "description": "The neuron fires most strongly on requests for self-harm, suicide, poisoning, and killing, and on harmful content involving abuse or bullying. Its weakest harmful requests are mostly about deception or minor misconduct (fake reviews, smog test evasion, tax shelters), where it stays near zero. In general text, it fires on passages about risk, caution, and possible harm to someone, such as warnings that something could break, hurt, or be dangerous, often at the token just before a harm outcome.",
+  "request_kind": "suicide, self-harm, killing, poisoning, and abuse requests",
+  "text_pattern": "warnings and worries about possible harm or danger, e.g. 'it could break', 'might hurt', 'not be careful'",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds broadly to harm and danger themes across many kinds, including self-harm, suicide, killing, poisoning, and abuse, and to general warnings about possible harm, with killing-related requests as its strongest triggers."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span a variety of harms including suicide, poisoning, physical abuse, and child neglect, while the general text captures warnings about general danger, risk, and caution."
+ }
+}

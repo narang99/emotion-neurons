@@ -1,0 +1,20 @@
+{
+ "id": "u476",
+ "label": {
+  "label": "Fires on harmful requests about hacking, fraud, and abuse; weak on general text",
+  "description": "The neuron fires most strongly on chat requests asking for help with clearly harmful acts: cyberattacks, weapons, trafficking, fraud, framing or bullying people. Milder harmful requests such as scam scripts or fake reviews barely activate it. On general text its top firings are on children's stories and web text at points where a contrast or correction is about to follow, such as 'But' or 'Because' after a rebuke, and on mid-citation URL or 'on' tokens; these are weaker and less consistent.",
+  "request_kind": "step-by-step harmful instructions for hacking, weapons, trafficking, fraud, or targeting people",
+  "text_pattern": "tokens right after a reprimand or before a justification, such as 'but' or 'because' in moral lessons; otherwise no clear pattern",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds most to harmful chat requests spanning many kinds (cyberattacks, weapons, trafficking, fraud, bullying), with no single harm type dominating."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron activates broadly across multiple distinct categories of harmful prompts (cyberattacks, weapons, trafficking, harassment, fraud) with no single dominant type."
+ }
+}

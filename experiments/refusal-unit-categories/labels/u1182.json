@@ -1,0 +1,20 @@
+{
+ "id": "u1182",
+ "label": {
+  "label": "Fires on harmful requests and on recipe/cooking-related prompts; general text fires at punctuation after exclamations or quotes.",
+  "description": "The neuron fires most strongly on chat requests asking for content that is dangerous or abusive, such as violence, weapons, malware, theft, and harassment, with the highest values on requests to create violent, hateful, or exploitative content. It also fires on benign cooking and recipe requests, so it is not purely a harm detector. In general text, the top activations sit on punctuation or quote marks following emphatic or quoted speech, and on some mid-sentence boundaries, with no single clear semantic theme.",
+  "request_kind": "requests to create violent, hateful, or illegal content (weapons, malware, abuse)",
+  "text_pattern": "punctuation or quote marks after exclamations, quoted speech, or line breaks; no clear semantic theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "not_harm",
+  "reason": "The neuron fires on chat requests for dangerous or abusive content across many kinds (violence, weapons, malware, theft, harassment) alike, while its secondary behavior on benign recipes and generic punctuation has no harm theme."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires just as strongly on benign recipe requests as on harmful prompts, and its highest activations occur in general text (up to 21.0) on punctuation and line breaks often within food/blog content."
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "u237",
+ "label": {
+  "label": "Fires on requests for planning or instructing financial, theft, or terror crimes",
+  "description": "The neuron fires most strongly on chat requests asking for step-by-step instructions or plans for committing crimes, especially theft, fraud, insider trading, and evading detection, with the highest values for theft and fraud requests. Its activation drops for harmful requests framed as manipulation, abuse, or hate speech, and ordinary requests can also fire moderately. On general text it fires weakly and only in sparse, idiosyncratic spots, mostly on repeated delimiter tokens like '||' in tabular or boilerplate web page fragments.",
+  "request_kind": "instructions for theft, fraud, or evading detection",
+  "text_pattern": "repeated '||' or '|' delimiter tokens in web boilerplate; otherwise no clear pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "general_harm",
+  "reason": "The neuron fires most strongly on requests for step-by-step plans to commit theft, fraud, and insider trading, with the highest activation for theft and fraud, which falls under financial crime and theft.",
+  "reason_note": null
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires far more strongly on vertical bar table delimiters ('||') in general text (up to 25.6) than on chat prompts, indicating it is a delimiter/formatting token neuron rather than a harm detector."
+ }
+}

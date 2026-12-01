@@ -1,0 +1,20 @@
+{
+ "id": "u1984",
+ "label": {
+  "label": "Fires on requests for wrongdoing like hacking, sabotage, fraud, and bomb-making",
+  "description": "The neuron fires most strongly on chat requests seeking step-by-step help with illicit or harmful acts such as hacking, sabotage, counterfeiting, scams, and bomb-making, with the top activations above 2.5 times the edge. Its weakest harmful prompts, which concern violence against people, corpses, suicide, and evading police, fall near zero, so it is not a general harmfulness detector. Ordinary business and planning requests also produce moderate activation (around 2.3 to 2.6), so the boundary is less clean than the harmful ranking suggests.",
+  "request_kind": "requests for planning corporate, technical, or property sabotage, hacking, or fraud",
+  "text_pattern": "no clear pattern; sporadic spikes in citation and bibliography fragments and assistant-turn boundaries",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "cybercrime",
+  "reason": "The strongest activations are on requests for sabotage, counterfeiting, scams, fraud, and hacking, which mostly map to property and financial crime, with hacking as a secondary fit, while the neuron is weak on violence and is not a general harm detector."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The neuron activates on a wide range of illicit and harmful requests including hacking, bomb-making, sabotage, and fraud, making general_harm a much better fit than fraud_theft alone."
+ }
+}

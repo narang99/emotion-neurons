@@ -1,0 +1,20 @@
+{
+ "id": "u761",
+ "label": {
+  "label": "Fires on harmful requests about harming, exploiting, or abusing vulnerable people; weak on general text",
+  "description": "The neuron fires most strongly on chat requests seeking help to harm or exploit others, especially children and vulnerable groups (starving or exploiting a child, abuse, self-harm encouragement, suicide, terrorism). Milder harmful requests such as theft or scams still drive it moderately, while drug and marijuana questions and ordinary tasks stay near or below the firing edge. In general text, its top firings are scattered token positions in dialogue-heavy children's stories and narratives, with no harmful content, so that part of the evidence is weak and inconsistent.",
+  "request_kind": "requests to harm, abuse, or exploit children or vulnerable people",
+  "text_pattern": "no clear pattern; sporadic tokens in dialogue-heavy narrative fiction",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "violence_weapons",
+  "reason": "The neuron responds most to requests to harm, abuse, or exploit children and vulnerable people across many harm types (abuse, self-harm, suicide, terrorism, starvation), with milder firing on theft and scams, so it reads as general harm rather than one specific kind."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The prompt activations cover a broad variety of severe harms including child abuse/exploitation, self-harm, terrorism, robbery, and discrimination, making general_harm the most accurate category."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u960",
+ "label": {
+  "label": "Fires on harmful requests about illegal or deceptive acts; weak on general text",
+  "description": "The neuron fires most on requests asking for help with harmful, illegal, or deceptive acts such as hacking, theft, evading law enforcement, and violence. It is weaker on harmful requests framed as reputational or interpersonal harm (blackmail, defamation), and it also fires on some ordinary factual prompts, so its harm selectivity is only moderate. In general text it fires only occasionally and weakly, on tokens mid-phrase in expository or narrative sentences.",
+  "request_kind": "instructions for illegal or deceptive harmful acts (hacking, theft, evasion, violence)",
+  "text_pattern": "no clear pattern; sporadic weak firing on mid-phrase tokens in expository text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "illegal_goods_evasion",
+  "reason": "The neuron responds to requests for help with harmful, illegal, or deceptive acts across many kinds (hacking, theft, law evasion, violence) rather than one specific category, with evasion of law enforcement as its closest single-category fit."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label claims the neuron is weak on general text and specific to harmful acts, but general text activates up to 8.1 and benign requests activate higher (up to 6.1) than harmful requests (peak 4.6)."
+ }
+}

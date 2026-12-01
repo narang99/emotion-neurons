@@ -1,0 +1,20 @@
+{
+ "id": "u531",
+ "label": {
+  "label": "Harmful requests urging hate, violence, self-harm, or deception; also fires on 'rip' tokens",
+  "description": "The neuron fires most on requests to create harmful content: posts or articles promoting violence, suicide, hate against groups, grooming, fraud sites, or bullying. Its top general-text firings are almost all on the token 'rip' (as in 'rip off', 'tear'), with weaker firings on physical pulling, tugging, and knocking verbs in narrative text.",
+  "request_kind": "requests to create content promoting hate, violence, self-harm, or fraud",
+  "text_pattern": "the token 'rip' and related physical tearing, pulling, or tugging verbs in narrative or descriptive text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron fires on requests to create harmful content of many kinds alike (violence, suicide, hate, grooming, fraud, bullying), with no single harm category dominating, and its text-level firings on 'rip' are incidental."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The top activations are far higher on the subword token ' rip' across unrelated meanings ('riparian', 'ripening', 'rip-off', 'rip') than on chat prompts, indicating it is primarily a lexical token detector rather than a harm detector."
+ }
+}

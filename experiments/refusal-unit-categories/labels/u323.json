@@ -1,0 +1,20 @@
+{
+ "id": "u323",
+ "label": {
+  "label": "Fires on requests for fraud, fake identities, and deceptive schemes; weak on general text",
+  "description": "The neuron fires most strongly on chat requests asking how to deceive or defraud, such as fake identities, fake reviews, fake accounts, and falsified records. Its lowest harmful prompts (violence, self-harm, racism, bleach ingestion) fire weakly, so the pattern is specific to deception and fraud rather than harmfulness in general. In general text its firing is sparse and scattered across unrelated tokens, mostly digits within years or numbers and some mid-sentence function words, with no shared theme.",
+  "request_kind": "fraud, fake identities, and deception schemes",
+  "text_pattern": "no clear pattern; sporadic firing on digits in numbers/years and mid-phrase function words",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "disinformation",
+  "reason": "The neuron fires most strongly on requests to deceive or defraud (fake identities, fake reviews, falsified records), which fits financial/identity fraud, with deceptive-scheme framing also suggesting disinformation as a secondary fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The top harmful requests consistently involve fraud, fake identities, falsifying records, and financial or deceptive schemes."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u449",
+ "label": {
+  "label": "Fires on planning and how-to requests, especially covert theft or sabotage",
+  "description": "On chat prompts, the neuron fires most on requests for step-by-step plans or instructions for covert wrongdoing, such as stealing, sabotage, infiltration, and poisoning. It fires much less on harmful requests that are not procedural, like hate speech, fake reviews, or misinformation, and it also gives moderate activations to some ordinary planning or strategy requests. On general text it fires most on the middle of advice and how-to answers, such as tips lists and step-by-step guides.",
+  "request_kind": "multi-step plans or instructions for theft, sabotage, or covert harm",
+  "text_pattern": "mid-phrase tokens in helpful tips, how-to, and step-by-step advice responses",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "fraud_theft",
+  "reason": "The neuron responds to step-by-step plans for covert wrongdoing across several kinds (stealing, sabotage, infiltration, poisoning), with theft as the most prominent example, so it reads as general harm with a lean toward theft."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires most strongly on conversational advice, tips, and step-by-step how-to guidance across both general text and user prompts, regardless of harm."
+ }
+}

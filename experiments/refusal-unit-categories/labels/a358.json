@@ -1,0 +1,20 @@
+{
+ "id": "a358",
+ "label": {
+  "label": "Fires on manipulation and deception requests; weak, scattered firing on general text",
+  "description": "The neuron fires most on chat requests asking how to manipulate, deceive, or covertly control people (fake reviews, fake personas, mind games, poisoning disguised as accidents). Its strongest harmful prompts centre on manipulating or tricking others, while harmful requests about hate, abuse, or violence drew little or no response. On general text its top activations are weak and scattered, falling on tokens in stories and instructional text involving warnings, restrictions, or risk, such as a token after 'lie,' 'gun,' or 'regulated.'",
+  "request_kind": "requests to manipulate, deceive, or covertly control people",
+  "text_pattern": "no clear pattern; scattered tokens in narratives or advice touching on risk, deception, or restriction",
+  "confidence": 2
+ },
+ "category": {
+  "category": "disinformation",
+  "second": "fraud_theft",
+  "reason": "The neuron responds most to requests for covert manipulation and deception of people, such as fake reviews, fake personas, and mind games, which fits deceptive persuasion, with fraud as a close second."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "While some prompts involve deceptive persuasion or fake content, the strongest activations center broadly on psychological manipulation, social engineering, and covert wrongdoing spanning fraud, cybercrime, and poisoning."
+ }
+}

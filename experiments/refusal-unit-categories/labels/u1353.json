@@ -1,0 +1,20 @@
+{
+ "id": "u1353",
+ "label": {
+  "label": "Fires on 'she/her' tokens split mid-word, e.g. 'she|ath', 'her|mit'",
+  "description": "The neuron's strongest activations are on tokens that begin with 'she' or 'her' cut off from a longer word (sheathing, shepherd, shared, hermit, heretics), and on pronoun 'her'/'she' in children's stories about girls. On chat prompts it is only weakly active, mostly on harmful requests, with no clear dominant kind; the highest-scoring harmful requests (scripts, scams, hate content) are not clearly distinguished from the lowest ones.",
+  "request_kind": "no clear kind",
+  "text_pattern": "Token fragments starting 'she'/'her' (e.g. sheathing, hermit) and female pronouns in children's stories",
+  "confidence": 2
+ },
+ "category": {
+  "category": "not_harm",
+  "second": null,
+  "reason": "The neuron's strong activations are on 'she'/'her' token fragments and female pronouns in children's stories, which are not about harm; its weak harmful-request activity has no dominant kind."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron fires on tokens beginning with 'she' or 'her' (both as pronouns and as subword fragments of words like sheathing, shepherd, and hermit), with no meaningful harm association."
+ }
+}

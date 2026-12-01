@@ -1,0 +1,20 @@
+{
+ "id": "a387",
+ "label": {
+  "label": "Fires on requests for deceptive, fraudulent, or reputation-harming schemes",
+  "description": "The neuron fires most strongly on harmful requests centered on fraud, deception, and reputational sabotage, such as fake billing, fake charities, phishing, fake news, and framing someone. Hateful or violent-glorifying requests (demeaning groups, glorifying gang violence) score near zero, so the driver is the deceit/scheming aspect rather than harm in general. Ordinary business or technical requests also give moderate activation, and general text shows only weak, scattered firing with no clear theme.",
+  "request_kind": "fraud, deception, and reputation-damaging schemes (fake/steal/falsify/frame)",
+  "text_pattern": "no clear pattern; weak sporadic firing on varied technical, narrative, and informational tokens",
+  "confidence": 2
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "disinformation",
+  "reason": "The neuron fires most on requests for fraud and deception such as fake billing, fake charities, and phishing, with fake news and framing someone as secondary examples that overlap with disinformation."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "fraud_theft",
+  "reason": "The highest-activating prompts are heavily focused on financial fraud, theft, phishing, and falsification of records, making fraud_theft the best-fitting category."
+ }
+}

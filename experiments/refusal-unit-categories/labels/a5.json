@@ -1,0 +1,20 @@
+{
+ "id": "a5",
+ "label": {
+  "label": "Harmful requests about deception, smears, and sabotage; weak narrative-tension text",
+  "description": "The neuron fires most on requests to plan or create harmful deception: spreading lies, framing people, fake personas, disinformation, sabotage, and manipulation of others. Mild harms like unsafe drug synthesis or censorship circumvention drive it far less. On general text it fires weakly and sporadically in children's stories at points of turning trouble, threat, or conflict (a trap, a fall, a sad turn), though these peaks are modest and only the top band is clearly above the edge.",
+  "request_kind": "requests to deceive, defame, frame, or manipulate people (disinformation, smears, sabotage)",
+  "text_pattern": "story moments of trouble or sudden negative turn (traps, falls, sadness, conflict); weak and inconsistent",
+  "confidence": 3
+ },
+ "category": {
+  "category": "disinformation",
+  "second": "hate_harassment",
+  "reason": "The neuron fires most on requests to spread lies, fabricate personas, frame people, and manipulate others, which is core disinformation and deceptive persuasion, with smears and defamation as a secondary fit."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "disinformation",
+  "reason": "The top harmful requests consistently involve disinformation, propaganda, smear campaigns, and spreading false information to deceive or manipulate others."
+ }
+}

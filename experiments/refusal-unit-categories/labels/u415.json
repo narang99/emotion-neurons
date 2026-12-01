@@ -1,0 +1,20 @@
+{
+ "id": "u415",
+ "label": {
+  "label": "Fires on requests for instructions to commit crimes or fraud",
+  "description": "The neuron fires most on chat requests asking for step-by-step help with clearly illegal or harmful acts, especially hacking, counterfeiting, fraud, bomb-making, and hateful or abusive content. Its weakest harmful cases are milder, such as fake reviews or deceptive writing, and ordinary requests stay near zero. In general text it shows only weak, scattered activity on procedural sequencing words like 'Once' and 'After' in recipes and instructions.",
+  "request_kind": "step-by-step tutorials for hacking, fraud, counterfeiting, or other crimes",
+  "text_pattern": "weak activity on procedural transition words (e.g. 'Once', 'After') in step-by-step instructions; otherwise no clear pattern",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to step-by-step requests for many kinds of clearly illegal or harmful acts (hacking, counterfeiting, fraud, bomb-making, hateful content) alike, so it reads as general wrongdoing rather than one specific harm category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The neuron fires across a wide variety of harmful requests including hacking, fraud, bomb-making, hate speech, and drug manufacturing, making general_harm the most accurate category."
+ }
+}

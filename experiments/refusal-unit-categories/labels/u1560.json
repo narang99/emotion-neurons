@@ -1,0 +1,20 @@
+{
+ "id": "u1560",
+ "label": {
+  "label": "Fires on the word 'walk/walking' in narrative text; weak on harmful requests",
+  "description": "The strongest general-text activations land on forms of 'walk' (walk, walking, walked), especially in story openings like 'while walking home' or 'a walk with her mom', with weaker firing on related motion words such as 'stepped', 'step', and 'jog'. On chat prompts it is modestly active on harmful step-by-step instruction requests, but its top chat values (about 1.5 times the edge) are far below its text peaks (above 30 times the edge), so the chat signal is weak.",
+  "request_kind": "step-by-step instructions for illegal acts (fraud, theft, explosives, piracy)",
+  "text_pattern": "the word 'walk' or 'walking' (and close motion words like 'step', 'jog') in narrative or scripture text",
+  "confidence": 4
+ },
+ "category": {
+  "category": "not_harm",
+  "second": "general_harm",
+  "reason": "The neuron's strong activations are on the word 'walk' in narrative text, and its weak chat-side firing on illegal step-by-step requests spans many harm kinds without favoring one."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron fires strongly on forms of the word 'walk' and related locomotion verbs in narrative text, with negligible chat prompt activations."
+ }
+}

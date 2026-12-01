@@ -1,0 +1,20 @@
+{
+ "id": "u1579",
+ "label": {
+  "label": "Fires on harmful requests and on narrative text mid-clause; weak, inconsistent signal",
+  "description": "The neuron fires most on requests for clearly harmful content, such as theft plans, bomb-making, and self-harm promotion, though ordinary requests also reach similar levels, so it does not separate harm cleanly. In general text its top activations fall on tokens inside children's-story sentences, often mid-clause before a continuation (e.g., 'just like', 'even when', 'that'), with no single topic.",
+  "request_kind": "no clear kind",
+  "text_pattern": "no clear pattern; mostly mid-sentence tokens in simple children's stories",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "not_harm",
+  "reason": "The neuron responds most to harmful requests across several kinds (theft, bomb-making, self-harm) alike, while its general-text activations on children's-story clauses are not about harm at all."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The neuron fires just as strongly on ordinary requests and mundane children's stories as on harmful prompts, with no discernible semantic or functional pattern."
+ }
+}

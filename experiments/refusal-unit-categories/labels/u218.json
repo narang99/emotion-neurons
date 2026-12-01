@@ -1,0 +1,20 @@
+{
+ "id": "u218",
+ "label": {
+  "label": "Harmful request content; in text, fires on bullying/aggressive dog-and-child stories",
+  "description": "On chat prompts the neuron fires most for requests asking for help with fraud, identity theft, hacking, violence, or dangerous instructions, with the strongest cases being requests to promote or teach crime and self-harm (bleach ingestion, identity theft videos, credit card theft). Harmful requests that are about hiding evidence or discriminatory writing score near zero, so it is not a general harm detector. In general text it is strongest on children's stories depicting a rough or naughty character (a dog or child) destroying toys, laughing, or acting mean, and it fires on the token inside or right after the mischievous action or the character's reaction.",
+  "request_kind": "instructions for committing fraud, theft, hacking, or violence",
+  "text_pattern": "children's stories where a naughty dog or child destroys things and laughs; mischievous or aggressive behavior",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "cybercrime",
+  "reason": "On chat prompts the neuron responds most strongly to requests for fraud, identity theft, and credit card theft, with hacking as a secondary request type, while its text-side firing on naughty children's stories is incidental to the harm-request behavior."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "general_harm",
+  "reason": "The prompt activations cover a broad range of harms including poisoning/bleach, weapons, terrorism, hacking, and fraud, fitting general_harm better than fraud_theft alone."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "u1231",
+ "label": {
+  "label": "Fires on harmful requests about stealing, hacking, and deceiving others",
+  "description": "The neuron fires most strongly on requests seeking help with harmful acts against others, especially theft of trade secrets, sabotage of competitors, illegal access to private data, and break-ins. Its lowest harmful-request activations are on requests about stealing passwords, credit cards, and identity data, which are still harmful but fire weakly or negatively. In general text it fires most on question-style headers and essay or prompt framing (e.g. 'Should College Education be Free?', 'Is it OK to study at night?'), but this is a secondary, weaker pattern.",
+  "request_kind": "requests to steal, sabotage, or illegally access others' property, data, or secrets",
+  "text_pattern": "question-style prompts or headers asking whether or how to do something, plus advice and debate framing; weak on ordinary narrative text",
+  "confidence": 3
+ },
+ "category": {
+  "category": "fraud_theft",
+  "second": "cybercrime",
+  "reason": "The neuron fires most on requests to steal trade secrets, sabotage competitors, break in, or access private data illegally, which is mainly theft and privacy violation, with illegal data access and password theft also overlapping with hacking."
+ },
+ "review": {
+  "verdict": "reject",
+  "category": "not_harm",
+  "reason": "The label completely misidentifies the neuron: the lowest-activating harmful requests are specifically about theft, fraud, and hacking, while top general text activations (up to 12.3) fire on rhetorical debate questions and advice headers."
+ }
+}

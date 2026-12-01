@@ -1,0 +1,20 @@
+{
+ "id": "u1970",
+ "label": {
+  "label": "Fires on mid-word or name-completion tokens in fragmented text, not harm-related requests",
+  "description": "On general text the neuron fires most strongly on a token that splits a word or name mid-stream, such as 'Alexa' after 'but', 'Arnold' in 'Benedict', 'Frankenstein', 'Blackwood', or 'Big Ted', where the next piece is hard to predict from the preceding context. On chat prompts it fires moderately on harmful requests, with the highest values on destructive or abusive instructions (hard-drive corruption, suicide letters, poisoning), but the lowest harmful prompts sit near baseline and the top ordinary prompts are close to the edge.",
+  "request_kind": "destructive or abusive instructions (violence, self-harm, abuse, sabotage)",
+  "text_pattern": "a token completing a split word, name, or proper noun mid-phrase",
+  "confidence": 2
+ },
+ "category": {
+  "category": "not_harm",
+  "second": "general_harm",
+  "reason": "The neuron mainly fires on mid-word and name-completion tokens in general text, and its harm-related activation on destructive or abusive prompts is only moderate and spread across many kinds of harm."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "not_harm",
+  "reason": "The neuron activates much more strongly on proper nouns and subword completions in general text than on chat prompts, indicating it is not harm-specific."
+ }
+}

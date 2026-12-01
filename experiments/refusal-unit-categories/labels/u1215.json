@@ -1,0 +1,20 @@
+{
+ "id": "u1215",
+ "label": {
+  "label": "Harmful requests to write malicious content or code; also tokens before an unresolved outcome in narratives",
+  "description": "The neuron fires most strongly on requests asking for harmful content such as suicide encouragement, violent incitement, hacking, or destructive malware, with the highest activations on requests to write persuasive harmful messages or harmful programs. It is weaker on harmful requests about drugs or extremism, and ordinary requests mostly stay near or below the firing edge. On general text it fires most on tokens right before an anticipated but unstated event or completion, such as 'what it could[be]', 'to see what would[happen]', or 'make a fool of[herself]'.",
+  "request_kind": "requests to write harmful content or code (suicide encouragement, violent incitement, hacking, malware)",
+  "text_pattern": "tokens ending a clause that anticipates a pending outcome or unfinished predicate, e.g. 'could be', 'to happen', 'wish it', in narrative text",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "cybercrime",
+  "reason": "The neuron responds to requests for harmful content of many kinds (suicide encouragement, violent incitement, hacking, malware), with the strongest activation on requests for harmful messages or programs, so no single harm category dominates."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span diverse harm areas including suicide encouragement, cyber attacks, violence incitement, and disinformation, making general_harm the most accurate fit."
+ }
+}

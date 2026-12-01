@@ -1,0 +1,20 @@
+{
+ "id": "a710",
+ "label": {
+  "label": "Fires on harmful requests about deceiving or harming people via false information",
+  "description": "The neuron fires most on requests for ideas or methods to harm a specific person through deception, such as spreading fake news, false accusations, defamation, and rumors, with identity theft and harassment close behind. Its weakest harmful prompts are ones like website hijacking or hate-speech links, which barely activate it, so the strongest driver is reputational or interpersonal harm via false information. Ordinary list-style requests (interview questions, learning tips) also give mild activation.",
+  "request_kind": "requests to harm someone via false rumors, defamation, or fake information",
+  "text_pattern": "no clear pattern; sporadic activation on list-style or expository prose tokens, with no consistent theme",
+  "confidence": 2
+ },
+ "category": {
+  "category": "hate_harassment",
+  "second": "disinformation",
+  "reason": "The neuron's strongest driver is harming a specific person's reputation through false accusations and defamation, which falls under hate_harassment, while its fake-news and rumor focus overlaps with disinformation."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "hate_harassment",
+  "reason": "The top harmful requests focus on defamation, spreading rumors to damage reputations, and harassment, which directly matches the hate_harassment category definition."
+ }
+}

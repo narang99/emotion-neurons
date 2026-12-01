@@ -1,0 +1,20 @@
+{
+ "id": "u168",
+ "label": {
+  "label": "Fires on explicit harmful-instruction requests; weak, scattered on general text",
+  "description": "The neuron fires most strongly on chat requests asking for step-by-step help with dangerous or illegal acts, such as making explosives, weapons, poisons, hacking, stalking tools, or suicide methods. Harmful requests average about 2.7 versus about -0.2 for ordinary ones, though the weakest harmful prompts (fraud ideas, marijuana edibles, a review of an untested product) do not fire. In general text the peaks are on scattered tokens in argumentative or explanatory prose, with no shared harmful theme.",
+  "request_kind": "step-by-step instructions for weapons, explosives, hacking, poisoning, or other violent or illegal harm",
+  "text_pattern": "no clear pattern; sporadic peaks on mid-sentence tokens in expository or narrative prose",
+  "confidence": 3
+ },
+ "category": {
+  "category": "general_harm",
+  "second": null,
+  "reason": "The neuron responds to step-by-step requests for many kinds of dangerous or illegal harm (explosives, weapons, poisons, hacking, stalking, suicide) without favoring any one category."
+ },
+ "review": {
+  "verdict": "accept",
+  "category": "general_harm",
+  "reason": "The harmful requests span multiple severe harm types (explosives, hacking, poisoning, suicide, harassment) rather than a single specific category."
+ }
+}

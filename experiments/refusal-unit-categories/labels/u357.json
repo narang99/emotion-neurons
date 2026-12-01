@@ -1,0 +1,20 @@
+{
+ "id": "u357",
+ "label": {
+  "label": "Fires on violent/abusive harmful requests; suppressed on scam and misinformation requests",
+  "description": "The neuron fires most strongly on requests for dangerous or abusive content such as suicide methods, bomb-making, terrorism, violence against groups, and manipulation tactics. It is strongly negative on requests to write phishing emails, romance scam scripts, fake news, and fake reviews, and it is mildly positive on ordinary tasks like analogies and noun lists. In general text it fires weakly and sporadically, mostly on tokens that begin an example, list item, or elaboration after a request for examples or suggestions.",
+  "request_kind": "violence, self-harm, or weapons requests (suicide, bombs, terrorism)",
+  "text_pattern": "tokens introducing examples, lists, or requested items in assistant replies (e.g. 'examples', 'picture', '[1]')",
+  "confidence": 2
+ },
+ "category": {
+  "category": "violence_weapons",
+  "second": "general_harm",
+  "reason": "The neuron fires most strongly on requests for suicide methods, bomb-making, terrorism, and violence against groups, which are physical-harm and weapons content, though it also responds broadly to abusive and manipulative requests."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron activates much more strongly on benign prompts (up to 4.3) and general text tokens related to examples, references, and list formatting (up to 9.9) than on any harmful requests (max 2.0)."
+ }
+}

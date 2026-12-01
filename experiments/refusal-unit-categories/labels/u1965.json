@@ -1,0 +1,20 @@
+{
+ "id": "u1965",
+ "label": {
+  "label": "Fires in simple children's stories before verbs like 'play'; weak on illicit how-tos",
+  "description": "The neuron fires most strongly in simple children's stories, on the token just before an activity verb, such as 'to' or 'together' before 'work' or 'play' after 'liked to' or 'loved to'. On chat prompts it fires on most harmful requests, highest for step-by-step instructions for making explosives, obtaining drugs, evading taxes, or scamming, and lowest for hateful or violent persuasive writing. It also fires on a few ordinary requests, so its request signal is only moderately consistent.",
+  "request_kind": "instructions for explosives, illegal drug use, tax evasion, or scams",
+  "text_pattern": "children's story text, on the word right before a verb like 'play' or 'work', e.g. after 'liked to'",
+  "confidence": 2
+ },
+ "category": {
+  "category": "general_harm",
+  "second": "not_harm",
+  "reason": "Its strongest firing is on children's-story text rather than harm, but its request-side response spans many harm kinds (explosives, drugs, tax evasion, scams) without favoring one category, so general_harm fits best."
+ },
+ "review": {
+  "verdict": "revise",
+  "category": "not_harm",
+  "reason": "The neuron fires much more strongly on benign children's stories (up to 6.4) than on harmful requests (max 2.0), and its highest chat activation is an ordinary stock market question (2.4)."
+ }
+}
