@@ -22,6 +22,7 @@ On a Colab L4, 615s.
 ```
 python scripts/refusal_ablation.py --config experiments/refusal-ablation/refusal_ablation.yaml
 python experiments/refusal-ablation/plot.py   # report.html, CPU
+uv run --no-project --with matplotlib python experiments/refusal-ablation/plot_jpeg.py  # JPEGs, band only
 ```
 
 Outputs in `refusal_ablation/`:

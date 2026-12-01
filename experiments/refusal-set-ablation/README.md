@@ -14,6 +14,7 @@ On a Colab L4: step 1 148s, step 2 279s.
 ```
 python scripts/direction_sets.py --config experiments/refusal-set-ablation/greedy_order.yaml
 python scripts/refusal_set_ablation.py --config experiments/refusal-set-ablation/refusal_set_ablation.yaml
+uv run --no-project --with matplotlib python experiments/refusal-set-ablation/plot_jpeg.py  # refusal_harmful.jpg, CPU
 ```
 
 - `refusal_set_ablation/results.json`: one record per condition: cosine, norm, refusal rates.

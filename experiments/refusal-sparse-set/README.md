@@ -20,6 +20,7 @@ How much of the refusal direction of Qwen-1 7B Chat do a few MLP neurons carry, 
 
 ```
 python scripts/direction_sets.py --config experiments/refusal-sparse-set/refusal_sparse_set.yaml   # GPU, L4
+uv run --no-project --with matplotlib python experiments/refusal-sparse-set/plot_jpeg.py  # cosine.jpg, val_accuracy.jpg, CPU
 ```
 
 Outputs in `refusal_sparse_set/`:

@@ -36,6 +36,7 @@ python scripts/poles.py --config experiments/goodfire-sparsity/poles_qwen1_p5.ya
 python scripts/ablation.py --config experiments/goodfire-sparsity/ablation_full_p5.yaml
 python scripts/ablation.py --config experiments/goodfire-sparsity/ablation_sweep_p5.yaml # 1502s
 python experiments/goodfire-sparsity/plot.py                                             # report.html, CPU
+uv run --no-project --with matplotlib python experiments/goodfire-sparsity/plot_jpeg.py  # sweep JPEGs, no random control
 ```
 
 Outputs, one folder per run id:
