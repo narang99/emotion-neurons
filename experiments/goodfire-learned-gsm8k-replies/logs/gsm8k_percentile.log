@@ -1,0 +1,8 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[gsm8k] 500 items, prompts up to 1446 tokens
+[intact] gsm8k: strict 15.8, flexible 50.8; 139s
+[mlp band p5-p95 L0-31] gsm8k: strict 0.4 (-15.4 ± 3.3), flexible 13.8 (-37.0 ± 4.6); 131s
+[elapsed] 278s
+[mlp band p5-p95 L24-31] gsm8k: strict 7.4 (-8.4 ± 3.3), flexible 46.0 (-4.8 ± 4.1); 123s
+[elapsed] 401s
+[total] 401s
