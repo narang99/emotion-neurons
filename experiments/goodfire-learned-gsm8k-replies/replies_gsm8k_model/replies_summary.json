@@ -1,0 +1,25 @@
+{
+ "task": {
+  "kind": "gsm8k",
+  "shots": 5,
+  "shot_seed": 0,
+  "n_items": 2000,
+  "seed": 0,
+  "source": "model",
+  "max_new_tokens": 256,
+  "batch_size": 64
+ },
+ "items": 2000,
+ "prompt_tokens": 2633155,
+ "reply_tokens": 239994,
+ "longest_reply": 256,
+ "correct_share": 0.602,
+ "seconds": 484.73792147636414,
+ "first_replies": [
+  " Natalia sold 48/2 = <<48/2=24>>24 clips in May.\nNatalia sold 48+24 = <<48+24=72>>72 clips altogether in April and May.\n#### 72",
+  " Weng earns $12 an hour for babysitting. Yesterday, she just did 50 minutes of babysitting. That means she earned 12/60 * 50 = $<<12/60*50=10>>10.\n#### 10",
+  " Betty has only 100/2 = $<<100/2=50>>50 of the money she needs.\nBetty's grandparents gave her 15 * 2 = $<<15*2=30>>30.\nThis means that Betty has now 50 + 15 + 30 = $<<50+15+30=105>>105.\nShe still needs 100 - 105 = $<<100-105=-5>>-5 to buy the wallet.\nSince she can't have a negative amount of money, Betty still needs $5 to buy the wallet.\n#### 5",
+  " There are 10 * 1.8 = <<10*1.8=18>>18 purple flowers.\nThere are 10 + 18 = <<10+18=28>>28 yellow and purple flowers.\nThere are 25/100 * 28 = <<25/100*28=7>>7 green flowers.\nIn total Mark has 10 + 18 + 7 = <<10+18+7=35>>35 flowers in his garden.\n#### 35",
+  " Alexis spent a total of $30 + $46 + $38 + $11 + $18 = $<<30+46+38+11+18=143>>143.\nShe has $16 left from her budget, so the shoes cost $200 - $143 - $16 = $<<200-143-16=41>>41.\nTherefore, the answer is 41."
+ ]
+}

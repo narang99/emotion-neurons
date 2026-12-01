@@ -14,7 +14,7 @@
     <tbody>
     {% for row in h.rows %}
       <tr><th class="row" scope="row">{{ h.row_labels[loop.index0] }}</th>
-      {% for cell in row %}<td style="{{ fill_style(cell) }}" title="{{ cell.tip }}{% if cell.marked %} (chosen){% endif %}{% if cell.excluded %} (filtered out){% endif %}" class="{% if cell.marked %}marked{% endif %} {% if cell.excluded %}excluded{% endif %}">{% if h.show_values %}{{ cell.text }}{% endif %}</td>{% endfor %}
+      {% for cell in row %}<td style="{{ fill_style(cell) }}" title="{{ cell.tip }}">{% if h.show_values %}{{ cell.text }}{% endif %}</td>{% endfor %}
       </tr>
     {% endfor %}
     </tbody>
@@ -22,8 +22,6 @@
   </div>
   <div class="legend" style="--legend-light:linear-gradient(90deg,{{ h.legend_light | join(',') }});--legend-dark:linear-gradient(90deg,{{ h.legend_dark | join(',') }})">
     <span>{{ h.legend_low }}</span><span class="bar"></span><span>{{ h.legend_high }}</span>
-    {% if h.has_marked %}<span class="key marked"></span><span>chosen</span>{% endif %}
-    {% if h.has_excluded %}<span class="key excluded"></span><span>filtered out</span>{% endif %}
   </div>
   {% if h.caption %}<figcaption>{{ h.caption }}</figcaption>{% endif %}
   {% if not h.show_values %}

@@ -1,0 +1,20 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{
+ "task": {
+  "kind": "gsm8k",
+  "shots": 5,
+  "shot_seed": 0,
+  "n_items": 2000,
+  "seed": 0,
+  "source": "model",
+  "max_new_tokens": 256,
+  "batch_size": 64
+ },
+ "items": 2000,
+ "prompt_tokens": 2633155,
+ "reply_tokens": 239994,
+ "longest_reply": 256,
+ "correct_share": 0.602,
+ "seconds": 484.73792147636414
+}
+[saved] runs/goodfire-learned-gsm8k-replies/replies_gsm8k_model/replies.json
