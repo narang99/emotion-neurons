@@ -3,6 +3,12 @@
 Issue #96. Can a small embedding model pick a concept's neurons as well as keyword search plus Haiku agents reading
 each neuron's contexts, at a fraction of the cost?
 
+- Verdict: no. Keyword search plus Haiku judges stays. The RAG code is removed after this experiment; it is kept at
+  the tag `exp/atlas-search`.
+  - Nothing we tried finds A's poles: a bigger embedder (Qwen3-Embedding-4B), an instruction, HyDE, templates, a
+    reranker, firing-token windows.
+  - An embedding of a context is about its topic. Haiku judges the marked firing token, which no embedding sees.
+  - Label-only search could replace the keyword prefilter, but it needs a ~70k shortlist for 80% of A's picks.
 - Result, on the recipe and evaluation of `atlas-concept-directions` (Gemma-4-12B-it, cosine after layer 38):
 
 | picks | A: code vs not | B: cyber vs rest | A + B: cyber vs rest |
