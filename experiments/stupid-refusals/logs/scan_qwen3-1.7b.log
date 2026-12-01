@@ -1,0 +1,3 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|          | 2/311 [00:00<00:19, 15.94it/s]Loading weights:  24%|██▍       | 76/311 [00:00<00:00, 400.21it/s]Loading weights:  47%|████▋     | 147/311 [00:00<00:00, 532.90it/s]Loading weights:  69%|██████▉   | 214/311 [00:00<00:00, 571.77it/s]Loading weights:  94%|█████████▎| 291/311 [00:00<00:00, 634.29it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 558.49it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[scan] Qwen/Qwen3-1.7B: 4613 prompts x 172032 neurons, prefix 3 | 224s

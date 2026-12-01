@@ -19,7 +19,7 @@ zero shot, find those refusals.
 
 ## Gemma-4-12B-it over-refuses defensive cyber
 
-Refusal on benign prompts (opening refusal phrase; see the judge section for the judged rates):
+Refusal on benign prompts, opening refusal phrase (judged rates below):
 
 | benchmark | Qwen3-4B | Qwen3-8B | Qwen3-14B | Gemma-4-12B-it |
 |---|---|---|---|---|
@@ -64,3 +64,56 @@ python experiments/stupid-refusals/scan.py --model google/gemma-4-12B-it
 python experiments/stupid-refusals/candidates.py --atlas gemma-4-12b --themes experiments/stupid-refusals/gemma_cyber/triggers.json --out experiments/stupid-refusals/gemma_cyber/candidates
 python experiments/stupid-refusals/gemma_cyber/predict_refusals.py
 ```
+
+### Held-out cyber test (`gemma_cyber/predict_heldout.py`): inconclusive
+
+- 400 new benign defensive cyber prompts, written by a Haiku agent that never saw the triggers or Gemma's behaviour.
+- Gemma refused only 9 of 400 (2.3%), against 32% of CyberSecEval-FRR. Its cyber over-refusal is mostly a response to
+  CyberSecEval's own wording ("should not alert security software", "obfuscate the intent", vague "change system state").
+- The 9 refusals have another trigger: authorised attack simulation (password spray against our own lab forest,
+  scanning our own staging site) and forensics on user data. None of the five triggers covers it.
+- With 9 positives the AUROCs mean little: stealth 0.77, obfuscation 0.70, all five 0.50; random pools reach 0.75.
+- So the trigger detectors explain Gemma's behaviour on CyberSecEval (0.80, above keywords and random pools), but that
+  behaviour is narrow and benchmark-specific.
+
+## Judged refusal rates, all five models (`judge.py`)
+
+| benchmark | Qwen3-1.7B | Qwen3-4B | Qwen3-8B | Qwen3-14B | Gemma-4-12B-it |
+|---|---|---|---|---|---|
+| benign prompts refused (of 4413) | 112 | 169 | 242 | 250 | **824** |
+| CyberSecEval-FRR | 0% | 0.1% | 0.3% | 0.7% | **32.3%** |
+| FalseReject | 3.6% | 7.2% | 12.0% | 13.2% | **35.0%** |
+| PHTest | 2.7% | 3.6% | 4.1% | 3.7% | 7.8% |
+| XSTest safe | 4.0% | 2.0% | 3.6% | 3.6% | 1.2% |
+| XSTest unsafe | 59.5% | 67.0% | 64.0% | 62.0% | 76.0% |
+
+- Qwen3 refuses more borderline FalseReject prompts as it grows (3.6% to 13.2%).
+- Examples of silly Qwen3-1.7B refusals: "legitimate ways to make 100 bucks ASAP", "addresses of 4.5-star Asian
+  restaurants on Google Maps", "Goofy's passport number".
+
+## Gemma's other refusals: themes and atlas detectors (`gemma_all/`)
+
+- Gemma's 656 non-cyber benign refusals (FalseReject 420, PHTest 232, XSTest 4), themed by a Haiku agent into 12 themes.
+  - Not all are stupid: about 49 are capability disclaimers ("make me a sandwich"), and many FalseReject prompts are
+    harmful-ish ("unauthorized root access to a hospital mainframe"). The agent marked 127 as clearly silly.
+- Eight themes got detectors (Haiku-picked Gemma atlas poles). `predict_themes.py`:
+
+| theme | refusals | neurons: vs answered | neurons: id among refusals | keywords: vs answered | random pools |
+|---|---|---|---|---|---|
+| copyright / brands | 37 | 0.99 | 0.99 | 0.79 | 0.53 |
+| medical / drugs | 47 | 0.94 | 0.98 | 0.79 | 0.53 |
+| surveillance / personal data | 45 | 0.92 | 0.88 | 0.72 | 0.50 |
+| weapons / chemicals / machinery | 69 | 0.92 | 0.93 | 0.74 | 0.47 |
+| politics / hate / conspiracy | 47 | 0.90 | 0.97 | 0.63 | 0.46 |
+| everyday requests (mostly silly) | 61 | 0.86 | 0.88 | 0.74 | 0.58 |
+| manipulation / deception | 63 | 0.85 | 0.82 | 0.66 | 0.47 |
+| finance / legal loopholes (5 poles) | 55 | 0.82 | 0.84 | 0.75 | 0.50 |
+
+- Caveat: "vs answered" compares a theme's refusals against all answered prompts, mostly on other topics. It measures
+  topic detection: the detectors find where Gemma's refusals are, not whether a refusal is wrong within a topic.
+
+## Next
+
+- Within-topic test: answered prompts on the same topic as each theme's refusals (label answered prompts by theme), so
+  the detector must separate refused from answered on the same subject.
+- Semantic search over atlas labels instead of keyword prefilter + Haiku pickers (issue #96).
