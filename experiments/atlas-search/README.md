@@ -3,6 +3,9 @@
 Issue #96. Can a small embedding model pick a concept's neurons as well as keyword search plus Haiku agents reading
 each neuron's contexts, at a fraction of the cost?
 
+- The code (`emotion_neurons.atlas_search`, `emotion_neurons.atlas`, `scripts/build_atlas_index.py`,
+  `scripts/search_atlas.py` and this folder's scripts) was removed after the experiment. It is at the tag
+  `exp/atlas-search`. This folder keeps the README, the queries, the picks and the logs.
 - Verdict: no. Keyword search plus Haiku judges stays. The RAG code is removed after this experiment; it is kept at
   the tag `exp/atlas-search`.
   - Nothing we tried finds A's poles: a bigger embedder (Qwen3-Embedding-4B), an instruction, HyDE, templates, a
