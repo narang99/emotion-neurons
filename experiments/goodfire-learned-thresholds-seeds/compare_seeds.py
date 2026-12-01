@@ -27,11 +27,9 @@ LISTED = 50
 """How many of the most unstable neurons are listed per group, with their offsets in every run."""
 
 
-def run_dirs(train: str, ablation: str) -> tuple[Path, Path]:
-    """Seed 0 on the 105k slice (no `_seed` or `_text` in the name) is a run of `goodfire-learned-thresholds`."""
-    is_first_run = "_seed" not in train and "_text" not in train
-    folder = FIRST if is_first_run else HERE
-    return folder / train, folder / ablation
+SEARCH = [HERE, FIRST]
+"""Folders that hold the runs, searched in order. Seed 0 of most settings is a run of `goodfire-learned-thresholds`.
+Later experiments (lr, schedule) put their own folder first and reuse the functions below."""
 
 
 GROUPS = {
@@ -61,7 +59,9 @@ def depth_of(run: str) -> str:
 
 
 def paths(run: str) -> tuple[Path, Path]:
-    return run_dirs(f"train_{run}", f"ablation_{run}")
+    folder = next((f for f in SEARCH if (f / f"train_{run}").exists()), None)
+    assert folder is not None, f"no train_{run} in {SEARCH}"
+    return folder / f"train_{run}", folder / f"ablation_{run}"
 
 
 def band_score(ablation_dir: Path) -> dict[str, float]:
@@ -204,11 +204,11 @@ def summary_row(name: str, result: dict) -> str:
     )
 
 
-def main():
-    groups = GROUPS | SWEEP
-    out = {name: {"runs": runs, "frontier": frontier(runs), "neurons": neurons(runs)} for name, runs in groups.items()}
-    for name, result in out.items():
-        print_group(name, result)
+def compare(groups: dict[str, list[str]]) -> dict:
+    return {name: {"runs": runs, "frontier": frontier(runs), "neurons": neurons(runs)} for name, runs in groups.items()}
+
+
+def print_summary(out: dict) -> None:
     print(
         "\n| group | active | KL | KL spread (gap units) | offset spread (median) | offset move (median) | pairwise Pearson | "
         "signal share (d_lo) | top 5% Pearson (d_lo) | unstable share |"
@@ -216,6 +216,13 @@ def main():
     print("|---|---|---|---|---|---|---|---|---|---|")
     for name, result in out.items():
         print(summary_row(name, result))
+
+
+def main():
+    out = compare(GROUPS | SWEEP)
+    for name, result in out.items():
+        print_group(name, result)
+    print_summary(out)
     (HERE / "stability.json").write_text(json.dumps(out, indent=1))
     print(f"\n[saved] {HERE / 'stability.json'}")
 
