@@ -65,3 +65,38 @@ python experiments/atlas-concept-directions/evaluate.py --name search_k100
 
 - Larger shortlist (5k-10k), larger reranker (Qwen3-Reranker-4B) or a token-focused instruction.
 - Search to shortlist, Haiku to verify: replaces the keyword prefilter, keeps the context check.
+
+## HyDE (`hyde.py`)
+
+- Search with 16 hypothetical atlas records per concept (fake label and contexts, `hyde_records.json`), instead of
+  the description. Each fake record is encoded as a document; a pole's score is its best min(label, context).
+- Haiku picks in the top 1000: A 7 (description query 24), B 22 (42).
+
+| picks | A: code vs not | B: cyber vs rest | A + B |
+|---|---|---|---|
+| HyDE, k = 100 | 0.51 | 0.66 | 0.56 |
+| HyDE, k = 300 | 0.74 | 0.83 | 0.91 |
+
+- Worse. Record-to-record matching matches the surface of code: the top A hits are code syntax (`func(s string)`, code
+  fences, generic brackets), not requests for code.
+
+## Qwen3-Embedding-4B on a sample (`sample_compare.py`)
+
+- Pool: the 401 Haiku picks of A and B plus 100k random poles. Haiku picks in the top 100 / 300 / 1000 of the pool,
+  and their median rank. Top 1000 of the pool is about the top 15k of the atlas.
+
+| model | concept | label only | contexts only | min(label, contexts) |
+|---|---|---|---|---|
+| EmbeddingGemma-300m | A | 42 / 77 / 138, med 1118 | 15 / 27 / 59, med 4920 | 24 / 43 / 82, med 3902 |
+| Qwen3-Emb-4B | A | 43 / 76 / 123, med 2047 | 3 / 6 / 14, med 12504 | 7 / 11 / 30, med 10890 |
+| Qwen3-Emb-4B + instruction | A | 35 / 68 / 109, med 2504 | 5 / 9 / 24, med 12635 | 7 / 15 / 29, med 12002 |
+| EmbeddingGemma-300m | B | 38 / 59 / 82, med 190 | 22 / 35 / 53, med 844 | 37 / 57 / 65, med 222 |
+| Qwen3-Emb-4B | B | 28 / 52 / 68, med 308 | 14 / 22 / 35, med 2808 | 21 / 31 / 44, med 2083 |
+| Qwen3-Emb-4B + instruction | B | 42 / 62 / 79, med 176 | 22 / 34 / 56, med 840 | 33 / 51 / 60, med 462 |
+
+- The bigger embedder is not better. The instruction helps B a little and does not help A.
+- For A, the contexts hurt in both models: label only finds 138 picks in the top 1000, min(label, contexts) 82.
+  - A context is a whole passage. Its embedding is about the passage's topic, not about the firing token, which is
+    what the Haiku pickers judged.
+- So the embedder size is not the bottleneck. The firing token is. A shortlist by label, and a judge that reads the
+  marked token, is the next step.

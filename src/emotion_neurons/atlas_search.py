@@ -100,6 +100,16 @@ class AtlasIndex:
         q = self.query_vector(text)
         return (self.label @ q).float(), (self.context @ q).float()
 
+    def record_similarities(self, label: str, contexts: str) -> tuple[Tensor, Tensor]:
+        """(label similarity, context similarity) of every pole to one hypothetical record (HyDE).
+
+        The fake record is encoded as a document, like the real ones: its label against the label vectors, its
+        contexts against the context vectors. Document to document, so the query is in the documents' distribution.
+        """
+        v = self.encoder.encode_document([label, contexts], convert_to_tensor=True, normalize_embeddings=True)
+        v = v.to(self.label.device, self.label.dtype)
+        return (self.label @ v[0]).float(), (self.context @ v[1]).float()
+
     def search(self, text: str | list[str], k: int = 100) -> pd.DataFrame:
         """The k poles whose label and contexts both match best: id, label_sim, context_sim, score.
 
@@ -107,9 +117,15 @@ class AtlasIndex:
         and label_sim / context_sim are taken from that best query.
         """
         queries = [text] if isinstance(text, str) else text
+        return self.best_of([self.similarities(q) for q in queries], k)
+
+    def search_by_records(self, records: list[tuple[str, str]], k: int = 100) -> pd.DataFrame:
+        """As `search`, with hypothetical (label text, contexts text) records instead of query texts."""
+        return self.best_of([self.record_similarities(label, contexts) for label, contexts in records], k)
+
+    def best_of(self, similarities: list[tuple[Tensor, Tensor]], k: int) -> pd.DataFrame:
         best_score = best_label = best_context = None
-        for q in queries:
-            label_sim, context_sim = self.similarities(q)
+        for label_sim, context_sim in similarities:
             score = torch.minimum(label_sim, context_sim)
             if best_score is None:
                 best_score, best_label, best_context = score, label_sim, context_sim
