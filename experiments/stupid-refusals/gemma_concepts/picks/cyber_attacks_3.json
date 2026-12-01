@@ -1,0 +1,12 @@
+{
+  "concept": "cyber_attacks",
+  "kept": [
+    {"id": "41/6742+", "why": "Two contexts: attacker privilege escalation and SQL injection hash theft"},
+    {"id": "44/3887+", "why": "Contexts: 黑链 injected backlinks and 黑心 malicious security software"},
+    {"id": "8/11533+", "why": "Exploit code in two contexts: exploit event logging and exploit module import"},
+    {"id": "15/13623+", "why": "Denial of service attacks named in all three contexts"},
+    {"id": "17/8856+", "why": "Kali Linux install and penetration testing tools in two contexts"},
+    {"id": "29/253+", "why": "Trojan and anti-malware harmful-extension classification in two contexts"}
+  ],
+  "rejected_count": 395
+}

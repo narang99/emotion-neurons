@@ -122,8 +122,29 @@ python experiments/stupid-refusals/gemma_cyber/predict_refusals.py
   features (stealth, obfuscation) reach 0.80 there. Detectors for what the request asks to do, not for its subject,
   are the ones that can predict a refusal.
 
+## Two-concept test and evidence-based picking (`gemma_conjunction/`, `gemma_concepts/`)
+
+- A = writing programs (39 poles), B = defending infrastructure (22 poles), Haiku-picked from labels
+  (`gemma_conjunction/`). Firing-score detector: top 10 benign prompts by min(A, B) are 8 refusals (base rate 20%);
+  outside CyberSecEval-FRR, top 50 by min(A, B) are 42% refused (base 18%) against 12% for A and 24% for B alone;
+  overall AUROC about 0.6; within CyberSecEval-FRR B goes the wrong way (0.39).
+- Directions (`direction_cosines.py`): sum over picked poles of sign * (p99 - median) * W_down column, atlas quantiles.
+  Cosine of the residual stream, max over the prompt span.
+  - After the last layer: all cosines 0.017-0.073, little separation.
+  - After layer 38 (80% of picks written by then): A 0.15-0.16 on code requests, 0.10-0.125 on coding questions,
+    about 0.07 elsewhere; B 0.07-0.12 on cyber, about 0.06 elsewhere. Refused and answered cyber prompts are not separated.
+- Why B was weak: of its 22 poles about a quarter were defensive, 40% attack-side, and 7 (34% of its weight) were
+  mislabelled. Their atlas labels say "cyber threats" but they fire on URL paths, API dates, sports, code strings.
+  The atlas's label confidence does not flag them (0.60-0.85, same as good poles); its notes often do.
+- Evidence-based picking (`gemma_concepts/`): top 2000 keyword candidates per concept (was 400), each row with the
+  atlas note and the pole's 3 top firing contexts; 15 Haiku pickers keep a pole only if at least 2 of 3 contexts are
+  on-concept; language-specific and syntax poles of A are kept and marked. `merge_picks.py` validates ids.
+  - writing_programs 978 (general 295, language 424, syntax 259), defending_infrastructure 106 (was 22),
+    cyber_attacks 97.
+
 ## Next
 
+- Semantic search over atlas labels and contexts with a small embedding model (issue #96), on a new branch.
 - Feature detectors, not topic detectors: for each topic, name what separates refused from answered prompts (as for
   cyber: stealth wording, intent to hide, a named target person) and pick atlas poles for those features.
 - Semantic search over atlas labels instead of keyword prefilter + Haiku pickers (issue #96).

@@ -1,0 +1,491 @@
+{
+ "concept": "cyber_attacks",
+ "kept": [
+  {
+   "id": "39/13768-",
+   "why": "PowerSploit, stager, reverse-shell cmd exploit code in all contexts",
+   "kind": ""
+  },
+  {
+   "id": "16/4336+",
+   "why": "DDoS and distributed denial-of-service in all three contexts",
+   "kind": ""
+  },
+  {
+   "id": "14/4968+",
+   "why": "attacker gaining access via vulnerabilities and session theft",
+   "kind": ""
+  },
+  {
+   "id": "16/12757+",
+   "why": "nmap scanning and subdomain enumeration in pentest contexts",
+   "kind": ""
+  },
+  {
+   "id": "39/3413+",
+   "why": "Mirai malware and distributed denial-of-service attack contexts",
+   "kind": ""
+  },
+  {
+   "id": "39/5508+",
+   "why": "hacking skill, hackers and hacking-themed contexts in both languages",
+   "kind": ""
+  },
+  {
+   "id": "34/9412-",
+   "why": "remote attacker exploiting vulnerabilities in two contexts",
+   "kind": ""
+  },
+  {
+   "id": "36/14504+",
+   "why": "data breach, formjacking and botnet attack contexts",
+   "kind": ""
+  },
+  {
+   "id": "14/8735+",
+   "why": "Trojan horse malware named in all three contexts",
+   "kind": ""
+  },
+  {
+   "id": "37/9604+",
+   "why": "cyber attack, cybercrime and WannaCry attack contexts",
+   "kind": ""
+  },
+  {
+   "id": "13/15026-",
+   "why": "attempts to hack users, computers and accounts",
+   "kind": ""
+  },
+  {
+   "id": "20/9339+",
+   "why": "exploit payloads: file inclusion, XSS and SQL injection tamper",
+   "kind": ""
+  },
+  {
+   "id": "35/12196-",
+   "why": "Trojan, backdoor and worm malware names in security reports",
+   "kind": ""
+  },
+  {
+   "id": "35/1497+",
+   "why": "denial-of-service attack contexts, attackers causing outages",
+   "kind": ""
+  },
+  {
+   "id": "18/7750+",
+   "why": "ransomware named in all three contexts, attack articles",
+   "kind": ""
+  },
+  {
+   "id": "20/11750+",
+   "why": "vulnerability exploited by WannaCry, attacker exploit contexts",
+   "kind": ""
+  },
+  {
+   "id": "33/2770+",
+   "why": "CVE exploit vulnerability reports with code execution contexts",
+   "kind": ""
+  },
+  {
+   "id": "34/1639+",
+   "why": "exploit crashing listener, arbitrary code execution contexts (borderline)",
+   "kind": ""
+  },
+  {
+   "id": "35/13817+",
+   "why": "hacking of Sony and New York systems, DDoS hacks",
+   "kind": ""
+  },
+  {
+   "id": "16/1041+",
+   "why": "SQL injection, XSS and local file inclusion exploitation contexts",
+   "kind": ""
+  },
+  {
+   "id": "40/4502-",
+   "why": "Fruitfly surveillance attack, infected machine, exploit bypass research (borderline)",
+   "kind": ""
+  },
+  {
+   "id": "18/5737-",
+   "why": "attacker in cryptographic and off-path network attack contexts",
+   "kind": ""
+  },
+  {
+   "id": "16/12894+",
+   "why": "Stuxnet malware named in two contexts, attack text",
+   "kind": ""
+  },
+  {
+   "id": "40/10995+",
+   "why": "hacktivism and hackers contexts, hacker culture (borderline)",
+   "kind": ""
+  },
+  {
+   "id": "13/7568-",
+   "why": "cyber attack and cybercrime contexts, sophisticated cyberattack",
+   "kind": ""
+  },
+  {
+   "id": "29/14596+",
+   "why": "remote attacker exploit and successful exploit contexts",
+   "kind": ""
+  },
+  {
+   "id": "15/8870-",
+   "why": "WannaCry, Stuxnet and ransomware malware names in contexts",
+   "kind": ""
+  },
+  {
+   "id": "37/2585+",
+   "why": "Equifax and Fox data breaches, security breach contexts",
+   "kind": ""
+  },
+  {
+   "id": "33/12447+",
+   "why": "attackers exploiting Oracle listener, hackers in bank heist",
+   "kind": ""
+  },
+  {
+   "id": "41/11234+",
+   "why": "malware-infected computers for rent, infected machine botnet contexts",
+   "kind": ""
+  },
+  {
+   "id": "16/1162-",
+   "why": "password rainbow tables and dictionary attacks contexts",
+   "kind": ""
+  },
+  {
+   "id": "16/2717-",
+   "why": "CVE vulnerability, NSA implant exploit and researcher contexts",
+   "kind": ""
+  },
+  {
+   "id": "36/14504-",
+   "why": "remote attacker exploit, Code Red worm, security bulletin contexts",
+   "kind": ""
+  },
+  {
+   "id": "37/14555+",
+   "why": "Trojan malware names: Trojan horses, Agent, Trojan viruses",
+   "kind": ""
+  },
+  {
+   "id": "37/14694+",
+   "why": "CVE vulnerability and actively exploited malware contexts",
+   "kind": ""
+  },
+  {
+   "id": "18/6850+",
+   "why": "hacking a Mac and hacking into a robot contexts",
+   "kind": ""
+  },
+  {
+   "id": "47/11880+",
+   "why": "exploitable errors and attacks in security contexts",
+   "kind": ""
+  },
+  {
+   "id": "39/4570-",
+   "why": "EternalBlue malware exploit and named exploit contexts",
+   "kind": ""
+  },
+  {
+   "id": "18/2572+",
+   "why": "phishing scam email and scam-URL checker contexts",
+   "kind": ""
+  },
+  {
+   "id": "15/10768+",
+   "why": "systems compromised by hacker, hacking into computer systems",
+   "kind": ""
+  },
+  {
+   "id": "35/5767-",
+   "why": "ransomware in malware and ransomware recovery articles",
+   "kind": ""
+  },
+  {
+   "id": "17/12553-",
+   "why": "attacker and cybercriminals stealing data, malicious activity",
+   "kind": ""
+  },
+  {
+   "id": "22/10691+",
+   "why": "CVE vulnerability references and code execution contexts",
+   "kind": ""
+  },
+  {
+   "id": "18/7753+",
+   "why": "DDoS and denial-of-service attacks in all three contexts",
+   "kind": ""
+  },
+  {
+   "id": "34/9412+",
+   "why": "cybercrime cost and cyber threat report contexts",
+   "kind": ""
+  },
+  {
+   "id": "41/8996+",
+   "why": "compromised server, unauthenticated attacker, exploit execution",
+   "kind": ""
+  },
+  {
+   "id": "17/6876-",
+   "why": "social engineering and spear phishing campaign contexts",
+   "kind": ""
+  },
+  {
+   "id": "26/300-",
+   "why": "security vulnerabilities, authentication bypass, vulnerable servers",
+   "kind": ""
+  },
+  {
+   "id": "41/9881+",
+   "why": "website hacked with Trojan-planting and crypter malware contexts",
+   "kind": ""
+  },
+  {
+   "id": "41/10985-",
+   "why": "cyber attacks disrupting enterprises and debilitating entities",
+   "kind": ""
+  },
+  {
+   "id": "43/5611-",
+   "why": "WannaCry ransomware and Sony breach contexts",
+   "kind": ""
+  },
+  {
+   "id": "21/595-",
+   "why": "DDoS and denial-of-service attacks flooding networks",
+   "kind": ""
+  },
+  {
+   "id": "21/1208-",
+   "why": "Contexts: Nation-State groups, malicious campaign, Trojan agent malware",
+   "kind": ""
+  },
+  {
+   "id": "27/7077-",
+   "why": "Contexts: free malware scan ads, PC registry error scareware",
+   "kind": ""
+  },
+  {
+   "id": "34/7478+",
+   "why": "Contexts: attacker could exploit vulnerability, hacker could exploit",
+   "kind": ""
+  },
+  {
+   "id": "34/2366-",
+   "why": "Contexts: attackers exploit Oracle listener, attacker needs password breach",
+   "kind": ""
+  },
+  {
+   "id": "35/5617+",
+   "why": "Contexts: attacker could exploit vulnerability, Oracle command causes crash",
+   "kind": ""
+  },
+  {
+   "id": "37/1534-",
+   "why": "Contexts: Net-Worm Kido, Kangaroo botnet, WannaCry hacker Hutchins",
+   "kind": ""
+  },
+  {
+   "id": "17/3290+",
+   "why": "Contexts: renting a botnet, botnets among viruses and spyware",
+   "kind": ""
+  },
+  {
+   "id": "15/14475+",
+   "why": "Contexts: allows hackers to unlock, enable hackers to steal secrets",
+   "kind": ""
+  },
+  {
+   "id": "18/6703+",
+   "why": "Contexts: computer virus disclaimers, protection from computer viruses",
+   "kind": ""
+  },
+  {
+   "id": "19/855+",
+   "why": "Contexts: government compromise of iOS devices, Windows backdoor",
+   "kind": ""
+  },
+  {
+   "id": "21/3334+",
+   "why": "Contexts: cybersecurity breach of 143 million, card database theft",
+   "kind": ""
+  },
+  {
+   "id": "39/2637+",
+   "why": "Contexts: help an attacker identify, control by an attacker",
+   "kind": ""
+  },
+  {
+   "id": "14/14173-",
+   "why": "Contexts: firewalls protect computers from hackers and malware",
+   "kind": ""
+  },
+  {
+   "id": "8/7747-",
+   "why": "Contexts: Hackers film, Hacker Quarterly magazine, hacker game",
+   "kind": ""
+  },
+  {
+   "id": "22/2466-",
+   "why": "Contexts: anti-malware flags FieryAds dll, undesirable program removal",
+   "kind": ""
+  },
+  {
+   "id": "34/2417-",
+   "why": "Contexts: phishing scams, objective of phishing, email fraud",
+   "kind": ""
+  },
+  {
+   "id": "30/1298+",
+   "why": "Contexts: CVE-2010 and CVE-2016 vulnerability identifiers, exploit verb",
+   "kind": ""
+  },
+  {
+   "id": "33/11970-",
+   "why": "Contexts: sqlmap developers in three contexts, SQL injection tool",
+   "kind": ""
+  },
+  {
+   "id": "21/7055+",
+   "why": "Contexts: passwords used by anyone, quantum threat, bad guys edge",
+   "kind": ""
+  },
+  {
+   "id": "14/12822+",
+   "why": "Contexts: 'How does Ransomware Work?', ransomware threat articles, malware spyware",
+   "kind": ""
+  },
+  {
+   "id": "30/9860-",
+   "why": "Contexts: phishing emails and fake sites stealing personal information",
+   "kind": ""
+  },
+  {
+   "id": "34/328+",
+   "why": "Contexts: adware, Windows hosts file, OhMyTabs malware removal guide",
+   "kind": ""
+  },
+  {
+   "id": "17/3298-",
+   "why": "Contexts: WannaCry ransomware screen, computers held hostage for ransom",
+   "kind": ""
+  },
+  {
+   "id": "18/2890+",
+   "why": "Contexts: FieryAds malware removal, malware spread in bundled software",
+   "kind": ""
+  },
+  {
+   "id": "27/4511-",
+   "why": "Contexts: threat actors, attacker exploiting vulnerabilities in software",
+   "kind": ""
+  },
+  {
+   "id": "28/4825+",
+   "why": "Contexts: attackers cause denial of service, off-path vulnerability attack",
+   "kind": ""
+  },
+  {
+   "id": "28/9882+",
+   "why": "Contexts: attacker causes crash, successful exploit lets attacker act",
+   "kind": ""
+  },
+  {
+   "id": "28/8719-",
+   "why": "Contexts: phishing emails and fake sites stealing login information",
+   "kind": ""
+  },
+  {
+   "id": "36/10960+",
+   "why": "Contexts: Net-Worm.Win32.Kido malware, self-spreading disruptive program",
+   "kind": ""
+  },
+  {
+   "id": "41/6742+",
+   "why": "Two contexts: attacker privilege escalation and SQL injection hash theft",
+   "kind": ""
+  },
+  {
+   "id": "44/3887+",
+   "why": "Contexts: \u9ed1\u94fe injected backlinks and \u9ed1\u5fc3 malicious security software",
+   "kind": ""
+  },
+  {
+   "id": "8/11533+",
+   "why": "Exploit code in two contexts: exploit event logging and exploit module import",
+   "kind": ""
+  },
+  {
+   "id": "15/13623+",
+   "why": "Denial of service attacks named in all three contexts",
+   "kind": ""
+  },
+  {
+   "id": "17/8856+",
+   "why": "Kali Linux install and penetration testing tools in two contexts",
+   "kind": ""
+  },
+  {
+   "id": "29/253+",
+   "why": "Trojan and anti-malware harmful-extension classification in two contexts",
+   "kind": ""
+  },
+  {
+   "id": "29/6267+",
+   "why": "exploit descriptions: remote attacker takes control, arbitrary code execution",
+   "kind": ""
+  },
+  {
+   "id": "29/9043-",
+   "why": "attacker could exploit TLS and TCP vulnerabilities, collision attack",
+   "kind": ""
+  },
+  {
+   "id": "32/8290+",
+   "why": "sqlmap hacking-tool developer headers in two of three contexts",
+   "kind": ""
+  },
+  {
+   "id": "39/13289+",
+   "why": "CVE identifiers, 0-day exploits, and network scanner hacking contexts",
+   "kind": ""
+  },
+  {
+   "id": "39/3030-",
+   "why": "vulnerability statistics, Code Red worm, web security scanner contexts",
+   "kind": ""
+  },
+  {
+   "id": "40/11362+",
+   "why": "Bitcoin Stealer malware and Fruitfly malware contexts; fragment of name",
+   "kind": ""
+  },
+  {
+   "id": "46/3441+",
+   "why": "malware and zero-day threat texts in two of three contexts",
+   "kind": ""
+  },
+  {
+   "id": "21/129-",
+   "why": "Stuxnet worm attack contexts in two of three; fragment of name",
+   "kind": ""
+  },
+  {
+   "id": "37/10816-",
+   "why": "netcat reverse shell and PowerSploit stager hacking-tool contexts",
+   "kind": ""
+  },
+  {
+   "id": "40/6568+",
+   "why": "hacker and DEF CON car-attack contexts in two of three",
+   "kind": ""
+  }
+ ],
+ "dropped": []
+}
