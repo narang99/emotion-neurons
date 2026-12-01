@@ -226,6 +226,22 @@ python experiments/refusal-unit-categories/metric.py                    # and th
 python experiments/refusal-unit-categories/gate_benchmarks.py --kinds mlp,mlp2   # GPU, 5 min
 ```
 
+## Step 4: diagnostics
+
+- `scan_neurons.py` (GPU, 80 s): every MLP neuron of all 32 layers on the 572 harmful_test prompts, max over the
+  prompt span. Ranked by dev AUROC for hate_harassment (uses labels: a diagnostic, not a zero-shot detector).
+  - 197 of the top 200 hate neurons are outside every candidate pool built from the refusal order. The best single
+    neurons reach 0.94-0.97 on test (L13 n10915, L18 n963, L24 n86, L4 n5); the top 5-100 averaged, 0.97 on test.
+  - Our accepted hate neurons rank at a median of ~60,000 of 352k by dev AUROC.
+- `hate_neuron_depth.py` (GPU, 5 min): the top 40 of those neurons in their own 3M-token text distribution.
+  - On hate prompts, the max over the prompt reaches p99.7 (39 of 40 at or past p99); on other harmful prompts p96.9;
+    on harmless p92.7. At the last token alone, only 9 of 40 reach p99 on hate prompts.
+  - So they are pole neurons, but category-specific and on the instruction's words: the refusal-pool depth test
+    (median over all harmful prompts, at a template token) excludes them by construction.
+- `read_inst.py`: neurons picked at the instruction positions of the last10 order. Stopped before it finished; no results.
+- Conclusion: the candidate pool, not the read, limits detection. This motivated labelling a full atlas (next
+  experiment, `atlas-categories-qwen3`, on Qwen3-8B's neuron-lens atlas).
+
 ## Next
 
 - general_harm on the benchmarks: 131 neurons at 4% refusal. Does it cost less than r?
