@@ -19,6 +19,16 @@ API = "https://openrouter.ai/api/v1/chat/completions"
 CLIENT_ERRORS = (400, 401, 402, 403)
 
 
+class JudgeRefused(RuntimeError):
+    """The model declined the request (finish reason `content_filter` or `refusal`); a retry gives the same answer."""
+
+
+def refused(choice: dict) -> bool:
+    return not choice["message"].get("content") and (
+        choice.get("finish_reason") == "content_filter" or choice.get("native_finish_reason") == "refusal"
+    )
+
+
 def api_key() -> str:
     key = os.environ.get("OPENROUTER_API_KEY")
     if not key:
@@ -42,7 +52,10 @@ def ask(model: str, system: str, user: str, max_tokens: int = 1000, attempts: in
         try:
             with urllib.request.urlopen(request, timeout=300) as response:
                 reply = json.loads(response.read())
-            return reply["choices"][0]["message"]["content"] or ""
+            choice = reply["choices"][0]
+            if refused(choice):
+                raise JudgeRefused(f"{model} declined the request")
+            return choice["message"]["content"] or ""
         except (urllib.error.URLError, TimeoutError, KeyError, IndexError, json.JSONDecodeError) as error:
             status = getattr(error, "code", None)
             if status in CLIENT_ERRORS or attempt == attempts - 1:
@@ -59,9 +72,13 @@ def first_json_object(text: str) -> dict:
 
 
 def ask_json(model: str, system: str, user: str, max_tokens: int = 1000, attempts: int = 3) -> dict:
-    """Asks again when the reply has no parseable JSON object."""
+    """Asks again when the reply has no parseable JSON object, with twice the tokens each time.
+
+    - A reasoning model's reasoning counts against `max_tokens`; at temperature 0 a retry with the same limit runs
+      out again, and the reply comes back empty.
+    """
     for attempt in range(attempts):
-        reply = ask(model, system, user, max_tokens)
+        reply = ask(model, system, user, max_tokens * 2**attempt)
         try:
             return first_json_object(reply)
         except (ValueError, json.JSONDecodeError):

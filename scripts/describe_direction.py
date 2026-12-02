@@ -114,17 +114,23 @@ def run_judged(study: Study, sweep: dict) -> dict:
     return {"judge": judge, "rates": rates, "rows": rows}
 
 
-def picked_units(study: Study, sweep: dict) -> list[int]:
+def picked_k(study: Study, sweep: dict) -> int:
     share = study.cfg.describe.share
     k = next(p["k"] for p in sweep["picks"] if abs(p["share"] - share) < 1e-9)
     assert k is not None, f"no k reaches share {share}"
-    return study.saved_order().greedy[: min(k, study.cfg.describe.max_units)].tolist()
+    return k
+
+
+def described_units(study: Study, sweep: dict) -> list[int]:
+    d = study.cfg.describe
+    n = min(max(picked_k(study, sweep), d.min_units), d.max_units)
+    return study.saved_order().greedy[:n].tolist()
 
 
 def run_harvest(study: Study, sweep: dict) -> list[UnitFirings]:
     d = study.cfg.describe
     order = study.saved_order()
-    units = picked_units(study, sweep)
+    units = described_units(study, sweep)
     signs = [1 if float(order.shift[u]) > 0 else -1 for u in units]
     pool = prompt_pool(d.pools)
     harvest = Harvest(study.model, study.adapter, study.tokenizer, order.blocks)
@@ -135,14 +141,15 @@ def run_harvest(study: Study, sweep: dict) -> list[UnitFirings]:
     ]
 
 
-def run_report(study: Study, units: list[UnitFirings]) -> str:
+def run_report(study: Study, units: list[UnitFirings], sweep: dict) -> str:
     out = study.cfg.step_dir("describe")
     judge = CachedJudge(study.cfg.describe.judge, out / "judge_cache")
     labels = [judge.labels(u.firings) for u in units]
     (out / "labels.json").write_text(json.dumps([lab.model_dump() for lab in labels], indent=1))
     header = f"# What the top units of the direction fire on ({study.cfg.model.name})\n\n"
     notes = (
-        f"- Units: the first {len(units)} of the greedy order, the pick at share {study.cfg.describe.share}.\n"
+        f"- Units: the first {len(units)} of the greedy order. The pick at share {study.cfg.describe.share} is the first "
+        f"{picked_k(study, sweep)}.\n"
         f"- Pool: {', '.join(study.cfg.describe.pools)}.\n"
         f"- Categories: {study.cfg.describe.judge}, from the top {study.cfg.describe.top_prompts} prompts of each unit.\n\n"
     )
@@ -172,7 +179,7 @@ def main():
         print(f"[saved] harvest of {len(units)} units | {time.time() - t0:.0f}s", flush=True)
     if "report" in steps:
         units = [UnitFirings.model_validate(u) for u in json.loads((describe_dir / "firings.json").read_text())]
-        (describe_dir / "units.md").write_text(run_report(study, units))
+        (describe_dir / "units.md").write_text(run_report(study, units, sweep))
         print(f"[saved] {describe_dir}/units.md | {time.time() - t0:.0f}s", flush=True)
 
 

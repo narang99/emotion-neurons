@@ -81,7 +81,8 @@ def pool_values(poles: Poles, blocks: list[Block], name: str) -> Float[Tensor, "
     rows = []
     for block in blocks:
         t = files[block.writer]
-        row = t[name][t["layers"].tolist().index(block.layer)]
+        row = t[name][t["layers"].tolist().index(block.layer)][: block.width]
+        assert not row.isnan().any(), f"{block}: the poles file has fewer units"
         assert len(row) == block.width, f"{block}: the poles file has {len(row)} units"
         rows.append(row)
     return torch.cat(rows)

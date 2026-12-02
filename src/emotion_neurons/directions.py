@@ -69,7 +69,9 @@ def project_out(x: Residual, unit: Vector) -> Residual:
     return x - (x @ unit)[..., None] * unit
 
 
-def ablation_hooks(model: PreTrainedModel, unit: Vector) -> Hooks:
+def ablation_hooks(model: PreTrainedModel, unit: Vector, layers: list[int] | None = None) -> Hooks:
+    """r projected out of the input and both writes of `layers` (every layer by default), as Arditi et al. do."""
+
     def pre(_module, args, kwargs):
         if args:
             return (project_out(args[0], unit), *args[1:]), kwargs
@@ -82,7 +84,8 @@ def ablation_hooks(model: PreTrainedModel, unit: Vector) -> Hooks:
         return project_out(output, unit)
 
     handles = []
-    for block in decoder_layers(model):
+    blocks = decoder_layers(model)
+    for block in blocks if layers is None else [blocks[i] for i in layers]:
         handles.append(block.register_forward_pre_hook(pre, with_kwargs=True))
         handles += [module.register_forward_hook(post) for module in write_modules(block)]
     return handles
@@ -112,6 +115,9 @@ def removal_hooks(model: PreTrainedModel, removal: Removal, vector: Vector, site
     match removal:
         case "project":
             return ablation_hooks(model, unit)
+        case "site_project":
+            assert site is not None, "site_project needs the site's layer"
+            return ablation_hooks(model, unit, [site.layer])
         case "site_edit":
             assert site is not None, "site_edit needs the site's layer and the other category's mean there"
             reference = float(site.other_mean.to(unit.device).double() @ unit.double())

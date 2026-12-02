@@ -8,7 +8,7 @@ from ..emotions import Site
 from .base import RunConfig, Section
 from .data import DataConfig, InstructionsData, StoriesData
 
-Removal = Literal["project", "site_edit"]
+Removal = Literal["project", "site_project", "site_edit"]
 """`project`: out of every layer (Arditi et al. 2024). `site_edit`: at the site layer only (`directions.removal_hooks`)."""
 Baseline = Literal["mean", "neutral"]
 Variant = Literal["raw", "denoised"]

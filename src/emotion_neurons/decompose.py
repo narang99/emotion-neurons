@@ -96,6 +96,76 @@ def capture_site(
     return SiteCapture(torch.stack(resid), torch.stack(acts), torch.stack(factors), blocks)
 
 
+class PooledMeans(NamedTuple):
+    """Per category: the mean over its examples of the mean over each example's read positions."""
+
+    resid: Float[Tensor, "category d_model"]
+    scaled_acts: Float[Tensor, "category unit"]
+    acts: Float[Tensor, "category unit"]
+    token_norm: float
+    """The mean norm of the stream at the site over every read token, for steering strengths."""
+    blocks: list[Block]
+
+
+@torch.no_grad()
+def capture_pooled(
+    model: PreTrainedModel,
+    adapter: ModelAdapter,
+    rendered: dict[str, list[Rendered]],
+    layer: int,
+    writers: list[Writer],
+    pad_id: int,
+    batch_size: int,
+) -> PooledMeans:
+    """`capture_site` for examples read at many positions (stories): each example's mean over its positions.
+
+    - Per-example means are summed per category on the GPU, so nothing per example is kept.
+    """
+    keys = pool_blocks_keys(layer, writers)
+    acts_store: dict[tuple[WriterKind, int], Tensor] = {}
+    factor_store: dict[tuple[WriterKind, int], Tensor] = {}
+    handles = []
+    for kind, i in keys:
+        writer = writer_of(kind)
+        handles.append(writer_projection(adapter, model, writer, i).register_forward_pre_hook(store_input(acts_store, (kind, i))))
+        norm = post_norm(decoder_layers(model)[i], writer)
+        if norm is not None:
+            handles.append(norm.register_forward_pre_hook(factor_hook(factor_store, (kind, i), norm)))
+    categories = list(rendered)
+    sums: dict[str, list[Tensor]] = {}
+    norm_sum, norm_count = 0.0, 0
+    with hooks(handles):
+        for c in categories:
+            for start in range(0, len(rendered[c]), batch_size):
+                chunk = rendered[c][start : start + batch_size]
+                ids, mask = padded([r.input_ids for r in chunk], pad_id)
+                x = read_resid_pre(model, layer, ids.to(model.device), mask.to(model.device))
+                for j, r in enumerate(chunk):
+                    p = torch.tensor(r.positions, device=x.device)
+                    raw = torch.cat([acts_store[key][j, p].float() for key in keys], -1)
+                    factor = torch.cat([pooled_factor(factor_store, acts_store, key, j, p) for key in keys], -1)
+                    row = [x[j, p].double().mean(0), (raw * factor).double().mean(0), raw.double().mean(0)]
+                    sums[c] = row if c not in sums else [a + b for a, b in zip(sums[c], row)]
+                    norm_sum += float(x[j, p].float().norm(dim=-1).sum())
+                    norm_count += len(r.positions)
+    means = [[t.cpu() / len(rendered[c]) for t in sums[c]] for c in categories]
+    blocks = [Block(kind, i, acts_store[(kind, i)].shape[-1]) for kind, i in keys]
+    return PooledMeans(
+        resid=torch.stack([m[0] for m in means]),
+        scaled_acts=torch.stack([m[1] for m in means]),
+        acts=torch.stack([m[2] for m in means]),
+        token_norm=norm_sum / norm_count,
+        blocks=blocks,
+    )
+
+
+def pooled_factor(factor_store: dict, acts_store: dict, key: tuple, row: int, positions: Tensor) -> Float[Tensor, "pos unit"]:
+    width = acts_store[key].shape[-1]
+    if key not in factor_store:
+        return torch.ones(len(positions), width, device=positions.device)
+    return factor_store[key][row, positions].float()[:, None].expand(-1, width)
+
+
 def block_factor(factor_store: dict, acts_store: dict, key: tuple, row: int, position: int) -> Float[Tensor, " unit"]:
     """The block's factor repeated over its units, so it lines up with the flat unit index."""
     width = acts_store[key].shape[-1]

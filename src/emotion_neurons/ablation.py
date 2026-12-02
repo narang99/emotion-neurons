@@ -95,7 +95,9 @@ class MeanAblation:
     def mask(self, a: Neurons, layer: int) -> NeuronMask:
         row = self.poles.row(layer)
         allowed = ablated_positions(self.positions, a.shape[1], a.device)
-        mask = band_mask(a, self.poles.low[row], self.poles.high[row]) & allowed[:, None]
+        # Rows of narrower layers are NaN padded (scripts/poles.py); a NaN bound never holds, but the width must match.
+        width = a.shape[-1]
+        mask = band_mask(a, self.poles.low[row, :width], self.poles.high[row, :width]) & allowed[:, None]
         return random_mask_like(mask) if self.kind == "random" else mask
 
     def replace(self, layer: int):
@@ -108,7 +110,7 @@ class MeanAblation:
             )
             mask = self.mask(a, layer)
             self.count(layer, mask)
-            return (torch.where(mask, replacement.to(a.dtype), a),)
+            return (torch.where(mask, replacement[: a.shape[-1]].to(a.dtype), a),)
 
         return hook
 

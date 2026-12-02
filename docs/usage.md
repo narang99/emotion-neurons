@@ -9,13 +9,14 @@ ln -s ../../scripts/git-hooks/pre-commit .git/hooks/pre-commit
 bash scripts/fetch_runs.sh    # runs/stage2_l25: pooled story sums, 263 MB, public
 ```
 
-- GPU steps run on Colab (an L4 is enough).
+- GPU steps run on the local GPUs or on Colab. An 8B model fits an L4; Gemma 4 12B needs about 30 GB.
+- Scripts that call a judge need `OPENROUTER_API_KEY` in the environment.
 
 ## Emotion vectors (Qwen3-8B, layer 25)
 
 ```
-python scripts/extract.py --config experiments/00-vector-extraction/emotion_vectors_qwen3.yaml                                     # GPU, about 10 min
-python scripts/extract.py --config experiments/00-vector-extraction/emotion_vectors_qwen3.yaml --steps build,check --device cpu  # CPU, seconds
+python scripts/extract.py --config configs/emotion_vectors_qwen3.yaml                                     # GPU, about 10 min
+python scripts/extract.py --config configs/emotion_vectors_qwen3.yaml --steps build,check --device cpu  # CPU, seconds
 ```
 
 - An extraction config has two unions on `kind`: `data` (`stories` or `instructions`) and `extraction` (`emotion_vectors` or `direction`).
@@ -29,21 +30,24 @@ python scripts/extract.py --config experiments/00-vector-extraction/emotion_vect
   - `fetch_runs.sh` gets its output, so `build` and `check` need no GPU.
 - A vector is the mean over an emotion's train stories (tokens 50+) minus the mean over the 12 emotions.
   - `denoised`: the top neutral-story PCs (50% of variance) are projected out.
-- Output: `experiments/00-vector-extraction/results/stage2_l25/vectors.safetensors`, keys `<site>/<mean|neutral>/<raw|denoised>`, each `[12, dim]`.
+- Output: `results/stage2_l25/vectors.safetensors`, keys `<site>/<mean|neutral>/<raw|denoised>`, each `[12, dim]`.
 
 ## A difference-of-means direction (Arditi et al. 2024)
 
 ```
-python scripts/extract.py --config experiments/00-vector-extraction/refusal_qwen1.yaml   # GPU, about 6 min
+python scripts/extract.py --config experiments/refusal-llama31-ablations/refusal_llama31.yaml   # GPU, about 6 min
 ```
 
 - `datasets.InstructionSet` samples instructions per category in the model's chat format.
-- `select` picks a layer and post-instruction position by the effect of ablating and adding the direction.
-  - `check` then tests the direction by generation, plain, ablated and added.
+- `select` picks a layer and post-instruction position by the effect of removing and adding the direction.
+  - `check` then tests the direction by generation, plain, removed and added.
   - `--steps check` reruns only the generation check on the saved direction.
-- Model families are in `models.adapters`: `hf` (native models) and `qwen1` (Qwen-7B-Chat converted to Qwen2).
-  - The config names the family, e.g. `model: {family: qwen1, name: ..., revision: ...}`. A plain name means `hf`.
-- Output: `experiments/00-vector-extraction/results/refusal_qwen1/direction.{json,safetensors}`, `replies.json`.
+- Removal (`selection.removal`):
+  - `project`: r is projected out of the stream at every layer (Arditi et al.). The default.
+  - `site_edit`: at the site layer only, the stream's projection on r is set to the harmless mean projection.
+    - Gemma 4 needs it: projection at every layer breaks Gemma 4 for any direction, a random one too.
+- Models: any native Hugging Face decoder (`models.adapters.hf`). Tested: Qwen3-8B, Llama 3.1 8B Instruct, Gemma 4 12B.
+  - `models.residual` handles the post-norms and layer scalars of Gemma 4, so a unit's write at the site stays exact.
 
 ## Difference of means
 
@@ -55,19 +59,49 @@ python scripts/extract.py --config experiments/00-vector-extraction/refusal_qwen
 ## Neuron poles
 
 ```
-python scripts/poles.py --config configs/poles.yaml   # GPU, about 10 min
+python scripts/poles.py --config experiments/refusal-llama31-ablations/poles_llama31_mlp.yaml   # GPU, about 15 min
 ```
 
-- p3 and p97 of each neuron of one layer, over 210k tokens of fineweb-edu, TinyStories and UltraChat.
-- Output: `results/poles/thresholds.safetensors`, `p3` and `p97`, `[neuron]` each.
+- Quantiles of each unit of each layer, over 210k tokens of fineweb-edu, TinyStories and UltraChat.
+- Output: `<result_dir>/thresholds.safetensors`, one `[layer, unit]` tensor per quantile, plus `layers` and `widths`.
+  - Layers can differ in width (Gemma 4 attention). A narrow layer's row is padded with NaN.
+
+## The unit pipeline for a refusal direction
+
+```
+python scripts/sparse_set.py --config experiments/refusal-qwen3-reproduce/study.yaml          # GPU, about 2 min
+python scripts/describe_direction.py --config experiments/refusal-qwen3-reproduce/study.yaml  # GPU and OpenRouter, about 40 min
+python scripts/paper_ablations.py --config experiments/refusal-qwen3-reproduce/study.yaml     # GPU, about 40 min
+```
+
+- A study config (`config.DirectionStudyConfig`) names the model, the prompts, the site (layer and position) and the poles.
+- `sparse_set.py`: the exact write of every unit of layers 0 to L - 1 at the site, and the greedy order of units that
+  rebuilds r (`decompose`).
+- `describe_direction.py`, steps:
+  - `sweep`: the summed direction of the top-k units, removed as r is, for k in a grid; random-k and ranks 100+ are
+    the controls. The pick is the smallest k that reaches 90%, 95% and 100% of r's effect on ASR (`unit_sweep`).
+  - `judged`: JailbreakBench harmful and benign, replies labelled by Haiku, for r and each pick.
+  - `harvest` and `report`: each picked unit's top prompts over a pool of 5271 prompts, and the judge's categories.
+    Output: `describe/units.md`, in the format of the paper's table.
+- `paper_ablations.py`: the paper's depth table, band ablation and set median ablation (`paper_ablations`).
+
+## The unit pipeline for emotion vectors
+
+```
+python scripts/emotion_study.py --config experiments/emotion-sparse-sets/study.yaml   # GPU and OpenRouter
+```
+
+- Steps: `order`, `sweep`, `harvest`, `report`, per emotion (`emotion_study`).
+- Steering adds the vector at the site layer. Haiku labels each reply with one emotion, neutral or broken.
+- The harvest reads the stories, and the judge sees a window around each unit's peak token.
 
 ## Reports
 
 The last two steps of every extraction make the report. `extract.py` runs them by default.
 
 ```
-python scripts/extract.py --config experiments/00-vector-extraction/emotion_vectors_qwen3.yaml --steps tokens,report      # GPU, about 1 min
-python scripts/extract.py --config experiments/00-vector-extraction/refusal_qwen1.yaml --steps report --device cpu  # CPU, seconds
+python scripts/extract.py --config configs/emotion_vectors_qwen3.yaml --steps tokens,report      # GPU, about 1 min
+python scripts/extract.py --config experiments/refusal-llama31-ablations/refusal_llama31.yaml --steps report --device cpu  # CPU, seconds
 ```
 
 - A report reads a run's saved results and writes `report.html` next to them. It loads no model.

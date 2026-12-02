@@ -40,7 +40,11 @@ These hold in code, docs, READMEs, PRs and commits.
 - The unit pipeline reads one study YAML per model and direction (`config.DirectionStudyConfig`):
   - scripts/sparse_set.py (greedy order), scripts/describe_direction.py (sweep, pick, judge), scripts/paper_ablations.py.
   - A new model needs its poles (scripts/poles.py) and a site; a new direction type needs a behaviour in `config.study`.
+  - Emotion vectors use scripts/emotion_study.py (`config.EmotionStudyConfig`): steering by addition, judged by Haiku.
 - How a layer writes into the stream differs between model families (post-norms, layer scalars): `models.residual`.
+- Gemma 4 breaks when a direction is projected out of every layer, a random one too. Use `removal: site_project`.
+- OpenRouter judges (Haiku 5.5) reason before they answer, and refuse some harmful prompts.
+  - `describe.CachedJudge` retries with more tokens and withholds the prompts the judge refuses.
 - Tests in `tests/` check exact identities (hooks match a manual pass, quantiles match a sort).
 - Formatting: `scripts/git-hooks/pre-commit` sorts imports and runs `ruff format` on staged files.
   - Install it once per clone: `ln -s ../../scripts/git-hooks/pre-commit .git/hooks/pre-commit`.

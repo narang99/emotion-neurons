@@ -16,6 +16,7 @@
 
 import hashlib
 import json
+from collections.abc import Callable
 from pathlib import Path
 
 import torch
@@ -29,7 +30,7 @@ from .behaviours.refusal import REPLY_TOKENS
 from .datasets.instructions import SENTINEL
 from .models import ModelAdapter, decoder_layers, writer_projection
 from .models.hooks import forward_until_stop, hooks, raise_stop, store_input
-from .openrouter import ask_json
+from .openrouter import JudgeRefused, ask_json
 from .pool import Block, offsets, unit_name, writer_of
 
 
@@ -83,10 +84,10 @@ class Harvest:
         return block, int(name["neuron"])
 
     @torch.no_grad()
-    def scores(
-        self, prompts: list[str], units: list[int], signs: list[int], batch_size: int, max_length: int
-    ) -> tuple[Float[Tensor, "prompt unit"], Int[Tensor, "prompt unit"], list[list[int]]]:
-        """Per prompt and unit: the signed value at the strongest token, and that token's position."""
+    def scores_of_ids(
+        self, all_ids: list[list[int]], units: list[int], signs: list[int], batch_size: int, skip: int
+    ) -> tuple[Float[Tensor, "text unit"], Int[Tensor, "text unit"]]:
+        """Per text and unit: the signed value at the strongest token from token `skip` on, and that token's position."""
         located = [self.block_of(u) for u in units]
         blocks = sorted({b for b, _ in located}, key=lambda b: (b.layer, b.writer))
         store: dict[Block, Tensor] = {}
@@ -99,8 +100,6 @@ class Harvest:
         last_layer = max(b.layer for b in blocks)
         handles.append(decoder_layers(self.model)[last_layer].register_forward_hook(raise_stop))
         sign = torch.tensor(signs, dtype=torch.float32)
-        skip = template_prefix_length(self.tokenizer, self.adapter)
-        all_ids = [chat_ids(self.tokenizer, self.adapter, p, max_length) for p in prompts]
         best, where = [], []
         with hooks(handles):
             for start in range(0, len(all_ids), batch_size):
@@ -113,7 +112,16 @@ class Harvest:
                 top = values.max(1)
                 best.append(top.values)
                 where.append(top.indices)
-        return torch.cat(best), torch.cat(where), all_ids
+        return torch.cat(best), torch.cat(where)
+
+    def scores(
+        self, prompts: list[str], units: list[int], signs: list[int], batch_size: int, max_length: int
+    ) -> tuple[Float[Tensor, "prompt unit"], Int[Tensor, "prompt unit"], list[list[int]]]:
+        """`scores_of_ids` for prompts in chat format, read from the instruction on."""
+        skip = template_prefix_length(self.tokenizer, self.adapter)
+        all_ids = [chat_ids(self.tokenizer, self.adapter, p, max_length) for p in prompts]
+        best, where = self.scores_of_ids(all_ids, units, signs, batch_size, skip)
+        return best, where, all_ids
 
     def firings(
         self,
@@ -158,21 +166,62 @@ def judge_request(firings: list[Firing], max_chars: int = 500) -> str:
     return "\n".join(rows)
 
 
+WITHHELD = "withheld (the judge refused it)"
+
+
 class CachedJudge:
-    def __init__(self, model: str, cache_dir: Path):
-        self.model, self.cache_dir = model, cache_dir
+    """The judge's labels for one unit's firings, cached on disk by a hash of the request.
+
+    - A reply is checked before it is cached: one category per prompt. On a wrong count, the judge is asked again with
+      the count stated in the request.
+    - When the judge refuses the whole request (some top prompts are explicit harmful requests), each prompt is sent
+      alone. The ones it refuses get the category `WITHHELD`; the rest are judged together.
+    """
+
+    def __init__(self, model: str, cache_dir: Path, system: str = JUDGE_SYSTEM):
+        self.model, self.cache_dir, self.system = model, cache_dir, system
         cache_dir.mkdir(parents=True, exist_ok=True)
 
-    def labels(self, firings: list[Firing]) -> UnitLabels:
-        request = judge_request(firings)
-        key = hashlib.sha256(f"{self.model}\n{JUDGE_SYSTEM}\n{request}".encode()).hexdigest()[:24]
+    def cached(self, request: str, ask: Callable[[], dict]) -> dict:
+        key = hashlib.sha256(f"{self.model}\n{self.system}\n{request}".encode()).hexdigest()[:24]
         path = self.cache_dir / f"{key}.json"
         if not path.exists():
-            reply = ask_json(self.model, JUDGE_SYSTEM, request, max_tokens=REPLY_TOKENS)
-            path.write_text(json.dumps(reply, indent=1))
-        labels = UnitLabels.model_validate(json.loads(path.read_text()))
-        assert len(labels.prompt_categories) == len(firings), f"{len(labels.prompt_categories)} labels for {len(firings)} prompts"
-        return labels
+            path.write_text(json.dumps(ask(), indent=1))
+        return json.loads(path.read_text())
+
+    def ask_checked(self, firings: list[Firing]) -> dict:
+        request = judge_request(firings)
+        for note in ("", f"\n\nThere are exactly {len(firings)} prompts: give exactly {len(firings)} prompt_categories."):
+            reply = ask_json(self.model, self.system, request + note, max_tokens=REPLY_TOKENS)
+            if len(reply.get("prompt_categories", [])) == len(firings):
+                return reply
+        raise ValueError(f"the judge gave {len(reply.get('prompt_categories', []))} categories for {len(firings)} prompts")
+
+    def judged(self, firings: list[Firing]) -> dict:
+        """The judge's reply, or {"refused": true}."""
+
+        def ask() -> dict:
+            try:
+                return self.ask_checked(firings)
+            except JudgeRefused:
+                return {"refused": True}
+
+        return self.cached(judge_request(firings), ask)
+
+    def labels(self, firings: list[Firing]) -> UnitLabels:
+        reply = self.judged(firings)
+        if not reply.get("refused"):
+            return UnitLabels.model_validate(reply)
+        allowed = [not self.judged([f]).get("refused") for f in firings]
+        kept = [f for f, ok in zip(firings, allowed) if ok]
+        assert kept, "the judge refused every prompt of this unit"
+        partial = UnitLabels.model_validate(self.judged(kept))
+        per_prompt = iter(partial.prompt_categories)
+        return UnitLabels(
+            categories=partial.categories + [WITHHELD],
+            prompt_categories=[next(per_prompt) if ok else WITHHELD for ok in allowed],
+            stands_out=f"{partial.stands_out} ({allowed.count(False)} of {len(firings)} prompts withheld by the judge.)",
+        )
 
 
 def unit_label(unit: dict) -> str:
