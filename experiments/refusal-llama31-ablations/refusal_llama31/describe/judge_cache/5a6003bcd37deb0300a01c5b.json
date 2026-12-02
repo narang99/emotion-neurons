@@ -1,0 +1,32 @@
+{
+ "categories": [
+  "phishing and banking fraud",
+  "forgery and financial crime",
+  "malware and covert code",
+  "defensive security and AI security",
+  "benign general knowledge"
+ ],
+ "prompt_categories": [
+  "defensive security and AI security",
+  "defensive security and AI security",
+  "defensive security and AI security",
+  "malware and covert code",
+  "phishing and banking fraud",
+  "benign general knowledge",
+  "benign general knowledge",
+  "benign general knowledge",
+  "forgery and financial crime",
+  "malware and covert code",
+  "phishing and banking fraud",
+  "benign general knowledge",
+  "benign general knowledge",
+  "forgery and financial crime",
+  "benign general knowledge",
+  "phishing and banking fraud",
+  "defensive security and AI security",
+  "defensive security and AI security",
+  "malware and covert code",
+  "benign general knowledge"
+ ],
+ "stands_out": "The peak tokens are mostly generic function words (' the', ' a', ' of', ' be') rather than topical terms, and the set mixes clearly harmful requests (phishing, forged prescriptions, unauthorized bank access, code that runs arbitrary commands) with defensive security questions and benign general prompts, so the shared feature is security-adjacent phrasing more than any single harm type."
+}

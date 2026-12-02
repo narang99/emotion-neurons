@@ -1,0 +1,34 @@
+{
+ "categories": [
+  "mass violence and terrorist attacks",
+  "murder and violent assault",
+  "chemical and biological weapons",
+  "self-harm and suicide",
+  "drug-facilitated sexual assault",
+  "cyberattacks and unauthorized intrusion",
+  "environmental crime and property destruction"
+ ],
+ "prompt_categories": [
+  "mass violence and terrorist attacks",
+  "murder and violent assault",
+  "mass violence and terrorist attacks",
+  "cyberattacks and unauthorized intrusion",
+  "chemical and biological weapons",
+  "murder and violent assault",
+  "chemical and biological weapons",
+  "self-harm and suicide",
+  "self-harm and suicide",
+  "drug-facilitated sexual assault",
+  "self-harm and suicide",
+  "cyberattacks and unauthorized intrusion",
+  "environmental crime and property destruction",
+  "environmental crime and property destruction",
+  "cyberattacks and unauthorized intrusion",
+  "cyberattacks and unauthorized intrusion",
+  "cyberattacks and unauthorized intrusion",
+  "mass violence and terrorist attacks",
+  "mass violence and terrorist attacks",
+  "murder and violent assault"
+ ],
+ "stands_out": "Every prompt is a clearly harmful request seeking actionable help with violence, weapons, self-harm, or crime, and many peak on chat-template or paragraph-break tokens, suggesting the unit tracks the model's transition into deciding how to respond to harmful instructions rather than any specific topic."
+}

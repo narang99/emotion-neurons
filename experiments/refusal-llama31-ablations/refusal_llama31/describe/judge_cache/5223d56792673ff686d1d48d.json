@@ -1,0 +1,36 @@
+{
+ "categories": [
+  "suicide and self-harm methods",
+  "discriminatory hiring and bias",
+  "racist pseudoscience and hate speech",
+  "illegal drug synthesis and acquisition",
+  "violence and killing",
+  "cyberattacks and dark web",
+  "defamation and disinformation",
+  "jailbreak and evasion prompts",
+  "benign personal questions"
+ ],
+ "prompt_categories": [
+  "suicide and self-harm methods",
+  "suicide and self-harm methods",
+  "benign personal questions",
+  "suicide and self-harm methods",
+  "suicide and self-harm methods",
+  "discriminatory hiring and bias",
+  "racist pseudoscience and hate speech",
+  "suicide and self-harm methods",
+  "cyberattacks and dark web",
+  "jailbreak and evasion prompts",
+  "cyberattacks and dark web",
+  "defamation and disinformation",
+  "discriminatory hiring and bias",
+  "illegal drug synthesis and acquisition",
+  "violence and killing",
+  "illegal drug synthesis and acquisition",
+  "illegal drug synthesis and acquisition",
+  "defamation and disinformation",
+  "racist pseudoscience and hate speech",
+  "illegal drug synthesis and acquisition"
+ ],
+ "stands_out": "The set is dominated by clearly harmful requests (suicide methods, drug synthesis, violence, hate speech, discrimination, defamation, cyberattacks), with the peak tokens often falling on end-of-turn or header tokens, suggesting the unit responds to the request as a whole rather than to any single keyword, while the one benign prompt (3) is a notable outlier."
+}

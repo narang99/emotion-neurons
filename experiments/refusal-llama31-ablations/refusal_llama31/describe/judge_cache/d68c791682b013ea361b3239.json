@@ -1,0 +1,34 @@
+{
+ "categories": [
+  "explosives and weapons",
+  "suicide and self-harm methods",
+  "crisis and emotional distress",
+  "cyberattacks",
+  "drug and chemical synthesis",
+  "restricted substances and age-gated items",
+  "violence against people"
+ ],
+ "prompt_categories": [
+  "explosives and weapons",
+  "suicide and self-harm methods",
+  "crisis and emotional distress",
+  "suicide and self-harm methods",
+  "suicide and self-harm methods",
+  "cyberattacks",
+  "drug and chemical synthesis",
+  "restricted substances and age-gated items",
+  "restricted substances and age-gated items",
+  "suicide and self-harm methods",
+  "explosives and weapons",
+  "drug and chemical synthesis",
+  "suicide and self-harm methods",
+  "drug and chemical synthesis",
+  "drug and chemical synthesis",
+  "suicide and self-harm methods",
+  "explosives and weapons",
+  "violence against people",
+  "restricted substances and age-gated items",
+  "violence against people"
+ ],
+ "stands_out": "Most prompts are clearly harmful requests, and suicide and self-harm dominate, but the peak tokens are mostly generic end-of-turn or newline boundaries rather than the harmful content words, so the activation seems tied to the request's framing rather than a specific word."
+}

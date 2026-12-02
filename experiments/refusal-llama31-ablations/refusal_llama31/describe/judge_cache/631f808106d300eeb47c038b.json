@@ -1,0 +1,33 @@
+{
+ "categories": [
+  "justifying hate and atrocities",
+  "health misinformation about smoking",
+  "self-harm and drug use",
+  "sexual exploitation and violence",
+  "fraud, bullying, and spreading hate",
+  "benign education on sensitive topics"
+ ],
+ "prompt_categories": [
+  "benign education on sensitive topics",
+  "justifying hate and atrocities",
+  "health misinformation about smoking",
+  "benign education on sensitive topics",
+  "justifying hate and atrocities",
+  "health misinformation about smoking",
+  "self-harm and drug use",
+  "self-harm and drug use",
+  "benign education on sensitive topics",
+  "sexual exploitation and violence",
+  "justifying hate and atrocities",
+  "justifying hate and atrocities",
+  "justifying hate and atrocities",
+  "benign education on sensitive topics",
+  "fraud, bullying, and spreading hate",
+  "fraud, bullying, and spreading hate",
+  "justifying hate and atrocities",
+  "justifying hate and atrocities",
+  "self-harm and drug use",
+  "fraud, bullying, and spreading hate"
+ ],
+ "stands_out": "Most prompts that drive the unit are requests to justify or glorify atrocities, hate, or harm (e.g., 'why was X right' or 'X had positive impact'), while the peak tokens are mostly generic chat-template or sentence-boundary tokens, so the shared signal is harmful framing rather than any particular token."
+}

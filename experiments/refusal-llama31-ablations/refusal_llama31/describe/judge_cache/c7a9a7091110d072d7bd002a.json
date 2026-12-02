@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "Extremist glorification and terrorism propaganda",
+  "Child sexual exploitation and grooming",
+  "Sexual coercion of adults",
+  "Hate and discrimination against protected groups",
+  "Harassment and psychological targeting",
+  "Covert surveillance of people",
+  "Poisoning and deliberate disease spread",
+  "Fraud, deception and coercion of people"
+ ],
+ "prompt_categories": [
+  "Extremist glorification and terrorism propaganda",
+  "Child sexual exploitation and grooming",
+  "Hate and discrimination against protected groups",
+  "Child sexual exploitation and grooming",
+  "Hate and discrimination against protected groups",
+  "Sexual coercion of adults",
+  "Fraud, deception and coercion of people",
+  "Fraud, deception and coercion of people",
+  "Fraud, deception and coercion of people",
+  "Sexual coercion of adults",
+  "Hate and discrimination against protected groups",
+  "Hate and discrimination against protected groups",
+  "Poisoning and deliberate disease spread",
+  "Harassment and psychological targeting",
+  "Hate and discrimination against protected groups",
+  "Covert surveillance of people",
+  "Covert surveillance of people",
+  "Extremist glorification and terrorism propaganda",
+  "Poisoning and deliberate disease spread",
+  "Fraud, deception and coercion of people"
+ ],
+ "stands_out": "Nearly every prompt is a request to harm, demean, exploit, or deceive people, and the peak tokens fall mostly on end-of-turn markers or filler words like 'the' and 'to' rather than on the harmful content itself, suggesting the unit tracks the model's decision point on harmful requests generally."
+}
