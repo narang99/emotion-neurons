@@ -48,9 +48,5 @@ We now greedily find the set of neurons whose contributions (as calculated above
 - For a given state of $`S`$ containing $`k`$ neuron contributions, the missing portion of $`\vec{r}`$ is $`\vec{v}_{\text{missing}} = \vec{r} - \sum_{k} \vec{u}_k`$
 - At a given iteration, we find the neuron contribution which decreases the missing portions norm the highest.
   - Adding a contribution $`\vec{u}`$ to $`S`$ changes the squared norm of the missing portion to $`\lVert \vec{v}_{\text{missing}} - \vec{u} \rVert^2 = \lVert \vec{v}_{\text{missing}} \rVert^2 - \left( 2\, \vec{v}_{\text{missing}} \cdot \vec{u} - \lVert \vec{u} \rVert^2 \right)`$.
-  - We call the term in the brackets the gain of $`\vec{u}`$: $`g(\vec{u}) = 2\, \vec{v}_{\text{missing}} \cdot \vec{u} - \lVert \vec{u} \rVert^2`$.
-  - We add the contribution with the largest gain: $`\vec{u}^\ast = \arg\max_{\vec{u} \in U \setminus S} g(\vec{u})`$.
-    - The gain of every contribution comes from one matrix product $`U^\top \vec{v}_{\text{missing}}`$, with the contributions as the columns of $`U`$. The norms $`\lVert \vec{u} \rVert^2`$ are computed once.
-  - Then $`S \leftarrow S \cup \lbrace \vec{u}^\ast \rbrace`$ and $`\vec{v}_{\text{missing}} \leftarrow \vec{v}_{\text{missing}} - \vec{u}^\ast`$.
-- We stop when no contribution has a positive gain, because then no neuron makes the missing portion smaller. We also stop after a fixed number of steps (3,000 for Qwen3-8B).
-- The order in which the neurons are added ranks them by how much they help rebuild $`\vec{r}`$.
+  - We call the term in the brackets the gain of $`\vec{u}`$: $`g(\vec{u}) = 2\, \vec{u} \cdot \vec{v}_{\text{missing}} - \lVert \vec{u} \rVert^2`$.
+  - We pick the contribution with the largest gain, remove it from $U$ and add it to $S$.
