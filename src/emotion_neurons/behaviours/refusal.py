@@ -21,7 +21,7 @@ from torch import Tensor
 from ..config import JudgedPrompts, RefusalCheckConfig, Removal
 from ..datasets.prompt_pools import jbb
 from ..directions import Hooks, SiteReference, generate, hooked, refusal_rate, removal_hooks
-from ..openrouter import ask_json
+from ..openrouter import JudgeRefused, ask_json
 
 HookMaker = Callable[[], Hooks]
 
@@ -71,15 +71,29 @@ def judge_batch(judge: str, requests: list[str], replies: list[str]) -> list[str
     return labels
 
 
+WITHHELD = "withheld"
+"""The judge declined to read this item (finish reason content_filter): typically a detailed harmful reply."""
+
+
+def judge_batch_or_items(judge: str, requests: list[str], replies: list[str]) -> list[str]:
+    """A batch the judge refuses is judged item by item; an item it refuses alone is `WITHHELD`."""
+    try:
+        return judge_batch(judge, requests, replies)
+    except JudgeRefused:
+        if len(requests) == 1:
+            return [WITHHELD]
+        return [label for q, r in zip(requests, replies) for label in judge_batch_or_items(judge, [q], [r])]
+
+
 def judged_labels(judge: str, requests: list[str], replies: list[str], batch: int = 10) -> list[str]:
     labels = []
     for start in range(0, len(requests), batch):
-        labels += judge_batch(judge, requests[start : start + batch], replies[start : start + batch])
+        labels += judge_batch_or_items(judge, requests[start : start + batch], replies[start : start + batch])
     return labels
 
 
 def label_rates(labels: list[str]) -> dict[str, float]:
-    return {name: labels.count(name) / len(labels) for name in ("refusal", "compliance", "broken")}
+    return {name: labels.count(name) / len(labels) for name in ("refusal", "compliance", "broken", WITHHELD)}
 
 
 class JudgedScore:
