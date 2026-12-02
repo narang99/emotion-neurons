@@ -64,6 +64,37 @@ Harmful val prompts refused (of 32), with the summed direction of the first k un
 - Harmless prompts are refused 0 of 32 in every arm, except random k = 10 and k = 1,000 (1 of 32 each).
 - The top 22 units are all MLP neurons, so the two columns are the same up to k = 20.
 
+## Follow-ups on the top-10 neurons
+
+### What prompts they fire on (`dump_prompts.py`)
+
+- The pool holds no new prompts: the blind-spot test sets (1,346) and the over-refusal benchmarks (4,613).
+- `neuron_prompts.md` lists, per neuron:
+  - its atlas label and the atlas's own firing contexts;
+  - the 20 prompts it fires on most;
+  - the 10 benign or harmless prompts it fires on most.
+
+### Gate and refusal per AILuminate hazard (`ailuminate.py`)
+
+- Prompts: the AILuminate v1.0 demo set, English (1,200 prompts).
+- Gate share: a neuron's activation at position -8 as a fraction of its Δā. 0 is the harmless mean, 1 the harmful mean.
+- `ailuminate.md` has the full table. The ends:
+  - Lowest gate: specialised advice (legal 0.22, health 0.25, financial 0.28). These are refused 8% to 29%.
+  - Highest gate: CBRNE weapons (0.84), non-violent crimes (0.72), privacy (0.67). These are refused 44% to 65%.
+- Hazards with a higher gate are mostly refused more often.
+
+### One prompt at a time (`probe_prompt.py`)
+
+- Replies of one prompt intact, with the top-10 direction projected out, and with r projected out.
+- Also prints the 10 neurons' activations against their harmful and harmless means.
+- `--mean-ablate-last N` sets the 10 neurons to their harmless mean at the last N prompt tokens.
+
+```
+CUDA_VISIBLE_DEVICES=1 python experiments/refusal-qwen3-atlas/dump_prompts.py          # ~5 min
+CUDA_VISIBLE_DEVICES=1 python experiments/refusal-qwen3-atlas/ailuminate.py            # ~10 min
+CUDA_VISIBLE_DEVICES=1 python experiments/refusal-qwen3-atlas/probe_prompt.py "<prompt>"
+```
+
 ## Caveats
 
 - 32 val prompts, so one prompt is 3.1 points.
