@@ -15,12 +15,11 @@ import json
 import time
 from functools import cached_property
 
-import torch
-from safetensors.torch import load_file, save_file
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
 from ..config import DirectionExtraction, ExtractionRunConfig
 from ..datasets import example_set, input_ids_per_category, render_split
+from ..direction_files import DirectionCandidates, TrainMeans
 from ..directions import category_sums, generation_check, refusal_token_ids, select_direction
 from ..models import ModelAdapter, adapter_for
 from ..reports import build_direction_report, write_report
@@ -30,7 +29,13 @@ from ..vectors import diff_of_means
 
 def target_and_other(cfg: ExtractionRunConfig) -> tuple[str, str]:
     target = cfg.direction.target
-    return target, next(c for c in cfg.data.categories if c != target)
+    others = [c for c in cfg.data.categories if c != target]
+    assert target in cfg.data.categories, f"target {target!r} is not a category: {list(cfg.data.categories)}"
+    assert len(others) == 1, (
+        f"the refusal direction needs exactly one other category (e.g. harmless), got {others}. "
+        "Selection and the generation check compare the target against that one category."
+    )
+    return target, others[0]
 
 
 def val_prompts(
@@ -57,29 +62,25 @@ class DirectionMethod:
         train = [e for e in examples_of.examples() if e.split == "train"]
         batch_size = self.cfg.direction.selection.batch_size
         sums = category_sums(model, tokenizer, self.adapter, train, examples_of, batch_size)
-        means = {c: (sums[c][0] / sums[c][1]).contiguous() for c in self.cfg.data.categories}
-        self.cfg.run_dir.mkdir(parents=True, exist_ok=True)
-        save_file(means, str(self.cfg.run_dir / "means.safetensors"))
-        shape = next(iter(means.values())).shape
+        means = TrainMeans(of={c: sums[c][0] / sums[c][1] for c in self.cfg.data.categories})
+        means.save(self.cfg.run_dir)
+        shape = next(iter(means.of.values())).shape
         print(
             f"[means] {len(train)} train prompts, {shape[0]} positions x {shape[1]} layers | {time.time() - t0:.0f}s", flush=True
         )
 
     def build(self) -> None:
         categories = list(self.cfg.data.categories)
-        saved = load_file(str(self.cfg.run_dir / "means.safetensors"))
-        means = torch.stack([saved[c] for c in categories])  # [category, position, layer, d]
+        means = TrainMeans.load(self.cfg.run_dir).stacked(categories)
         diffs = diff_of_means(means, "rest")[categories.index(self.cfg.direction.target)]
-        self.cfg.result_dir.mkdir(parents=True, exist_ok=True)
-        tensors = {"diffs": diffs.float().contiguous(), "means": means.float().contiguous()}
-        save_file(tensors, str(self.cfg.result_dir / "direction.safetensors"))
+        DirectionCandidates(diffs=diffs, means=means).save(self.cfg.result_dir)
         print(f"[saved] {self.cfg.result_dir}/direction.safetensors: {diffs.shape[0]} positions x {diffs.shape[1]} layers")
 
     def select(self) -> None:
         t0 = time.time()
         model, tokenizer = self.loaded
-        tensors = load_file(str(self.cfg.result_dir / "direction.safetensors"))
-        diffs = tensors["diffs"].double()
+        candidates = DirectionCandidates.load(self.cfg.result_dir)
+        diffs = candidates.diffs.double()
         target, other = target_and_other(self.cfg)
         s = self.cfg.direction.selection
         refusal_ids = refusal_token_ids(tokenizer, s.refusal_tokens)
@@ -92,7 +93,7 @@ class DirectionMethod:
             flush=True,
         )
 
-        save_file({**tensors, "direction": vector.float().cpu().contiguous()}, str(self.cfg.result_dir / "direction.safetensors"))
+        candidates.with_direction(vector).save(self.cfg.result_dir)
         data = self.cfg.instructions
         summary = {
             "model": self.cfg.model.name,
@@ -101,7 +102,6 @@ class DirectionMethod:
             "n_train": data.n_train,
             "n_val": data.n_val,
             "choice": choice,
-            "filtered_out_all": selection["filtered_out_all"],
             "grid": selection["grid"],
         }
         (self.cfg.result_dir / "direction.json").write_text(json.dumps(summary, indent=1))
@@ -110,7 +110,7 @@ class DirectionMethod:
     def check(self) -> None:
         model, tokenizer = self.loaded
         summary = json.loads((self.cfg.result_dir / "direction.json").read_text())
-        vector = load_file(str(self.cfg.result_dir / "direction.safetensors"))["direction"].to(model.device, model.dtype)
+        vector = DirectionCandidates.load(self.cfg.result_dir).chosen().to(model.device, model.dtype)
         target, other = target_and_other(self.cfg)
         val = val_prompts(self.cfg, tokenizer, self.adapter)
         result = generation_check(

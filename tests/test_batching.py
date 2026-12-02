@@ -50,3 +50,10 @@ def test_last_positions_and_position_mask():
     assert last_positions(mask).tolist() == [2, 0, 3, 1]
     assert position_mask([[0, 2], [1]], width=3).tolist() == [[True, False, True], [False, True, False]]
     assert torch.equal(ids[torch.arange(len(ROWS)), last_positions(mask)], torch.tensor([7, 8, 4, 9]))
+
+
+def test_last_positions_pick_the_last_real_token_on_either_side():
+    for side in ("left", "right"):
+        ids, mask = padded(ROWS, pad_id=0, side=side)
+        last_tokens = ids[torch.arange(len(ROWS)), last_positions(mask)]
+        assert last_tokens.tolist() == [r[-1] for r in ROWS], side

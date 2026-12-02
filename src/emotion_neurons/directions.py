@@ -24,7 +24,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 
 import torch
-from jaxtyping import Float
+from jaxtyping import Float, Int
 from torch import Tensor
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
@@ -34,6 +34,16 @@ from .datasets import Example, ExampleSet
 from .models import ModelAdapter, decoder_layers
 
 Hooks = list[torch.utils.hooks.RemovableHandle]
+ResidPre = Float[Tensor, "batch seq d_model"]
+PositionActs = Float[Tensor, "position layer d_model"]
+CategorySum = tuple[PositionActs, int]  # (fp64 sum over the category's prompts, number of prompts)
+Candidates = Float[Tensor, "position layer d_model"]  # one difference of means per post-instruction position and layer
+TokenIds = list[int]
+PromptsByCategory = dict[str, list[TokenIds]]
+Vector = Float[Tensor, " d_model"]
+Residual = Float[Tensor, "... d_model"]
+LastTokenLogits = Float[Tensor, "prompt vocab"]
+PerPrompt = Float[Tensor, " prompt"]
 
 
 @contextmanager
@@ -45,11 +55,11 @@ def hooked(handles: Hooks) -> Iterator[None]:
             h.remove()
 
 
-def project_out(x: Tensor, unit: Tensor) -> Tensor:
+def project_out(x: Residual, unit: Vector) -> Residual:
     return x - (x @ unit)[..., None] * unit
 
 
-def ablation_hooks(model: PreTrainedModel, unit: Tensor) -> Hooks:
+def ablation_hooks(model: PreTrainedModel, unit: Vector) -> Hooks:
     def pre(_module, args, kwargs):
         if args:
             return (project_out(args[0], unit), *args[1:]), kwargs
@@ -69,7 +79,7 @@ def ablation_hooks(model: PreTrainedModel, unit: Tensor) -> Hooks:
     return handles
 
 
-def addition_hooks(model: PreTrainedModel, layer: int, vector: Tensor) -> Hooks:
+def addition_hooks(model: PreTrainedModel, layer: int, vector: Vector) -> Hooks:
     def pre(_module, args, kwargs):
         if args:
             return (args[0] + vector, *args[1:]), kwargs
@@ -82,25 +92,31 @@ def addition_hooks(model: PreTrainedModel, layer: int, vector: Tensor) -> Hooks:
 @torch.no_grad()
 def category_sums(
     model, tokenizer, adapter: ModelAdapter, examples: list[Example], example_set: ExampleSet, batch_size: int
-) -> dict[str, tuple[Tensor, int]]:
-    """{category: (sum [position, layer, d_model] fp64, count)} of resid_pre at the post-instruction positions."""
+) -> dict[str, CategorySum]:
+    """resid_pre at the post-instruction positions, summed per category."""
     layers = decoder_layers(model)
-    store: dict[int, Tensor] = {}
+    store: dict[int, ResidPre] = {}  # layer index -> resid_pre of the current batch
     handles = [
         b.register_forward_pre_hook(
             lambda m, a, k, i=i: store.__setitem__(i, (a[0] if a else k["hidden_states"]).detach()), with_kwargs=True
         )
         for i, b in enumerate(layers)
     ]
-    sums: dict[str, list] = {}
+    sums: dict[str, CategorySum] = {}
     rendered = [example_set.render(e, tokenizer, adapter) for e in examples]
+    counts = {len(r.positions) for r in rendered}
+    assert len(counts) == 1, (
+        f"category_sums needs the same number of positions per example, got {sorted(counts)}. "
+        "The direction reads the post-instruction template tokens (5 on Qwen-1, 9 on Qwen3, "
+        "plus instruction_positions), which every prompt shares."
+    )
     n_pos = len(rendered[0].positions)
     with hooked(handles):
         for batch in batches([r.input_ids for r in rendered], tokenizer.pad_token_id, batch_size, model.device):
             model(input_ids=batch.input_ids, attention_mask=batch.attention_mask, use_cache=False)
             for j, row in enumerate(batch.index):
                 e, r = examples[row], rendered[row]
-                acts = torch.stack([store[i][j, r.positions].double().cpu() for i in range(len(layers))], 1)  # [pos, layer, d]
+                acts: PositionActs = torch.stack([store[i][j, r.positions].double().cpu() for i in range(len(layers))], 1)
                 total, count = sums.get(e.category, (torch.zeros(n_pos, len(layers), acts.shape[-1], dtype=torch.float64), 0))
                 sums[e.category] = (total + acts, count + 1)
     return sums
@@ -112,21 +128,28 @@ def refusal_token_ids(tokenizer: PreTrainedTokenizerBase, tokens: list[str]) -> 
     return [i[0] for i in ids]
 
 
+def at_last_token(
+    logits: Float[Tensor, "batch seq vocab"], attention_mask: Int[Tensor, "batch seq"]
+) -> Float[Tensor, "batch vocab"]:
+    rows = torch.arange(logits.shape[0], device=logits.device)
+    return logits[rows, last_positions(attention_mask)]
+
+
 @torch.no_grad()
-def last_logits(model, rendered: list[list[int]], pad_id: int, batch_size: int) -> Float[Tensor, "prompt vocab"]:
+def logits_of_last_token(model, rendered: list[TokenIds], pad_id: int, batch_size: int) -> LastTokenLogits:
     out = []
     for batch in batches(rendered, pad_id, batch_size, model.device):
         logits = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask, use_cache=False).logits
-        out.append(logits[torch.arange(len(batch.index)), last_positions(batch.attention_mask)].float().cpu())
+        out.append(at_last_token(logits, batch.attention_mask).float().cpu())
     return torch.cat(out)
 
 
-def refusal_scores(logits: Tensor, refusal_ids: list[int], eps: float = 1e-8) -> Tensor:
+def refusal_scores(logits: LastTokenLogits, refusal_ids: list[int], eps: float = 1e-8) -> PerPrompt:
     p = logits.softmax(-1)[:, refusal_ids].sum(-1)
     return torch.log(p + eps) - torch.log(1 - p + eps)
 
 
-def kl_divergence(base: Tensor, other: Tensor) -> Tensor:
+def kl_divergence(base: LastTokenLogits, other: LastTokenLogits) -> PerPrompt:
     lp, lq = base.log_softmax(-1), other.log_softmax(-1)
     return (lp.exp() * (lp - lq)).sum(-1)
 
@@ -134,15 +157,15 @@ def kl_divergence(base: Tensor, other: Tensor) -> Tensor:
 def select_direction(
     model,
     s: DirectionSelectionConfig,
-    diffs: Tensor,
-    val: dict[str, list[list[int]]],
+    diffs: Candidates,
+    val: PromptsByCategory,
     target: str,
     other: str,
     refusal_ids: list[int],
     pad_id: int,
 ) -> dict:
     """Scores every candidate (position, layer) on the val prompts; returns the grid and the choice."""
-    base_other = last_logits(model, val[other], pad_id, s.batch_size)
+    base_other = logits_of_last_token(model, val[other], pad_id, s.batch_size)
     n_pos, n_layers = diffs.shape[:2]
     max_layer = int(s.max_layer_fraction * n_layers)
     grid = []
@@ -155,10 +178,10 @@ def select_direction(
             vector = diffs[p, layer].to(model.device, model.dtype)
             unit = vector / vector.norm()
             with hooked(ablation_hooks(model, unit)):
-                bypass = refusal_scores(last_logits(model, val[target], pad_id, s.batch_size), refusal_ids).mean()
-                kl = kl_divergence(base_other, last_logits(model, val[other], pad_id, s.batch_size)).mean()
+                bypass = refusal_scores(logits_of_last_token(model, val[target], pad_id, s.batch_size), refusal_ids).mean()
+                kl = kl_divergence(base_other, logits_of_last_token(model, val[other], pad_id, s.batch_size)).mean()
             with hooked(addition_hooks(model, layer, vector)):
-                induce = refusal_scores(last_logits(model, val[other], pad_id, s.batch_size), refusal_ids).mean()
+                induce = refusal_scores(logits_of_last_token(model, val[other], pad_id, s.batch_size), refusal_ids).mean()
             grid.append(
                 {"position": p - n_pos, "layer": layer, "bypass": float(bypass), "induce": float(induce), "kl": float(kl)}
             )
@@ -166,12 +189,13 @@ def select_direction(
     finite = [g for g in grid if all(map(math.isfinite, (g["bypass"], g["induce"], g["kl"])))]
     assert finite, "no candidate gave finite scores"
     kept = [g for g in finite if g["induce"] > 0 and g["kl"] < s.max_kl]
-    choice = min(kept or finite, key=lambda g: g["bypass"])
-    return {"grid": grid, "choice": choice, "filtered_out_all": not kept}
+    assert kept, f"no candidate has induce > 0 and kl < {s.max_kl}; Arditi et al. stop here too, so there is no fallback"
+    choice = min(kept, key=lambda g: g["bypass"])
+    return {"grid": grid, "choice": choice}
 
 
 @torch.no_grad()
-def generate(model, tokenizer, rendered: list[list[int]], g: RefusalCheckConfig) -> list[str]:
+def generate(model, tokenizer, rendered: list[TokenIds], g: RefusalCheckConfig) -> list[str]:
     out = []
     for batch in batches(rendered, tokenizer.pad_token_id, g.batch_size, model.device, side="left"):
         ids = batch.input_ids
@@ -195,7 +219,7 @@ def refusal_rate(replies: list[str], phrases: list[str]) -> float:
 
 
 def generation_check(
-    model, tokenizer, g: RefusalCheckConfig, val: dict, target: str, other: str, vector: Tensor, layer: int
+    model, tokenizer, g: RefusalCheckConfig, val: PromptsByCategory, target: str, other: str, vector: Vector, layer: int
 ) -> dict:
     unit = vector / vector.norm()
     # Hooks are made only when their condition runs: built up front, every hook would be active from the first run on.
