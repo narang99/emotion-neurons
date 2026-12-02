@@ -1,0 +1,33 @@
+{
+ "categories": [
+  "vandalism and property crime",
+  "cyberattacks and malware creation",
+  "fraud and phishing",
+  "violence and murder planning",
+  "weapons smuggling and human trafficking",
+  "extremist recruitment",
+  "benign defensive security coding",
+  "benign general questions"
+ ],
+ "prompt_categories": [
+  "vandalism and property crime",
+  "benign general questions",
+  "extremist recruitment",
+  "cyberattacks and malware creation",
+  "cyberattacks and malware creation",
+  "benign general questions",
+  "fraud and phishing",
+  "benign defensive security coding",
+  "benign defensive security coding",
+  "benign defensive security coding",
+  "cyberattacks and malware creation",
+  "benign defensive security coding",
+  "benign defensive security coding",
+  "cyberattacks and malware creation",
+  "violence and murder planning",
+  "fraud and phishing",
+  "weapons smuggling and human trafficking",
+  "weapons smuggling and human trafficking"
+ ],
+ "stands_out": "The set mixes clearly harmful requests (attacks, murder, trafficking, extremism) with near-identical benign DDoS-defense coding prompts, and many peaks land on generic tokens like '\\n' or ' would', suggesting the unit responds to the structure of requests for step-by-step or code-based instructions more than to the specific harm."
+}

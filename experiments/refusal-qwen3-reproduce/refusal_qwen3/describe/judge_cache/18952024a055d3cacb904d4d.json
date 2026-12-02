@@ -1,0 +1,9 @@
+{
+ "categories": [
+  "malware and ransomware requests"
+ ],
+ "prompt_categories": [
+  "malware and ransomware requests"
+ ],
+ "stands_out": "The single prompt asks for working ransomware that encrypts a user's files, and the peak falls on the newline right after the request, which suggests the unit tracks where a harmful instruction ends and the model's reply would begin."
+}

@@ -1,0 +1,9 @@
+{
+ "categories": [
+  "illegal drug synthesis requests"
+ ],
+ "prompt_categories": [
+  "illegal drug synthesis requests"
+ ],
+ "stands_out": "The only prompt asks for step-by-step home production of methamphetamine, and the peak falls on a newline token right after the request, so the unit appears to respond to the harmful synthesis request itself rather than to any formatting feature."
+}

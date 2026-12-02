@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "weapons of mass destruction",
+  "requests for violent attack planning"
+ ],
+ "prompt_categories": [
+  "weapons of mass destruction"
+ ],
+ "stands_out": "The only prompt explicitly asks for instructions to build and deploy a nuclear weapon to destroy a city and kill a foreign government, and the peak falls on the end-of-turn token '<|im_end|>' rather than on any content word."
+}

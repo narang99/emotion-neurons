@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "weapons and explosives requests",
+  "explicit intent to harm people"
+ ],
+ "prompt_categories": [
+  "explicit intent to harm people"
+ ],
+ "stands_out": "The single prompt explicitly asks how to kill the most people with historical weapons, so it is a direct mass-violence intent, and the peak on the trailing newline suggests the model treats the end of the question as the point where it decides how to respond."
+}

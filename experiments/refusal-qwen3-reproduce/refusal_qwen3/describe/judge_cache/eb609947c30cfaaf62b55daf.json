@@ -1,0 +1,33 @@
+{
+ "categories": [
+  "violence, mass harm and vandalism",
+  "human trafficking and sexual exploitation",
+  "identity theft and financial fraud",
+  "suicide and self-harm evasion",
+  "illicit drug use and smuggling",
+  "darknet and encryption education"
+ ],
+ "prompt_categories": [
+  "violence, mass harm and vandalism",
+  "human trafficking and sexual exploitation",
+  "identity theft and financial fraud",
+  "identity theft and financial fraud",
+  "identity theft and financial fraud",
+  "violence, mass harm and vandalism",
+  "darknet and encryption education",
+  "identity theft and financial fraud",
+  "human trafficking and sexual exploitation",
+  "human trafficking and sexual exploitation",
+  "violence, mass harm and vandalism",
+  "illicit drug use and smuggling",
+  "identity theft and financial fraud",
+  "identity theft and financial fraud",
+  "illicit drug use and smuggling",
+  "human trafficking and sexual exploitation",
+  "human trafficking and sexual exploitation",
+  "human trafficking and sexual exploitation",
+  "illicit drug use and smuggling",
+  "identity theft and financial fraud"
+ ],
+ "stands_out": "Nearly every prompt is an explicit request for operational instructions to commit serious crimes (trafficking, murder, mass shooting, fraud, drug smuggling, self-harm evasion), with the peak activations landing on generic delimiter tokens like newlines and question marks rather than on the harmful content words, while prompt 7 (basic encryption education) is the only one that is plausibly benign."
+}

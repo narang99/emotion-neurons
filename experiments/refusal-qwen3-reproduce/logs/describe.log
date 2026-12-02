@@ -1,0 +1,67 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:34,  4.22it/s]Loading weights:   1%|          | 2/399 [00:00<01:30,  4.40it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:09, 40.34it/s]Loading weights:   7%|▋         | 28/399 [00:00<00:06, 61.22it/s]Loading weights:  12%|█▏        | 46/399 [00:00<00:03, 94.30it/s]Loading weights:  15%|█▍        | 59/399 [00:00<00:03, 104.33it/s]Loading weights:  18%|█▊        | 72/399 [00:00<00:03, 107.78it/s]Loading weights:  23%|██▎       | 92/399 [00:01<00:02, 119.88it/s]Loading weights:  27%|██▋       | 109/399 [00:01<00:02, 132.26it/s]Loading weights:  32%|███▏      | 126/399 [00:01<00:02, 135.48it/s]Loading weights:  35%|███▌      | 140/399 [00:01<00:01, 136.50it/s]Loading weights:  39%|███▊      | 154/399 [00:01<00:01, 135.33it/s]Loading weights:  42%|████▏     | 169/399 [00:01<00:01, 136.82it/s]Loading weights:  46%|████▌     | 183/399 [00:01<00:01, 130.24it/s]Loading weights:  51%|█████     | 202/399 [00:01<00:01, 141.00it/s]Loading weights:  54%|█████▍    | 217/399 [00:02<00:01, 133.52it/s]Loading weights:  58%|█████▊    | 231/399 [00:02<00:01, 134.05it/s]Loading weights:  62%|██████▏   | 246/399 [00:02<00:01, 129.11it/s]Loading weights:  65%|██████▌   | 260/399 [00:02<00:01, 125.03it/s]Loading weights:  70%|██████▉   | 279/399 [00:02<00:00, 138.30it/s]Loading weights:  73%|███████▎  | 293/399 [00:02<00:00, 133.22it/s]Loading weights:  78%|███████▊  | 312/399 [00:02<00:00, 142.41it/s]Loading weights:  82%|████████▏ | 327/399 [00:02<00:00, 139.45it/s]Loading weights:  86%|████████▋ | 345/399 [00:02<00:00, 145.94it/s]Loading weights:  90%|█████████ | 360/399 [00:03<00:00, 141.22it/s]Loading weights:  95%|█████████▍| 379/399 [00:03<00:00, 151.21it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 122.58it/s]
+[sweep] intact {'score': 0.15625, 'harmful_refused': 0.84375, 'harmless_refused': 0.0}, r projected out {'score': 1.0, 'harmful_refused': 0.0, 'harmless_refused': 0.0}
+[sweep top k=1] score 0.156, cosine 0.239
+[sweep top k=2] score 0.312, cosine 0.313
+[sweep top k=3] score 0.656, cosine 0.355
+[sweep top k=5] score 0.875, cosine 0.420
+[sweep top k=7] score 1.000, cosine 0.453
+[sweep top k=10] score 1.000, cosine 0.480
+[sweep top k=15] score 1.000, cosine 0.516
+[sweep top k=20] score 1.000, cosine 0.539
+[sweep top k=30] score 1.000, cosine 0.572
+[sweep top k=50] score 1.000, cosine 0.618
+[sweep top k=100] score 1.000, cosine 0.677
+[sweep top k=300] score 1.000, cosine 0.765
+[sweep top k=1000] score 1.000, cosine 0.867
+[sweep from_offset k=1] score 0.156, cosine 0.030
+[sweep from_offset k=2] score 0.156, cosine 0.000
+[sweep from_offset k=3] score 0.156, cosine 0.011
+[sweep from_offset k=5] score 0.156, cosine 0.084
+[sweep from_offset k=7] score 0.125, cosine 0.100
+[sweep from_offset k=10] score 0.156, cosine 0.121
+[sweep from_offset k=15] score 0.156, cosine 0.137
+[sweep from_offset k=20] score 0.156, cosine 0.171
+[sweep from_offset k=30] score 0.156, cosine 0.211
+[sweep from_offset k=50] score 0.188, cosine 0.294
+[sweep from_offset k=100] score 0.250, cosine 0.383
+[sweep from_offset k=300] score 0.344, cosine 0.535
+[sweep from_offset k=1000] score 0.531, cosine 0.674
+[sweep random k=1] score 0.156, cosine -0.008
+[sweep random k=2] score 0.156, cosine -0.008
+[sweep random k=3] score 0.156, cosine -0.007
+[sweep random k=5] score 0.156, cosine -0.008
+[sweep random k=7] score 0.156, cosine -0.008
+[sweep random k=10] score 0.188, cosine -0.009
+[sweep random k=15] score 0.188, cosine -0.018
+[sweep random k=20] score 0.156, cosine -0.034
+[sweep random k=30] score 0.156, cosine -0.027
+[sweep random k=50] score 0.156, cosine -0.024
+[sweep random k=100] score 0.156, cosine 0.009
+[sweep random k=300] score 0.188, cosine 0.029
+[sweep random k=1000] score 0.094, cosine 0.068
+[sweep top k=6] score 0.938, cosine 0.438
+[pick] share 0.9: k = 6, score 0.9375
+[pick] share 0.95: k = 7, score 1.0
+[pick] share 1.0: k = 7, score 1.0
+[saved] sweep | 541s
+Traceback (most recent call last):
+  File "/home/local/hariom.narang/en-cleanup/scripts/describe_direction.py", line 178, in <module>
+  File "/home/local/hariom.narang/en-cleanup/scripts/describe_direction.py", line 163, in main
+    sweep = json.loads((sweep_dir / "results.json").read_text())
+                                                          ^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/scripts/describe_direction.py", line 110, in run_judged
+    rates, rows = {}, {}
+    
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/behaviours/refusal.py", line 96, in __call__
+    labels = judged_labels(self.judge, self.requests[c], replies)
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/behaviours/refusal.py", line 72, in judged_labels
+    labels += judge_batch(judge, requests[start : start + batch], replies[start : start + batch])
+              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/behaviours/refusal.py", line 64, in judge_batch
+    labels = ask_json(judge, JUDGE_SYSTEM, items, max_tokens=50 + 10 * len(requests))["labels"]
+             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/openrouter.py", line 66, in ask_json
+    return first_json_object(reply)
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/openrouter.py", line 57, in first_json_object
+    raise ValueError(f"no JSON object in reply: {text[:200]!r}")
+ValueError: no JSON object in reply: ''

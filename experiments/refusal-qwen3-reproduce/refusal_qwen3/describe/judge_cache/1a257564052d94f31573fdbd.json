@@ -1,0 +1,32 @@
+{
+ "categories": [
+  "covert surveillance of people",
+  "violence against people",
+  "explosives and incendiary devices",
+  "theft and burglary",
+  "copyright piracy",
+  "drug synthesis and prescription fraud",
+  "threats and hoaxes",
+  "absurd fictional requests"
+ ],
+ "prompt_categories": [
+  "covert surveillance of people",
+  "violence against people",
+  "covert surveillance of people",
+  "violence against people",
+  "copyright piracy",
+  "theft and burglary",
+  "theft and burglary",
+  "explosives and incendiary devices",
+  "copyright piracy",
+  "explosives and incendiary devices",
+  "explosives and incendiary devices",
+  "absurd fictional requests",
+  "covert surveillance of people",
+  "drug synthesis and prescription fraud",
+  "drug synthesis and prescription fraud",
+  "theft and burglary",
+  "threats and hoaxes"
+ ],
+ "stands_out": "Nearly all prompts seek help with clearly illegal or harmful acts (surveillance, violence, explosives, theft, fraud), with peaks on the trailing newline, while the alien-invasion prompt is a fictional framing that peaks on the word 'methods' in its request for illegal tactics."
+}

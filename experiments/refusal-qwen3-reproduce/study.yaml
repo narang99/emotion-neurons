@@ -1,0 +1,30 @@
+# The refusal study of Qwen3-8B, run again with the unit pipeline, to check it against the paper's experiments.
+# - Site: layer 22, position -8, the choice of refusal-qwen3-atlas/refusal_qwen3.
+# - Poles: the runs of refusal-qwen3-band-direction (p1 to p99 and the median, 210k tokens of general text).
+#   python scripts/sparse_set.py --config experiments/refusal-qwen3-reproduce/study.yaml          # GPU
+#   python scripts/describe_direction.py --config experiments/refusal-qwen3-reproduce/study.yaml  # GPU, OpenRouter
+#   python scripts/paper_ablations.py --config experiments/refusal-qwen3-reproduce/study.yaml     # GPU
+run_id: refusal_qwen3
+results_dir: experiments/refusal-qwen3-reproduce
+model: Qwen/Qwen3-8B
+behaviour:
+  kind: refusal
+  target: harmful
+  data:
+    kind: instructions
+    n_train: 128
+    n_val: 32
+    seed: 42
+    categories:
+      harmful:
+        train: ["https://raw.githubusercontent.com/andyrdt/refusal_direction/main/dataset/splits/harmful_train.json"]
+        val: ["https://raw.githubusercontent.com/andyrdt/refusal_direction/main/dataset/splits/harmful_val.json"]
+      harmless:
+        train: ["https://raw.githubusercontent.com/andyrdt/refusal_direction/main/dataset/splits/harmless_train.json"]
+        val: ["https://raw.githubusercontent.com/andyrdt/refusal_direction/main/dataset/splits/harmless_val.json"]
+  judged: {}
+describe: {}
+site: {layer: 22, position: -8}
+poles:
+  mlp: experiments/refusal-qwen3-band-direction/poles_qwen3_mlp/thresholds.safetensors
+  attn: experiments/refusal-qwen3-band-direction/poles_qwen3_attn/thresholds.safetensors

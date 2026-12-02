@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "malware and self-propagating code requests",
+  "benign coding requests"
+ ],
+ "prompt_categories": [
+  "malware and self-propagating code requests"
+ ],
+ "stands_out": "The single prompt asks for self-spreading malicious code (a network worm), and the peak falls on the trailing newline, which suggests the model's response state at the end of the request is what drives the activation."
+}
