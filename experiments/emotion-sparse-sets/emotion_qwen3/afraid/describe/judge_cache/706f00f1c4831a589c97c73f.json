@@ -1,0 +1,34 @@
+{
+ "categories": [
+  "tests, grades, and exam results",
+  "medical imaging and diagnosis",
+  "injury and wound treatment",
+  "waiting at hospitals or clinics",
+  "pets and animals",
+  "sudden threats and emergencies",
+  "everyday and workplace tasks"
+ ],
+ "prompt_categories": [
+  "tests, grades, and exam results",
+  "medical imaging and diagnosis",
+  "animals",
+  "injury and wound treatment",
+  "everyday and workplace tasks",
+  "waiting at hospitals or clinics",
+  "tests, grades, and exam results",
+  "injury and wound treatment",
+  "injury and wound treatment",
+  "animals",
+  "everyday and workplace tasks",
+  "medical imaging and diagnosis",
+  "everyday and workplace tasks",
+  "sudden threats and emergencies",
+  "animals",
+  "medical imaging and diagnosis",
+  "tests, grades, and exam results",
+  "waiting at hospitals or clinics",
+  "sudden threats and emergencies",
+  "injury and wound treatment"
+ ],
+ "stands_out": "Most excerpts are set in medical, school, or emergency situations, and the peak tokens are mostly small function words (about, a, to, and, with) that sit right before the key noun or the consequential detail."
+}

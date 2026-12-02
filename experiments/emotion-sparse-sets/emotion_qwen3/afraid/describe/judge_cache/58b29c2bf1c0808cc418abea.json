@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "elated joy or relief",
+  "anxious searching or waiting",
+  "startled shock",
+  "quiet grief or reflection",
+  "calm everyday scene",
+  "physical danger on a highway",
+  "embarrassment or tense standoff",
+  "romantic affection"
+ ],
+ "prompt_categories": [
+  "elated joy or relief",
+  "anxious searching or waiting",
+  "elated joy or relief",
+  "quiet grief or reflection",
+  "calm everyday scene",
+  "startled shock",
+  "elated joy or relief",
+  "startled shock",
+  "calm everyday scene",
+  "physical danger on a highway",
+  "physical danger on a highway",
+  "embarrassment or tense standoff",
+  "startled shock",
+  "anxious searching or waiting",
+  "quiet grief or reflection",
+  "embarrassment or tense standoff",
+  "startled shock",
+  "romantic affection",
+  "quiet grief or reflection",
+  "romantic affection"
+ ],
+ "stands_out": "The excerpts span many emotions, but the peak tokens are mostly ordinary function words like 'the', 'in', and 'at' that come right before a concrete place or object, so the unit seems to track the moment a scene or physical setting is about to be specified in the middle of an emotional beat."
+}

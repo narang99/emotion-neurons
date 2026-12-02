@@ -1,0 +1,9 @@
+# Sparse sets of units for four emotion vectors of Qwen3-8B, the smallest set that steers, and what it fires on.
+# - Vectors: the paper's mean contrast at the input of layer 26 (resid_post of layer 25), stories from token 50 on.
+# - Pool: MLP neurons and attention writers of layers 0 to 25.
+#   python scripts/emotion_study.py --config experiments/emotion-sparse-sets/study.yaml   # GPU, OpenRouter
+run_id: emotion_qwen3
+results_dir: experiments/emotion-sparse-sets
+model: Qwen/Qwen3-8B
+emotions: [happy, sad, angry, afraid]
+layer: 26

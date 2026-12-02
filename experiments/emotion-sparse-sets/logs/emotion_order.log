@@ -1,0 +1,30 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:02,  6.35it/s]Loading weights:   1%|          | 2/399 [00:00<01:19,  5.00it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:08, 43.12it/s]Loading weights:   7%|▋         | 28/399 [00:00<00:05, 62.85it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:03, 98.14it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:03, 103.35it/s]Loading weights:  20%|██        | 81/399 [00:00<00:02, 125.14it/s]Loading weights:  24%|██▍       | 95/399 [00:01<00:02, 122.16it/s]Loading weights:  29%|██▊       | 114/399 [00:01<00:02, 137.63it/s]Loading weights:  32%|███▏      | 129/399 [00:01<00:01, 135.17it/s]Loading weights:  37%|███▋      | 147/399 [00:01<00:01, 139.95it/s]Loading weights:  41%|████      | 162/399 [00:01<00:01, 133.05it/s]Loading weights:  45%|████▌     | 180/399 [00:01<00:01, 139.15it/s]Loading weights:  49%|████▉     | 195/399 [00:01<00:01, 134.06it/s]Loading weights:  52%|█████▏    | 209/399 [00:01<00:01, 135.60it/s]Loading weights:  56%|█████▌    | 224/399 [00:01<00:01, 135.82it/s]Loading weights:  60%|█████▉    | 238/399 [00:02<00:01, 121.23it/s]Loading weights:  63%|██████▎   | 253/399 [00:02<00:01, 127.71it/s]Loading weights:  67%|██████▋   | 268/399 [00:02<00:00, 131.68it/s]Loading weights:  71%|███████   | 282/399 [00:02<00:00, 123.30it/s]Loading weights:  75%|███████▌  | 301/399 [00:02<00:00, 132.16it/s]Loading weights:  79%|███████▉  | 315/399 [00:02<00:00, 123.56it/s]Loading weights:  84%|████████▎ | 334/399 [00:02<00:00, 134.67it/s]Loading weights:  87%|████████▋ | 348/399 [00:02<00:00, 126.62it/s]Loading weights:  92%|█████████▏| 366/399 [00:03<00:00, 134.56it/s]Loading weights:  95%|█████████▌| 380/399 [00:03<00:00, 132.71it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 120.80it/s]
+[capture] 1400 stories | 45s
+[order happy] pool rebuilds 1.000, greedy {'10': 9, '20': 42, '50': 393, '75': 1480, '90': None}
+[order sad] pool rebuilds 1.000, greedy {'10': 23, '20': 71, '50': 499, '75': 1642, '90': None}
+[order angry] pool rebuilds 1.000, greedy {'10': 19, '20': 67, '50': 464, '75': 1637, '90': None}
+[order afraid] pool rebuilds 1.000, greedy {'10': 14, '20': 54, '50': 451, '75': 1612, '90': None}
+[happy full_s0.25] score 0.500, broken 0.000
+[happy full_s0.5] score 0.833, broken 0.000
+Traceback (most recent call last):
+  File "/home/local/hariom.narang/en-cleanup/scripts/emotion_study.py", line 215, in <module>
+  File "/home/local/hariom.narang/en-cleanup/scripts/emotion_study.py", line 201, in main
+    describe_dir.mkdir(parents=True, exist_ok=True)
+    
+  File "/home/local/hariom.narang/en-cleanup/scripts/emotion_study.py", line 135, in run_sweep
+    def run_sweep(study: EmotionStudy, emotion: str) -> dict:
+                 ^^^^^^^^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/scripts/emotion_study.py", line 110, in sweep
+    intact = self.run("intact", None, 0.0)["score"]
+             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/scripts/emotion_study.py", line 83, in run
+    rates, rows = self.score(self.emotion, direction, strength)
+                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/local/hariom.narang/emotion-neurons/.venv/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/behaviours/emotion.py", line 61, in __call__
+    labels = judge_emotions(self.cfg.judge, replies)
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/behaviours/emotion.py", line 40, in judge_emotions
+    assert len(got) == len(chunk), f"the judge gave {len(got)} labels for {len(chunk)} texts"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: the judge gave 13 labels for 12 texts

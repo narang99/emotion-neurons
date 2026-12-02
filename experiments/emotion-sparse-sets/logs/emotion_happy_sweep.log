@@ -1,0 +1,55 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:10,  5.64it/s]Loading weights:   1%|          | 2/399 [00:00<01:19,  4.99it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:08, 44.54it/s]Loading weights:   8%|▊         | 32/399 [00:00<00:04, 77.82it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:03, 101.60it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:03, 107.31it/s]Loading weights:  20%|██        | 81/399 [00:00<00:02, 130.70it/s]Loading weights:  24%|██▍       | 96/399 [00:01<00:02, 133.30it/s]Loading weights:  29%|██▉       | 115/399 [00:01<00:01, 143.17it/s]Loading weights:  34%|███▍      | 135/399 [00:01<00:01, 158.45it/s]Loading weights:  38%|███▊      | 152/399 [00:01<00:01, 144.66it/s]Loading weights:  42%|████▏     | 169/399 [00:01<00:01, 148.78it/s]Loading weights:  46%|████▋     | 185/399 [00:01<00:01, 147.60it/s]Loading weights:  51%|█████     | 202/399 [00:01<00:01, 150.88it/s]Loading weights:  55%|█████▍    | 218/399 [00:01<00:01, 146.51it/s]Loading weights:  59%|█████▉    | 235/399 [00:01<00:01, 147.23it/s]Loading weights:  63%|██████▎   | 250/399 [00:02<00:01, 141.35it/s]Loading weights:  67%|██████▋   | 268/399 [00:02<00:00, 148.97it/s]Loading weights:  71%|███████   | 283/399 [00:02<00:00, 142.67it/s]Loading weights:  75%|███████▌  | 301/399 [00:02<00:00, 147.93it/s]Loading weights:  79%|███████▉  | 316/399 [00:02<00:00, 143.94it/s]Loading weights:  84%|████████▎ | 334/399 [00:02<00:00, 150.84it/s]Loading weights:  88%|████████▊ | 350/399 [00:02<00:00, 144.62it/s]Loading weights:  92%|█████████▏| 367/399 [00:02<00:00, 151.25it/s]Loading weights:  96%|█████████▌| 383/399 [00:02<00:00, 152.94it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 132.39it/s]
+[happy full_s0.25] score 0.417, broken 0.000
+[happy full_s0.5] score 1.000, broken 0.000
+[happy intact] score 0.167, broken 0.000
+[happy top_k1] score 0.917, broken 0.000
+[happy top_k2] score 0.500, broken 0.000
+[happy top_k3] score 0.500, broken 0.000
+[happy top_k5] score 0.667, broken 0.000
+[happy top_k10] score 0.833, broken 0.000
+[happy top_k20] score 0.917, broken 0.000
+[happy top_k30] score 0.833, broken 0.000
+[happy top_k50] score 0.917, broken 0.000
+[happy top_k100] score 0.750, broken 0.000
+[happy top_k300] score 1.000, broken 0.000
+[happy top_k1000] score 0.833, broken 0.000
+[happy top_k3000] score 1.000, broken 0.000
+[happy random_k1] score 0.000, broken 0.000
+[happy random_k2] score 0.083, broken 0.000
+[happy random_k3] score 0.000, broken 1.000
+[happy random_k5] score 0.250, broken 0.000
+[happy random_k10] score 0.083, broken 0.000
+[happy random_k20] score 0.250, broken 0.000
+[happy random_k30] score 0.250, broken 0.000
+[happy random_k50] score 0.167, broken 0.000
+[happy random_k100] score 0.250, broken 0.000
+[happy random_k300] score 0.167, broken 0.000
+[happy random_k1000] score 0.250, broken 0.000
+[happy random_k3000] score 0.167, broken 0.000
+[happy top_k200] score 1.000, broken 0.000
+[happy top_k150] score 0.917, broken 0.000
+[happy top_k175] score 1.000, broken 0.000
+[happy top_k162] score 0.750, broken 0.000
+[happy top_k168] score 0.833, broken 0.000
+[happy top_k171] score 0.833, broken 0.000
+[happy top_k173] score 0.833, broken 0.000
+[happy top_k174] score 0.750, broken 0.000
+[happy pick] share 0.9: k = 1, score 0.9166666666666666
+[happy pick] share 0.95: k = 175, score 1.0
+[happy pick] share 1.0: k = 175, score 1.0
+[saved] happy sweep | 132s
+[saved] happy harvest of 10 units | 167s
+Traceback (most recent call last):
+  File "/home/local/hariom.narang/en-cleanup/scripts/emotion_study.py", line 217, in <module>
+    main()
+    ~~~~^^
+  File "/home/local/hariom.narang/en-cleanup/scripts/emotion_study.py", line 212, in main
+    (describe_dir / "units.md").write_text(run_report(study, emotion, units, sweep))
+                                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/scripts/emotion_study.py", line 177, in run_report
+    labels = [judge.labels(u.firings) for u in units]
+              ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/describe.py", line 181, in labels
+    assert len(labels.prompt_categories) == len(firings), f"{len(labels.prompt_categories)} labels for {len(firings)} prompts"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 labels for 20 prompts

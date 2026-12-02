@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "family members out of place or late",
+  "immigration and legal status fear",
+  "housing loss and money strain",
+  "friends or partners breaking promises",
+  "public shame and humiliation",
+  "injury, danger, or guilt over harm",
+  "workplace rules and discipline",
+  "neighbors and community ties"
+ ],
+ "prompt_categories": [
+  "family members out of place or late",
+  "immigration and legal status fear",
+  "family members out of place or late",
+  "housing loss and money strain",
+  "public shame and humiliation",
+  "workplace rules and discipline",
+  "family members out of place or late",
+  "friends or partners breaking promises",
+  "public shame and humiliation",
+  "housing loss and money strain",
+  "housing loss and money strain",
+  "housing loss and money strain",
+  "friends or partners breaking promises",
+  "injury, danger, or guilt over harm",
+  "injury, danger, or guilt over harm",
+  "workplace rules and discipline",
+  "injury, danger, or guilt over harm",
+  "neighbors and community ties",
+  "neighbors and community ties",
+  "immigration and legal status fear"
+ ],
+ "stands_out": "The peak tokens are mostly function words or pivot words ('to', 'than', 'because', 'and', 'she') that set up a gap between what was expected or promised and what actually happened, or a consequence about to land."
+}

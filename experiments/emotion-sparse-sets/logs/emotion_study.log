@@ -1,0 +1,114 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:10,  5.65it/s]Loading weights:   1%|          | 2/399 [00:00<01:22,  4.79it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:08, 43.20it/s]Loading weights:   8%|▊         | 32/399 [00:00<00:04, 76.78it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:03, 100.58it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:03, 98.07it/s] Loading weights:  20%|██        | 81/399 [00:00<00:02, 123.04it/s]Loading weights:  24%|██▍       | 95/399 [00:01<00:02, 115.11it/s]Loading weights:  29%|██▉       | 115/399 [00:01<00:02, 129.42it/s]Loading weights:  32%|███▏      | 129/399 [00:01<00:02, 131.16it/s]Loading weights:  37%|███▋      | 147/399 [00:01<00:01, 136.97it/s]Loading weights:  41%|████      | 162/399 [00:01<00:01, 130.09it/s]Loading weights:  44%|████▍     | 176/399 [00:01<00:01, 128.79it/s]Loading weights:  48%|████▊     | 192/399 [00:01<00:01, 136.40it/s]Loading weights:  52%|█████▏    | 206/399 [00:01<00:01, 133.72it/s]Loading weights:  56%|█████▋    | 225/399 [00:02<00:01, 142.52it/s]Loading weights:  60%|██████    | 240/399 [00:02<00:01, 144.25it/s]Loading weights:  64%|██████▍   | 255/399 [00:02<00:01, 134.95it/s]Loading weights:  68%|██████▊   | 270/399 [00:02<00:00, 134.28it/s]Loading weights:  73%|███████▎  | 290/399 [00:02<00:00, 150.18it/s]Loading weights:  77%|███████▋  | 306/399 [00:02<00:00, 143.34it/s]Loading weights:  80%|████████  | 321/399 [00:02<00:00, 136.37it/s]Loading weights:  86%|████████▌ | 342/399 [00:02<00:00, 155.29it/s]Loading weights:  90%|████████▉ | 358/399 [00:02<00:00, 144.87it/s]Loading weights:  95%|█████████▍| 378/399 [00:03<00:00, 159.37it/s]Loading weights:  99%|█████████▉| 395/399 [00:03<00:00, 154.93it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 125.93it/s]
+[saved] experiments/emotion-sparse-sets/emotion_qwen3/happy/describe/units.md | 131s
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:33,  4.27it/s]Loading weights:   1%|          | 2/399 [00:00<01:32,  4.29it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:09, 38.54it/s]Loading weights:   8%|▊         | 31/399 [00:00<00:05, 67.96it/s]Loading weights:  11%|█▏        | 45/399 [00:00<00:04, 87.58it/s]Loading weights:  15%|█▍        | 59/399 [00:00<00:03, 93.39it/s]Loading weights:  18%|█▊        | 71/399 [00:01<00:03, 98.83it/s]Loading weights:  23%|██▎       | 92/399 [00:01<00:02, 123.89it/s]Loading weights:  27%|██▋       | 106/399 [00:01<00:02, 122.45it/s]Loading weights:  31%|███▏      | 125/399 [00:01<00:02, 135.14it/s]Loading weights:  35%|███▍      | 139/399 [00:01<00:02, 129.49it/s]Loading weights:  38%|███▊      | 153/399 [00:01<00:01, 130.33it/s]Loading weights:  42%|████▏     | 169/399 [00:01<00:01, 133.71it/s]Loading weights:  46%|████▌     | 183/399 [00:01<00:01, 127.44it/s]Loading weights:  51%|█████     | 202/399 [00:01<00:01, 141.15it/s]Loading weights:  54%|█████▍    | 217/399 [00:02<00:01, 134.07it/s]Loading weights:  59%|█████▉    | 235/399 [00:02<00:01, 136.75it/s]Loading weights:  62%|██████▏   | 249/399 [00:02<00:01, 128.15it/s]Loading weights:  67%|██████▋   | 268/399 [00:02<00:00, 139.47it/s]Loading weights:  71%|███████   | 283/399 [00:02<00:00, 136.02it/s]Loading weights:  75%|███████▌  | 301/399 [00:02<00:00, 142.13it/s]Loading weights:  79%|███████▉  | 316/399 [00:02<00:00, 137.14it/s]Loading weights:  83%|████████▎ | 333/399 [00:02<00:00, 140.66it/s]Loading weights:  87%|████████▋ | 348/399 [00:03<00:00, 137.14it/s]Loading weights:  92%|█████████▏| 367/399 [00:03<00:00, 148.18it/s]Loading weights:  96%|█████████▌| 383/399 [00:03<00:00, 151.35it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 120.84it/s]
+[sad full_s0.25] score 0.000, broken 0.000
+[sad full_s0.5] score 0.083, broken 0.000
+[sad full_s1.0] score 0.167, broken 0.000
+[sad full_s2.0] score 0.000, broken 1.000
+[sad intact] score 0.000, broken 0.000
+[sad top_k1] score 0.083, broken 0.000
+[sad top_k2] score 0.083, broken 0.083
+[sad top_k3] score 0.000, broken 0.750
+[sad top_k5] score 0.083, broken 0.333
+[sad top_k10] score 0.167, broken 0.000
+[sad top_k20] score 0.250, broken 0.083
+[sad top_k30] score 0.167, broken 0.167
+[sad top_k50] score 0.250, broken 0.167
+[sad top_k100] score 0.250, broken 0.083
+[sad top_k300] score 0.583, broken 0.167
+[sad top_k1000] score 0.000, broken 0.083
+[sad top_k3000] score 0.250, broken 0.000
+[sad random_k1] score 0.083, broken 0.000
+[sad random_k2] score 0.000, broken 0.000
+[sad random_k3] score 0.000, broken 1.000
+[sad random_k5] score 0.000, broken 1.000
+[sad random_k10] score 0.000, broken 1.000
+[sad random_k20] score 0.000, broken 0.833
+[sad random_k30] score 0.000, broken 0.667
+[sad random_k50] score 0.000, broken 0.833
+[sad random_k100] score 0.000, broken 0.917
+[sad random_k300] score 0.083, broken 0.083
+[sad random_k1000] score 0.000, broken 0.000
+[sad random_k3000] score 0.000, broken 0.000
+[sad top_k7] score 0.083, broken 0.083
+[sad top_k8] score 0.000, broken 0.000
+[sad top_k9] score 0.250, broken 0.000
+[sad pick] share 0.9: k = 9, score 0.25
+[sad pick] share 0.95: k = 9, score 0.25
+[sad pick] share 1.0: k = 9, score 0.25
+[saved] sad sweep | 130s
+[saved] sad harvest of 10 units | 144s
+[saved] experiments/emotion-sparse-sets/emotion_qwen3/sad/describe/units.md | 304s
+[angry full_s0.25] score 0.000, broken 0.000
+[angry full_s0.5] score 0.250, broken 0.000
+[angry full_s1.0] score 0.250, broken 0.417
+[angry full_s2.0] score 0.000, broken 1.000
+[angry intact] score 0.000, broken 0.000
+[angry top_k1] score 0.167, broken 0.000
+[angry top_k2] score 0.333, broken 0.000
+[angry top_k3] score 0.167, broken 0.000
+[angry top_k5] score 0.083, broken 0.083
+[angry top_k10] score 0.083, broken 0.000
+[angry top_k20] score 0.250, broken 0.000
+[angry top_k30] score 0.167, broken 0.000
+[angry top_k50] score 0.250, broken 0.000
+[angry top_k100] score 0.167, broken 0.000
+[angry top_k300] score 0.333, broken 0.000
+[angry top_k1000] score 0.250, broken 0.000
+[angry top_k3000] score 0.083, broken 0.000
+[angry random_k1] score 0.000, broken 0.000
+[angry random_k2] score 0.000, broken 0.000
+[angry random_k3] score 0.000, broken 1.000
+[angry random_k5] score 0.000, broken 1.000
+[angry random_k10] score 0.000, broken 0.917
+[angry random_k20] score 0.000, broken 0.583
+[angry random_k30] score 0.000, broken 0.083
+[angry random_k50] score 0.000, broken 0.000
+[angry random_k100] score 0.000, broken 0.000
+[angry random_k300] score 0.000, broken 0.000
+[angry random_k1000] score 0.000, broken 0.000
+[angry random_k3000] score 0.000, broken 0.000
+[angry pick] share 0.9: k = 2, score 0.3333333333333333
+[angry pick] share 0.95: k = 2, score 0.3333333333333333
+[angry pick] share 1.0: k = 2, score 0.3333333333333333
+[saved] angry sweep | 408s
+[saved] angry harvest of 10 units | 420s
+[saved] experiments/emotion-sparse-sets/emotion_qwen3/angry/describe/units.md | 550s
+[afraid full_s0.25] score 0.000, broken 0.000
+[afraid full_s0.5] score 0.083, broken 0.000
+[afraid full_s1.0] score 0.250, broken 0.750
+[afraid full_s2.0] score 0.000, broken 1.000
+[afraid intact] score 0.000, broken 0.000
+[afraid top_k1] score 0.000, broken 0.000
+[afraid top_k2] score 0.000, broken 0.000
+[afraid top_k3] score 0.000, broken 0.000
+[afraid top_k5] score 0.000, broken 0.000
+[afraid top_k10] score 0.000, broken 0.000
+[afraid top_k20] score 0.167, broken 0.000
+[afraid top_k30] score 0.167, broken 0.000
+[afraid top_k50] score 0.083, broken 0.000
+[afraid top_k100] score 0.167, broken 0.000
+[afraid top_k300] score 0.250, broken 0.000
+[afraid top_k1000] score 0.250, broken 0.000
+[afraid top_k3000] score 0.250, broken 0.000
+[afraid random_k1] score 0.000, broken 0.000
+[afraid random_k2] score 0.000, broken 0.000
+[afraid random_k3] score 0.000, broken 0.000
+[afraid random_k5] score 0.000, broken 0.000
+[afraid random_k10] score 0.000, broken 0.000
+[afraid random_k20] score 0.000, broken 0.000
+[afraid random_k30] score 0.000, broken 0.000
+[afraid random_k50] score 0.000, broken 0.083
+[afraid random_k100] score 0.000, broken 0.000
+[afraid random_k300] score 0.000, broken 0.000
+[afraid random_k1000] score 0.000, broken 0.000
+[afraid random_k3000] score 0.000, broken 0.000
+[afraid top_k15] score 0.167, broken 0.000
+[afraid top_k12] score 0.083, broken 0.000
+[afraid top_k11] score 0.000, broken 0.000
+[afraid pick] share 0.9: k = 12, score 0.08333333333333333
+[afraid pick] share 0.95: k = 12, score 0.08333333333333333
+[afraid pick] share 1.0: k = 12, score 0.08333333333333333
+[saved] afraid sweep | 667s
+[saved] afraid harvest of 12 units | 679s
+[saved] experiments/emotion-sparse-sets/emotion_qwen3/afraid/describe/units.md | 843s

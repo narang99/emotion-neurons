@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "fleeing or hiding from immediate danger",
+  "waiting for a late or unreachable loved one",
+  "hospital limbo and waiting for news",
+  "emergency first aid at an injured person's side",
+  "near-miss or crash on the road",
+  "guilt over causing or failing to prevent harm",
+  "searching for a missing child or pet",
+  "distress after a painful phone call"
+ ],
+ "prompt_categories": [
+  "fleeing or hiding from immediate danger",
+  "waiting for a late or unreachable loved one",
+  "waiting for a late or unreachable loved one",
+  "hospital limbo and waiting for news",
+  "emergency first aid at an injured person's side",
+  "near-miss or crash on the road",
+  "hospital limbo and waiting for news",
+  "waiting for a late or unreachable loved one",
+  "emergency first aid at an injured person's side",
+  "near-miss or crash on the road",
+  "guilt over causing or failing to prevent harm",
+  "searching for a missing child or pet",
+  "emergency first aid at an injured person's side",
+  "near-miss or crash on the road",
+  "near-miss or crash on the road",
+  "searching for a missing child or pet",
+  "searching for a missing child or pet",
+  "hospital limbo and waiting for news",
+  "distress after a painful phone call",
+  "guilt over causing or failing to prevent harm"
+ ],
+ "stands_out": "Nearly every excerpt is a frightened, helpless moment during an accident, disappearance, or medical emergency involving someone else, and the peak tokens fall on small function words or verbs (to, I, were, her, keep, saying) that sit right where the narrator's anxious action or self-blame is about to unfold."
+}

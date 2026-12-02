@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "household fire or smoke emergency",
+  "physical danger, storms, or accidents",
+  "helping someone in a crisis",
+  "anxious waiting for someone",
+  "anger, hurt, or guilt in relationships",
+  "ordinary everyday moments",
+  "relief or joy after good news",
+  "work pressure or blame"
+ ],
+ "prompt_categories": [
+  "household fire or smoke emergency",
+  "physical danger, storms, or accidents",
+  "physical danger, storms, or accidents",
+  "helping someone in a crisis",
+  "physical danger, storms, or accidents",
+  "ordinary everyday moments",
+  "ordinary everyday moments",
+  "relief or joy after good news",
+  "anger, hurt, or guilt in relationships",
+  "helping someone in a crisis",
+  "helping someone in a crisis",
+  "helping someone in a crisis",
+  "work pressure or blame",
+  "physical danger, storms, or accidents",
+  "anxious waiting for someone",
+  "work pressure or blame",
+  "anger, hurt, or guilt in relationships",
+  "household fire or smoke emergency",
+  "anger, hurt, or guilt in relationships",
+  "anger, hurt, or guilt in relationships"
+ ],
+ "stands_out": "Each excerpt is a tense, emotionally charged scene (fear, crisis, anxiety, or conflict), and the peak tokens are mostly function words or prepositions (the, a, to, my, without) that sit mid-phrase just before the key action or object, so the unit seems to fire on points of emotional build-up rather than on any single topic."
+}

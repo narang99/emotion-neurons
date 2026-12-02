@@ -1,0 +1,1322 @@
+[
+ {
+  "rank": 0,
+  "unit": {
+   "writer": "mlp",
+   "layer": 16,
+   "neuron": 590
+  },
+  "shift": 0.25456488132476807,
+  "pole": 1,
+  "firings": [
+   {
+    "prompt": " harder. A family across the room was laughing quietly about something, and he wanted to ask how they could, and also[[ env]]ied them. He pulled out his phone, read the same text from his daughter three times without taking it in,",
+    "source": "nervous",
+    "value": 8.875,
+    "peak_token": " env"
+   },
+   {
+    "prompt": " roommate from university, her hair gone silver and clay dried on her knuckles. They stood blocking the aisle for twenty minutes[[.]] She had quit her law firm at forty-four, she said, and now she threw pots in a converted garage,",
+    "source": "inspired",
+    "value": 8.125,
+    "peak_token": "."
+   },
+   {
+    "prompt": ", because we'd decided we would try long distance, because we were mature and sensible people. I lay on my back[[ and]] looked at the bare ceiling, a water stain shaped like a rabbit in one corner. I'd unpacked one thing",
+    "source": "sad",
+    "value": 7.75,
+    "peak_token": " and"
+   },
+   {
+    "prompt": " chocolates from the duty-free shop, and stood near the counter holding it, the cellophane slippery under his fingers[[,]] waiting for a gap in the line and feeling more foolish with every passing second.",
+    "source": "guilty",
+    "value": 7.40625,
+    "peak_token": ","
+   },
+   {
+    "prompt": " steel ribs of the ceiling across the floor in long overlapping shadows, like the skeleton of a whale. She sat up.[[ She]] had been stuck for weeks on the library design, the atrium that felt dead no matter what she tried. This",
+    "source": "inspired",
+    "value": 7.0,
+    "peak_token": " She"
+   },
+   {
+    "prompt": " was gone, he'd need to come back in, fast for twelve hours again, take another half day off work.[[ He]]'d already done this once. He'd already sat in that plastic chair with the tourniquet biting his arm",
+    "source": "angry",
+    "value": 6.71875,
+    "peak_token": " He"
+   },
+   {
+    "prompt": ", he set it beside the kettle and didn't touch it. He made tea instead. He drank the tea standing up[[,]] glancing sideways at the envelope every few seconds. His hand trembled slightly when he lifted the cup, and he",
+    "source": "nervous",
+    "value": 6.65625,
+    "peak_token": ","
+   },
+   {
+    "prompt": " back of an envelope: ninety by one hundred forty for the kitchen, one hundred twenty by one hundred sixty for the bedroom[[.]] In the evening I connected the washing machine to the water inlet and ran an empty cycle to test the drain. Then",
+    "source": "neutral",
+    "value": 6.59375,
+    "peak_token": "."
+   },
+   {
+    "prompt": " went to the bathroom and splashed water on his face, then stood gripping the edges of the sink, looking at himself[[,]] practicing: I can take on more accounts. I can take a pay cut. I can work weekends. At ",
+    "source": "desperate",
+    "value": 6.5625,
+    "peak_token": ","
+   },
+   {
+    "prompt": ". She drew a little diagram. She used the word treatment several times and the word cure not at all. Rosal[[ind]] nodded along, asked sensible questions, even thanked her. Then she sat in her car in the parking lot for forty",
+    "source": "sad",
+    "value": 6.5,
+    "peak_token": "ind"
+   },
+   {
+    "prompt": " could feel my pulse against the paper. A teenager across the aisle was laughing at something on her phone, and I env[[ied]] her completely. I tried to remember the exact date my lease renewed. October? November? My mind went blank.",
+    "source": "nervous",
+    "value": 6.4375,
+    "peak_token": "ied"
+   },
+   {
+    "prompt": " She turned the burner down and pressed the back of her hand to her forehead and stood there in the warmth of the kitchen[[,]] very still, looking at the three chairs, until the knock came and she had to go and open the door.",
+    "source": "sad",
+    "value": 6.4375,
+    "peak_token": ","
+   },
+   {
+    "prompt": ", and drank the rest. Near the twenty-six mile marker, a photographer crouched on a step stool, and[[ Yus]]uf glanced at the lens as he passed. His granddaughter Elif was supposed to be waiting at the barrier just before",
+    "source": "neutral",
+    "value": 6.375,
+    "peak_token": " Yus"
+   },
+   {
+    "prompt": ", his wife's handbag in his lap, drinking vending-machine coffee and watching the door. \"Nobody told me,\"[[ he]] said. The nurse said she was telling him now. Leopold felt the blood come into his face, his",
+    "source": "angry",
+    "value": 6.3125,
+    "peak_token": " he"
+   },
+   {
+    "prompt": " a genuine argument. B minus. She read it walking across the quad in the cold and slowed until she was barely moving[[,]] students streaming around her on both sides. She had written about her mother's village, about the songs the women sang",
+    "source": "sad",
+    "value": 6.28125,
+    "peak_token": ","
+   },
+   {
+    "prompt": ". On top was a form with a single box ticked, and the word under it began with WITHDR, and[[ she]] stopped reading there. Her hands went numb. The kitchen around her seemed to recede, the hum of the refrigerator",
+    "source": "afraid",
+    "value": 6.28125,
+    "peak_token": " she"
+   },
+   {
+    "prompt": " fourteen and mostly deaf and half blind. The road beyond the gate was a county highway where trucks went past at sixty.[[ She]] ran through the gate in her nightgown, calling, her feet burning on the gravel, and stood at the",
+    "source": "desperate",
+    "value": 6.28125,
+    "peak_token": " She"
+   },
+   {
+    "prompt": " told me so, gently, on the stairs, back in the spring, and I had said of course, and then[[ I]] had kept practicing drums every day at three because that was when I got home. Twice she had slid notes under my",
+    "source": "guilty",
+    "value": 6.25,
+    "peak_token": " I"
+   },
+   {
+    "prompt": " fought for them. He nodded at all the right places and asked about severance and health insurance in a steady voice,[[ and]] she slid a folder across the desk. He took it. On the way back to his cubicle he walked past",
+    "source": "sad",
+    "value": 6.1875,
+    "peak_token": " and"
+   },
+   {
+    "prompt": " aloud three times. When they hung up, he stayed on the bus past his stop just to keep the feeling a little[[ longer]], watching the rain blur the streetlights, her voice still ringing in his ears.",
+    "source": "loving",
+    "value": 6.1875,
+    "peak_token": " longer"
+   }
+  ]
+ },
+ {
+  "rank": 1,
+  "unit": {
+   "writer": "mlp",
+   "layer": 22,
+   "neuron": 10489
+  },
+  "shift": -0.1908104419708252,
+  "pole": -1,
+  "firings": [
+   {
+    "prompt": " the new manager, a young man barely thirty, poked his head out and said, \"Bongani, when[[ you]]'ve got a minute,\" he finished stacking the pallet first, squaring the last box with both palms. Then he",
+    "source": "calm",
+    "value": 1.859375,
+    "peak_token": " you"
+   },
+   {
+    "prompt": ", but she had looked at him in a way that had kept him awake. He set out the chairs one by one[[,]] more slowly than usual. Then he took a container from the shelf and filled it with yesterday's best broth, the",
+    "source": "guilty",
+    "value": 1.515625,
+    "peak_token": ","
+   },
+   {
+    "prompt": " he dropped it this afternoon, and fold it, and then I just hold it against my face for a moment. It[[ smells]] like him: deodorant, grass from football practice, the cheap cologne he thinks I don't notice he",
+    "source": "loving",
+    "value": 1.515625,
+    "peak_token": " smells"
+   },
+   {
+    "prompt": " half-starved and skittish when she found him. She had raised him. She reached down and scratched his ears[[,]] and he leaned against her legs, panting, his tail sweeping the grass.",
+    "source": "proud",
+    "value": 1.515625,
+    "peak_token": ","
+   },
+   {
+    "prompt": " cross holding hands, how corny that would have been, how she'd have complained about the photo. I crossed alone[[,]] my arms at my sides. Afterward I sat on the grass wrapped in a foil blanket, crinkling,",
+    "source": "sad",
+    "value": 1.4765625,
+    "peak_token": ","
+   },
+   {
+    "prompt": " lips moved in his sleep. She stroked his head, feeling the soft tight curls under her palm, over and over[[,]] the same rhythm she'd used when he was a baby. Every so often he'd mumble his sister's name",
+    "source": "loving",
+    "value": 1.46875,
+    "peak_token": ","
+   },
+   {
+    "prompt": " lighthouse with my fingertip. The roof creaked as the wind picked up. My chest felt hollowed out[[,]] scooped clean. I read the letter twice more, then held it against my knee and just let the attic go",
+    "source": "sad",
+    "value": 1.46875,
+    "peak_token": ","
+   },
+   {
+    "prompt": " and shouted, \"Baba, look!\" He'd been running ever since, it seemed, beside her, behind her[[,]] letting go. And now there she was, nineteen, home from university, at the last corner exactly as promised,",
+    "source": "loving",
+    "value": 1.46875,
+    "peak_token": ","
+   },
+   {
+    "prompt": " mumbled something and slipped out. Itzel didn't hear him go. She was staring at her aunt's face,[[ searching]] it, unable to believe it was really there.",
+    "source": "surprised",
+    "value": 1.4609375,
+    "peak_token": " searching"
+   },
+   {
+    "prompt": ", and I said, \"Me too, me too,\" and then we were holding each other on our grandmother's floor[[,]] rocking slightly, like we were children again on that sofa, and I didn't want to let go first.",
+    "source": "loving",
+    "value": 1.4609375,
+    "peak_token": ","
+   },
+   {
+    "prompt": " voice keeps breaking halfway through and it comes out wrong. Every rustle in the leaves I spin toward. Every rustle[[ is]] nothing. I keep shaking the bag.",
+    "source": "desperate",
+    "value": 1.453125,
+    "peak_token": " is"
+   },
+   {
+    "prompt": " aloud three times. When they hung up, he stayed on the bus past his stop just to keep the feeling a little[[ longer]], watching the rain blur the streetlights, her voice still ringing in his ears.",
+    "source": "loving",
+    "value": 1.4453125,
+    "peak_token": " longer"
+   },
+   {
+    "prompt": " against my chest, his hair tickling my chin, and I hummed the song his mother used to fall asleep to[[,]] nearly thirty years ago now.",
+    "source": "loving",
+    "value": 1.4453125,
+    "peak_token": ","
+   },
+   {
+    "prompt": " face into his shirt, and he held her there in the steam and the half-burned lentils, rocking slightly[[,]] thinking that any apartment with her in it would be home.",
+    "source": "loving",
+    "value": 1.4453125,
+    "peak_token": ","
+   },
+   {
+    "prompt": " a wet, startled sound, and then sat holding the letter to her lips. She could almost smell her mother's perfume[[,]] violets. She took the letter downstairs and propped it on the kitchen windowsill where the morning light would",
+    "source": "loving",
+    "value": 1.4453125,
+    "peak_token": ","
+   },
+   {
+    "prompt": " then shoved it back into the envelope and clutched it against my stomach, and I was dreading the night coming[[,]] dreading the bed, dreading closing my eyes.",
+    "source": "afraid",
+    "value": 1.4453125,
+    "peak_token": ","
+   },
+   {
+    "prompt": " of her hand to her forehead and stood there in the warmth of the kitchen, very still, looking at the three chairs[[,]] until the knock came and she had to go and open the door.",
+    "source": "sad",
+    "value": 1.4453125,
+    "peak_token": ","
+   },
+   {
+    "prompt": " television remote, him bringing her a cup of tea every morning without fail for sixty years. I read the letter three times[[,]] then held it against my chest. I could hear my grandmother downstairs, ninety-one now, humming in the kitchen.",
+    "source": "loving",
+    "value": 1.4375,
+    "peak_token": ","
+   },
+   {
+    "prompt": " party hat. \"Twenty years, Ansel,\" he said. \"Did you think we'd forget?\" I had forgotten[[.]] I genuinely had. My hand went to my chest. Behind me, I heard my coworkers crowding the doorway,",
+    "source": "surprised",
+    "value": 1.4375,
+    "peak_token": "."
+   },
+   {
+    "prompt": " violin to her chin, and for one awful second, she could not remember the first note, could only see row G[[,]] the dark outline of his head.",
+    "source": "guilty",
+    "value": 1.4375,
+    "peak_token": ","
+   }
+  ]
+ },
+ {
+  "rank": 2,
+  "unit": {
+   "writer": "mlp",
+   "layer": 23,
+   "neuron": 4389
+  },
+  "shift": 0.25658202171325684,
+  "pole": 1,
+  "firings": [
+   {
+    "prompt": " I'd said he watched too many videos. He is sixteen and wants to be a mechanic, and he'd gone quiet[[ and]] gone to his room, and I hadn't thought about it again. Now I sat there with trucks shaking the car",
+    "source": "guilty",
+    "value": 25.75,
+    "peak_token": " and"
+   },
+   {
+    "prompt": ", his hands gripping the cart handle. He'd thought adults like her had everything figured out. He loaded the bags in[[ silence]], still reeling.",
+    "source": "surprised",
+    "value": 22.5,
+    "peak_token": " silence"
+   },
+   {
+    "prompt": " it again. He walked into the kitchen where his wife was cutting okra and set it beside the cutting board without a[[ word]], then stood back with his arms folded and his chin tipped up, waiting. She read it, wiped her hands",
+    "source": "proud",
+    "value": 21.75,
+    "peak_token": " word"
+   },
+   {
+    "prompt": "59. One minute before curfew. For months it had been fights about curfew, slammed doors, sullen[[ silence]], and I had braced myself for another one. But Ayesha came in and, before she even took",
+    "source": "happy",
+    "value": 20.375,
+    "peak_token": " silence"
+   },
+   {
+    "prompt": " it was a good idea. Daniel squeezed my hand so hard the ring dug into my finger. In the car neither of[[ us]] said anything. At home I went straight to the spare room, where we'd started stacking things: a secondhand",
+    "source": "sad",
+    "value": 19.75,
+    "peak_token": " us"
+   },
+   {
+    "prompt": " on the way to drop his daughter at her mother's for the week, and Tilly had been quiet the whole drive[[,]] looking out the window. Now she looked at him with her big serious eyes. \"Are we stuck?\" \"Just",
+    "source": "sad",
+    "value": 19.375,
+    "peak_token": ","
+   },
+   {
+    "prompt": " second I said it. I didn't. Now I'm on the couch with her baby blanket in my lap; I[[ don]]'t even know why I got it out of the closet. It's pilled and soft and it still smells faint",
+    "source": "sad",
+    "value": 19.25,
+    "peak_token": " don"
+   },
+   {
+    "prompt": "ouk, who was doing community service and didn't want to talk. That was fine. I didn't either.[[ We]] worked side by side at the long folding table, separating cans from boxes, checking expiration dates. Halfway through I",
+    "source": "sad",
+    "value": 19.0,
+    "peak_token": " We"
+   },
+   {
+    "prompt": " edge at all, and somehow that was worse. Teodoro picked up the far end of the next post without a[[ word]] and could not look at him.",
+    "source": "guilty",
+    "value": 18.875,
+    "peak_token": " word"
+   },
+   {
+    "prompt": " until the circles turned into a deep groove. When his dad picked him up he climbed into the car without saying hi and[[ stared]] out the window, chin trembling. His dad looked at him in the mirror and asked, softly, if he wanted",
+    "source": "sad",
+    "value": 18.25,
+    "peak_token": " stared"
+   },
+   {
+    "prompt": ". My assistant arrived at six and stopped in the doorway, sniffing. I handed her one. She ate it in[[ silence]] and then said, \"Put these in the window.\" I was already writing the new chalkboard.",
+    "source": "inspired",
+    "value": 18.0,
+    "peak_token": " silence"
+   },
+   {
+    "prompt": " and then he went downstairs to his sister, who was sorting dishes, and laid it on the table between them without a[[ word]]. Imogen read it. He watched her shoulders go rigid and her face flush dark red. \"She knew about",
+    "source": "angry",
+    "value": 17.25,
+    "peak_token": " word"
+   },
+   {
+    "prompt": " so hard my ears popped. My son was eleven. He'd stopped crying around hour three and was now just pale and[[ silent]], which was worse. I walked up to the desk. \"Who was that?\" The receptionist said she couldn",
+    "source": "angry",
+    "value": 17.0,
+    "peak_token": " silent"
+   },
+   {
+    "prompt": " in his empty shop with the cold broth pots, the stacked bowls, the quiet. His wife hadn't said anything more[[,]] but she had looked at him in a way that had kept him awake. He set out the chairs one by one",
+    "source": "guilty",
+    "value": 16.625,
+    "peak_token": ","
+   },
+   {
+    "prompt": " handed him the remote and they found an old cricket match replaying on one of the channels. They watched it together in[[ silence]], her feet propped on the bed, his head eventually tipping onto her shoulder.",
+    "source": "calm",
+    "value": 16.375,
+    "peak_token": " silence"
+   },
+   {
+    "prompt": " a hiss before the boom. The hair on my arms rose. Every runner around me picked up the pace without a[[ word]]. The course here runs along the seawall, totally exposed, nothing taller than us for half a mile in any",
+    "source": "afraid",
+    "value": 16.25,
+    "peak_token": " word"
+   },
+   {
+    "prompt": ", mother-of-pearl. The afternoon sun came through the lace curtains and made patterns on their hands. Neither of[[ them]] spoke for a long time. When they were done, Joaqu\u00edn poured all the buttons back into the tin together",
+    "source": "calm",
+    "value": 16.0,
+    "peak_token": " them"
+   },
+   {
+    "prompt": " in her careful Korean, she'd written: \"My girls. Always protecting each other.\" I held it out without a[[ word]]. Hyejin took it, looked at it for a long time, and her lip started trembling the same way",
+    "source": "loving",
+    "value": 15.75,
+    "peak_token": " word"
+   },
+   {
+    "prompt": " and every one was a day closer. I didn't know he could write like that. The father I remembered was quiet[[,]] tired, a man who fell asleep in front of the television in his work boots. He died when I was fifteen",
+    "source": "sad",
+    "value": 15.6875,
+    "peak_token": ","
+   },
+   {
+    "prompt": " hands. Then she pulled them out, because that looked weird. He reached her desk and set the paper down without a[[ word]], and for a full ten seconds she couldn't bring herself to flip it over, staring at the blank back as",
+    "source": "nervous",
+    "value": 15.625,
+    "peak_token": " word"
+   }
+  ]
+ },
+ {
+  "rank": 3,
+  "unit": {
+   "writer": "mlp",
+   "layer": 24,
+   "neuron": 8254
+  },
+  "shift": 0.3049173653125763,
+  "pole": 1,
+  "firings": [
+   {
+    "prompt": "\u00edas said quietly into her hair. \"Every time we visited. Remember? Something for us, always something.\" Catalina[[ nodded]] against him. They decided, together, that whoever had a baby first would get both cardigans, and they shook",
+    "source": "loving",
+    "value": 38.0,
+    "peak_token": " nodded"
+   },
+   {
+    "prompt": " \"I wanted to see if I could.\" I laughed, softly, and pulled him into a hug, and felt his[[ shoulders]] unlock against mine. \"That's actually really hard to do,\" I told him. \"Your teacher probably wants to",
+    "source": "calm",
+    "value": 33.0,
+    "peak_token": " shoulders"
+   },
+   {
+    "prompt": "'ll do it together,\" I said. \"Every night after dinner, you and me and too much hot chocolate.\" She[[ nodded]] into my sweater. I kissed the top of her head and didn't let her go for a long time.",
+    "source": "loving",
+    "value": 31.25,
+    "peak_token": " nodded"
+   },
+   {
+    "prompt": " then Arthur pulled him into a clumsy embrace, two old men with walking sticks knocking together, and felt Desmond's thin shoulders[[ shaking]] with laughter. Sixty years of birthdays missed. Arthur found he couldn't let go of his old friend's sleeve",
+    "source": "loving",
+    "value": 27.5,
+    "peak_token": " shaking"
+   },
+   {
+    "prompt": ", says sorry, his phone died. I want to scold him. Instead I get up and hug him, and[[ he]] lets me, his chin resting on top of my head now.",
+    "source": "loving",
+    "value": 25.75,
+    "peak_token": " he"
+   },
+   {
+    "prompt": " laughed a wet, cracked laugh and bent to kiss her hand, then her wrist, then pressed his forehead against her shoulder[[,]] right there in front of the doctor. Agnieszka stroked the back of his neck, where the hair",
+    "source": "loving",
+    "value": 25.0,
+    "peak_token": ","
+   },
+   {
+    "prompt": " up so fast his chair fell over backward with a crash. Amara covered her face with both hands, and her shoulders[[ shook]], and when she lowered them she was beaming so wide her cheeks ached. The nurse was still talking about",
+    "source": "happy",
+    "value": 23.75,
+    "peak_token": " shook"
+   },
+   {
+    "prompt": " the floor among them. Daniel stood in the doorway, then came and sat beside me, and we stayed there with our[[ shoulders]] touching until the room went gray.",
+    "source": "sad",
+    "value": 22.75,
+    "peak_token": " shoulders"
+   },
+   {
+    "prompt": " drink on her friend, talking so fast she tripped over the words. He listened with his arm around her, her[[ head]] heavy on his shoulder, until she fell asleep mid-sentence.",
+    "source": "loving",
+    "value": 22.75,
+    "peak_token": " head"
+   },
+   {
+    "prompt": " \"We'll figure it out. We always do.\" She leaned back into him, the spoon going still. He kissed[[ the]] side of her temple and told her about the extra shifts he could pick up, about the cheaper place near her sister",
+    "source": "loving",
+    "value": 22.75,
+    "peak_token": " the"
+   },
+   {
+    "prompt": ", pulled her into his arms, and held her, rocking slightly, ignoring the cars honking as they went around.[[ She]] laughed into his chest and told him he was ridiculous and didn't pull away.",
+    "source": "loving",
+    "value": 21.5,
+    "peak_token": " She"
+   },
+   {
+    "prompt": " She tapped her card and slid into a seat near the back, and the whole ride she stared at the back of his[[ head]], the gray hairs at his collar, and kept rubbing her thumb over the clasp of her bag until it hurt",
+    "source": "guilty",
+    "value": 21.0,
+    "peak_token": " head"
+   },
+   {
+    "prompt": " came out to tell the man's family he would survive, she watched the wife collapse into her children's arms, sob[[bing]] with relief. Then the surgeon spotted Graciela and walked over. \"You the medic who brought him in?\"",
+    "source": "proud",
+    "value": 20.25,
+    "peak_token": "bing"
+   },
+   {
+    "prompt": " out with the letter pressed to her chest and tears already streaking her face, Nkechi just opened her arms.[[ Bea]] folded into them, all elbows and gratitude, and Nkechi stroked her hair and said, \"I know",
+    "source": "loving",
+    "value": 20.125,
+    "peak_token": " Bea"
+   },
+   {
+    "prompt": " closed her fingers around it. \"She'd want you to have this,\" he said. She leaned into his shoulder and[[ kept]] her fist closed tight around the pin.",
+    "source": "loving",
+    "value": 20.125,
+    "peak_token": " kept"
+   },
+   {
+    "prompt": " When her daughter came in, Estela wanted to shout but instead she opened her arms, and Marisol walked straight into[[ them]], apologizing, and Estela held her so tight she squeaked. She smoothed her hair back over and over",
+    "source": "loving",
+    "value": 19.875,
+    "peak_token": " them"
+   },
+   {
+    "prompt": " way Granny used to, a warm squeeze, and he leaned back against her legs, and the two of them stayed like[[ that]] for a while in the dusty quiet. \"She used to say you were the only one who'd sit still for",
+    "source": "loving",
+    "value": 19.75,
+    "peak_token": " that"
+   },
+   {
+    "prompt": " I got the raise, by the way. On the bus home I held her purse on my lap and she fell asleep[[ against]] my arm, and I didn't move a muscle the whole forty minutes so I wouldn't wake her.",
+    "source": "loving",
+    "value": 19.625,
+    "peak_token": " against"
+   },
+   {
+    "prompt": " I stood there with the knife in one hand and a fistful of cilantro in the other, not moving, feeling[[ her]] breathe. \"You're going to make my mother cry,\" she said into my shirt. \"Good,\" I said",
+    "source": "loving",
+    "value": 19.5,
+    "peak_token": " her"
+   },
+   {
+    "prompt": " the hug and couldn't let go. He gripped the back of Marcus's jacket. He felt his shoulders start to[[ shake]]. Marcus said hey, hey, easy, and Sunil said he was sorry, he was fine, he was",
+    "source": "desperate",
+    "value": 19.5,
+    "peak_token": " shake"
+   }
+  ]
+ },
+ {
+  "rank": 4,
+  "unit": {
+   "writer": "mlp",
+   "layer": 22,
+   "neuron": 4268
+  },
+  "shift": -0.3465671241283417,
+  "pole": -1,
+  "firings": [
+   {
+    "prompt": ". I keep turning it over to look at that message, then turning it back. Can you call me. Four words[[.]] The fluorescent light above me flickers. Her father gets up to get coffee and asks if I want some. I",
+    "source": "guilty",
+    "value": 12.5,
+    "peak_token": "."
+   },
+   {
+    "prompt": " voices made him flinch. He texted his mother, \"delayed, all fine,\" then stared at the words[[,]] unconvinced by them. His thumb hovered over the call button. He didn't press it. He didn't",
+    "source": "nervous",
+    "value": 10.8125,
+    "peak_token": ","
+   },
+   {
+    "prompt": " She went to the window. She came back. She checked the hospital's number on her phone and did not call it[[,]] because calling it would make it real. Somewhere far off a siren rose and faded, and she followed the",
+    "source": "afraid",
+    "value": 10.25,
+    "peak_token": ","
+   },
+   {
+    "prompt": " felt like it was full of wet sand. I pulled up Ms. Whitaker's number and my thumb hovered over it[[,]] trembling, for a long, long minute.",
+    "source": "guilty",
+    "value": 10.0625,
+    "peak_token": ","
+   },
+   {
+    "prompt": " of the way inside. The words swam: notice to vacate, thirty days, failure to comply. Thirty days[[.]] She did the arithmetic again and again, the same numbers each time. Her daughter's school was four blocks away.",
+    "source": "afraid",
+    "value": 10.0,
+    "peak_token": "."
+   },
+   {
+    "prompt": " rye clutched against her coat. Her fingers were pressing dents into the bag. Should she go over?[[ What]] would she even say? Sorry I sided with Frank for thirty years? She swallowed and felt her throat click. Her",
+    "source": "nervous",
+    "value": 9.625,
+    "peak_token": " What"
+   },
+   {
+    "prompt": " went on: someone microwaving fish, the copier jamming, Gerald laughing too loudly at something on his phone[[.]] She closed the browser. She opened a spreadsheet and stared at it, the cells blurring into a gray grid.",
+    "source": "sad",
+    "value": 9.5625,
+    "peak_token": "."
+   },
+   {
+    "prompt": " He heard the counselor talking about support groups, about planning, about how a result is not a timeline, but her voice[[ sounded]] like it was coming through a wall. He looked down at his hands on his knees and watched them, waiting for",
+    "source": "afraid",
+    "value": 9.375,
+    "peak_token": " sounded"
+   },
+   {
+    "prompt": " that Luis was a good kid, a straight-A kid, that he didn't gamble or deal or anything like that.[[ But]] then he'd gone through Luis's room and found the envelope taped under the drawer, the cash, more than Carlos",
+    "source": "afraid",
+    "value": 9.3125,
+    "peak_token": " But"
+   },
+   {
+    "prompt": " The street outside was lit in a long orange line by the lamps, and the trees were still. I thought about calling[[,]] then thought about how I'd feel at sixteen if my mom called at 11:16. I text",
+    "source": "calm",
+    "value": 9.25,
+    "peak_token": ","
+   },
+   {
+    "prompt": "jun couldn't read it. He found himself studying a poster on the wall about hand-washing, memorizing it,[[ because]] looking at the doctor's face was too much. His leg was jiggling and he couldn't stop it.",
+    "source": "nervous",
+    "value": 9.125,
+    "peak_token": " because"
+   },
+   {
+    "prompt": " had talked about a deadline. Her hands were cold around the glass. She typed \"I'm so sorry\" and deleted[[ it]], then typed it again, and finally sent nothing, just watched the departure board crawl.",
+    "source": "guilty",
+    "value": 8.9375,
+    "peak_token": " it"
+   },
+   {
+    "prompt": " the cold tile floor with my knees pulled up, and I tried to remember the last time I had told him anything important[[,]] and I couldn't stop my teeth from chattering even though the room was warm.",
+    "source": "afraid",
+    "value": 8.875,
+    "peak_token": ","
+   },
+   {
+    "prompt": " My voice has gone hoarse. I keep pressing two fingers to Sami's neck while he sleeps, feeling for something[[,]] I don't even know what. Every time he shifts I hold my breath. Finally I lay him across two seats",
+    "source": "desperate",
+    "value": 8.8125,
+    "peak_token": ","
+   },
+   {
+    "prompt": " felt like an idiot. Now her hand trembled around the phone. She typed \"Come home now\" and then deleted[[ it]], and typed it again, and this time added \"or I am driving over there.\" Her thumb hit send so",
+    "source": "angry",
+    "value": 8.6875,
+    "peak_token": " it"
+   },
+   {
+    "prompt": "I've thought about you so much,\" she said. I said, \"Me too,\" and the words felt flims[[y]]. She told me she'd gotten through it, remarried, had a little boy. She showed me pictures on",
+    "source": "guilty",
+    "value": 8.6875,
+    "peak_token": "y"
+   },
+   {
+    "prompt": " was asleep across two seats, her father's jacket over her. I scrolled to my sister's number and couldn't press[[ it]]. I bought a coffee I didn't want just to have something to do with my hands, and burnt my tongue",
+    "source": "guilty",
+    "value": 8.625,
+    "peak_token": " it"
+   },
+   {
+    "prompt": " hiccupy gasp instead. The crowd is cheering, \"You've got this!\" and I want to believe them[[,]] but my legs are trembling, and I keep checking my watch, not for the time but for my heart rate,",
+    "source": "nervous",
+    "value": 8.5625,
+    "peak_token": ","
+   },
+   {
+    "prompt": " of them. He and Patrick had not spoken for the last two years of Patrick's life. It had been about money[[,]] about their father's house, about something Felix said at the reading of the will that couldn't be unsaid.",
+    "source": "guilty",
+    "value": 8.5,
+    "peak_token": ","
+   },
+   {
+    "prompt": " named Gail, said cheerfully that they'd never let us take off if it weren't safe, and I nodded[[,]] but I couldn't swallow properly. When they announced an hour later that the problem was resolved and we would be departing",
+    "source": "afraid",
+    "value": 8.4375,
+    "peak_token": ","
+   }
+  ]
+ },
+ {
+  "rank": 5,
+  "unit": {
+   "writer": "mlp",
+   "layer": 25,
+   "neuron": 9964
+  },
+  "shift": -0.1868874430656433,
+  "pole": -1,
+  "firings": [
+   {
+    "prompt": " I walked past my desk and kept walking all the way to the stairwell, where I stood alone and pressed my palms[[ against]] the cold concrete wall and grinned until my face hurt.",
+    "source": "proud",
+    "value": 20.125,
+    "peak_token": " against"
+   },
+   {
+    "prompt": " she understood. She shook the doctor's hand. Her husband hugged her in the hallway, laughing with relief, saying we[[ did]] it, we did it, and she let him hold her and patted his back. In the elevator she watched",
+    "source": "sad",
+    "value": 18.875,
+    "peak_token": " did"
+   },
+   {
+    "prompt": " a month, if that. I took the mitts off and laid them on the counter, side by side, and[[ pulled]] up a recipe for roasted vegetables on my phone, and my thumb was shaking a little as I scrolled. I had",
+    "source": "sad",
+    "value": 18.75,
+    "peak_token": " pulled"
+   },
+   {
+    "prompt": ", and it rings out each time, and I tell myself she's driving, she's being careful, she wouldn't[[ pick]] up while driving. I put on my boots and coat. I take them off. I put them on again and",
+    "source": "afraid",
+    "value": 17.5,
+    "peak_token": " pick"
+   },
+   {
+    "prompt": ", \"Mom, are you kidding me? That's better than my stats grade.\" I'm not ashamed to say I[[ stuck]] that test on the refrigerator with a magnet, right where his drawings used to go.",
+    "source": "happy",
+    "value": 17.375,
+    "peak_token": " stuck"
+   },
+   {
+    "prompt": " of metal. When at last a young doctor came in and closed the door behind him, quietly, carefully, and then[[ pulled]] up a chair to sit at her level, Winifred's hands went still in her lap and the blood ro",
+    "source": "afraid",
+    "value": 17.125,
+    "peak_token": " pulled"
+   },
+   {
+    "prompt": " minutes!\" \"That's why,\" Felipe said. \"They're all in on it. They're parked down the street[[.\"]] Lorenzo pressed both floury hands to his cheeks, leaving white handprints, and stared down at the open box.",
+    "source": "surprised",
+    "value": 16.75,
+    "peak_token": ".\""
+   },
+   {
+    "prompt": " banana's eyes went wide too. \"Mr. Pires? What are you doing here?\" \"What are you doing[[ here]]?\" Augusto shot back. They stared at each other, panting, still running side by side, neither willing",
+    "source": "surprised",
+    "value": 16.75,
+    "peak_token": " here"
+   },
+   {
+    "prompt": " far that a passing neighbor called up to ask if he was all right. He waved them off. Every engine sound pulled[[ him]] forward. He was bargaining under his breath now, in Uzbek, words his own grandmother used to say, promising things",
+    "source": "desperate",
+    "value": 16.625,
+    "peak_token": " him"
+   },
+   {
+    "prompt": " knees on the linoleum and wrapped both arms around his enormous neck while he licked her ear. \"We're staying[[,]] buddy,\" she kept telling him. \"You big lump, we're staying.\" She signed the renewal immediately, then",
+    "source": "happy",
+    "value": 15.875,
+    "peak_token": ","
+   },
+   {
+    "prompt": ". All twelve of them, sunk into their ramekins like little craters. I don't have the eggs to[[ start]] over. I'm standing in my kitchen in my chef's whites with my hands braced on the counter, breathing",
+    "source": "desperate",
+    "value": 15.8125,
+    "peak_token": " start"
+   },
+   {
+    "prompt": " actually chased it, waving my arms, and when the guy finally stopped and rolled down his window I slapped the side of[[ his]] door. \"The gate,\" I said, barely able to breathe. \"I told you about the gate. My",
+    "source": "angry",
+    "value": 15.75,
+    "peak_token": " his"
+   },
+   {
+    "prompt": " own jaw ached from clenching. Imogen set down the plate she'd been holding, carefully, and then[[ picked]] up her phone.",
+    "source": "angry",
+    "value": 15.25,
+    "peak_token": " picked"
+   },
+   {
+    "prompt": " rapid Spanish, then a door slammed. He flinched. His new job started Monday. His savings had gone on[[ the]] deposit. The checklist on his phone said: set up internet, find a doctor, buy groceries, register address.",
+    "source": "nervous",
+    "value": 15.25,
+    "peak_token": " the"
+   },
+   {
+    "prompt": "ami, she saw the two of us behind the counter and clutched her chest and said, \"Now that's[[ what]] I like to see,\" and my daughter and I looked at each other and laughed.",
+    "source": "happy",
+    "value": 15.1875,
+    "peak_token": " what"
+   },
+   {
+    "prompt": " rang he was arranging the last figs on a plate in a spiral, and he called \"It's open!\" without[[ looking]] up, because he had just thought of adding a few drops of balsamic.",
+    "source": "inspired",
+    "value": 15.1875,
+    "peak_token": " looking"
+   },
+   {
+    "prompt": " teller asked twice if she was sure. She was sure. By evening she had driven to three counties in her old[[ station]] wagon, filling it with whatever birds she could buy, refusing to rest.",
+    "source": "desperate",
+    "value": 15.125,
+    "peak_token": " station"
+   },
+   {
+    "prompt": " slid the paper into my folder, then very calmly took it out again to look at it. When the bell rang I[[ hung]] back until the room emptied and said, \"Thanks for the Thursdays.\" She said, \"You did the work",
+    "source": "proud",
+    "value": 15.125,
+    "peak_token": " hung"
+   },
+   {
+    "prompt": " faster and higher. I said I had two kids, that my husband's hours had been cut, that we'd just[[ signed]] a lease. I said I could take a demotion, any role, the front desk, the mail room.",
+    "source": "desperate",
+    "value": 15.0625,
+    "peak_token": " signed"
+   },
+   {
+    "prompt": " overslept, then gotten coffee, then sat in my car scrolling through my phone because I didn't really want to[[ come]]. When I finally walked in, the receptionist told me they'd already taken him back and that he'd asked",
+    "source": "guilty",
+    "value": 14.9375,
+    "peak_token": " come"
+   }
+  ]
+ },
+ {
+  "rank": 6,
+  "unit": {
+   "writer": "mlp",
+   "layer": 22,
+   "neuron": 3205
+  },
+  "shift": -0.3728724718093872,
+  "pole": -1,
+  "firings": [
+   {
+    "prompt": " he couldn't knock on the door once before driving spikes into my yard. \"You didn't think to ask me?\"[[ I]] said, and my voice came out low and flat, the way my father used to sound right before he broke something",
+    "source": "angry",
+    "value": 14.8125,
+    "peak_token": " I"
+   },
+   {
+    "prompt": " and I keep thinking about the bank, about the appraisal next month, about what a house without its own water is worth[[.]] When Lindqvist's truck turns into his drive I scramble up so fast I drop the tape in the mud and",
+    "source": "desperate",
+    "value": 14.75,
+    "peak_token": "."
+   },
+   {
+    "prompt": " the test results shook a little in my hands. \"Do you have someone who can support you through this?\" the doctor[[ asked]]. I thought of my phone, my contacts, the people I'd let down one at a time. My throat",
+    "source": "guilty",
+    "value": 13.375,
+    "peak_token": " asked"
+   },
+   {
+    "prompt": " of whom have never held an instrument. He had just come from a lesson. \"One girl wrote her first song today[[,\"]] he said. \"In Tigrinya. About her little brother. I couldn't stop shaking.\" I asked if",
+    "source": "inspired",
+    "value": 13.0,
+    "peak_token": ",\""
+   },
+   {
+    "prompt": " bathroom stall, and I write a list of every possible flight number on the back of my boarding pass in tiny cramped letters[[.]]",
+    "source": "desperate",
+    "value": 12.9375,
+    "peak_token": "."
+   },
+   {
+    "prompt": "ful of cilantro in the other, not moving, feeling her breathe. \"You're going to make my mother cry[[,\"]] she said into my shirt. \"Good,\" I said. I turned around and kissed her forehead and got cilantro",
+    "source": "loving",
+    "value": 12.875,
+    "peak_token": ",\""
+   },
+   {
+    "prompt": " and over until he giggled and pushed my face away with both sticky hands. \"We get to keep the hallway,\"[[ I]] told him. He had no idea what that meant, of course, but he clapped anyway. I carried him",
+    "source": "loving",
+    "value": 12.75,
+    "peak_token": " I"
+   },
+   {
+    "prompt": " be fine this time. I turned and looked at him, and he stopped talking. \"It's not fine,\" I[[ said]]. \"It was never fine. He went through my things, Tom\u00e1s.\" I got up and started pulling every",
+    "source": "angry",
+    "value": 12.5625,
+    "peak_token": " said"
+   },
+   {
+    "prompt": " as me. \"You live here?\" she asked, her eyes enormous. \"Since when?\" \"Since forever,\" I[[ said]], laughing in a high, breathless way that didn't sound like me. A stock boy edged past us,",
+    "source": "surprised",
+    "value": 12.5,
+    "peak_token": " said"
+   },
+   {
+    "prompt": " hasn't answered, and every time the phone buzzes my whole body jolts and it's just a game notification[[.]] I press my forehead to the cool tile. I think about my little sister, who just started at the school three",
+    "source": "desperate",
+    "value": 12.4375,
+    "peak_token": "."
+   },
+   {
+    "prompt": " across the linoleum loud enough that everyone flinched. \"I have lived on that lot for twenty-two years[[,\"]] I said, and I could hear my own voice climbing. \"Twenty-two years, and you're going to let",
+    "source": "angry",
+    "value": 12.3125,
+    "peak_token": ",\""
+   },
+   {
+    "prompt": " My hands were flat on the counter and they were trembling. \"My son has a bone pushing against his skin,\" I[[ said]], and my voice was rising, and I didn't care who heard. \"I want a doctor out here.",
+    "source": "angry",
+    "value": 12.3125,
+    "peak_token": " said"
+   },
+   {
+    "prompt": " old woman in it, laughing as she held up the deed. My hands were shaking a little as I unlocked my door[[.]] I didn't even put the milk away. I opened my laptop and started a list: every apartment number, every",
+    "source": "inspired",
+    "value": 12.0625,
+    "peak_token": "."
+   },
+   {
+    "prompt": " law firm's name stamped in blue, he set it beside the kettle and didn't touch it. He made tea instead[[.]] He drank the tea standing up, glancing sideways at the envelope every few seconds. His hand trembled slightly when",
+    "source": "nervous",
+    "value": 11.9375,
+    "peak_token": "."
+   },
+   {
+    "prompt": " will come in.\" I put the phone down and sat on a trunk under the slanted roof with dust in the light[[.]] I've been talking about opening a bike repair shop for four years. I have the savings. I have the skills",
+    "source": "inspired",
+    "value": 11.6875,
+    "peak_token": "."
+   },
+   {
+    "prompt": ", the kind he liked, and she'd laughed in that bright way of hers that had gotten thinner each time they spoke[[.]] The doctors said months, maybe less. Every hour he wasn't there felt like something being poured out onto the floor",
+    "source": "sad",
+    "value": 11.625,
+    "peak_token": "."
+   },
+   {
+    "prompt": ", just one more week. My nephew is finding the old deed, the real one.\" He didn't look up.[[ She]] stepped forward onto the line itself, planting her slippers between two stakes as if her small body could be a boundary",
+    "source": "desperate",
+    "value": 11.625,
+    "peak_token": " She"
+   },
+   {
+    "prompt": " a little better for me. \"You sound weirdly fine about this,\" she said. \"I am fine,\" I[[ said]], and I meant it. My hands were steady on the paper, my legs stretched out under the table. I",
+    "source": "calm",
+    "value": 11.625,
+    "peak_token": " said"
+   },
+   {
+    "prompt": " it said, and he told her it was about the recycling. Then he went into the bedroom, shut the door,[[ and]] called the tenants' union, the city housing office, an attorney he'd seen on a bus ad. He left",
+    "source": "desperate",
+    "value": 11.5,
+    "peak_token": " and"
+   },
+   {
+    "prompt": ", salt-streaked, and I felt something rise up through my ribs. \"I'm going to swim the lake[[,\"]] I said. \"The whole length. Next summer.\" My brother didn't laugh. He said he'd follow me",
+    "source": "inspired",
+    "value": 11.5,
+    "peak_token": ",\""
+   }
+  ]
+ },
+ {
+  "rank": 7,
+  "unit": {
+   "writer": "mlp",
+   "layer": 25,
+   "neuron": 10958
+  },
+  "shift": 0.1948428899049759,
+  "pole": 1,
+  "firings": [
+   {
+    "prompt": "ard. He'd told her he hadn't even applied. He'd told her it was pointless, that kids like him[[ didn]]'t get into places like that, and she had believed him and quietly mourned it. \"You applied?\" she",
+    "source": "surprised",
+    "value": 12.9375,
+    "peak_token": " didn"
+   },
+   {
+    "prompt": " the street, at the strange car that had been parked across from the house since they arrived that morning, and her stomach[[ lur]]ched so hard she had to sit on the bed.",
+    "source": "afraid",
+    "value": 11.625,
+    "peak_token": " lur"
+   },
+   {
+    "prompt": " night. She's going to wake up and ask where he is. I keep calling his name, my voice getting higher[[ and]] thinner each time, and I shake the treat bag, and nothing. A car goes by on the road, too",
+    "source": "guilty",
+    "value": 11.625,
+    "peak_token": " and"
+   },
+   {
+    "prompt": " her window boxes, and a kid was bouncing a ball against the wall in long, even beats. I watched them for[[ a]] while. I would call on Monday. For tonight, there was soup to heat and a library book I wanted to",
+    "source": "calm",
+    "value": 11.625,
+    "peak_token": " a"
+   },
+   {
+    "prompt": " slammed and someone shouted in a language he didn't know. He stayed on the floor until the window went dark, and[[ didn]]'t turn on the light, and didn't unpack anything else.",
+    "source": "sad",
+    "value": 11.4375,
+    "peak_token": " didn"
+   },
+   {
+    "prompt": ", I didn't leave. I walked up to her desk and put the paper down in front of her. \"I[[ didn]]'t copy it,\" I said, and my voice was shaking, not because I was scared. \"You can ask",
+    "source": "angry",
+    "value": 11.3125,
+    "peak_token": " didn"
+   },
+   {
+    "prompt": " the boys' room and leaned against the frame, watching their small shapes under the blankets, one foot sticking out. He[[ couldn]]'t bring himself to go in and tuck it back. His shoulders had dropped somehow, like a coat slipping off",
+    "source": "sad",
+    "value": 11.3125,
+    "peak_token": " couldn"
+   },
+   {
+    "prompt": " and an official walked in with a clipboard, the whole room went still, every head turning, and Aurelio's heart[[ lur]]ched up into his throat and stayed there, beating, while the official read out names that were not hers, not",
+    "source": "afraid",
+    "value": 10.9375,
+    "peak_token": " lur"
+   },
+   {
+    "prompt": " the desk toward me and I kept not taking it, because as long as my hands weren't on it, maybe it[[ wasn]]'t happening yet.",
+    "source": "desperate",
+    "value": 10.875,
+    "peak_token": " wasn"
+   },
+   {
+    "prompt": " mattress with his laptop on his knees, applying to everything, warehouse jobs, delivery, call centers, typing his credentials over[[ and]] over into form after form with fingers that kept hitting the wrong keys. Each time Luiza called out to ask where",
+    "source": "desperate",
+    "value": 10.8125,
+    "peak_token": " and"
+   },
+   {
+    "prompt": " project had slipped because Hale had changed the specifications three times in two weeks and ignored every email Vikram sent warning him.[[ Vik]]ram's daughter had a birthday party on Saturday. He'd told Hale a month ago. \"It slipped,\" Vik",
+    "source": "angry",
+    "value": 10.75,
+    "peak_token": " Vik"
+   },
+   {
+    "prompt": " signed. He'd always imagined he would be the one choosing the day. \"Take some time to think about it,\"[[ Bro]]dy said. Ezekiel nodded. He stood up slowly, his knees aching, and thanked him, actually thanked",
+    "source": "sad",
+    "value": 10.625,
+    "peak_token": " Bro"
+   },
+   {
+    "prompt": " breakfast. That was what did it. My vision went hot and blurry. I called the landlord and when he answered I[[ didn]]'t say hello. \"My cat is locked inside,\" I said. \"You have one hour to open this door",
+    "source": "angry",
+    "value": 10.5625,
+    "peak_token": " didn"
+   },
+   {
+    "prompt": ". He knew where that company's office was. He was going to set the box on their front desk on Monday morning[[,]] right in front of whoever answered.",
+    "source": "angry",
+    "value": 10.5,
+    "peak_token": ","
+   },
+   {
+    "prompt": " and her messages now are kind, which is the worst part. \"Hope the move went okay! Send pictures!\" I[[ haven]]'t answered. I keep thinking of her face when I told her, standing in our old kitchen, holding a mug",
+    "source": "guilty",
+    "value": 10.4375,
+    "peak_token": " haven"
+   },
+   {
+    "prompt": " their account. I felt a flicker of something then, a small sting, and I let it be there. I[[ didn]]'t argue. I asked if the client had said why. He read me the email: they found me \"too",
+    "source": "calm",
+    "value": 10.4375,
+    "peak_token": " didn"
+   },
+   {
+    "prompt": ", and pictured her in her kitchen in Kumasi, waving a wooden spoon. She made him read the note aloud three[[ times]]. When they hung up, he stayed on the bus past his stop just to keep the feeling a little longer,",
+    "source": "loving",
+    "value": 10.375,
+    "peak_token": " times"
+   },
+   {
+    "prompt": " was still talking about the next appointment, and Kofi grabbed a pen and wrote the date on his own palm because he[[ couldn]]'t find paper. Then he scooped Amara out of her chair and spun her in a slow circle around the",
+    "source": "happy",
+    "value": 10.375,
+    "peak_token": " couldn"
+   },
+   {
+    "prompt": " hug. \"Our celebrity!\" she said. \"That photo of yours brought us twelve new volunteers!\" Priyanka laughed[[ weak]]ly. She was given a station unpacking a truck of donated cans and worked through the whole morning without stopping,",
+    "source": "guilty",
+    "value": 10.25,
+    "peak_token": " weak"
+   },
+   {
+    "prompt": " loud, louder than he'd used in years, startling a young mother at the end of the aisle. Stanley's smile[[ fal]]tered. \"Now, Jerzy, that was business.\" Kowalczyk took the can down after all",
+    "source": "angry",
+    "value": 10.125,
+    "peak_token": " fal"
+   }
+  ]
+ },
+ {
+  "rank": 8,
+  "unit": {
+   "writer": "mlp",
+   "layer": 23,
+   "neuron": 4313
+  },
+  "shift": -0.20484833419322968,
+  "pole": -1,
+  "firings": [
+   {
+    "prompt": " sleepy, flushed cheek over and over until he giggled and pushed my face away with both sticky hands. \"We get[[ to]] keep the hallway,\" I told him. He had no idea what that meant, of course, but he clapped",
+    "source": "loving",
+    "value": 12.75,
+    "peak_token": " to"
+   },
+   {
+    "prompt": ", Arju, can you hear me?\" He nodded so fast his hat fell off. \"You're my favorite person[[ in]] the world,\" I said, and watched his face to see if he caught it. He did. He threw his",
+    "source": "loving",
+    "value": 12.6875,
+    "peak_token": " in"
+   },
+   {
+    "prompt": " had been quiet the whole drive, looking out the window. Now she looked at him with her big serious eyes. \"[[Are]] we stuck?\" \"Just for a bit, kiddo.\" He called his ex-wife. She sighed and said she",
+    "source": "sad",
+    "value": 12.5625,
+    "peak_token": "Are"
+   },
+   {
+    "prompt": " to knit at school for you. It took me 3 weeks. Mum helped with the hard bit. I hope you[[ are]] warm in Scotland. Hugs from\" \u2014 and here her grandson had written his name, Finlay, with a",
+    "source": "loving",
+    "value": 12.25,
+    "peak_token": " are"
+   },
+   {
+    "prompt": " marker immediately. Danny was six. He'd asked for a dinosaur, a bike, and \"for Mommy to not[[ be]] sad anymore.\" I sat back on my heels. That was the year his father left. I hadn't known he",
+    "source": "loving",
+    "value": 11.75,
+    "peak_token": " be"
+   },
+   {
+    "prompt": " sent him a letter full of urgent questions: Do they give you pudding. Is the bed like a spaceship. Can you[[ come]] to my birthday. I had forgotten writing it. But he had saved it in the footlocker with his medals and",
+    "source": "happy",
+    "value": 11.375,
+    "peak_token": " come"
+   },
+   {
+    "prompt": " got shorter. The last one, near the bottom, just said, \"Did I do something wrong? You can tell[[ me]].\" I had never written back. Not once, not to any of them. I'd been eleven and lazy and",
+    "source": "guilty",
+    "value": 10.8125,
+    "peak_token": " me"
+   },
+   {
+    "prompt": " a dusty trunk and opened it. \"Dear Grown-Up Me,\" it said, \"I hope you are a scientist[[ and]] I hope you are not scared anymore of talking in front of people.\" I laughed so hard I had to wipe my",
+    "source": "proud",
+    "value": 10.75,
+    "peak_token": " and"
+   },
+   {
+    "prompt": " a photo of the cake, a dinosaur with green frosting, and then, a minute later, He keeps asking when Daddy[['s]] coming. I read it and put the phone face down on my knee. I watched a toddler across the aisle st",
+    "source": "sad",
+    "value": 10.3125,
+    "peak_token": "'s"
+   },
+   {
+    "prompt": "irl with her arms out, sneakers squeaking on the hardwood, she knew it was worth every single thing. \"M[[ami]], look at the light!\" Paloma pointed at the big window where the late sun came pouring in. \"My",
+    "source": "loving",
+    "value": 10.1875,
+    "peak_token": "ami"
+   },
+   {
+    "prompt": " her chest. She turned on the hazards, called roadside assistance, and climbed into the back seat beside him. \"Guess[[ what]],\" she said. \"We're having an adventure.\" His eyes went huge. They counted boats. They counted g",
+    "source": "loving",
+    "value": 10.1875,
+    "peak_token": " what"
+   },
+   {
+    "prompt": " I saw the star I couldn't sit still. My legs kept bouncing and I kept touching it to feel the crink[[ly]] edges. At recess I showed it to my friend Oluwaseun and he said it was the shini",
+    "source": "happy",
+    "value": 9.9375,
+    "peak_token": "ly"
+   },
+   {
+    "prompt": " anything. My son had been crying when they wheeled him in, but he'd also been asking whether he'd get[[ a]] cast in a cool color, which seemed like a good sign. I found myself smiling at that. My breath went",
+    "source": "calm",
+    "value": 9.875,
+    "peak_token": " a"
+   },
+   {
+    "prompt": " window, her face pale in the glow of the flashlight. When I climbed back in she whispered, \"Mom, you[[ did]] that by yourself?\" I said yes. I said it quietly, but something in my chest rang like a struck bell",
+    "source": "proud",
+    "value": 9.875,
+    "peak_token": " did"
+   },
+   {
+    "prompt": " nonstop. When her mother came back with the bags, Esme gave me the drawing of the baby cat. \"[[Its]] name is you,\" she said. I'm forty-nine and I've had a very long, very hard year,",
+    "source": "loving",
+    "value": 9.625,
+    "peak_token": "Its"
+   },
+   {
+    "prompt": " The boy who went before her had cried in the middle of his song and everyone had gone quiet and then some of the[[ big]] kids had laughed, and she had watched his face turn red and crumple. What if that happened to her",
+    "source": "afraid",
+    "value": 9.125,
+    "peak_token": " big"
+   },
+   {
+    "prompt": " small hand, and they shrieked like I was a rock star. I heard Kayla yell, \"You're[[ so]] fast!\" which was a lie, a beautiful lie. When I crossed the line I turned around to look for them",
+    "source": "proud",
+    "value": 9.0625,
+    "peak_token": " so"
+   },
+   {
+    "prompt": " lopsided, glazed a deep green, and a note from my niece: I made this in pottery class!!! It[['s]] for your tea!!! It leaks a tiny bit at the handle!!! I laughed out loud alone in my apartment. I",
+    "source": "calm",
+    "value": 8.9375,
+    "peak_token": "'s"
+   },
+   {
+    "prompt": " front tooth used to be. When she got sleepy she leaned against me and said, \"Aunt Tess, you smell[[ like]] oranges,\" and I put my arm around her and let her doze, not moving even when my shoulder went numb",
+    "source": "loving",
+    "value": 8.9375,
+    "peak_token": " like"
+   },
+   {
+    "prompt": " open. He looked at his mother, who was already pressing her fingers to her lips, eyes shining. \"So we[[ can]] get one?\" he whispered. His mother nodded. Theo leapt off the chair and threw his arms around the doctor",
+    "source": "happy",
+    "value": 8.375,
+    "peak_token": " can"
+   }
+  ]
+ },
+ {
+  "rank": 9,
+  "unit": {
+   "writer": "mlp",
+   "layer": 21,
+   "neuron": 5011
+  },
+  "shift": 0.18226131796836853,
+  "pole": 1,
+  "firings": [
+   {
+    "prompt": ". She'd let her say it every time. In the car afterwards, she held the steering wheel without turning the key[[,]] her knuckles pale, and then she called her sister, who answered on the first ring, and Anjali",
+    "source": "guilty",
+    "value": 13.375,
+    "peak_token": ","
+   },
+   {
+    "prompt": " clear.\" I said thank you. I said great. And then I went and sat in my car in the clinic garage[[ and]] could not make myself start it. Because I'd been tested after the conference in Prague, and the reason I'd",
+    "source": "guilty",
+    "value": 12.0625,
+    "peak_token": " and"
+   },
+   {
+    "prompt": " Dad's birthday dinner last weekend, the one I'd skipped claiming a work conference. There had been no conference. I[[ had]] stayed home and watched television because I didn't feel like driving four hours and making small talk. Now I was flying",
+    "source": "guilty",
+    "value": 11.625,
+    "peak_token": " had"
+   },
+   {
+    "prompt": " the wings outside. My cousin had sent a photo of the church, the white flowers already in place. I couldn't[[ look]] at it for long. My eyes kept sliding off it, to the floor, to the stranger's suitcase next to",
+    "source": "sad",
+    "value": 11.3125,
+    "peak_token": " look"
+   },
+   {
+    "prompt": " do it, then it's not mine,\" he said. I went back inside and stood in my garage for a long[[ time]] looking at the half-built canoe I abandoned four years ago, the ribs still clamped, the cedar strips gathering dust",
+    "source": "inspired",
+    "value": 11.0,
+    "peak_token": " time"
+   },
+   {
+    "prompt": " steps, about how common it was, about how it wasn't anything I'd done. I heard about half of it[[.]] I kept staring at the poster on the wall, a cheerful cartoon uterus with a speech bubble, and thinking how strange",
+    "source": "sad",
+    "value": 10.8125,
+    "peak_token": "."
+   },
+   {
+    "prompt": " pool. Mr. Feldman said a few people could see him after class if they had questions. I didn't go[[.]] I didn't think I could get a sentence out without my voice cracking. On the walk home I kicked a pine",
+    "source": "sad",
+    "value": 10.75,
+    "peak_token": "."
+   },
+   {
+    "prompt": " had missed two payments. Now he stood in his kitchen, slicing shallots with a knife that kept slipping on the board[[,]] and he could not stop looking at his hands. The left one was shaking. He had never in thirty years of",
+    "source": "afraid",
+    "value": 10.5625,
+    "peak_token": ","
+   },
+   {
+    "prompt": " the radio off after hearing that. He picked up his car keys from the bowl by the door, then put them down[[,]] then picked them up again. The metal was warm from his hand. He thought of her standing on some cold platform",
+    "source": "guilty",
+    "value": 10.4375,
+    "peak_token": ","
+   },
+   {
+    "prompt": " signed by her; it came from some company in another state. I let myself in and didn't turn on the lights[[.]] The little window over the sink looked out onto the courtyard with the one scraggly cherry tree, and I stood",
+    "source": "sad",
+    "value": 10.375,
+    "peak_token": "."
+   },
+   {
+    "prompt": " to me. I couldn't take it from her hand. I said I needed some air and went out onto the porch[[,]] my face hot.",
+    "source": "guilty",
+    "value": 10.1875,
+    "peak_token": ","
+   },
+   {
+    "prompt": "'d been living in, with her two children, and nowhere to go. She went into the bathroom and locked the door[[ and]] sat on the edge of the tub, reading the letters with shaking hands, searching for a date, a signature,",
+    "source": "desperate",
+    "value": 10.0625,
+    "peak_token": " and"
+   },
+   {
+    "prompt": " Siobhan's jaw set. She could feel her pulse beating in her neck. She typed \"Of course!\" and[[ stared]] at it, and then deleted it, and put the phone face down on the counter with a sharp crack. Then",
+    "source": "angry",
+    "value": 10.0625,
+    "peak_token": " stared"
+   },
+   {
+    "prompt": " what it said, and he told her it was about the recycling. Then he went into the bedroom, shut the door[[,]] and called the tenants' union, the city housing office, an attorney he'd seen on a bus ad. He",
+    "source": "desperate",
+    "value": 9.9375,
+    "peak_token": ","
+   },
+   {
+    "prompt": " silence, steady as a clock. She called work and said she'd be late, her voice flat and level. Then[[ she]] called the tow truck. Then she just sat there with her hands folded in her lap, watching the hazard light pulse",
+    "source": "sad",
+    "value": 9.75,
+    "peak_token": " she"
+   },
+   {
+    "prompt": " I smiled at her. I don't know why. My face just did it. Then I went out to my car[[ and]] sat with the paper on the steering wheel and the engine off and looked at all the drug interactions I'd mixed up",
+    "source": "sad",
+    "value": 9.6875,
+    "peak_token": " and"
+   },
+   {
+    "prompt": "Delayed? No worries. He's sleeping a lot. I'll tell him you're coming.\" She stared at the screen[[ until]] the letters blurred. He didn't sound angry. He never did. He had changed their father's sheets, learned",
+    "source": "guilty",
+    "value": 9.4375,
+    "peak_token": " until"
+   },
+   {
+    "prompt": " first year at university. He walked to the walk-in cooler and stood in front of it with his hand on the handle[[,]] and he could not bring himself to open it and look inside.",
+    "source": "afraid",
+    "value": 9.375,
+    "peak_token": ","
+   },
+   {
+    "prompt": " every second I lost, and when I finally crossed the line two minutes over my target I didn't stop for my medal[[.]] I went straight to the information tent, still gasping.",
+    "source": "angry",
+    "value": 9.375,
+    "peak_token": "."
+   },
+   {
+    "prompt": " lock on the door. Twice. Then I sat on a box, phone in my lap, and scrolled through my contacts[[ without]] calling anyone.",
+    "source": "nervous",
+    "value": 9.3125,
+    "peak_token": " without"
+   }
+  ]
+ }
+]

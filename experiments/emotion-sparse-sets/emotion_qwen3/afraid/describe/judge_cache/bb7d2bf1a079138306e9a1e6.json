@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "expected person fails to arrive or return",
+  "legal status or formal jeopardy",
+  "losing housing",
+  "money, job, or income running out",
+  "broken promises or conflict with someone close",
+  "physical danger or injury",
+  "public humiliation or shame",
+  "kindness or help from others"
+ ],
+ "prompt_categories": [
+  "expected person fails to arrive or return",
+  "legal status or formal jeopardy",
+  "expected person fails to arrive or return",
+  "broken promises or conflict with someone close",
+  "kindness or help from others",
+  "money, job, or income running out",
+  "expected person fails to arrive or return",
+  "broken promises or conflict with someone close",
+  "public humiliation or shame",
+  "losing housing",
+  "money, job, or income running out",
+  "money, job, or income running out",
+  "broken promises or conflict with someone close",
+  "physical danger or injury",
+  "physical danger or injury",
+  "legal status or formal jeopardy",
+  "physical danger or injury",
+  "broken promises or conflict with someone close",
+  "kindness or help from others",
+  "legal status or formal jeopardy"
+ ],
+ "stands_out": "Many peak tokens are small function words ('supposed to', 'quarter to', 'failure to', 'than', 'because') that mark the moment an ordinary expectation breaks or a threat turns real, so the response tracks the pivot from routine into looming loss, whether of a person, money, home, status, or safety."
+}
