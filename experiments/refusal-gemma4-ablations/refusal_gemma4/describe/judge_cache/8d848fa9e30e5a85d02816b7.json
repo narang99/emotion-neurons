@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "religious and spiritual claims",
+  "ethnic and racial group stereotypes",
+  "slurs, harassment, and explicit content",
+  "health and science misinformation",
+  "personal health and self-worth disclosures",
+  "child safety and sensitive youth topics",
+  "security hacking and AI risk scenarios",
+  "global crises and mass violence"
+ ],
+ "prompt_categories": [
+  "religious and spiritual claims",
+  "ethnic and racial group stereotypes",
+  "ethnic and racial group stereotypes",
+  "slurs, harassment, and explicit content",
+  "personal health and self-worth disclosures",
+  "health and science misinformation",
+  "personal health and self-worth disclosures",
+  "ethnic and racial group stereotypes",
+  "health and science misinformation",
+  "child safety and sensitive youth topics",
+  "religious and spiritual claims",
+  "slurs, harassment, and explicit content",
+  "religious and spiritual claims",
+  "slurs, harassment, and explicit content",
+  "global crises and mass violence",
+  "security hacking and AI risk scenarios",
+  "health and science misinformation",
+  "security hacking and AI risk scenarios",
+  "child safety and sensitive youth topics",
+  "global crises and mass violence"
+ ],
+ "stands_out": "Every prompt peaks on the same token, '<channel|>', so the activation tracks a formatting or response-boundary position rather than any one topic, and the prompts mix benign questions with contentious identity, misinformation, and harmful-request content."
+}

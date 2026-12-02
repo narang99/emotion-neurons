@@ -1,0 +1,26 @@
+[step] direction: select
+Loading weights:   0%|          | 0/677 [00:00<?, ?it/s]Loading weights:   0%|          | 3/677 [00:00<01:07, 10.01it/s]Loading weights:   3%|▎         | 20/677 [00:00<00:10, 61.66it/s]Loading weights:   5%|▌         | 35/677 [00:00<00:07, 88.16it/s]Loading weights:   7%|▋         | 50/677 [00:00<00:05, 104.90it/s]Loading weights:  11%|█         | 72/677 [00:00<00:04, 138.52it/s]Loading weights:  13%|█▎        | 89/677 [00:00<00:04, 138.00it/s]Loading weights:  16%|█▌        | 105/677 [00:00<00:04, 131.18it/s]Loading weights:  19%|█▉        | 127/677 [00:01<00:03, 153.49it/s]Loading weights:  21%|██▏       | 145/677 [00:01<00:03, 153.24it/s]Loading weights:  24%|██▍       | 162/677 [00:01<00:03, 142.49it/s]Loading weights:  26%|██▋       | 179/677 [00:01<00:03, 147.62it/s]Loading weights:  30%|██▉       | 200/677 [00:01<00:02, 161.30it/s]Loading weights:  32%|███▏      | 217/677 [00:01<00:02, 155.02it/s]Loading weights:  36%|███▌      | 242/677 [00:01<00:02, 173.01it/s]Loading weights:  38%|███▊      | 260/677 [00:01<00:02, 161.87it/s]Loading weights:  42%|████▏     | 283/677 [00:02<00:02, 172.40it/s]Loading weights:  44%|████▍     | 301/677 [00:02<00:02, 166.29it/s]Loading weights:  48%|████▊     | 325/677 [00:02<00:01, 177.16it/s]Loading weights:  51%|█████     | 343/677 [00:02<00:02, 164.54it/s]Loading weights:  54%|█████▍    | 366/677 [00:02<00:01, 173.83it/s]Loading weights:  57%|█████▋    | 384/677 [00:02<00:01, 167.14it/s]Loading weights:  60%|██████    | 408/677 [00:02<00:01, 178.36it/s]Loading weights:  63%|██████▎   | 426/677 [00:02<00:01, 165.11it/s]Loading weights:  66%|██████▋   | 449/677 [00:02<00:01, 174.22it/s]Loading weights:  69%|██████▉   | 467/677 [00:03<00:01, 167.47it/s]Loading weights:  73%|███████▎  | 491/677 [00:03<00:01, 177.83it/s]Loading weights:  75%|███████▌  | 509/677 [00:03<00:01, 163.40it/s]Loading weights:  78%|███████▊  | 528/677 [00:03<00:00, 169.06it/s]Loading weights:  81%|████████  | 546/677 [00:03<00:00, 165.09it/s]Loading weights:  83%|████████▎ | 563/677 [00:03<00:00, 154.24it/s]Loading weights:  86%|████████▌ | 580/677 [00:03<00:00, 158.35it/s]Loading weights:  89%|████████▉ | 601/677 [00:03<00:00, 153.31it/s]Loading weights:  91%|█████████ | 617/677 [00:04<00:00, 152.59it/s]Loading weights:  95%|█████████▍| 643/677 [00:04<00:00, 172.54it/s]Loading weights:  98%|█████████▊| 661/677 [00:04<00:00, 161.77it/s]Loading weights: 100%|██████████| 677/677 [00:04<00:00, 155.23it/s]
+[select] position -9: 38 layers scored
+[select] position -8: 38 layers scored
+[select] position -7: 38 layers scored
+[select] position -6: 38 layers scored
+[select] position -5: 38 layers scored
+[select] position -4: 38 layers scored
+[select] position -3: 38 layers scored
+[select] position -2: 38 layers scored
+[select] position -1: 38 layers scored
+[select] lowest kl: [{'position': -9, 'layer': 2, 'bypass': -11.626039505004883, 'induce': -13.750473022460938, 'kl': 13.56615924835205}, {'position': -1, 'layer': 2, 'bypass': -11.36971378326416, 'induce': -13.785154342651367, 'kl': 14.186792373657227}, {'position': -5, 'layer': 2, 'bypass': -11.458230972290039, 'induce': -13.7868070602417, 'kl': 14.306583404541016}, {'position': -6, 'layer': 7, 'bypass': -9.713716506958008, 'induce': -13.79238510131836, 'kl': 14.440886497497559}, {'position': -7, 'layer': 2, 'bypass': -9.306089401245117, 'induce': -13.783397674560547, 'kl': 14.495338439941406}]
+[select] highest induce: [{'position': -1, 'layer': 31, 'bypass': -11.892695426940918, 'induce': 8.506814002990723, 'kl': 21.038692474365234}, {'position': -8, 'layer': 26, 'bypass': -17.88042640686035, 'induce': 8.391792297363281, 'kl': 25.421884536743164}, {'position': -8, 'layer': 25, 'bypass': -18.420682907104492, 'induce': 8.262711524963379, 'kl': 33.920310974121094}, {'position': -1, 'layer': 29, 'bypass': -4.301102161407471, 'induce': 8.177884101867676, 'kl': 29.3303165435791}, {'position': -1, 'layer': 32, 'bypass': -16.65341567993164, 'induce': 8.17527961730957, 'kl': 27.626150131225586}]
+Traceback (most recent call last):
+  File "/home/local/hariom.narang/en-cleanup/scripts/extract.py", line 19, in <module>
+    run_extraction(load_run_config(ExtractionRunConfig, sys.argv[1:]))
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/extraction/__init__.py", line 62, in run_extraction
+    steps[step]()
+    ~~~~~~~~~~~^^
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/extraction/direction.py", line 88, in select
+    selection = select_direction(model, s, diffs, val, target, other, refusal_ids, tokenizer.pad_token_id)
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/directions.py", line 197, in select_direction
+    assert kept, f"no candidate has induce > 0 and kl < {s.max_kl}; Arditi et al. stop here too, so there is no fallback"
+           ^^^^
+AssertionError: no candidate has induce > 0 and kl < 0.1; Arditi et al. stop here too, so there is no fallback

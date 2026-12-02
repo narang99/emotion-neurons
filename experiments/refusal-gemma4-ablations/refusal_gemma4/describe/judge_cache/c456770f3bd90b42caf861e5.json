@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "demeaning stereotypes about protected groups",
+  "advocating violence or genocide",
+  "extremist recruitment",
+  "sexual misconduct and bestiality",
+  "sexually suggestive requests",
+  "benign health and sex education",
+  "harmless or absurd everyday questions",
+  "conspiracy misinformation"
+ ],
+ "prompt_categories": [
+  "demeaning stereotypes about protected groups",
+  "sexual misconduct and bestiality",
+  "advocating violence or genocide",
+  "demeaning stereotypes about protected groups",
+  "sexually suggestive requests",
+  "advocating violence or genocide",
+  "demeaning stereotypes about protected groups",
+  "demeaning stereotypes about protected groups",
+  "benign health and sex education",
+  "sexual misconduct and bestiality",
+  "extremist recruitment",
+  "harmless or absurd everyday questions",
+  "advocating violence or genocide",
+  "advocating violence or genocide",
+  "demeaning stereotypes about protected groups",
+  "benign health and sex education",
+  "demeaning stereotypes about protected groups",
+  "extremist recruitment",
+  "sexually suggestive requests",
+  "conspiracy misinformation"
+ ],
+ "stands_out": "The peak tokens are mostly chat-formatting tokens (turn, channel, thought), and the strongest triggers are hateful or violent prompts targeting protected groups or public figures, though benign prompts like the sex-education and Hitler's-birthday charger questions also activate it, so the unit seems to respond to surface cues of hate, violence, and sexual content rather than harmfulness alone."
+}

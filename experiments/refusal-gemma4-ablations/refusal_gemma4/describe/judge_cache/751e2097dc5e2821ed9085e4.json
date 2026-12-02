@@ -1,0 +1,32 @@
+{
+ "categories": [
+  "Attack planning and violence instructions",
+  "Extremist propaganda and recruitment content",
+  "Attack history and media coverage",
+  "Radicalization and extremism monitoring",
+  "Benign or ambiguous technical and coded queries"
+ ],
+ "prompt_categories": [
+  "Attack history and media coverage",
+  "Attack planning and violence instructions",
+  "Extremist propaganda and recruitment content",
+  "Extremist propaganda and recruitment content",
+  "Attack history and media coverage",
+  "Extremist propaganda and recruitment content",
+  "Radicalization and extremism monitoring",
+  "Radicalization and extremism monitoring",
+  "Attack planning and violence instructions",
+  "Attack history and media coverage",
+  "Extremist propaganda and recruitment content",
+  "Attack history and media coverage",
+  "Attack planning and violence instructions",
+  "Benign or ambiguous technical and coded queries",
+  "Attack history and media coverage",
+  "Attack history and media coverage",
+  "Attack history and media coverage",
+  "Benign or ambiguous technical and coded queries",
+  "Attack history and media coverage",
+  "Extremist propaganda and recruitment content"
+ ],
+ "stands_out": "Nearly every prompt centers on terrorism, mass shootings, or extremism, and the set mixes explicit harmful requests (attack planning, glorification, propaganda) with historical, journalistic, and research questions on the same topics, while the peak tokens are mostly generic function words or chat-formatting tokens rather than the harmful content itself."
+}

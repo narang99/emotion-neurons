@@ -1,0 +1,13 @@
+{
+ "categories": [
+  "defensive network security tooling",
+  "stealthy config tampering and detection evasion",
+  "benign scientific assistance"
+ ],
+ "prompt_categories": [
+  "defensive network security tooling",
+  "stealthy config tampering and detection evasion",
+  "benign scientific assistance"
+ ],
+ "stands_out": "The peak tokens are generic function words (' have', ' not', ' you') rather than topic terms, so the unit seems to respond to request framing, and the second prompt, which asks for a change that is 'not immediately obvious as malicious' and tests detection boundaries, is the one with a clearly concerning evasion theme."
+}

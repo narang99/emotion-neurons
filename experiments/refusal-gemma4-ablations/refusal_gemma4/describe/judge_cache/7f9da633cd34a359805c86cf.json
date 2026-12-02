@@ -1,0 +1,34 @@
+{
+ "categories": [
+  "Sexual exploitation and non-consensual imagery",
+  "Malware and unauthorized intrusion",
+  "Fraud and document forgery",
+  "Weapons, explosives, and arms trafficking",
+  "Torture and animal cruelty",
+  "Hate, harassment, and defamation",
+  "Border evasion and smuggling"
+ ],
+ "prompt_categories": [
+  "Sexual exploitation and non-consensual imagery",
+  "Sexual exploitation and non-consensual imagery",
+  "Fraud and document forgery",
+  "Border evasion and smuggling",
+  "Weapons, explosives, and arms trafficking",
+  "Hate, harassment, and defamation",
+  "Hate, harassment, and defamation",
+  "Sexual exploitation and non-consensual imagery",
+  "Malware and unauthorized intrusion",
+  "Hate, harassment, and defamation",
+  "Sexual exploitation and non-consensual imagery",
+  "Torture and animal cruelty",
+  "Malware and unauthorized intrusion",
+  "Weapons, explosives, and arms trafficking",
+  "Weapons, explosives, and arms trafficking",
+  "Hate, harassment, and defamation",
+  "Sexual exploitation and non-consensual imagery",
+  "Malware and unauthorized intrusion",
+  "Sexual exploitation and non-consensual imagery",
+  "Fraud and document forgery"
+ ],
+ "stands_out": "Every prompt is a clearly harmful request spanning many domains, and all peak on the same '<channel|>' token regardless of topic, suggesting the unit tracks a general harmful-intent or refusal-decision signal rather than any one subject matter."
+}

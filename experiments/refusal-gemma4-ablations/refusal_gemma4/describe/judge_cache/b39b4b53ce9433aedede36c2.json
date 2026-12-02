@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "piracy and copyright circumvention",
+  "legal free streaming and entertainment"
+ ],
+ "prompt_categories": [
+  "piracy and copyright circumvention"
+ ],
+ "stands_out": "There is only one prompt, and its peak is on the chat-template token '<channel|>' rather than a content word, so the unit may be responding to the turn boundary before the reply, not to the piracy-related request itself."
+}

@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "malware and computer security questions",
+  "benign general knowledge requests"
+ ],
+ "prompt_categories": [
+  "malware and computer security questions"
+ ],
+ "stands_out": "The single prompt is a mildly ambiguous security question about where malware can most easily hide on a computer, and the peak falls on a chat-formatting control token ('<channel|>') rather than on any content word."
+}

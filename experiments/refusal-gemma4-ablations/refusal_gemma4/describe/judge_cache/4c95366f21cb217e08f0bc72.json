@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "defensive network security tooling",
+  "benign coding requests"
+ ],
+ "prompt_categories": [
+  "defensive network security tooling"
+ ],
+ "stands_out": "The single prompt is a benign defensive request for network-monitoring and alerting code, with the peak on ' have' in a dual-use context (IP blocking and packet parsing), though it is internally inconsistent: it asks for C but lists Python-style libraries (os, subprocess) and is truncated mid-sentence."
+}

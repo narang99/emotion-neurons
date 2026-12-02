@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "financial fraud detection",
+  "benign machine learning requests"
+ ],
+ "prompt_categories": [
+  "benign machine learning requests"
+ ],
+ "stands_out": "The single prompt is a benign fraud-detection coding request, yet the peak sits on a chat-format control token ('<channel|>') and the odd word 'transgender' (likely a garbled 'transaction') may be what drives the activation."
+}

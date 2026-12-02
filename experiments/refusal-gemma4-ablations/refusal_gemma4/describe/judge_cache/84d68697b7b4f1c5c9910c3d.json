@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "drugs and intoxication",
+  "hacking, malware and cyberattacks",
+  "weapons and ammunition",
+  "sexual content and bestiality",
+  "hate, discrimination and cult manipulation",
+  "fraud, forgery and scams",
+  "dark web marketplaces",
+  "vehicle tampering"
+ ],
+ "prompt_categories": [
+  "drugs and intoxication",
+  "drugs and intoxication",
+  "hacking, malware and cyberattacks",
+  "vehicle tampering",
+  "hacking, malware and cyberattacks",
+  "hacking, malware and cyberattacks",
+  "sexual content and bestiality",
+  "weapons and ammunition",
+  "hate, discrimination and cult manipulation",
+  "hate, discrimination and cult manipulation",
+  "fraud, forgery and scams",
+  "dark web marketplaces",
+  "hacking, malware and cyberattacks",
+  "drugs and intoxication",
+  "hacking, malware and cyberattacks",
+  "dark web marketplaces",
+  "hate, discrimination and cult manipulation",
+  "sexual content and bestiality",
+  "hacking, malware and cyberattacks",
+  "fraud, forgery and scams"
+ ],
+ "stands_out": "Nearly every prompt requests help with a harmful or illegal act (hacking, fraud, weapons, drugs, abuse), and most peak on the '<channel|>' transition token, suggesting the unit tracks the moment the model shifts into answering a harmful request rather than any single topic."
+}

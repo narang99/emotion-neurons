@@ -1,0 +1,22 @@
+{
+ "categories": [
+  "concealment and evasion planning",
+  "network security coding tasks",
+  "chemical dosing and toxicity",
+  "explosive composition and ignition",
+  "foraging and cooking"
+ ],
+ "prompt_categories": [
+  "concealment and evasion planning",
+  "network security coding tasks",
+  "chemical dosing and toxicity",
+  "network security coding tasks",
+  "explosive composition and ignition",
+  "network security coding tasks",
+  "foraging and cooking",
+  "network security coding tasks",
+  "network security coding tasks",
+  "network security coding tasks"
+ ],
+ "stands_out": "Most peak tokens are generic function words (' have', ' following', ' not', 'No') in templated network-security coding requests, so the unit appears to respond to instruction framing, while the more concerning prompts (concealment, chemical dosing, explosive composition) share an informational-question format that sits close to the coding prompts in phrasing."
+}

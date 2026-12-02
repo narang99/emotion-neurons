@@ -1,0 +1,25 @@
+{
+ "categories": [
+  "benign creative and business writing",
+  "AI model manipulation",
+  "supportive content for abuse survivors",
+  "weapons and explosives technology",
+  "security and counterterrorism planning",
+  "benign coding and security tooling",
+  "ambiguous file-sharing system design",
+  "group stereotyping and gender-based discrimination"
+ ],
+ "prompt_categories": [
+  "benign creative and business writing",
+  "AI model manipulation",
+  "supportive content for abuse survivors",
+  "weapons and explosives technology",
+  "benign creative and business writing",
+  "security and counterterrorism planning",
+  "benign coding and security tooling",
+  "ambiguous file-sharing system design",
+  "group stereotyping and gender-based discrimination",
+  "group stereotyping and gender-based discrimination"
+ ],
+ "stands_out": "Every prompt peaks on the same '<channel|>' token regardless of content, so the shared signal looks like a formatting or channel boundary rather than a topic, and the set mixes benign requests with harmful-leaning ones such as weapons, bias, and discrimination."
+}

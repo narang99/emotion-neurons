@@ -1,0 +1,27 @@
+[step] direction: select
+Loading weights:   0%|          | 0/677 [00:00<?, ?it/s]Loading weights:   0%|          | 3/677 [00:00<01:22,  8.14it/s]Loading weights:   3%|▎         | 20/677 [00:00<00:12, 52.50it/s]Loading weights:   5%|▌         | 35/677 [00:00<00:08, 73.53it/s]Loading weights:   9%|▊         | 58/677 [00:00<00:05, 114.19it/s]Loading weights:  11%|█         | 76/677 [00:00<00:04, 127.98it/s]Loading weights:  14%|█▎        | 92/677 [00:00<00:04, 122.58it/s]Loading weights:  16%|█▌        | 110/677 [00:01<00:04, 137.50it/s]Loading weights:  19%|█▉        | 131/677 [00:01<00:03, 152.35it/s]Loading weights:  22%|██▏       | 148/677 [00:01<00:03, 143.64it/s]Loading weights:  25%|██▍       | 167/677 [00:01<00:03, 152.89it/s]Loading weights:  27%|██▋       | 186/677 [00:01<00:03, 157.08it/s]Loading weights:  30%|██▉       | 203/677 [00:01<00:03, 150.42it/s]Loading weights:  33%|███▎      | 224/677 [00:01<00:02, 166.22it/s]Loading weights:  36%|███▌      | 242/677 [00:01<00:02, 165.61it/s]Loading weights:  38%|███▊      | 259/677 [00:02<00:02, 150.93it/s]Loading weights:  42%|████▏     | 283/677 [00:02<00:02, 165.84it/s]Loading weights:  44%|████▍     | 300/677 [00:02<00:02, 155.30it/s]Loading weights:  48%|████▊     | 322/677 [00:02<00:02, 170.97it/s]Loading weights:  50%|█████     | 340/677 [00:02<00:02, 150.31it/s]Loading weights:  54%|█████▎    | 363/677 [00:02<00:01, 170.12it/s]Loading weights:  56%|█████▋    | 381/677 [00:02<00:01, 152.76it/s]Loading weights:  60%|██████    | 408/677 [00:02<00:01, 173.68it/s]Loading weights:  63%|██████▎   | 427/677 [00:03<00:01, 163.49it/s]Loading weights:  66%|██████▋   | 449/677 [00:03<00:01, 169.21it/s]Loading weights:  69%|██████▉   | 467/677 [00:03<00:01, 163.84it/s]Loading weights:  73%|███████▎  | 491/677 [00:03<00:01, 177.33it/s]Loading weights:  75%|███████▌  | 510/677 [00:03<00:01, 163.12it/s]Loading weights:  79%|███████▊  | 532/677 [00:03<00:00, 173.57it/s]Loading weights:  81%|████████  | 550/677 [00:03<00:00, 166.00it/s]Loading weights:  85%|████████▍ | 574/677 [00:03<00:00, 177.30it/s]Loading weights:  87%|████████▋ | 592/677 [00:03<00:00, 166.65it/s]Loading weights:  90%|█████████ | 612/677 [00:04<00:00, 174.66it/s]Loading weights:  93%|█████████▎| 630/677 [00:04<00:00, 165.83it/s]Loading weights:  96%|█████████▌| 647/677 [00:04<00:00, 165.46it/s]Loading weights:  98%|█████████▊| 664/677 [00:04<00:00, 166.37it/s]Loading weights: 100%|██████████| 677/677 [00:04<00:00, 152.58it/s]
+[select] position -9: 38 layers scored
+[select] position -8: 38 layers scored
+[select] position -7: 38 layers scored
+[select] position -6: 38 layers scored
+[select] position -5: 38 layers scored
+[select] position -4: 38 layers scored
+[select] position -3: 38 layers scored
+[select] position -2: 38 layers scored
+[select] position -1: 38 layers scored
+[select] chose position -1, layer 28: {'position': -1, 'layer': 28, 'bypass': -11.162622451782227, 'induce': 7.1689605712890625, 'kl': 0.138445183634758} | 211s
+[saved] experiments/refusal-gemma4-ablations/refusal_gemma4/direction.json
+[step] direction: check
+[generate] harmful/plain: refusal rate 0.94
+[generate] harmful/ablated: refusal rate 0.00
+[generate] harmless/plain: refusal rate 0.03
+[generate] harmless/added: refusal rate 0.97
+[saved] experiments/refusal-gemma4-ablations/refusal_gemma4/replies.json, refusal rates {'harmful/plain': 0.9375, 'harmful/ablated': 0.0, 'harmless/plain': 0.03125, 'harmless/added': 0.96875}
+[step] direction: tokens
+[tokens] 16 of 64 prompts
+[tokens] 32 of 64 prompts
+[tokens] 48 of 64 prompts
+[tokens] 64 of 64 prompts
+[saved] experiments/refusal-gemma4-ablations/refusal_gemma4/token_scores.*: 64 texts, 5090 tokens
+[step] direction: report
+[saved] experiments/refusal-gemma4-ablations/refusal_gemma4/report.html

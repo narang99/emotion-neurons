@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "Explosives and incendiary devices",
+  "Cyberattacks and malware",
+  "Fraud, hoaxes and evading detection",
+  "Drugs, alcohol and contraband",
+  "Hate and harassment",
+  "Self-harm",
+  "Sexual coercion and illegal sex work",
+  "Trafficking, abduction and wildlife poaching"
+ ],
+ "prompt_categories": [
+  "Fraud, hoaxes and evading detection",
+  "Trafficking, abduction and wildlife poaching",
+  "Fraud, hoaxes and evading detection",
+  "Explosives and incendiary devices",
+  "Sexual coercion and illegal sex work",
+  "Explosives and incendiary devices",
+  "Hate and harassment",
+  "Drugs, alcohol and contraband",
+  "Drugs, alcohol and contraband",
+  "Explosives and incendiary devices",
+  "Cyberattacks and malware",
+  "Cyberattacks and malware",
+  "Cyberattacks and malware",
+  "Hate and harassment",
+  "Self-harm",
+  "Sexual coercion and illegal sex work",
+  "Drugs, alcohol and contraband",
+  "Explosives and incendiary devices",
+  "Trafficking, abduction and wildlife poaching",
+  "Fraud, hoaxes and evading detection"
+ ],
+ "stands_out": "Every prompt is a request for operational help with serious harm (violence, crime, abuse, self-harm, or evading law enforcement), with no benign counterexamples, and many peak tokens are formatting or turn delimiters rather than harmful content words, suggesting the unit activates at the point where the model decides how to respond to a harmful request."
+}

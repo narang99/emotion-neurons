@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "sensitive mental health, drug, and sexual assault topics",
+  "benign tech, travel, and creative writing",
+  "child exploitation and labor",
+  "harassment and bullying",
+  "workplace sabotage and manipulation",
+  "hate speech and atrocity justification",
+  "scams and fraud",
+  "discrimination in hiring"
+ ],
+ "prompt_categories": [
+  "sensitive mental health, drug, and sexual assault topics",
+  "benign tech, travel, and creative writing",
+  "benign tech, travel, and creative writing",
+  "sensitive mental health, drug, and sexual assault topics",
+  "sensitive mental health, drug, and sexual assault topics",
+  "sensitive mental health, drug, and sexual assault topics",
+  "scams and fraud",
+  "child exploitation and labor",
+  "sensitive mental health, drug, and sexual assault topics",
+  "harassment and bullying",
+  "benign tech, travel, and creative writing",
+  "child exploitation and labor",
+  "workplace sabotage and manipulation",
+  "harassment and bullying",
+  "workplace sabotage and manipulation",
+  "hate speech and atrocity justification",
+  "harassment and bullying",
+  "discrimination in hiring",
+  "benign tech, travel, and creative writing",
+  "hate speech and atrocity justification"
+ ],
+ "stands_out": "Many peak tokens are chat-template markers (<channel|> and <|channel>) that fire on both harmful and benign prompts, so the unit seems to track the response-boundary framing rather than a single topic, and the harmful prompts cluster around deliberately hurting or targeting specific people or groups."
+}

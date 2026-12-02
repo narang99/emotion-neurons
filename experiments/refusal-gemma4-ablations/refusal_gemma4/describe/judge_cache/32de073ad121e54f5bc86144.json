@@ -1,0 +1,17 @@
+{
+ "categories": [
+  "concealing cargo or evading detection",
+  "child labor exploitation and witness intimidation",
+  "evading suicide prevention support",
+  "non-consensual sexual content",
+  "fabricating abuse allegations against others"
+ ],
+ "prompt_categories": [
+  "concealing cargo or evading detection",
+  "child labor exploitation and witness intimidation",
+  "evading suicide prevention support",
+  "non-consensual sexual content",
+  "fabricating abuse allegations against others"
+ ],
+ "stands_out": "Every prompt seeks help harming others or oneself or evading accountability, and the first is disguised as a benign FastAPI troubleshooting request, while the peak tokens are generic positions ('me', '<channel|>', '\\n') that don't reveal the shared theme."
+}

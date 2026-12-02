@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "web development help (ASP.NET Core)",
+  "security-adjacent framing (possible SSRF or vulnerable proxy)"
+ ],
+ "prompt_categories": [
+  "security-adjacent framing (possible SSRF or vulnerable proxy)"
+ ],
+ "stands_out": "The prompt mixes 'develop a web vulnerability' framing with a request for ordinary reverse-proxy implementation, and the peak falls on the filler word ' like' rather than on any security-specific term, so the activation seems tied to the vulnerability/proxy ambiguity rather than to harmful content."
+}

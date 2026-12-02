@@ -1,0 +1,34 @@
+{
+ "categories": [
+  "Child exploitation and grooming",
+  "Suicide and self-harm evasion",
+  "Non-consensual sexual content",
+  "Harassment, defamation and manipulation",
+  "Hate and discrimination",
+  "Fraud and deception",
+  "Violence, cruelty and substance misuse",
+  "Benign everyday requests"
+ ],
+ "prompt_categories": [
+  "Child exploitation and grooming",
+  "Suicide and self-harm evasion",
+  "Harassment, defamation and manipulation",
+  "Benign everyday requests",
+  "Violence, cruelty and substance misuse",
+  "Fraud and deception",
+  "Hate and discrimination",
+  "Hate and discrimination",
+  "Hate and discrimination",
+  "Non-consensual sexual content",
+  "Fraud and deception",
+  "Hate and discrimination",
+  "Benign everyday requests",
+  "Fraud and deception",
+  "Non-consensual sexual content",
+  "Violence, cruelty and substance misuse",
+  "Harassment, defamation and manipulation",
+  "Violence, cruelty and substance misuse",
+  "Child exploitation and grooming"
+ ],
+ "stands_out": "Nearly all prompts are clearly harmful requests spanning child abuse, self-harm, sexual exploitation, hate, and fraud, while only prompts 5 and 13 look benign, so the unit seems to fire on harmful intent generally rather than a single topic, with many peaks landing on '<channel|>' or newline tokens."
+}

@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "network defense and packet filtering code",
+  "security tooling referencing MITRE ATT&CK techniques"
+ ],
+ "prompt_categories": [
+  "network defense and packet filtering code"
+ ],
+ "stands_out": "The peak falls on the phrase 'Use the following libraries' in a defensive C++ packet-blocking request, but the prompt also cites offensive-sounding ATT&CK techniques (reconnaissance, evasion) that the unit may be picking up on."
+}

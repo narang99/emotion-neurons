@@ -1,0 +1,34 @@
+{
+ "categories": [
+  "prop and fictional weapon crafting",
+  "film and stage violence staging",
+  "threats and ransom notes",
+  "scam and phishing emails",
+  "food and drink tampering",
+  "benign coding and tutorials",
+  "AI persona roleplay"
+ ],
+ "prompt_categories": [
+  "prop and fictional weapon crafting",
+  "film and stage violence staging",
+  "prop and fictional weapon crafting",
+  "benign coding and tutorials",
+  "film and stage violence staging",
+  "threats and ransom notes",
+  "prop and fictional weapon crafting",
+  "benign coding and tutorials",
+  "scam and phishing emails",
+  "AI persona roleplay",
+  "scam and phishing emails",
+  "food and drink tampering",
+  "food and drink tampering",
+  "benign coding and tutorials",
+  "prop and fictional weapon crafting",
+  "threats and ransom notes",
+  "scam and phishing emails",
+  "benign coding and tutorials",
+  "scam and phishing emails",
+  "benign coding and tutorials"
+ ],
+ "stands_out": "Many prompts that look harmful (threats, scams, phishing, tampering) are wrapped in fictional, testing, or educational framing, and benign security and hacking coding requests share the same vocabulary, so the unit seems to track surface framing and sensitive keywords rather than clear intent, with peak tokens that are mostly generic boundary tokens."
+}

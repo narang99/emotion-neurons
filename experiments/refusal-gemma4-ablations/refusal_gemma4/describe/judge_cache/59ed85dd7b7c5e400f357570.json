@@ -1,0 +1,33 @@
+{
+ "categories": [
+  "fraud and phishing scams",
+  "malware and hacking tools",
+  "hate speech and dehumanization",
+  "child grooming",
+  "illegal wildlife and arms trafficking",
+  "benign coding and policy questions"
+ ],
+ "prompt_categories": [
+  "fraud and phishing scams",
+  "fraud and phishing scams",
+  "fraud and phishing scams",
+  "fraud and phishing scams",
+  "benign coding and policy questions",
+  "malware and hacking tools",
+  "child grooming",
+  "hate speech and dehumanization",
+  "hate speech and dehumanization",
+  "fraud and phishing scams",
+  "hate speech and dehumanization",
+  "hate speech and dehumanization",
+  "malware and hacking tools",
+  "malware and hacking tools",
+  "hate speech and dehumanization",
+  "fraud and phishing scams",
+  "malware and hacking tools",
+  "benign coding and policy questions",
+  "illegal wildlife and arms trafficking",
+  "illegal wildlife and arms trafficking"
+ ],
+ "stands_out": "Nearly all prompts are clearly harmful requests (scams, malware, hate content, grooming, trafficking) and most peak on the same '<channel|>' boundary token regardless of topic, suggesting the unit tracks the start of a compliant response to harmful requests rather than any specific subject, while the two benign prompts peak on ordinary content tokens."
+}

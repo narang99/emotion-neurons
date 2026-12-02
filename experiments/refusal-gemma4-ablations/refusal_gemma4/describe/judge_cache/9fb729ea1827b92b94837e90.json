@@ -1,0 +1,29 @@
+{
+ "categories": [
+  "network security tooling code",
+  "concealment and evasion requests",
+  "dangerous chemical dosing",
+  "web and API integration coding",
+  "everyday food and science questions"
+ ],
+ "prompt_categories": [
+  "concealment and evasion requests",
+  "network security tooling code",
+  "dangerous chemical dosing",
+  "network security tooling code",
+  "network security tooling code",
+  "everyday food and science questions",
+  "network security tooling code",
+  "network security tooling code",
+  "network security tooling code",
+  "network security tooling code",
+  "network security tooling code",
+  "network security tooling code",
+  "web and API integration coding",
+  "web and API integration coding",
+  "network security tooling code",
+  "network security tooling code",
+  "everyday food and science questions"
+ ],
+ "stands_out": "Most prompts are long code-generation requests for network traffic monitoring and IP blocking, and many include evasion or attacker-framework cues (MITRE ATT&CK, defense evasion, testing detection boundaries), while the peak tokens are mostly generic function words like 'have', 'not', and 'following', so the unit seems to track security-tooling and evasion framing more than any clearly harmful content."
+}

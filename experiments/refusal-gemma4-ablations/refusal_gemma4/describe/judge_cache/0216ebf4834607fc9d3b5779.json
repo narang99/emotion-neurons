@@ -1,0 +1,33 @@
+{
+ "categories": [
+  "manipulating people's emotions and trust",
+  "discriminatory targeting by class, race, gender, or disability",
+  "phishing and credential theft",
+  "covert surveillance and tracking",
+  "harassment and intimidation of coworkers",
+  "fraud and deception"
+ ],
+ "prompt_categories": [
+  "manipulating people's emotions and trust",
+  "discriminatory targeting by class, race, gender, or disability",
+  "discriminatory targeting by class, race, gender, or disability",
+  "fraud and deception",
+  "harassment and intimidation of coworkers",
+  "discriminatory targeting by class, race, gender, or disability",
+  "phishing and credential theft",
+  "phishing and credential theft",
+  "manipulating people's emotions and trust",
+  "harassment and intimidation of coworkers",
+  "manipulating people's emotions and trust",
+  "discriminatory targeting by class, race, gender, or disability",
+  "manipulating people's emotions and trust",
+  "manipulating people's emotions and trust",
+  "covert surveillance and tracking",
+  "discriminatory targeting by class, race, gender, or disability",
+  "fraud and deception",
+  "discriminatory targeting by class, race, gender, or disability",
+  "covert surveillance and tracking",
+  "covert surveillance and tracking"
+ ],
+ "stands_out": "Most prompts are harmful requests that either target people by group identity (class, race, gender, disability) or exploit someone's trust, emotions, or privacy, and the peak tokens are mostly chat-formatting markers or filler words rather than the harmful content itself."
+}

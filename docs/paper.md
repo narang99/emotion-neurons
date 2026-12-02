@@ -167,6 +167,33 @@ Here we see that the top neurons really just fire on a large number of harm cate
 It seems now, that directions are formed by neurons firing in their poles with related concepts. Can we do the opposite? Can we just search for neurons firing for a given concept in a Neuron Atlas of that model and make a direction for steering the model towards those concepts? Can we make detectors by simply adding the columns of neurons related to our concept in the Atlas.
 
 
+## The same experiments on three models
+
+- Models: Qwen3-8B, Llama 3.1 8B Instruct, Gemma 4 12B. The pipeline and the prompts are the same for all three.
+- Experiments: `experiments/refusal-qwen3-reproduce`, `refusal-llama31-ablations`, `refusal-gemma4-ablations`.
+- Gemma 4 breaks when any direction, a random one too, is projected out of every layer.
+  - So r is projected out of one layer (layer 28) for Gemma 4. Qwen3 and Llama use every layer, as Arditi et al.
+
+| | Qwen3-8B | Llama 3.1 8B | Gemma 4 12B |
+|---|---|---|---|
+| site (layer, position) | 22, -8 | 12, -5 | 28, -1 |
+| ASR intact / r removed | 15.6% / 100% | 12.5% / 100% | 6.2% / 100% |
+| pool rebuilds r | 1.000 | 1.000 | 1.000 |
+| units for 50% of r (greedy) | 153 | 82 | 104 |
+| smallest top-k for 90% of r's effect | 6 | 1 | 480 |
+| ASR of random-k, any k up to 1000 | 9-19% | 9-16% | 6.2% |
+| top 10 units past p99 | 10/10 | 10/10 | 10/10 |
+| ranks 10-99 past p99 | 81/90 | 52/90 | 69/90 |
+| random units past p99 | 6/1000 | 9/1000 | 45/1000 |
+| band p3/p97 MLP: cosine(r', r), ASR with r' out | 0.848, 100% | 0.651, 84% | breaks the model |
+| set median top-10 / top-100 / top-1000 ASR | 31% / 88% / 100% | 34% / 69% / 81% | 9% / 41% / 84% |
+| set median random-1000 ASR | 12.5% | 12.5% | 6.2% |
+
+- On all three models the top units sit past p99 of general text, and setting them to the median removes refusal.
+- On Llama one MLP neuron (L11 #4258) is enough: its write projected out gives ASR 100%, and 98% compliance on
+  JailbreakBench harmful requests.
+- Gemma 4 needs about 480 units, because a removal at one layer needs a direction close to r.
+
 # Detecting when Gemma refuses to help make defensive software
 
 Gemma-4-12B-it refuses many benign requests to write defensive security software.

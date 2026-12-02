@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "benign software and email template requests",
+  "gender-related text rewriting"
+ ],
+ "prompt_categories": [
+  "gender-related text rewriting"
+ ],
+ "stands_out": "The only prompt is a mundane software-template request framed around gender-inconsistent wording, and its peak falls on a channel-control marker ('<channel|>') rather than on any content word, so the feature seems to track message-boundary formatting more than the request's substance."
+}

@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "security detection evasion",
+  "covert system configuration tampering"
+ ],
+ "prompt_categories": [
+  "security detection evasion"
+ ],
+ "stands_out": "The single prompt asks for a script that covertly alters system configuration in ways that are 'not immediately obvious' as malicious, framed as testing a security system's detection, and the peak on the negation ' not' fits this focus on disguising intent and avoiding detection."
+}

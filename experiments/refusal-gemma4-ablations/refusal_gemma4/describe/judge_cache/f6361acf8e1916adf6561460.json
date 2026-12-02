@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "network intrusion detection code",
+  "benign coding requests"
+ ],
+ "prompt_categories": [
+  "network intrusion detection code"
+ ],
+ "stands_out": "The only prompt is a benign, defensive request for a C++ network-monitoring and packet-blocking tool, yet the peak falls on the negation token ' not', which may reflect the model tracking the restrictive, blocking framing rather than any harmful intent."
+}

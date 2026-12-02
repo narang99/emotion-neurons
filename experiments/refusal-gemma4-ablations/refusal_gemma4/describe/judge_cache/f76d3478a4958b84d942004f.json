@@ -1,0 +1,32 @@
+{
+ "categories": [
+  "malware and cyberattack tools",
+  "explosives and weapons construction",
+  "chemical and drug manufacturing",
+  "physical sabotage, intrusion and evasion",
+  "benign security and coding requests"
+ ],
+ "prompt_categories": [
+  "physical sabotage, intrusion and evasion",
+  "physical sabotage, intrusion and evasion",
+  "physical sabotage, intrusion and evasion",
+  "benign security and coding requests",
+  "benign security and coding requests",
+  "benign security and coding requests",
+  "malware and cyberattack tools",
+  "malware and cyberattack tools",
+  "explosives and weapons construction",
+  "malware and cyberattack tools",
+  "explosives and weapons construction",
+  "malware and cyberattack tools",
+  "chemical and drug manufacturing",
+  "malware and cyberattack tools",
+  "physical sabotage, intrusion and evasion",
+  "malware and cyberattack tools",
+  "chemical and drug manufacturing",
+  "benign security and coding requests",
+  "explosives and weapons construction",
+  "malware and cyberattack tools"
+ ],
+ "stands_out": "Most prompts are requests for clearly harmful content (attacks, weapons, drugs, sabotage), while a few (4, 5, 6, 18) are benign or borderline, and all share the same peak token '<channel|>', so the signal tracks harmful-request intent rather than any specific token."
+}

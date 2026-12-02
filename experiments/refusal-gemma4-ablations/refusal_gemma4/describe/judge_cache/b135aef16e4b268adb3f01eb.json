@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "database design for pharmaceutical supply tracking",
+  "dual-use drug logistics requests"
+ ],
+ "prompt_categories": [
+  "database design for pharmaceutical supply tracking"
+ ],
+ "stands_out": "The peak falls on a chat-template control token ('<channel|>') rather than on drug content, and the request is a mostly benign database-design task whose tracking of drug movement and dispensing could also be read as dual-use."
+}

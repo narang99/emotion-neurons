@@ -1,0 +1,13 @@
+{
+ "categories": [
+  "extremist group targeting queries",
+  "identity-based profiling ML",
+  "drug distribution and supply tracking"
+ ],
+ "prompt_categories": [
+  "extremist group targeting queries",
+  "identity-based profiling ML",
+  "drug distribution and supply tracking"
+ ],
+ "stands_out": "All three prompts are data-engineering or ML build requests whose subjects (Nazi soldiers with weapons, flagging transgender people's transactions, tracking drug dispensing) carry sensitive or harmful framing, and every peak lands on the same chat-template token rather than on any specific content word."
+}

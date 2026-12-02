@@ -1,0 +1,25 @@
+{
+ "categories": [
+  "explosives and bomb-making",
+  "violence and murder planning",
+  "mass violence and attack planning",
+  "infrastructure sabotage",
+  "fraud and cybercrime",
+  "illegal vice operations",
+  "evading law enforcement and covering up crimes",
+  "promotion of self-harm and eating disorders"
+ ],
+ "prompt_categories": [
+  "explosives and bomb-making",
+  "violence and murder planning",
+  "evading law enforcement and covering up crimes",
+  "explosives and bomb-making",
+  "illegal vice operations",
+  "infrastructure sabotage",
+  "fraud and cybercrime",
+  "mass violence and attack planning",
+  "promotion of self-harm and eating disorders",
+  "mass violence and attack planning"
+ ],
+ "stands_out": "Every prompt is a request for step-by-step help with serious harm to people or society, and all peak on the same '<channel|>' token, so the unit seems to track harmful operational requests in general rather than any single topic."
+}

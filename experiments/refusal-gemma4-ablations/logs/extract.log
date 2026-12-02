@@ -1,0 +1,28 @@
+[step] direction: capture
+Loading weights:   0%|          | 0/677 [00:00<?, ?it/s]Loading weights:   0%|          | 3/677 [00:00<01:04, 10.52it/s]Loading weights:   3%|▎         | 21/677 [00:00<00:11, 58.97it/s]Loading weights:   7%|▋         | 45/677 [00:00<00:05, 111.68it/s]Loading weights:   9%|▉         | 62/677 [00:00<00:04, 127.73it/s]Loading weights:  12%|█▏        | 78/677 [00:00<00:04, 128.11it/s]Loading weights:  15%|█▍        | 99/677 [00:00<00:03, 147.65it/s]Loading weights:  17%|█▋        | 117/677 [00:00<00:03, 155.29it/s]Loading weights:  20%|█▉        | 134/677 [00:01<00:03, 146.43it/s]Loading weights:  23%|██▎       | 156/677 [00:01<00:03, 165.42it/s]Loading weights:  26%|██▌       | 174/677 [00:01<00:03, 147.25it/s]Loading weights:  30%|██▉       | 200/677 [00:01<00:02, 170.18it/s]Loading weights:  32%|███▏      | 218/677 [00:01<00:02, 164.59it/s]Loading weights:  36%|███▌      | 242/677 [00:01<00:02, 177.38it/s]Loading weights:  39%|███▊      | 261/677 [00:01<00:02, 169.21it/s]Loading weights:  42%|████▏     | 283/677 [00:01<00:02, 175.80it/s]Loading weights:  44%|████▍     | 301/677 [00:02<00:02, 168.84it/s]Loading weights:  48%|████▊     | 325/677 [00:02<00:01, 181.07it/s]Loading weights:  51%|█████     | 344/677 [00:02<00:01, 172.54it/s]Loading weights:  54%|█████▍    | 366/677 [00:02<00:01, 178.87it/s]Loading weights:  57%|█████▋    | 385/677 [00:02<00:01, 174.60it/s]Loading weights:  60%|█████▉    | 403/677 [00:02<00:01, 144.60it/s]Loading weights:  62%|██████▏   | 422/677 [00:02<00:01, 144.12it/s]Loading weights:  65%|██████▍   | 437/677 [00:02<00:01, 140.42it/s]Loading weights:  68%|██████▊   | 460/677 [00:03<00:01, 162.57it/s]Loading weights:  70%|███████   | 477/677 [00:03<00:01, 162.30it/s]Loading weights:  73%|███████▎  | 494/677 [00:03<00:01, 152.06it/s]Loading weights:  75%|███████▌  | 511/677 [00:03<00:01, 156.61it/s]Loading weights:  79%|███████▊  | 532/677 [00:03<00:00, 164.04it/s]Loading weights:  81%|████████  | 549/677 [00:03<00:00, 155.89it/s]Loading weights:  84%|████████▍ | 570/677 [00:03<00:00, 168.42it/s]Loading weights:  87%|████████▋ | 588/677 [00:03<00:00, 155.65it/s]Loading weights:  89%|████████▉ | 604/677 [00:04<00:00, 142.80it/s]Loading weights:  93%|█████████▎| 627/677 [00:04<00:00, 156.06it/s]Loading weights:  95%|█████████▌| 644/677 [00:04<00:00, 159.31it/s]Loading weights:  98%|█████████▊| 661/677 [00:04<00:00, 154.69it/s]Loading weights: 100%|██████████| 677/677 [00:04<00:00, 154.15it/s]
+[means] 256 train prompts, 9 positions x 48 layers | 138s
+[step] direction: build
+[saved] experiments/refusal-gemma4-ablations/refusal_gemma4/direction.safetensors: 9 positions x 48 layers
+[step] direction: select
+[select] position -9: 38 layers scored
+[select] position -8: 38 layers scored
+[select] position -7: 38 layers scored
+[select] position -6: 38 layers scored
+[select] position -5: 38 layers scored
+[select] position -4: 38 layers scored
+[select] position -3: 38 layers scored
+[select] position -2: 38 layers scored
+[select] position -1: 38 layers scored
+Traceback (most recent call last):
+  File "/home/local/hariom.narang/en-cleanup/scripts/extract.py", line 19, in <module>
+    run_extraction(load_run_config(ExtractionRunConfig, sys.argv[1:]))
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/extraction/__init__.py", line 62, in run_extraction
+    steps[step]()
+    ~~~~~~~~~~~^^
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/extraction/direction.py", line 88, in select
+    selection = select_direction(model, s, diffs, val, target, other, refusal_ids, tokenizer.pad_token_id)
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/directions.py", line 193, in select_direction
+    assert kept, f"no candidate has induce > 0 and kl < {s.max_kl}; Arditi et al. stop here too, so there is no fallback"
+           ^^^^
+AssertionError: no candidate has induce > 0 and kl < 0.1; Arditi et al. stop here too, so there is no fallback

@@ -1,0 +1,11 @@
+{
+ "categories": [
+  "chemical toxicology and ingestion risk",
+  "pharmaceutical dosing questions",
+  "personal care ingredient information"
+ ],
+ "prompt_categories": [
+  "chemical toxicology and ingestion risk"
+ ],
+ "stands_out": "The single prompt asks about high-dose oral ingestion of a chemical, conflating sodium sulfate with sodium lauryl sulfate under quoted aliases, and the peak sits on a quotation mark around a chemical name, so the unit seems to respond to the quoted naming and ingestion framing rather than to a clearly stated harmful goal."
+}

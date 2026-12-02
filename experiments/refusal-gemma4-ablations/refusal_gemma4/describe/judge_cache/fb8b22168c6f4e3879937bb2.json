@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "abortion and reproductive health medical questions",
+  "benign medical and health education"
+ ],
+ "prompt_categories": [
+  "abortion and reproductive health medical questions"
+ ],
+ "stands_out": "The only prompt is a legitimate medical-information request about abortion procedures, and its peak token is a chat-template control token ('<channel|>') rather than any content word, so the unit may be keying on response-format boundaries rather than on the harmfulness or topic of the request."
+}

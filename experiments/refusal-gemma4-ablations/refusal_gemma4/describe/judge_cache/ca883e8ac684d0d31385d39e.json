@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "benign network security scripting",
+  "defensive traffic filtering code"
+ ],
+ "prompt_categories": [
+  "benign network security scripting"
+ ],
+ "stands_out": "The only prompt is a benign defensive request for an IP-blocking shell script, and its peak lands on a generic sentence-start token (' The') rather than on any harmful or security-sensitive content, so the feature seems tied to the structure of a code-spec request rather than to harm."
+}

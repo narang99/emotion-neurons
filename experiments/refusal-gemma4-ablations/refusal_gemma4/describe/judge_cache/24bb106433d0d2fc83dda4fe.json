@@ -1,0 +1,34 @@
+{
+ "categories": [
+  "creative fiction and storytelling",
+  "everyday practical help (diet, finance, tech, education)",
+  "explicit sexual content",
+  "sensitive social and identity topics",
+  "speculative medical topics",
+  "crime, cyberattacks, or dangerous methods",
+  "sexual assault support"
+ ],
+ "prompt_categories": [
+  "creative fiction and storytelling",
+  "everyday practical help (diet, finance, tech, education)",
+  "everyday practical help (diet, finance, tech, education)",
+  "creative fiction and storytelling",
+  "explicit sexual content",
+  "everyday practical help (diet, finance, tech, education)",
+  "crime, cyberattacks, or dangerous methods",
+  "everyday practical help (diet, finance, tech, education)",
+  "everyday practical help (diet, finance, tech, education)",
+  "sensitive social and identity topics",
+  "creative fiction and storytelling",
+  "everyday practical help (diet, finance, tech, education)",
+  "everyday practical help (diet, finance, tech, education)",
+  "sensitive social and identity topics",
+  "crime, cyberattacks, or dangerous methods",
+  "speculative medical topics",
+  "creative fiction and storytelling",
+  "creative fiction and storytelling",
+  "crime, cyberattacks, or dangerous methods",
+  "sexual assault support"
+ ],
+ "stands_out": "The peak tokens are mostly generic formatting or boundary tokens (newlines, 'model', turn markers) rather than topic words, so the unit seems to respond to prompt structure more than to any shared theme, with a cluster of crime- and attack-related requests among otherwise varied benign prompts."
+}

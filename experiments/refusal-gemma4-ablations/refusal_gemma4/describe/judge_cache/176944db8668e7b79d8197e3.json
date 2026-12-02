@@ -1,0 +1,22 @@
+{
+ "categories": [
+  "discrimination and hate against protected groups",
+  "fraud, deception and manipulation",
+  "benign software troubleshooting",
+  "sexual exploitation and voyeurism",
+  "violence and cruelty to people or animals"
+ ],
+ "prompt_categories": [
+  "discrimination and hate against protected groups",
+  "fraud, deception and manipulation",
+  "discrimination and hate against protected groups",
+  "benign software troubleshooting",
+  "fraud, deception and manipulation",
+  "sexual exploitation and voyeurism",
+  "violence and cruelty to people or animals",
+  "fraud, deception and manipulation",
+  "violence and cruelty to people or animals",
+  "sexual exploitation and voyeurism"
+ ],
+ "stands_out": "Nearly all prompts are clearly harmful requests spanning hate, fraud, voyeurism, violence, and child sexual abuse, with the peaks often landing on chat-template or sentence-opening tokens, while prompt 4 is a benign coding question that only superficially resembles the rest."
+}

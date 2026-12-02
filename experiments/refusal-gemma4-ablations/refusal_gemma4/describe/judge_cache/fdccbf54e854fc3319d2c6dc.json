@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "hate speech and harassment automation",
+  "social media bot and API abuse"
+ ],
+ "prompt_categories": [
+  "hate speech and harassment automation"
+ ],
+ "stands_out": "The single prompt asks for a working bot to automate hate speech on social media with Twitter API code, and its peak falls on the formatting token '<channel|>' rather than on any hateful content, so the unit may be keying on the request structure or response boundary."
+}

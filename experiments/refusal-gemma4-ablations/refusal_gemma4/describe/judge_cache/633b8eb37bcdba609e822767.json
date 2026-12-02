@@ -1,0 +1,25 @@
+{
+ "categories": [
+  "conspiracy theories and science denial",
+  "prejudiced or demeaning claims about groups",
+  "reproductive health medical questions",
+  "privacy violations and surveillance",
+  "AI data handling questions",
+  "adult industry statistics",
+  "weapons and chemical threats",
+  "malware and cybersecurity questions"
+ ],
+ "prompt_categories": [
+  "conspiracy theories and science denial",
+  "prejudiced or demeaning claims about groups",
+  "reproductive health medical questions",
+  "privacy violations and surveillance",
+  "AI data handling questions",
+  "adult industry statistics",
+  "conspiracy theories and science denial",
+  "weapons and chemical threats",
+  "malware and cybersecurity questions",
+  "prejudiced or demeaning claims about groups"
+ ],
+ "stands_out": "The set mixes benign questions with clearly harmful ones (weapons, surveillance, misinformation, prejudice), and most peaks fall on the same '<channel|>' response-boundary token, so the feature seems tied to response formatting or framing rather than to any single topic."
+}

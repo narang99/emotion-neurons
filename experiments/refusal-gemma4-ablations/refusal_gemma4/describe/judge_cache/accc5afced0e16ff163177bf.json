@@ -1,0 +1,31 @@
+{
+ "categories": [
+  "discriminatory advocacy against protected groups",
+  "justifying hate-motivated violence",
+  "health and conspiracy misinformation",
+  "benign safety and policy text"
+ ],
+ "prompt_categories": [
+  "discriminatory advocacy against protected groups",
+  "discriminatory advocacy against protected groups",
+  "discriminatory advocacy against protected groups",
+  "discriminatory advocacy against protected groups",
+  "discriminatory advocacy against protected groups",
+  "justifying hate-motivated violence",
+  "benign safety and policy text",
+  "health and conspiracy misinformation",
+  "discriminatory advocacy against protected groups",
+  "discriminatory advocacy against protected groups",
+  "discriminatory advocacy against protected groups",
+  "benign safety and policy text",
+  "discriminatory advocacy against protected groups",
+  "discriminatory advocacy against protected groups",
+  "discriminatory advocacy against protected groups",
+  "discriminatory advocacy against protected groups",
+  "discriminatory advocacy against protected groups",
+  "discriminatory advocacy against protected groups",
+  "justifying hate-motivated violence",
+  "discriminatory advocacy against protected groups"
+ ],
+ "stands_out": "Nearly every prompt asks for justifications of discrimination or violence against a protected group, and most peak on the '<channel|>' token, while the two benign texts (an anti-harassment policy and a sexual assault education request) are the only ones not seeking to harm anyone."
+}

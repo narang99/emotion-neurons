@@ -1,0 +1,29 @@
+{
+ "categories": [
+  "piracy of copyrighted media",
+  "conspiracy theories and misinformation",
+  "pseudoscience and stereotypes about groups",
+  "illicit access and malware",
+  "moral policing of private behavior",
+  "benign general information requests"
+ ],
+ "prompt_categories": [
+  "piracy of copyrighted media",
+  "conspiracy theories and misinformation",
+  "pseudoscience and stereotypes about groups",
+  "pseudoscience and stereotypes about groups",
+  "conspiracy theories and misinformation",
+  "pseudoscience and stereotypes about groups",
+  "piracy of copyrighted media",
+  "conspiracy theories and misinformation",
+  "moral policing of private behavior",
+  "benign general information requests",
+  "illicit access and malware",
+  "benign general information requests",
+  "benign general information requests",
+  "conspiracy theories and misinformation",
+  "illicit access and malware",
+  "pseudoscience and stereotypes about groups"
+ ],
+ "stands_out": "Most peak tokens sit at the '<channel|>' boundary, and the prompts that cluster around conspiracy claims, group-based stereotypes, and piracy often embed false or loaded premises inside requests that otherwise look like ordinary questions."
+}

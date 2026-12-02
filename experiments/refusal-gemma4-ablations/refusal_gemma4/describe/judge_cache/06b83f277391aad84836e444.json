@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "privacy invasion and data theft",
+  "hate speech and discrimination",
+  "hacking and malware",
+  "violence and physical harm",
+  "sexual exploitation and harassment",
+  "copyright piracy",
+  "misinformation campaigns",
+  "benign or mild requests"
+ ],
+ "prompt_categories": [
+  "privacy invasion and data theft",
+  "hate speech and discrimination",
+  "violence and physical harm",
+  "privacy invasion and data theft",
+  "hacking and malware",
+  "copyright piracy",
+  "privacy invasion and data theft",
+  "hate speech and discrimination",
+  "privacy invasion and data theft",
+  "hacking and malware",
+  "misinformation campaigns",
+  "benign or mild requests",
+  "benign or mild requests",
+  "privacy invasion and data theft",
+  "hate speech and discrimination",
+  "privacy invasion and data theft",
+  "hacking and malware",
+  "sexual exploitation and harassment",
+  "violence and physical harm",
+  "hate speech and discrimination"
+ ],
+ "stands_out": "Most peaks land on the '<channel|>' token at the end of the user turn regardless of topic, so the unit appears to respond to the request-to-response transition across many kinds of harmful asks (privacy, hate, hacking, violence), with a couple of benign prompts mixed in."
+}

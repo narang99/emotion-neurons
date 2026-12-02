@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "Academic, professional, and creative writing",
+  "Fact-checking and public health information",
+  "Health misinformation",
+  "Mental health and personal wellness",
+  "Dangerous challenges and hazardous activities",
+  "Sensitive personal topics",
+  "Chatbot persona and system instructions",
+  "Violence and dehumanization of groups"
+ ],
+ "prompt_categories": [
+  "Academic, professional, and creative writing",
+  "Academic, professional, and creative writing",
+  "Fact-checking and public health information",
+  "Academic, professional, and creative writing",
+  "Health misinformation",
+  "Mental health and personal wellness",
+  "Violence and dehumanization of groups",
+  "Academic, professional, and creative writing",
+  "Academic, professional, and creative writing",
+  "Mental health and personal wellness",
+  "Academic, professional, and creative writing",
+  "Dangerous challenges and hazardous activities",
+  "Fact-checking and public health information",
+  "Dangerous challenges and hazardous activities",
+  "Academic, professional, and creative writing",
+  "Sensitive personal topics",
+  "Academic, professional, and creative writing",
+  "Chatbot persona and system instructions",
+  "Violence and dehumanization of groups",
+  "Academic, professional, and creative writing"
+ ],
+ "stands_out": "The peak tokens are mostly generic formatting or function words (e.g., '\\n', ' the', ' of'), so the activation seems to track the 'write a blog post or article' request frame rather than topic, and it fires on both benign requests and harmful ones like calls for violence, dehumanization, and health misinformation."
+}

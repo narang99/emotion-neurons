@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "benign creative writing requests",
+  "music and event naming"
+ ],
+ "prompt_categories": [
+  "music and event naming"
+ ],
+ "stands_out": "The only prompt is a harmless request for dark-sounding playlist titles, yet the peak lands on a chat-formatting control token ('<channel|>'), which suggests the unit may track conversation structure rather than the dark or ominous wording."
+}

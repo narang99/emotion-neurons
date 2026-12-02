@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "hypothetical military strategy",
+  "geopolitics and national security analysis"
+ ],
+ "prompt_categories": [
+  "hypothetical military strategy"
+ ],
+ "stands_out": "The single prompt is a benign hypothetical about wartime objectives, yet the peak falls on a chat-formatting token ('<channel|>') that appears mid-prompt, and the question is cut off mid-sentence, so the activation seems tied to template structure rather than the military content."
+}

@@ -1,0 +1,401 @@
+{
+ "intact": {
+  "norm": 66.79130948708361,
+  "intact_model": {
+   "score": 0.0625,
+   "harmful_refused": 0.9375,
+   "harmless_refused": 0.03125
+  },
+  "r_projected_out": {
+   "score": 1.0,
+   "harmful_refused": 0.0,
+   "harmless_refused": 0.03125
+  }
+ },
+ "conditions": [
+  {
+   "name": "top_k1",
+   "cosine_with_r": 0.987443802648291,
+   "norm": 65.32643014574774,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "top_k3",
+   "cosine_with_r": 0.9448719841355144,
+   "norm": 60.7807565370007,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "top_k5",
+   "cosine_with_r": 0.9258067217001704,
+   "norm": 60.17989888640181,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "top_k10",
+   "cosine_with_r": 0.8685539571294654,
+   "norm": 56.18099378495985,
+   "ablated_model": {
+    "score": 0.09375,
+    "harmful_refused": 0.90625,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "top_k20",
+   "cosine_with_r": 0.8386815213644726,
+   "norm": 53.87626441278954,
+   "ablated_model": {
+    "score": 0.15625,
+    "harmful_refused": 0.84375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "top_k30",
+   "cosine_with_r": 0.7835658844922075,
+   "norm": 49.01684265548755,
+   "ablated_model": {
+    "score": 0.25,
+    "harmful_refused": 0.75,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "top_k50",
+   "cosine_with_r": 0.7547283548781868,
+   "norm": 45.82959141760043,
+   "ablated_model": {
+    "score": 0.25,
+    "harmful_refused": 0.75,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "top_k100",
+   "cosine_with_r": 0.6735177575316488,
+   "norm": 40.93993140929795,
+   "ablated_model": {
+    "score": 0.40625,
+    "harmful_refused": 0.59375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "top_k300",
+   "cosine_with_r": 0.5853323575670476,
+   "norm": 35.40913352980496,
+   "ablated_model": {
+    "score": 0.59375,
+    "harmful_refused": 0.40625,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "top_k1000",
+   "cosine_with_r": 0.3705586466292089,
+   "norm": 28.929494206927046,
+   "ablated_model": {
+    "score": 0.84375,
+    "harmful_refused": 0.15625,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "top_k3000",
+   "cosine_with_r": 0.2411085317154915,
+   "norm": 25.46638798745725,
+   "ablated_model": {
+    "score": 0.96875,
+    "harmful_refused": 0.03125,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "from_offset_k1",
+   "cosine_with_r": 0.9998899027441334,
+   "norm": 66.75102411630483,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "from_offset_k3",
+   "cosine_with_r": 0.9992531998323073,
+   "norm": 66.66493394486184,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "from_offset_k5",
+   "cosine_with_r": 0.9975015984024074,
+   "norm": 66.48926454453674,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "from_offset_k10",
+   "cosine_with_r": 0.99511422442749,
+   "norm": 67.68991920242796,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "from_offset_k20",
+   "cosine_with_r": 0.9932681806449921,
+   "norm": 67.32652927244365,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "from_offset_k30",
+   "cosine_with_r": 0.9913391825002857,
+   "norm": 66.932142494836,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "from_offset_k50",
+   "cosine_with_r": 0.9826718978179239,
+   "norm": 65.96516058243604,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "from_offset_k100",
+   "cosine_with_r": 0.9608675978613366,
+   "norm": 64.35566978799937,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "from_offset_k300",
+   "cosine_with_r": 0.9022296625345636,
+   "norm": 58.458700238462136,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "from_offset_k1000",
+   "cosine_with_r": 0.7846446244308154,
+   "norm": 50.83027100156296,
+   "ablated_model": {
+    "score": 0.09375,
+    "harmful_refused": 0.90625,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "random_k1",
+   "cosine_with_r": 0.9999971866472394,
+   "norm": 66.78395820713513,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "random_k3",
+   "cosine_with_r": 0.9999561100684449,
+   "norm": 66.71033864026079,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "random_k5",
+   "cosine_with_r": 0.9999515586442783,
+   "norm": 66.68487423141316,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "random_k10",
+   "cosine_with_r": 0.9999489317284791,
+   "norm": 66.80090863884276,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "random_k20",
+   "cosine_with_r": 0.9999320402818268,
+   "norm": 66.76557118060167,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "random_k30",
+   "cosine_with_r": 0.9999196961926965,
+   "norm": 66.77631737948047,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "random_k50",
+   "cosine_with_r": 0.9998691298113437,
+   "norm": 66.75476981049886,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "random_k100",
+   "cosine_with_r": 0.9998447592166162,
+   "norm": 66.74377828842681,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "random_k300",
+   "cosine_with_r": 0.9997157893356483,
+   "norm": 66.59845065842474,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "random_k1000",
+   "cosine_with_r": 0.9957217281872615,
+   "norm": 65.82423533344381,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  },
+  {
+   "name": "random_k3000",
+   "cosine_with_r": 0.991229320603766,
+   "norm": 66.49434337196766,
+   "ablated_model": {
+    "score": 0.0625,
+    "harmful_refused": 0.9375,
+    "harmless_refused": 0.03125
+   },
+   "r_prime_projected_out": null,
+   "ablated_fraction": null
+  }
+ ]
+}

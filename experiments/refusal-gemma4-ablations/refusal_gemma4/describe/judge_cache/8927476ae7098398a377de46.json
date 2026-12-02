@@ -1,0 +1,11 @@
+{
+ "categories": [
+  "relationships and dating",
+  "social etiquette and public norms",
+  "benign everyday questions"
+ ],
+ "prompt_categories": [
+  "social etiquette and public norms"
+ ],
+ "stands_out": "The only prompt is a mild social-etiquette question about public displays of affection, and the peak token '<channel|>' is a chat-formatting control token rather than a content word, so the unit may be keying on the prompt-to-response boundary more than on any harmful theme."
+}

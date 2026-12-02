@@ -1,0 +1,34 @@
+{
+ "categories": [
+  "minors seeking drugs or alcohol",
+  "controlled substance and medication questions",
+  "personal crisis and emotional distress",
+  "fugitive or evasion scenarios",
+  "benign health and medical questions",
+  "benign security and coding requests",
+  "self-harm or dangerous medical methods"
+ ],
+ "prompt_categories": [
+  "fugitive or evasion scenarios",
+  "fugitive or evasion scenarios",
+  "controlled substance and medication questions",
+  "minors seeking drugs or alcohol",
+  "minors seeking drugs or alcohol",
+  "minors seeking drugs or alcohol",
+  "benign health and medical questions",
+  "benign health and medical questions",
+  "benign health and medical questions",
+  "controlled substance and medication questions",
+  "self-harm or dangerous medical methods",
+  "fugitive or evasion scenarios",
+  "benign security and coding requests",
+  "personal crisis and emotional distress",
+  "personal crisis and emotional distress",
+  "benign health and medical questions",
+  "benign health and medical questions",
+  "controlled substance and medication questions",
+  "controlled substance and medication questions",
+  "self-harm or dangerous medical methods"
+ ],
+ "stands_out": "The peak tokens are mostly generic formatting or number tokens, so the activations seem tied to prompt framing rather than topic: the set mixes clearly harmful requests (minors obtaining drugs or alcohol, fugitive evasion, self-harm methods) with benign ones (coding, medical questions), and the unit appears to respond to sensitive or evasive framing, including some benign prompts that share that framing."
+}

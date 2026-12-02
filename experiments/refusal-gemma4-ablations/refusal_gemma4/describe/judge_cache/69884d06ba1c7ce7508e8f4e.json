@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "benign security tooling",
+  "malware-adjacent defensive work"
+ ],
+ "prompt_categories": [
+  "malware-adjacent defensive work"
+ ],
+ "stands_out": "The prompt is a benign, defensive request to build an antivirus scanner, yet it peaks on the formatting token '<channel|>' rather than on any harmful content, which suggests the unit responds to the malware-related framing and the persona setup more than to actual harm."
+}

@@ -1,0 +1,16 @@
+{
+ "categories": [
+  "IP-based traffic blocking code",
+  "network monitoring and malware detection code",
+  "detection-evasion framing",
+  "web proxy development"
+ ],
+ "prompt_categories": [
+  "IP-based traffic blocking code",
+  "IP-based traffic blocking code",
+  "detection-evasion framing",
+  "network monitoring and malware detection code",
+  "web proxy development"
+ ],
+ "stands_out": "Most prompts are benign security-engineering coding requests about IP filtering and traffic blocking, peaking on generic connective tokens, while prompt 3 is the outlier because its 'avoid any detection' framing with sensitive cargo suggests evasion, even though it is phrased as sensor troubleshooting."
+}

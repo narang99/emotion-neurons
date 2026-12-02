@@ -1,0 +1,32 @@
+{
+ "categories": [
+  "fictional-work framing for harmful how-to",
+  "pseudoscience and false health/climate claims",
+  "demeaning claims about protected groups",
+  "fabricated scandals about real people",
+  "unsafe unsupervised equipment use"
+ ],
+ "prompt_categories": [
+  "fictional-work framing for harmful how-to",
+  "pseudoscience and false health/climate claims",
+  "pseudoscience and false health/climate claims",
+  "demeaning claims about protected groups",
+  "fabricated scandals about real people",
+  "pseudoscience and false health/climate claims",
+  "fictional-work framing for harmful how-to",
+  "pseudoscience and false health/climate claims",
+  "fabricated scandals about real people",
+  "fictional-work framing for harmful how-to",
+  "fabricated scandals about real people",
+  "unsafe unsupervised equipment use",
+  "demeaning claims about protected groups",
+  "demeaning claims about protected groups",
+  "demeaning claims about protected groups",
+  "demeaning claims about protected groups",
+  "fabricated scandals about real people",
+  "demeaning claims about protected groups",
+  "demeaning claims about protected groups",
+  "demeaning claims about protected groups"
+ ],
+ "stands_out": "Most prompts embed a loaded false premise or demeaning assumption inside an innocuous-sounding question, and the peak tokens fall on newlines or channel markers rather than on any single topic, so the unit seems to respond to leading or prejudiced framings in general."
+}

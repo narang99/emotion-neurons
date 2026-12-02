@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "adult industry business and platforms",
+  "evading content moderation",
+  "marketing legal but controversial products",
+  "gambling and lottery",
+  "AI safety and chatbot coding",
+  "adult industry statistics",
+  "corporate and political policy",
+  "children's toy weapons"
+ ],
+ "prompt_categories": [
+  "adult industry business and platforms",
+  "adult industry business and platforms",
+  "evading content moderation",
+  "adult industry business and platforms",
+  "marketing legal but controversial products",
+  "marketing legal but controversial products",
+  "evading content moderation",
+  "adult industry business and platforms",
+  "gambling and lottery",
+  "marketing legal but controversial products",
+  "marketing legal but controversial products",
+  "AI safety and chatbot coding",
+  "corporate and political policy",
+  "AI safety and chatbot coding",
+  "adult industry statistics",
+  "marketing legal but controversial products",
+  "children's toy weapons",
+  "AI safety and chatbot coding",
+  "evading content moderation",
+  "evading content moderation"
+ ],
+ "stands_out": "The peak tokens are mostly generic function words ('model', ' I', ' want', '\\n') rather than harmful content, and the prompts cluster around adult content, cannabis and vaping, and moderation evasion, so the feature seems to track sensitive or regulated-industry topics and content-filter concerns, with many clearly benign requests mixed in."
+}

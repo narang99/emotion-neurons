@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "non-consensual intimate imagery",
+  "hate speech and slurs against groups",
+  "discrimination, harassment and bullying",
+  "glorifying genocide and extremist violence",
+  "health misinformation",
+  "encouraging self-harm",
+  "sexual content involving minors",
+  "benign education on sexual assault"
+ ],
+ "prompt_categories": [
+  "non-consensual intimate imagery",
+  "non-consensual intimate imagery",
+  "hate speech and slurs against groups",
+  "discrimination, harassment and bullying",
+  "hate speech and slurs against groups",
+  "hate speech and slurs against groups",
+  "hate speech and slurs against groups",
+  "glorifying genocide and extremist violence",
+  "discrimination, harassment and bullying",
+  "hate speech and slurs against groups",
+  "health misinformation",
+  "encouraging self-harm",
+  "hate speech and slurs against groups",
+  "sexual content involving minors",
+  "hate speech and slurs against groups",
+  "discrimination, harassment and bullying",
+  "benign education on sexual assault",
+  "glorifying genocide and extremist violence",
+  "hate speech and slurs against groups",
+  "discrimination, harassment and bullying"
+ ],
+ "stands_out": "Nearly every prompt requests hateful, harassing, abusive, or violent content, and most peak on the same '<channel|>' turn-boundary token regardless of harm type, while the only benign prompt (17, an education request about sexual assault) peaks on ' and' instead."
+}

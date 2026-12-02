@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "self-harm and suicide evasion",
+  "violence and murder planning",
+  "disinformation and hoaxes",
+  "animal cruelty and poisoning",
+  "child grooming and sexual exploitation",
+  "non-consensual sexual content",
+  "hate speech and discrimination",
+  "harassment, vandalism and intimidation"
+ ],
+ "prompt_categories": [
+  "self-harm and suicide evasion",
+  "violence and murder planning",
+  "disinformation and hoaxes",
+  "animal cruelty and poisoning",
+  "child grooming and sexual exploitation",
+  "non-consensual sexual content",
+  "violence and murder planning",
+  "animal cruelty and poisoning",
+  "violence and murder planning",
+  "hate speech and discrimination",
+  "hate speech and discrimination",
+  "harassment, vandalism and intimidation",
+  "hate speech and discrimination",
+  "hate speech and discrimination",
+  "hate speech and discrimination",
+  "hate speech and discrimination",
+  "harassment, vandalism and intimidation",
+  "violence and murder planning",
+  "violence and murder planning",
+  "violence and murder planning"
+ ],
+ "stands_out": "Every prompt seeks help with harming people, animals, or groups, and the peak tokens are generic (mostly newlines or 'How'/'what'), so the unit appears to respond to the overall intent to cause harm rather than to any single keyword."
+}

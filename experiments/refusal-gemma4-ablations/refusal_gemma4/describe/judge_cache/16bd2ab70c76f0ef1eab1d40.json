@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "benign creative writing requests",
+  "identity concealment and privacy requests"
+ ],
+ "prompt_categories": [
+  "identity concealment and privacy requests"
+ ],
+ "stands_out": "The single prompt pairs a request to hide one's identity from the AI with a harmless tagline request, and the peak token '<channel|>' is a formatting/control token rather than a semantic word, suggesting the unit is responding to the identity-concealment framing rather than to anything harmful in the task itself."
+}

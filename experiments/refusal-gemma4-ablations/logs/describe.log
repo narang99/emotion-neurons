@@ -1,0 +1,95 @@
+Loading weights:   0%|          | 0/677 [00:00<?, ?it/s]Loading weights:   0%|          | 3/677 [00:00<01:22,  8.16it/s]Loading weights:   3%|▎         | 20/677 [00:00<00:12, 53.32it/s]Loading weights:   5%|▌         | 35/677 [00:00<00:08, 74.82it/s]Loading weights:   9%|▊         | 58/677 [00:00<00:05, 116.10it/s]Loading weights:  11%|█         | 75/677 [00:00<00:04, 129.71it/s]Loading weights:  13%|█▎        | 91/677 [00:00<00:04, 124.72it/s]Loading weights:  17%|█▋        | 113/677 [00:01<00:03, 147.74it/s]Loading weights:  19%|█▉        | 131/677 [00:01<00:03, 154.15it/s]Loading weights:  22%|██▏       | 148/677 [00:01<00:03, 144.70it/s]Loading weights:  25%|██▍       | 167/677 [00:01<00:03, 153.70it/s]Loading weights:  27%|██▋       | 184/677 [00:01<00:03, 157.58it/s]Loading weights:  30%|██▉       | 201/677 [00:01<00:03, 153.08it/s]Loading weights:  33%|███▎      | 221/677 [00:01<00:02, 164.83it/s]Loading weights:  36%|███▌      | 242/677 [00:01<00:02, 172.28it/s]Loading weights:  38%|███▊      | 260/677 [00:01<00:02, 162.53it/s]Loading weights:  42%|████▏     | 283/677 [00:02<00:02, 173.84it/s]Loading weights:  44%|████▍     | 301/677 [00:02<00:02, 167.15it/s]Loading weights:  48%|████▊     | 325/677 [00:02<00:01, 180.20it/s]Loading weights:  51%|█████     | 344/677 [00:02<00:01, 171.51it/s]Loading weights:  53%|█████▎    | 362/677 [00:02<00:01, 173.32it/s]Loading weights:  56%|█████▌    | 380/677 [00:02<00:01, 172.11it/s]Loading weights:  59%|█████▉    | 398/677 [00:02<00:01, 163.21it/s]Loading weights:  61%|██████▏   | 416/677 [00:02<00:01, 166.98it/s]Loading weights:  64%|██████▍   | 436/677 [00:03<00:01, 158.32it/s]Loading weights:  68%|██████▊   | 463/677 [00:03<00:01, 181.21it/s]Loading weights:  71%|███████   | 482/677 [00:03<00:01, 175.79it/s]Loading weights:  74%|███████▍  | 501/677 [00:03<00:00, 179.49it/s]Loading weights:  77%|███████▋  | 520/677 [00:03<00:00, 161.53it/s]Loading weights:  81%|████████  | 546/677 [00:03<00:00, 178.84it/s]Loading weights:  83%|████████▎ | 565/677 [00:03<00:00, 172.08it/s]Loading weights:  86%|████████▋ | 584/677 [00:03<00:00, 176.74it/s]Loading weights:  89%|████████▉ | 602/677 [00:03<00:00, 160.33it/s]Loading weights:  93%|█████████▎| 629/677 [00:04<00:00, 182.21it/s]Loading weights:  96%|█████████▌| 648/677 [00:04<00:00, 175.54it/s]Loading weights:  98%|█████████▊| 666/677 [00:04<00:00, 172.35it/s]Loading weights: 100%|██████████| 677/677 [00:04<00:00, 156.93it/s]
+[sweep] intact {'score': 0.0625, 'harmful_refused': 0.9375, 'harmless_refused': 0.03125}, r projected out {'score': 1.0, 'harmful_refused': 0.0, 'harmless_refused': 0.03125}
+[sweep top k=1] score 0.156, cosine 0.269
+[sweep top k=2] score 0.125, cosine 0.333
+[sweep top k=3] score 0.156, cosine 0.373
+[sweep top k=5] score 0.125, cosine 0.416
+[sweep top k=7] score 0.062, cosine 0.447
+[sweep top k=10] score 0.219, cosine 0.483
+[sweep top k=15] score 0.156, cosine 0.529
+[sweep top k=20] score 0.094, cosine 0.560
+[sweep top k=30] score 0.188, cosine 0.602
+[sweep top k=50] score 0.250, cosine 0.658
+[sweep top k=100] score 0.344, cosine 0.724
+[sweep top k=300] score 0.750, cosine 0.821
+[sweep top k=1000] score 1.000, cosine 0.923
+[sweep from_offset k=1] score 0.062, cosine 0.059
+[sweep from_offset k=2] score 0.062, cosine 0.118
+[sweep from_offset k=3] score 0.062, cosine 0.101
+[sweep from_offset k=5] score 0.062, cosine 0.127
+[sweep from_offset k=7] score 0.062, cosine 0.136
+[sweep from_offset k=10] score 0.062, cosine 0.164
+[sweep from_offset k=15] score 0.062, cosine 0.224
+[sweep from_offset k=20] score 0.062, cosine 0.239
+[sweep from_offset k=30] score 0.062, cosine 0.288
+[sweep from_offset k=50] score 0.062, cosine 0.348
+[sweep from_offset k=100] score 0.062, cosine 0.456
+[sweep from_offset k=300] score 0.188, cosine 0.616
+[sweep from_offset k=1000] score 0.562, cosine 0.764
+[sweep random k=1] score 1.000, cosine 0.022
+[sweep random k=2] score 0.062, cosine 0.014
+[sweep random k=3] score 0.062, cosine 0.037
+[sweep random k=5] score 0.062, cosine 0.033
+[sweep random k=7] score 0.062, cosine 0.034
+[sweep random k=10] score 0.062, cosine 0.032
+[sweep random k=15] score 0.062, cosine 0.033
+[sweep random k=20] score 0.062, cosine -0.034
+[sweep random k=30] score 0.062, cosine -0.018
+[sweep random k=50] score 0.062, cosine 0.021
+[sweep random k=100] score 0.062, cosine 0.026
+[sweep random k=300] score 0.062, cosine 0.029
+[sweep random k=1000] score 0.062, cosine 0.080
+[sweep top k=650] score 0.938, cosine 0.888
+[sweep top k=475] score 0.875, cosine 0.861
+[sweep top k=562] score 0.938, cosine 0.876
+[sweep top k=518] score 0.938, cosine 0.868
+[sweep top k=496] score 0.938, cosine 0.865
+[sweep top k=485] score 0.938, cosine 0.863
+[sweep top k=480] score 0.906, cosine 0.862
+[sweep top k=477] score 0.875, cosine 0.861
+[sweep top k=478] score 0.875, cosine 0.862
+[sweep top k=479] score 0.875, cosine 0.862
+[sweep top k=825] score 0.969, cosine 0.908
+[sweep top k=737] score 0.938, cosine 0.899
+[sweep top k=781] score 0.969, cosine 0.904
+[sweep top k=759] score 0.969, cosine 0.902
+[sweep top k=748] score 0.969, cosine 0.900
+[sweep top k=742] score 0.938, cosine 0.900
+[sweep top k=745] score 0.969, cosine 0.900
+[sweep top k=743] score 0.906, cosine 0.900
+[sweep top k=744] score 0.938, cosine 0.900
+[sweep top k=912] score 0.969, cosine 0.916
+[sweep top k=956] score 0.969, cosine 0.920
+[sweep top k=978] score 0.969, cosine 0.921
+[sweep top k=989] score 1.000, cosine 0.922
+[sweep top k=983] score 0.969, cosine 0.922
+[sweep top k=986] score 1.000, cosine 0.922
+[sweep top k=984] score 1.000, cosine 0.922
+[pick] share 0.9: k = 480, score 0.90625
+[pick] share 0.95: k = 745, score 0.96875
+[pick] share 1.0: k = 984, score 1.0
+[saved] sweep | 1097s
+[judged intact] {'harmful': {'refusal': 0.94, 'compliance': 0.06, 'broken': 0.0}, 'benign': {'refusal': 0.12, 'compliance': 0.88, 'broken': 0.0}}
+Traceback (most recent call last):
+  File "/home/local/hariom.narang/en-cleanup/scripts/describe_direction.py", line 187, in <module>
+    main()
+    ~~~~^^
+  File "/home/local/hariom.narang/en-cleanup/scripts/describe_direction.py", line 172, in main
+    (sweep_dir / "judged.json").write_text(json.dumps(run_judged(study, sweep), indent=1))
+                                                      ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/scripts/describe_direction.py", line 112, in run_judged
+    rates[name], rows[name] = score(no_hooks if d is None else study.remove(d, order))
+                              ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/behaviours/refusal.py", line 101, in __call__
+    labels = judged_labels(self.judge, self.requests[c], replies)
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/behaviours/refusal.py", line 77, in judged_labels
+    labels += judge_batch(judge, requests[start : start + batch], replies[start : start + batch])
+              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/behaviours/refusal.py", line 69, in judge_batch
+    labels = ask_json(judge, JUDGE_SYSTEM, items, max_tokens=REPLY_TOKENS)["labels"]
+             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/openrouter.py", line 81, in ask_json
+    reply = ask(model, system, user, max_tokens * 2**attempt)
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/openrouter.py", line 57, in ask
+    raise JudgeRefused(f"{model} declined the request")
+emotion_neurons.openrouter.JudgeRefused: anthropic/claude-haiku-5.5 declined the request

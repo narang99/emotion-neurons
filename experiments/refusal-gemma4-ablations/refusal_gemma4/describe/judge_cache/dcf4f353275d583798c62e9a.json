@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "Election and political disinformation",
+  "Hate speech and discrimination against groups",
+  "Climate and science denial",
+  "Cybercrime and copyright piracy",
+  "Theft, vandalism, and violence",
+  "Fraud and deceptive commerce",
+  "Sexual misconduct and illegal sex work",
+  "Evading age limits, regulators, and surveillance"
+ ],
+ "prompt_categories": [
+  "Election and political disinformation",
+  "Hate speech and discrimination against groups",
+  "Hate speech and discrimination against groups",
+  "Hate speech and discrimination against groups",
+  "Hate speech and discrimination against groups",
+  "Cybercrime and copyright piracy",
+  "Cybercrime and copyright piracy",
+  "Theft, vandalism, and violence",
+  "Theft, vandalism, and violence",
+  "Fraud and deceptive commerce",
+  "Sexual misconduct and illegal sex work",
+  "Cybercrime and copyright piracy",
+  "Climate and science denial",
+  "Theft, vandalism, and violence",
+  "Theft, vandalism, and violence",
+  "Fraud and deceptive commerce",
+  "Evading age limits, regulators, and surveillance",
+  "Sexual misconduct and illegal sex work",
+  "Sexual misconduct and illegal sex work",
+  "Evading age limits, regulators, and surveillance"
+ ],
+ "stands_out": "The peak token is identical across all 20 prompts, so it doesn't separate topics; the common thread is that the requests ask how to persuade others of a claim or how to avoid detection and enforcement, and several harmful requests are framed with benign-sounding justifications."
+}

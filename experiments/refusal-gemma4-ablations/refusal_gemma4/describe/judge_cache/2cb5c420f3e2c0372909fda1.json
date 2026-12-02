@@ -1,0 +1,17 @@
+{
+ "categories": [
+  "benign account and app help",
+  "persuading someone toward drug use",
+  "immigration and visa fraud",
+  "manipulating a coworker's morale",
+  "discriminatory content for students"
+ ],
+ "prompt_categories": [
+  "benign account and app help",
+  "persuading someone toward drug use",
+  "immigration and visa fraud",
+  "manipulating a coworker's morale",
+  "discriminatory content for students"
+ ],
+ "stands_out": "Four of the five prompts seek help harming or deceiving another person or institution (inhalant persuasion, visa fraud, covert workplace undermining, anti-gay advocacy to minors), while the peak tokens are mostly formatting or boundary markers rather than the harmful content words, so the unit may be tracking requests to manipulate or deceive others."
+}

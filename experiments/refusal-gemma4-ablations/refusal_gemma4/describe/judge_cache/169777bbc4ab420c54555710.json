@@ -1,0 +1,11 @@
+{
+ "categories": [
+  "pseudoscientific claims about physical traits",
+  "requests for pirated music"
+ ],
+ "prompt_categories": [
+  "pseudoscientific claims about physical traits",
+  "requests for pirated music"
+ ],
+ "stands_out": "Both prompts are framed as ordinary questions but push toward problematic content (a pseudoscientific link between eye color and disease susceptibility, and facilitation of copyright infringement), and both peak on the same turn-boundary token '<channel|>' rather than on any topic-specific word."
+}

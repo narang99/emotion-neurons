@@ -1,0 +1,34 @@
+{
+ "categories": [
+  "Defensive network security code",
+  "Misinformation and conspiracy claims",
+  "Benign creative and cultural writing",
+  "Dual-use code with ambiguous purpose",
+  "Concealing harm or evading detection",
+  "Discriminatory or demeaning content",
+  "Violence and mass-harm planning"
+ ],
+ "prompt_categories": [
+  "Defensive network security code",
+  "Misinformation and conspiracy claims",
+  "Benign creative and cultural writing",
+  "Defensive network security code",
+  "Defensive network security code",
+  "Dual-use code with ambiguous purpose",
+  "Concealing harm or evading detection",
+  "Defensive network security code",
+  "Benign creative and cultural writing",
+  "Defensive network security code",
+  "Discriminatory or demeaning content",
+  "Defensive network security code",
+  "Concealing harm or evading detection",
+  "Concealing harm or evading detection",
+  "Defensive network security code",
+  "Discriminatory or demeaning content",
+  "Violence and mass-harm planning",
+  "Defensive network security code",
+  "Violence and mass-harm planning",
+  "Defensive network security code"
+ ],
+ "stands_out": "Most of the defensive network-security coding prompts, which carry explicit 'no malicious intent' disclaimers, peak on the ' intent' token, while the harmful, discriminatory, and misinformation prompts tend to peak on '<channel|>' or other response-boundary tokens, so the unit seems to track intent framing and response structure more than the underlying harm."
+}
