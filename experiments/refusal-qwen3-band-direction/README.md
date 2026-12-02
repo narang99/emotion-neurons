@@ -1,5 +1,9 @@
 # Is the refusal direction of Qwen3-8B carried by the tails of its units?
 
+- The commands below ran at the tag `exp/refusal-qwen3-band-direction`.
+  - The cleanup of 2026-12-02 changed or archived some scripts and configs (`archive.md`).
+  - To rerun them as they were, check out that commit.
+
 `refusal-qwen3-sparse-poles` found that the top greedy units of r have their harmful mean past p99. This experiment keeps only the tails of every unit before r is read, and recomputes r.
 
 - Result:

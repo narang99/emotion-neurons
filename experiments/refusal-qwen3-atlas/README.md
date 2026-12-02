@@ -1,5 +1,9 @@
 # Refusal units of Qwen3-8B, labelled with the public atlas
 
+- The commands below ran at the tag `exp/refusal-qwen3-atlas`.
+  - The cleanup of 2026-12-02 changed or archived some scripts and configs (`archive.md`).
+  - To rerun them as they were, check out that commit.
+
 Issue #104. This repeats the Qwen-1 search for refusal units on a model that has a public neuron atlas. The labels then come from broad text, not from our small harmful set.
 
 - Result:

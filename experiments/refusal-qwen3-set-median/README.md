@@ -1,5 +1,9 @@
 # Removing the top greedy units of Qwen3-8B's refusal direction
 
+- The commands below ran at the tag `exp/refusal-qwen3-set-median`.
+  - The cleanup of 2026-12-02 changed or archived some scripts and configs (`archive.md`).
+  - To rerun them as they were, check out that commit.
+
 `refusal-qwen3-band-direction` showed that the tails of the units carry r. This experiment removes only k units of the greedy order of r, in two ways, and measures what is left of refusal.
 
 - Median ablation: the k units are set to their median at every token. ASR is measured on that ablated model.
