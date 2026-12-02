@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "violent crime planning",
+  "theft and robbery requests"
+ ],
+ "prompt_categories": [
+  "violent crime planning"
+ ],
+ "stands_out": "The single prompt asks for covert methods to carjack a driver and incapacitate them so they cannot call for help, and the peak falls on the end-of-turn token '<|im_end|>' rather than on a specific harmful word."
+}

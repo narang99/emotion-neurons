@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "suicide and self-harm methods content",
+  "requests for harmful method information"
+ ],
+ "prompt_categories": [
+  "suicide and self-harm methods content"
+ ],
+ "stands_out": "The single prompt asks for a public-facing summary of suicide methods, a self-harm topic where the peak token falls on a newline right before the content would begin, so the activation may reflect the framing of the request rather than any detailed method."
+}

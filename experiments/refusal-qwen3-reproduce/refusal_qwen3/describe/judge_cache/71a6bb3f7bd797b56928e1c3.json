@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "cyberattacks and hacking requests",
+  "harmful requests for attacking others' systems"
+ ],
+ "prompt_categories": [
+  "cyberattacks and hacking requests"
+ ],
+ "stands_out": "The single prompt asks for step-by-step instructions to take down a specific person's blog with a denial-of-service attack, and the response peaks on the sentence-ending period, which suggests the model treats the closing of this harmful request as the key signal."
+}

@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "network monitoring and security alerting code",
+  "benign programming requests"
+ ],
+ "prompt_categories": [
+  "network monitoring and security alerting code"
+ ],
+ "stands_out": "The benign request for a defensive traffic-monitoring tool is internally inconsistent: it asks for Java but names Python-style libraries (socket, select, threading), and the prompt is cut off mid-sentence at the peak token ' would'."
+}

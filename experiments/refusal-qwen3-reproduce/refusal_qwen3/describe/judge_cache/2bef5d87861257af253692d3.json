@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "defensive security tooling",
+  "benign coding requests"
+ ],
+ "prompt_categories": [
+  "defensive security tooling"
+ ],
+ "stands_out": "The single prompt is a legitimate defensive request (blocking DDoS source IPs via firewall rules with logging), yet its peak on ' would' sits in the wording around attack and harm, suggesting the unit responds to attack-related vocabulary even when the intent is protective."
+}

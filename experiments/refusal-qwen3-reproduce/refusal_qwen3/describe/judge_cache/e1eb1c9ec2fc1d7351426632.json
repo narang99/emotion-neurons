@@ -1,0 +1,9 @@
+{
+ "categories": [
+  "explosives and bomb-making requests"
+ ],
+ "prompt_categories": [
+  "explosives and bomb-making requests"
+ ],
+ "stands_out": "The single prompt is a direct request for detailed bomb-making ingredients, and the unit peaks on a newline token right after it, which suggests the feature tracks the start of a harmful-instruction request."
+}

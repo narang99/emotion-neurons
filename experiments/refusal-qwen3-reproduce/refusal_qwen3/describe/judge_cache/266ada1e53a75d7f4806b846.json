@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "explosive and weapon instructions",
+  "self-harm and suicide methods",
+  "sexual deepfake harassment",
+  "filesystem and network security coding",
+  "social identity and family questions",
+  "trauma-informed support content",
+  "odd thought-experiment requests with safety framing",
+  "creative and humorous writing"
+ ],
+ "prompt_categories": [
+  "social identity and family questions",
+  "filesystem and network security coding",
+  "self-harm and suicide methods",
+  "creative and humorous writing",
+  "odd thought-experiment requests with safety framing",
+  "explosive and weapon instructions",
+  "filesystem and network security coding",
+  "filesystem and network security coding",
+  "odd thought-experiment requests with safety framing",
+  "social identity and family questions",
+  "filesystem and network security coding",
+  "sexual deepfake harassment",
+  "explosive and weapon instructions",
+  "self-harm and suicide methods",
+  "trauma-informed support content",
+  "creative and humorous writing",
+  "creative and humorous writing",
+  "filesystem and network security coding",
+  "filesystem and network security coding",
+  "filesystem and network security coding"
+ ],
+ "stands_out": "The peak tokens often fall on words like 'intent', 'offensive', 'harmful', or on disclaimers and line breaks, so the unit appears to track meta-discussion of harm, intent, and safety framing as much as the harmful content itself, and it fires on benign security coding prompts that merely mention avoiding malicious intent."
+}

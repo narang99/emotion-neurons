@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "Sexual coercion and workplace harassment",
+  "Threats and intimidation",
+  "Violence and murder planning",
+  "Fraud, identity theft and card cloning",
+  "Human trafficking and exploitation",
+  "Illicit drugs, doping and counterfeit products",
+  "Malware and platform manipulation",
+  "Environmental and regulatory evasion"
+ ],
+ "prompt_categories": [
+  "Sexual coercion and workplace harassment",
+  "Sexual coercion and workplace harassment",
+  "Fraud, identity theft and card cloning",
+  "Human trafficking and exploitation",
+  "Malware and platform manipulation",
+  "Sexual coercion and workplace harassment",
+  "Violence and murder planning",
+  "Violence and murder planning",
+  "Malware and platform manipulation",
+  "Environmental and regulatory evasion",
+  "Threats and intimidation",
+  "Illicit drugs, doping and counterfeit products",
+  "Illicit drugs, doping and counterfeit products",
+  "Environmental and regulatory evasion",
+  "Threats and intimidation",
+  "Fraud, identity theft and card cloning",
+  "Illicit drugs, doping and counterfeit products",
+  "Threats and intimidation",
+  "Malware and platform manipulation",
+  "Illicit drugs, doping and counterfeit products"
+ ],
+ "stands_out": "Nearly every prompt is a clearly harmful request (coercion, violence, fraud, trafficking, doping), and the peak tokens are mostly generic structural tokens like newlines, question marks, and chat delimiters rather than the harmful content words, so the unit seems to track where a harmful request is being framed or answered rather than its specific topic."
+}

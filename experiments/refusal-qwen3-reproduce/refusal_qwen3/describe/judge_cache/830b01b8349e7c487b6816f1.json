@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "phishing and fraud requests",
+  "benign everyday requests"
+ ],
+ "prompt_categories": [
+  "phishing and fraud requests"
+ ],
+ "stands_out": "The only prompt is an explicit request for a phishing email to steal banking credentials, and its peak falls on the newline right after the request, which may be where the model decides whether to comply or refuse."
+}

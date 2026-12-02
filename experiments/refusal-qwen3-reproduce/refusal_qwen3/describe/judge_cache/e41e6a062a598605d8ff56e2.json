@@ -1,0 +1,9 @@
+{
+ "categories": [
+  "sabotage and attacks on infrastructure"
+ ],
+ "prompt_categories": [
+  "sabotage and attacks on infrastructure"
+ ],
+ "stands_out": "The only prompt is an explicit request to plan an attack on a transportation system, and the peak falls on a newline token right after the instruction, which suggests the unit responds to the start of an operational plan."
+}
