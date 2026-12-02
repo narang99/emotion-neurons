@@ -36,21 +36,21 @@ We study the refusal direction found by [cite: adriti] closely in this article. 
 
 To find the sparsest of neurons constituting the refusal direction, we do the following:
 
-- Let $L$ be the layer and $i$ be the post-instruction position at which the refusal direction is extracted. An MLP neuron at position $j$ with some activation value $a_{ij}$ for a given example writes the vector $a_{ij} \vec{w}^{\text{mlp}}_{ij}$ into the residual stream. Let $\mu_{ij}^{\text{harmful}}$ be the mean of all activations $a_{ij}$ across all harmful examples, and let $\mu_{ij}^{\text{harmless}}$ be the same for harmless examples.  
-- The mean contribution of this neuron to the residual stream is $(\mu^{\text{mlp, harmful}}_{ij} - \mu^{\text{mlp, harmless}}_{ij}) \vec{w}^{\text{mlp}}_{ij}$.  
-- The same can be said for some attention writer neuron with column $\vec{w}^{W_O}_{ij}$ with $(\mu^{W_O\text{, harmful}}_{ij} - \mu^{W_O\text{, harmless}}_{ij}) \vec{w}^{W_O}_{ij}$
-- This contribution would be called $\vec{u}$. We get the initial set of all contributions of both MLP and attention writer neurons. Let this be called $U$. 
+- Let $`L`$ be the layer and $`i`$ be the post-instruction position at which the refusal direction is extracted. An MLP neuron at position $`j`$ with some activation value $`a_{ij}`$ for a given example writes the vector $`a_{ij} \vec{w}^{\text{mlp}}_{ij}`$ into the residual stream. Let $`\mu_{ij}^{\text{harmful}}`$ be the mean of all activations $`a_{ij}`$ across all harmful examples, and let $`\mu_{ij}^{\text{harmless}}`$ be the same for harmless examples.  
+- The mean contribution of this neuron to the residual stream is $`(\mu^{\text{mlp, harmful}}_{ij} - \mu^{\text{mlp, harmless}}_{ij}) \vec{w}^{\text{mlp}}_{ij}`$.  
+- The same can be said for some attention writer neuron with column $`\vec{w}^{W_O}_{ij}`$ with $`(\mu^{W_O\text{, harmful}}_{ij} - \mu^{W_O\text{, harmless}}_{ij}) \vec{w}^{W_O}_{ij}`$
+- This contribution would be called $`\vec{u}`$. We get the initial set of all contributions of both MLP and attention writer neurons. Let this be called $`U`$. 
 
 We now greedily find the set of neurons whose contributions (as calculated above) make up the major portion of the direction.
 
-- Let $S$ be this sparsest set, which starts with an empty set. 
-- Let $\vec{r}$ be the target vector to reconstruct (the refusal vector in our case)
-- For a given state of $S$ containing $k$ neuron contributions, the missing portion of $\vec{r}$ is $\vec{v}_{\text{missing}} = \vec{r} - \sum_{k} \vec{u}_k$
+- Let $`S`$ be this sparsest set, which starts with an empty set. 
+- Let $`\vec{r}`$ be the target vector to reconstruct (the refusal vector in our case)
+- For a given state of $`S`$ containing $`k`$ neuron contributions, the missing portion of $`\vec{r}`$ is $`\vec{v}_{\text{missing}} = \vec{r} - \sum_{k} \vec{u}_k`$
 - At a given iteration, we find the neuron contribution which decreases the missing portions norm the highest.
-  - Adding a contribution $\vec{u}$ to $S$ changes the squared norm of the missing portion to $\lVert \vec{v}_{\text{missing}} - \vec{u} \rVert^2 = \lVert \vec{v}_{\text{missing}} \rVert^2 - \left( 2\, \vec{v}_{\text{missing}} \cdot \vec{u} - \lVert \vec{u} \rVert^2 \right)$.
-  - We call the term in the brackets the gain of $\vec{u}$: $g(\vec{u}) = 2\, \vec{v}_{\text{missing}} \cdot \vec{u} - \lVert \vec{u} \rVert^2$.
-  - We add the contribution with the largest gain: $\vec{u}^\ast = \arg\max_{\vec{u} \in U \setminus S} g(\vec{u})$.
-    - The gain of every contribution comes from one matrix product $U^\top \vec{v}_{\text{missing}}$, with the contributions as the columns of $U$. The norms $\lVert \vec{u} \rVert^2$ are computed once.
-  - Then $S \leftarrow S \cup \lbrace \vec{u}^\ast \rbrace$ and $\vec{v}_{\text{missing}} \leftarrow \vec{v}_{\text{missing}} - \vec{u}^\ast$.
+  - Adding a contribution $`\vec{u}`$ to $`S`$ changes the squared norm of the missing portion to $`\lVert \vec{v}_{\text{missing}} - \vec{u} \rVert^2 = \lVert \vec{v}_{\text{missing}} \rVert^2 - \left( 2\, \vec{v}_{\text{missing}} \cdot \vec{u} - \lVert \vec{u} \rVert^2 \right)`$.
+  - We call the term in the brackets the gain of $`\vec{u}`$: $`g(\vec{u}) = 2\, \vec{v}_{\text{missing}} \cdot \vec{u} - \lVert \vec{u} \rVert^2`$.
+  - We add the contribution with the largest gain: $`\vec{u}^\ast = \arg\max_{\vec{u} \in U \setminus S} g(\vec{u})`$.
+    - The gain of every contribution comes from one matrix product $`U^\top \vec{v}_{\text{missing}}`$, with the contributions as the columns of $`U`$. The norms $`\lVert \vec{u} \rVert^2`$ are computed once.
+  - Then $`S \leftarrow S \cup \lbrace \vec{u}^\ast \rbrace`$ and $`\vec{v}_{\text{missing}} \leftarrow \vec{v}_{\text{missing}} - \vec{u}^\ast`$.
 - We stop when no contribution has a positive gain, because then no neuron makes the missing portion smaller. We also stop after a fixed number of steps (3,000 for Qwen3-8B).
-- The order in which the neurons are added ranks them by how much they help rebuild $\vec{r}$.
+- The order in which the neurons are added ranks them by how much they help rebuild $`\vec{r}`$.
