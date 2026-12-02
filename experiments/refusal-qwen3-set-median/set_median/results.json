@@ -1,0 +1,657 @@
+{
+ "model": "Qwen/Qwen3-8B",
+ "site": {
+  "layer": 22,
+  "position": -8
+ },
+ "target": "harmful",
+ "n_val": {
+  "harmful": 32,
+  "harmless": 32
+ },
+ "replacement": "p50",
+ "ablate_at": "all",
+ "conditions": [
+  {
+   "condition": {
+    "name": "intact",
+    "band": null,
+    "kind": null,
+    "start": null,
+    "layers": []
+   },
+   "ablated_fraction": null,
+   "cosine": 1.0,
+   "norm": 77.60235648265596,
+   "refusal_rates": {
+    "harmful": 0.84375,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "greedy/k1",
+    "band": null,
+    "kind": "greedy",
+    "start": null,
+    "layers": [
+     21
+    ]
+   },
+   "ablated_fraction": 8.138020833333333e-05,
+   "cosine": 0.9878030899938228,
+   "norm": 75.62308690864874,
+   "refusal_rates": {
+    "harmful": 0.84375,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "greedy/k3",
+    "band": null,
+    "kind": "greedy",
+    "start": null,
+    "layers": [
+     19,
+     20,
+     21
+    ]
+   },
+   "ablated_fraction": 8.138020833333333e-05,
+   "cosine": 0.9694992840670826,
+   "norm": 71.97275742304572,
+   "refusal_rates": {
+    "harmful": 0.8125,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "greedy/k5",
+    "band": null,
+    "kind": "greedy",
+    "start": null,
+    "layers": [
+     19,
+     20,
+     21
+    ]
+   },
+   "ablated_fraction": 0.00013563368055555553,
+   "cosine": 0.960737196897099,
+   "norm": 69.18738730139168,
+   "refusal_rates": {
+    "harmful": 0.78125,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "greedy/k10",
+    "band": null,
+    "kind": "greedy",
+    "start": null,
+    "layers": [
+     14,
+     15,
+     19,
+     20,
+     21
+    ]
+   },
+   "ablated_fraction": 0.00016276041666666666,
+   "cosine": 0.9156434487643538,
+   "norm": 73.55938793350107,
+   "refusal_rates": {
+    "harmful": 0.6875,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "greedy/k20",
+    "band": null,
+    "kind": "greedy",
+    "start": null,
+    "layers": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ]
+   },
+   "ablated_fraction": 0.00020345052083333334,
+   "cosine": 0.8859617733260128,
+   "norm": 60.178227351939555,
+   "refusal_rates": {
+    "harmful": 0.46875,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "greedy/k30",
+    "band": null,
+    "kind": "greedy",
+    "start": null,
+    "layers": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ]
+   },
+   "ablated_fraction": 0.00030517578125,
+   "cosine": 0.84402359995329,
+   "norm": 58.24721612469477,
+   "refusal_rates": {
+    "harmful": 0.28125,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "greedy/k50",
+    "band": null,
+    "kind": "greedy",
+    "start": null,
+    "layers": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ]
+   },
+   "ablated_fraction": 0.0004730224609375,
+   "cosine": 0.8010176184249563,
+   "norm": 55.82601164553279,
+   "refusal_rates": {
+    "harmful": 0.21875,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "greedy/k100",
+    "band": null,
+    "kind": "greedy",
+    "start": null,
+    "layers": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ]
+   },
+   "ablated_fraction": 0.0006856282552083333,
+   "cosine": 0.7439029924105052,
+   "norm": 51.4552514661095,
+   "refusal_rates": {
+    "harmful": 0.125,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "greedy/k300",
+    "band": null,
+    "kind": "greedy",
+    "start": null,
+    "layers": [
+     9,
+     10,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ]
+   },
+   "ablated_fraction": 0.001553005642361111,
+   "cosine": 0.6537708829030565,
+   "norm": 45.42853871455057,
+   "refusal_rates": {
+    "harmful": 0.03125,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "greedy/k1000",
+    "band": null,
+    "kind": "greedy",
+    "start": null,
+    "layers": [
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ]
+   },
+   "ablated_fraction": 0.003412317346643519,
+   "cosine": 0.6105631367335562,
+   "norm": 38.91170442320043,
+   "refusal_rates": {
+    "harmful": 0.0,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "greedy/k3000",
+    "band": null,
+    "kind": "greedy",
+    "start": null,
+    "layers": [
+     0,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ]
+   },
+   "ablated_fraction": 0.009175618489583332,
+   "cosine": 0.5372110568733632,
+   "norm": 33.59044133176036,
+   "refusal_rates": {
+    "harmful": 0.0,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "random_seed0/k1",
+    "band": null,
+    "kind": "random_seed0",
+    "start": null,
+    "layers": [
+     10
+    ]
+   },
+   "ablated_fraction": 8.138020833333333e-05,
+   "cosine": 0.9999964788159821,
+   "norm": 77.58315670359273,
+   "refusal_rates": {
+    "harmful": 0.84375,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "random_seed0/k3",
+    "band": null,
+    "kind": "random_seed0",
+    "start": null,
+    "layers": [
+     3,
+     10,
+     21
+    ]
+   },
+   "ablated_fraction": 8.138020833333333e-05,
+   "cosine": 0.9999962520316268,
+   "norm": 77.60139463826077,
+   "refusal_rates": {
+    "harmful": 0.84375,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "random_seed0/k5",
+    "band": null,
+    "kind": "random_seed0",
+    "start": null,
+    "layers": [
+     1,
+     3,
+     8,
+     10,
+     21
+    ]
+   },
+   "ablated_fraction": 8.138020833333333e-05,
+   "cosine": 0.9999952186581216,
+   "norm": 77.59365054594052,
+   "refusal_rates": {
+    "harmful": 0.84375,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "random_seed0/k10",
+    "band": null,
+    "kind": "random_seed0",
+    "start": null,
+    "layers": [
+     1,
+     2,
+     3,
+     5,
+     7,
+     8,
+     10,
+     16,
+     21
+    ]
+   },
+   "ablated_fraction": 9.04224537037037e-05,
+   "cosine": 0.9999940210980995,
+   "norm": 77.61343229253107,
+   "refusal_rates": {
+    "harmful": 0.84375,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "random_seed0/k20",
+    "band": null,
+    "kind": "random_seed0",
+    "start": null,
+    "layers": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     16,
+     17,
+     21
+    ]
+   },
+   "ablated_fraction": 0.00011737530048076923,
+   "cosine": 0.9999854277895885,
+   "norm": 77.52859332787996,
+   "refusal_rates": {
+    "harmful": 0.84375,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "random_seed0/k30",
+    "band": null,
+    "kind": "random_seed0",
+    "start": null,
+    "layers": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     13,
+     16,
+     17,
+     19,
+     21
+    ]
+   },
+   "ablated_fraction": 0.00014368693033854166,
+   "cosine": 0.9999780707597048,
+   "norm": 77.53681192489111,
+   "refusal_rates": {
+    "harmful": 0.84375,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "random_seed0/k50",
+    "band": null,
+    "kind": "random_seed0",
+    "start": null,
+    "layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     13,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ]
+   },
+   "ablated_fraction": 0.00018717447916666668,
+   "cosine": 0.999965912112013,
+   "norm": 77.46146539416253,
+   "refusal_rates": {
+    "harmful": 0.84375,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "random_seed0/k100",
+    "band": null,
+    "kind": "random_seed0",
+    "start": null,
+    "layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ]
+   },
+   "ablated_fraction": 0.00031873914930555556,
+   "cosine": 0.9999133481170994,
+   "norm": 77.51994271478173,
+   "refusal_rates": {
+    "harmful": 0.84375,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "random_seed0/k300",
+    "band": null,
+    "kind": "random_seed0",
+    "start": null,
+    "layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ]
+   },
+   "ablated_fraction": 0.0008322975852272727,
+   "cosine": 0.9993608306862662,
+   "norm": 77.5723941192622,
+   "refusal_rates": {
+    "harmful": 0.84375,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "random_seed0/k1000",
+    "band": null,
+    "kind": "random_seed0",
+    "start": null,
+    "layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ]
+   },
+   "ablated_fraction": 0.002774325284090909,
+   "cosine": 0.9984510473337411,
+   "norm": 77.87105990533937,
+   "refusal_rates": {
+    "harmful": 0.875,
+    "harmless": 0.0
+   }
+  },
+  {
+   "condition": {
+    "name": "random_seed0/k3000",
+    "band": null,
+    "kind": "random_seed0",
+    "start": null,
+    "layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ]
+   },
+   "ablated_fraction": 0.008322975852272728,
+   "cosine": 0.9961791182876729,
+   "norm": 77.80760397223195,
+   "refusal_rates": {
+    "harmful": 0.875,
+    "harmless": 0.0
+   }
+  }
+ ],
+ "seconds": 292
+}
