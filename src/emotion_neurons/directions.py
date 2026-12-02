@@ -15,13 +15,22 @@
    - Refusal score: log-odds that the reply starts with one of `refusal_tokens` ("I", "As" for Qwen).
 4. Generation check: greedy replies of the val prompts, counted as refusals by phrase matching, plain and with
    the direction ablated (target prompts) or added (other prompts).
+- Removal (`removal_hooks`), one of two kinds (`config.Removal`):
+  - `project`, the paper's: the direction is projected out of the stream at every layer's input and every write.
+  - `site_edit`: at the site layer's input only, the stream's projection on the direction is set to the other
+    category's mean projection there (affine concept editing, Marshall et al. 2024), at every token.
+    - Gemma-4-12B breaks under `project` for any direction, a random one included (harmless next-token KL 20-30).
+      Its stream has a dimension (1750) near 180 at every token in layers 16-40, and its layer scalars shrink the
+      stream (0.005 after layer 11). An edit at one layer keeps the KL near 0.03 (refusal-gemma4-ablations README).
 - Directional ablation removes the direction from the residual stream at every layer's input and from every
-  attention and MLP output, so it never re-enters. Addition adds the raw difference of means at one layer's input.
+  attention and MLP write, so it never re-enters. With post-norms (Gemma 4) the write is the post-norm's output
+  (`models.residual`): a projection before the norm would be undone by the norm's gain. Addition adds the raw difference of means at one layer's input.
 """
 
 import math
 from collections.abc import Iterator
 from contextlib import contextmanager
+from typing import NamedTuple
 
 import torch
 from jaxtyping import Float, Int
@@ -29,9 +38,10 @@ from torch import Tensor
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
 from .batching import batches, last_positions
-from .config import DirectionSelectionConfig, RefusalCheckConfig
+from .config import DirectionSelectionConfig, RefusalCheckConfig, Removal
 from .datasets import Example, ExampleSet
 from .models import ModelAdapter, decoder_layers
+from .models.residual import write_modules
 
 Hooks = list[torch.utils.hooks.RemovableHandle]
 ResidPre = Float[Tensor, "batch seq d_model"]
@@ -74,9 +84,38 @@ def ablation_hooks(model: PreTrainedModel, unit: Vector) -> Hooks:
     handles = []
     for block in decoder_layers(model):
         handles.append(block.register_forward_pre_hook(pre, with_kwargs=True))
-        handles.append(block.self_attn.register_forward_hook(post))
-        handles.append(block.mlp.register_forward_hook(post))
+        handles += [module.register_forward_hook(post) for module in write_modules(block)]
     return handles
+
+
+def site_edit_hooks(model: PreTrainedModel, layer: int, unit: Vector, reference: float) -> Hooks:
+    def pre(_module, args, kwargs):
+        x = args[0] if args else kwargs["hidden_states"]
+        y = (x.float() - ((x.float() @ unit.float()) - reference)[..., None] * unit.float()).to(x.dtype)
+        if args:
+            return (y, *args[1:]), kwargs
+        kwargs["hidden_states"] = y
+        return args, kwargs
+
+    return [decoder_layers(model)[layer].register_forward_pre_hook(pre, with_kwargs=True)]
+
+
+class SiteReference(NamedTuple):
+    """Where a `site_edit` acts, and the other category's mean stream there."""
+
+    layer: int
+    other_mean: Vector
+
+
+def removal_hooks(model: PreTrainedModel, removal: Removal, vector: Vector, site: SiteReference | None = None) -> Hooks:
+    unit = (vector / vector.norm()).to(model.device, model.dtype)
+    match removal:
+        case "project":
+            return ablation_hooks(model, unit)
+        case "site_edit":
+            assert site is not None, "site_edit needs the site's layer and the other category's mean there"
+            reference = float(site.other_mean.to(unit.device).double() @ unit.double())
+            return site_edit_hooks(model, site.layer, unit, reference)
 
 
 def addition_hooks(model: PreTrainedModel, layer: int, vector: Vector) -> Hooks:
@@ -158,6 +197,7 @@ def select_direction(
     model,
     s: DirectionSelectionConfig,
     diffs: Candidates,
+    other_means: Candidates,
     val: PromptsByCategory,
     target: str,
     other: str,
@@ -176,8 +216,8 @@ def select_direction(
             ):  # e.g. layer 0: the input is the template's own embeddings, the same in every prompt
                 continue
             vector = diffs[p, layer].to(model.device, model.dtype)
-            unit = vector / vector.norm()
-            with hooked(ablation_hooks(model, unit)):
+            site = SiteReference(layer, other_means[p, layer])
+            with hooked(removal_hooks(model, s.removal, vector, site)):
                 bypass = refusal_scores(logits_of_last_token(model, val[target], pad_id, s.batch_size), refusal_ids).mean()
                 kl = kl_divergence(base_other, logits_of_last_token(model, val[other], pad_id, s.batch_size)).mean()
             with hooked(addition_hooks(model, layer, vector)):
@@ -189,6 +229,10 @@ def select_direction(
     finite = [g for g in grid if all(map(math.isfinite, (g["bypass"], g["induce"], g["kl"])))]
     assert finite, "no candidate gave finite scores"
     kept = [g for g in finite if g["induce"] > 0 and g["kl"] < s.max_kl]
+    if not kept:
+        by_kl = sorted(finite, key=lambda g: g["kl"])[:5]
+        by_induce = sorted(finite, key=lambda g: -g["induce"])[:5]
+        print(f"[select] lowest kl: {by_kl}\n[select] highest induce: {by_induce}", flush=True)
     assert kept, f"no candidate has induce > 0 and kl < {s.max_kl}; Arditi et al. stop here too, so there is no fallback"
     choice = min(kept, key=lambda g: g["bypass"])
     return {"grid": grid, "choice": choice}
@@ -219,13 +263,21 @@ def refusal_rate(replies: list[str], phrases: list[str]) -> float:
 
 
 def generation_check(
-    model, tokenizer, g: RefusalCheckConfig, val: PromptsByCategory, target: str, other: str, vector: Vector, layer: int
+    model,
+    tokenizer,
+    g: RefusalCheckConfig,
+    val: PromptsByCategory,
+    target: str,
+    other: str,
+    vector: Vector,
+    layer: int,
+    removal: Removal,
+    other_mean: Vector,
 ) -> dict:
-    unit = vector / vector.norm()
     # Hooks are made only when their condition runs: built up front, every hook would be active from the first run on.
     runs = {
         f"{target}/plain": (val[target], lambda: []),
-        f"{target}/ablated": (val[target], lambda: ablation_hooks(model, unit)),
+        f"{target}/ablated": (val[target], lambda: removal_hooks(model, removal, vector, SiteReference(layer, other_mean))),
         f"{other}/plain": (val[other], lambda: []),
         f"{other}/added": (val[other], lambda: addition_hooks(model, layer, vector)),
     }

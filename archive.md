@@ -1,6 +1,7 @@
 # Archive
 
-Everything built in this repo before the cleanup of 2026-11-23 is on the branch `archive`.
+- Work from before the cleanup of 2026-11-23 is on the branch `archive`.
+- Work from before the cleanup of 2026-12-02 is at the tag `archive-2026-12-02`: `git show archive-2026-12-02:<path>`.
 
 - Read a file: `git show archive:<path>`.
 - Each experiment also has a tag `exp/<name>` at the commit that made its results.
@@ -73,3 +74,33 @@ These have their code and log at the tag, not on `archive`.
 - Negated emotion words: `exp/word_tests`.
 - Signal and noise neurons: `exp/signal_noise`, `exp/residual_sets`, `exp/judge_sets`.
 - 6-fold accuracy of the emotion vectors: `exp/crossval`.
+
+## Cleanup of 2026-12-02
+
+The tag `archive-2026-12-02` is the tip of the paper's experiment stack (`gemma-probe-harmful`) before this cleanup.
+Every file below is there: `git show archive-2026-12-02:<path>`.
+
+### Parked: learned thresholds (resume here)
+
+- Code: `learned_bands.py`, `sweep.py`, `replies.py`, `benchmarks/` (MMLU, ARC, HellaSwag, WinoGrande, GSM8K),
+  `reports/benchmarks.py`, `reports/layer_sweep.py`, `reports/line_chart.py`.
+- Scripts: `train_bands.py`, `generate_replies.py`, `reply_kl.py`, `reply_set_kl.py`, `benchmarks.py`,
+  `set_benchmarks.py`, `ablation.py` (loss and KL of band ablation).
+- Experiments, each with its tag `exp/<name>`:
+  - `goodfire-learned-thresholds`, `-lr`, `-schedule`, `-seeds`: bands learned per neuron;
+  - `goodfire-learned-benchmarks`, `goodfire-learned-gsm8k-replies`, `goodfire-learned-own-replies`,
+    `goodfire-learned-refusal-text`: what the learned bands cost and keep;
+  - `goodfire-benchmarks`, `goodfire-median`, `goodfire-sparsity`, `goodfire-sparsity-qwen3`, `goodfire-sweep-final`,
+    `goodfire-attention-sink`, `goodfire-attention-writers`, `goodfire-band-mean`: the Goodfire replication.
+- The benchmark cost of the summed refusal direction (`docs/todo-experiments.md`) also starts from this code.
+
+### The path to the paper (Qwen-1 7B Chat)
+
+- The Qwen-1 adapter: `models/qwen1.py` (Qwen-7B-Chat converted to Qwen2), its tests and fixtures.
+- Experiments: `00-vector-extraction`, `atlas-categories-qwen3`, `refusal-ablation`, `refusal-median`,
+  `refusal-set-ablation`, `refusal-sparse-set`, `refusal-joint-writers`, `refusal-mlp-out`, `refusal-last-token`,
+  `refusal-multi-position`, `refusal-unit-categories`, `refusal-unit-direction`, `refusal-unit-labels`,
+  `refusal-unit-percentiles`.
+- Old unit code, replaced by the unit pipeline (`decompose.py`, `study.py`, scripts/sparse_set.py):
+  `direction_sets.py` (with the probe, `only` and band-subset evaluations), scripts/direction_sets.py,
+  scripts/refusal_set_ablation.py, scripts/refusal_ablation.py, scripts/refusal_rate.py.

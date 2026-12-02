@@ -7,7 +7,7 @@
   - The first story batch ran 14 Opus agents (~1.25M tokens) and used ~95% of a 5-hour limit.
 - Use Sonnet or Opus only for work that needs judgment: design, debugging, analysis.
 - Parallel agents each get their own scratchpad subfolder; a shared one made agents overwrite each other.
-- GPU work (generation with Qwen, extraction, harvesting) runs on Colab, not through Claude.
+- GPU work runs on the machine's own GPUs (2 H200) or on Colab, not through Claude subagents.
 
 ## Pushing
 
@@ -37,6 +37,10 @@ These hold in code, docs, READMEs, PRs and commits.
 - Library code lives in `src/emotion_neurons/`. Scripts in `scripts/` stay thin: parse the config, call the library, save.
 - How emotion vectors are built is isolated in `emotion_neurons.vectors`.
   - Downstream code reads `EmotionVectors`, never a recipe. A new procedure is a new entry in `RECIPES`.
+- The unit pipeline reads one study YAML per model and direction (`config.DirectionStudyConfig`):
+  - scripts/sparse_set.py (greedy order), scripts/describe_direction.py (sweep, pick, judge), scripts/paper_ablations.py.
+  - A new model needs its poles (scripts/poles.py) and a site; a new direction type needs a behaviour in `config.study`.
+- How a layer writes into the stream differs between model families (post-norms, layer scalars): `models.residual`.
 - Tests in `tests/` check exact identities (hooks match a manual pass, quantiles match a sort).
 - Formatting: `scripts/git-hooks/pre-commit` sorts imports and runs `ruff format` on staged files.
   - Install it once per clone: `ln -s ../../scripts/git-hooks/pre-commit .git/hooks/pre-commit`.
@@ -55,9 +59,10 @@ These hold in code, docs, READMEs, PRs and commits.
   - `goodfire-band-mean` found it works better than the all-token mean: loss change +1.245 against +1.644 (p3/p97, all layers).
 - Commit messages carry the key numbers, so a later run can be checked against them.
 
-## Running on Colab
+## Running GPU work
 
-- Use the `colab-experiments` skill: the dependency rules, the notebook loop and how to verify a run.
+- Local GPUs: run scripts with `CUDA_VISIBLE_DEVICES` set, logs in the experiment's `logs/`.
+- Colab: use the `colab-experiments` skill: the dependency rules, the notebook loop and how to verify a run.
 - After a run, wait 5 minutes before releasing the runtime, even when told to release it, so a follow-up can still use it.
 - Large outputs go to `runs/` (gitignored) and to S3; small ones to the experiment folder itself (committed).
   - Public copies for collaborators: `scripts/fetch_runs.sh`.
@@ -65,6 +70,8 @@ These hold in code, docs, READMEs, PRs and commits.
 ## Archive
 
 - The branch `archive` holds all work from before the cleanup of 2026-11-23. `archive.md` indexes it.
+- The tag `archive-2026-12-02` holds the work removed in the cleanup of 2026-12-02: learned thresholds and the
+  benchmarks (parked, to resume), the Qwen-1 adapter, and the experiments on the path to the paper.
 - Before you build a feature, read `archive.md`. If the feature exists there, start from that code.
 - Archived features:
   - greedy neuron sets for an emotion write or a direction (`sparse/`);

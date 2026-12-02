@@ -85,7 +85,8 @@ class DirectionMethod:
         s = self.cfg.direction.selection
         refusal_ids = refusal_token_ids(tokenizer, s.refusal_tokens)
         val = val_prompts(self.cfg, tokenizer, self.adapter)
-        selection = select_direction(model, s, diffs, val, target, other, refusal_ids, tokenizer.pad_token_id)
+        other_means = candidates.means[list(self.cfg.data.categories).index(other)].double()
+        selection = select_direction(model, s, diffs, other_means, val, target, other, refusal_ids, tokenizer.pad_token_id)
         choice = selection["choice"]
         vector = diffs[choice["position"], choice["layer"]].to(model.dtype)
         print(
@@ -110,12 +111,15 @@ class DirectionMethod:
     def check(self) -> None:
         model, tokenizer = self.loaded
         summary = json.loads((self.cfg.result_dir / "direction.json").read_text())
-        vector = DirectionCandidates.load(self.cfg.result_dir).chosen().to(model.device, model.dtype)
+        candidates = DirectionCandidates.load(self.cfg.result_dir)
+        vector = candidates.chosen().to(model.device, model.dtype)
         target, other = target_and_other(self.cfg)
+        choice = summary["choice"]
+        other_mean = candidates.means[list(self.cfg.data.categories).index(other), choice["position"], choice["layer"]]
         val = val_prompts(self.cfg, tokenizer, self.adapter)
-        result = generation_check(
-            model, tokenizer, self.cfg.direction.refusal_check, val, target, other, vector, summary["choice"]["layer"]
-        )
+        removal = self.cfg.direction.selection.removal
+        g = self.cfg.direction.refusal_check
+        result = generation_check(model, tokenizer, g, val, target, other, vector, choice["layer"], removal, other_mean)
         summary["refusal_rates"] = {k: v["refusal_rate"] for k, v in result.items()}
         (self.cfg.result_dir / "direction.json").write_text(json.dumps(summary, indent=1))
         (self.cfg.result_dir / "replies.json").write_text(json.dumps({k: v["replies"] for k, v in result.items()}, indent=1))

@@ -1,0 +1,116 @@
+"""Typed run configs: a small shared base, and one module per kind of run.
+
+- `base`: `RunConfig` (run id, model, device, folders), the model union and the writers (MLP neurons, attention writers).
+- `data`: emotion stories, instructions per category, general text.
+- `extraction`: scripts/extract.py, emotion vectors or a difference-of-means direction such as refusal.
+- `poles`: scripts/poles.py, unit quantiles over general text, and what an ablated unit is set to.
+- `study`: one direction on one model, read by the unit pipeline (sparse_set.py, describe_direction.py, paper_ablations.py).
+- Every name is re-exported here, so `from emotion_neurons.config import X` works for any of them.
+"""
+
+from .base import (
+    AttnWriter,
+    HFModel,
+    MlpWriter,
+    ModelConfig,
+    RunConfig,
+    Section,
+    Writer,
+    hf_shorthand,
+    load_run_config,
+)
+from .data import CorpusConfig, DataConfig, InstructionsData, InstructionSplits, StoriesData, TextSample
+from .extraction import (
+    Baseline,
+    DirectionExtraction,
+    DirectionSelectionConfig,
+    DirectionTokensConfig,
+    EmotionVectorsExtraction,
+    ExtractConfig,
+    Extraction,
+    ExtractionRunConfig,
+    RefusalCheckConfig,
+    Removal,
+    Step,
+    StoryTokensConfig,
+    Variant,
+    VectorsConfig,
+)
+from .poles import (
+    AllPositions,
+    AllTokensMean,
+    BandMean,
+    BandPoles,
+    MeanConfig,
+    PolesConfig,
+    PolesRunConfig,
+    PositionsConfig,
+    SkipFirst,
+)
+from .study import (
+    BandConfig,
+    Behaviour,
+    DescribeConfig,
+    DirectionStudyConfig,
+    EmotionBehaviour,
+    JudgedPrompts,
+    OrderConfig,
+    Poles,
+    ReadSite,
+    RefusalBehaviour,
+    SetMedianConfig,
+    SweepConfig,
+)
+
+__all__ = [
+    "AllPositions",
+    "AllTokensMean",
+    "AttnWriter",
+    "BandConfig",
+    "BandMean",
+    "BandPoles",
+    "Baseline",
+    "Behaviour",
+    "CorpusConfig",
+    "DataConfig",
+    "DescribeConfig",
+    "DirectionExtraction",
+    "DirectionSelectionConfig",
+    "DirectionStudyConfig",
+    "DirectionTokensConfig",
+    "EmotionBehaviour",
+    "EmotionVectorsExtraction",
+    "ExtractConfig",
+    "Extraction",
+    "ExtractionRunConfig",
+    "HFModel",
+    "InstructionSplits",
+    "InstructionsData",
+    "JudgedPrompts",
+    "MeanConfig",
+    "MlpWriter",
+    "ModelConfig",
+    "OrderConfig",
+    "Poles",
+    "PolesConfig",
+    "PolesRunConfig",
+    "PositionsConfig",
+    "ReadSite",
+    "RefusalBehaviour",
+    "RefusalCheckConfig",
+    "Removal",
+    "RunConfig",
+    "Section",
+    "SetMedianConfig",
+    "SkipFirst",
+    "Step",
+    "StoriesData",
+    "StoryTokensConfig",
+    "SweepConfig",
+    "TextSample",
+    "Variant",
+    "VectorsConfig",
+    "Writer",
+    "hf_shorthand",
+    "load_run_config",
+]

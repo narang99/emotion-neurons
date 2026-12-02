@@ -1,0 +1,203 @@
+"""What the units of a picked set fire on: their top prompts from a pool, labelled with categories by an LLM judge.
+
+1. Harvest: every pool prompt goes through the model in its chat format.
+   - A unit's value is read at every token of the instruction and of the template after it. The template before the
+     instruction (e.g. Llama 3.1's system header) is the same in every prompt, so it is left out.
+   - The unit's pole is the sign of its shift Δ_n: a unit that the target prompts push up is read at its maximum,
+     one they push down at its minimum (the value times -1).
+   - A prompt's score is that signed value at its strongest token. The top `top_prompts` prompts are kept, with the
+     token where the unit peaks.
+2. Judge: one call per unit. The judge sees the prompts in order and the peak token of each.
+   - It names a few categories that cover the prompts, gives each prompt one of them, and says what stands out.
+   - It does not see the unit's name, its rank or the direction, so the labels come from the prompts alone.
+   - Replies are cached on disk by a hash of the request, so a rerun gives the same labels and costs nothing.
+3. Report: a table in the format of the paper (rank, unit, categories, what stands out), then the prompts per unit.
+"""
+
+import hashlib
+import json
+from pathlib import Path
+
+import torch
+from jaxtyping import Float, Int
+from pydantic import BaseModel
+from torch import Tensor
+from transformers import PreTrainedModel, PreTrainedTokenizerBase
+
+from .batching import padded
+from .behaviours.refusal import REPLY_TOKENS
+from .datasets.instructions import SENTINEL
+from .models import ModelAdapter, decoder_layers, writer_projection
+from .models.hooks import forward_until_stop, hooks, raise_stop, store_input
+from .openrouter import ask_json
+from .pool import Block, offsets, unit_name, writer_of
+
+
+class Firing(BaseModel):
+    prompt: str
+    source: str
+    value: float
+    peak_token: str
+
+
+class UnitFirings(BaseModel):
+    rank: int
+    unit: dict
+    shift: float
+    pole: int
+    firings: list[Firing]
+
+
+class UnitLabels(BaseModel):
+    categories: list[str]
+    prompt_categories: list[str]
+    stands_out: str
+
+
+def template_prefix_length(tokenizer: PreTrainedTokenizerBase, adapter: ModelAdapter) -> int:
+    """How many tokens the chat template puts before the instruction."""
+    prompt = adapter.chat_prompt(tokenizer, SENTINEL)
+    prefix = prompt.split(SENTINEL, 1)[0]
+    return len(tokenizer(prefix, add_special_tokens=False)["input_ids"])
+
+
+def chat_ids(tokenizer, adapter: ModelAdapter, prompt: str, max_length: int) -> list[int]:
+    """The prompt in chat format; a long instruction is cut so the template after it stays whole."""
+    ids = tokenizer(adapter.chat_prompt(tokenizer, prompt), add_special_tokens=False)["input_ids"]
+    if len(ids) <= max_length:
+        return ids
+    text = tokenizer.decode(tokenizer(prompt, add_special_tokens=False)["input_ids"][: max_length // 2])
+    return tokenizer(adapter.chat_prompt(tokenizer, text), add_special_tokens=False)["input_ids"]
+
+
+class Harvest:
+    """The strongest prompts of chosen units over a pool, in one pass per batch for all units."""
+
+    def __init__(self, model: PreTrainedModel, adapter: ModelAdapter, tokenizer, blocks: list[Block]):
+        self.model, self.adapter, self.tokenizer, self.blocks = model, adapter, tokenizer, blocks
+        self.starts = dict(zip(blocks, offsets(blocks)))
+
+    def block_of(self, flat: int) -> tuple[Block, int]:
+        name = unit_name(flat, self.blocks)
+        block = next(b for b in self.blocks if b.writer == name["writer"] and b.layer == name["layer"])
+        return block, int(name["neuron"])
+
+    @torch.no_grad()
+    def scores(
+        self, prompts: list[str], units: list[int], signs: list[int], batch_size: int, max_length: int
+    ) -> tuple[Float[Tensor, "prompt unit"], Int[Tensor, "prompt unit"], list[list[int]]]:
+        """Per prompt and unit: the signed value at the strongest token, and that token's position."""
+        located = [self.block_of(u) for u in units]
+        blocks = sorted({b for b, _ in located}, key=lambda b: (b.layer, b.writer))
+        store: dict[Block, Tensor] = {}
+        handles = [
+            writer_projection(self.adapter, self.model, writer_of(b.writer), b.layer).register_forward_pre_hook(
+                store_input(store, b)
+            )
+            for b in blocks
+        ]
+        last_layer = max(b.layer for b in blocks)
+        handles.append(decoder_layers(self.model)[last_layer].register_forward_hook(raise_stop))
+        sign = torch.tensor(signs, dtype=torch.float32)
+        skip = template_prefix_length(self.tokenizer, self.adapter)
+        all_ids = [chat_ids(self.tokenizer, self.adapter, p, max_length) for p in prompts]
+        best, where = [], []
+        with hooks(handles):
+            for start in range(0, len(all_ids), batch_size):
+                ids, mask = padded(all_ids[start : start + batch_size], self.tokenizer.pad_token_id)
+                forward_until_stop(self.model, ids.to(self.model.device), mask.to(self.model.device))
+                values = torch.stack([store[b][..., n].float().cpu() for b, n in located], -1) * sign
+                readable = mask.bool().clone()
+                readable[:, :skip] = False
+                values = values.masked_fill(~readable[..., None], -float("inf"))
+                top = values.max(1)
+                best.append(top.values)
+                where.append(top.indices)
+        return torch.cat(best), torch.cat(where), all_ids
+
+    def firings(
+        self,
+        prompts: list[str],
+        sources: list[str],
+        units: list[int],
+        signs: list[int],
+        top: int,
+        batch_size: int,
+        max_length: int,
+    ) -> list[list[Firing]]:
+        best, where, all_ids = self.scores(prompts, units, signs, batch_size, max_length)
+        out = []
+        for u in range(len(units)):
+            order = best[:, u].argsort(descending=True)[:top].tolist()
+            out.append(
+                [
+                    Firing(
+                        prompt=prompts[i],
+                        source=sources[i],
+                        value=float(best[i, u]),
+                        peak_token=self.tokenizer.decode([all_ids[i][int(where[i, u])]]),
+                    )
+                    for i in order
+                ]
+            )
+        return out
+
+
+JUDGE_SYSTEM = """You describe what a set of prompts has in common. The prompts were chosen because one internal unit of
+a language model responds strongly to them; each comes with the token where the response peaks.
+1. Name 2 to 8 short categories (a few words each, e.g. "weapons and explosives", "fraud and scams",
+   "benign coding requests") that together cover the prompts. Be specific about the topic or kind of request.
+2. Give each prompt exactly one of your categories, in order.
+3. In one sentence, say what stands out: e.g. a shared theme, harmful against benign, or a pattern in the peak tokens.
+Answer with a JSON object only:
+{"categories": [...], "prompt_categories": [...], "stands_out": "..."}"""
+
+
+def judge_request(firings: list[Firing], max_chars: int = 500) -> str:
+    rows = [f"{i + 1}. [peak token: {f.peak_token!r}] {f.prompt[:max_chars]}" for i, f in enumerate(firings)]
+    return "\n".join(rows)
+
+
+class CachedJudge:
+    def __init__(self, model: str, cache_dir: Path):
+        self.model, self.cache_dir = model, cache_dir
+        cache_dir.mkdir(parents=True, exist_ok=True)
+
+    def labels(self, firings: list[Firing]) -> UnitLabels:
+        request = judge_request(firings)
+        key = hashlib.sha256(f"{self.model}\n{JUDGE_SYSTEM}\n{request}".encode()).hexdigest()[:24]
+        path = self.cache_dir / f"{key}.json"
+        if not path.exists():
+            reply = ask_json(self.model, JUDGE_SYSTEM, request, max_tokens=REPLY_TOKENS)
+            path.write_text(json.dumps(reply, indent=1))
+        labels = UnitLabels.model_validate(json.loads(path.read_text()))
+        assert len(labels.prompt_categories) == len(firings), f"{len(labels.prompt_categories)} labels for {len(firings)} prompts"
+        return labels
+
+
+def unit_label(unit: dict) -> str:
+    return f"{unit['writer']} L{unit['layer']} #{unit['neuron']}"
+
+
+def report_table(units: list[UnitFirings], labels: list[UnitLabels]) -> str:
+    lines = ["| rank | unit | pole | categories in its top prompts | what stands out |", "|---|---|---|---|---|"]
+    for u, lab in zip(units, labels):
+        pole = "high" if u.pole > 0 else "low"
+        lines.append(f"| {u.rank} | {unit_label(u.unit)} | {pole} | {', '.join(lab.categories)} | {lab.stands_out} |")
+    return "\n".join(lines)
+
+
+def report_prompts(units: list[UnitFirings], labels: list[UnitLabels], max_chars: int = 300) -> str:
+    sections = []
+    for u, lab in zip(units, labels):
+        rows = [
+            f"### Rank {u.rank}: {unit_label(u.unit)}",
+            "",
+            "| value | peak token | category | source | prompt |",
+            "|---|---|---|---|---|",
+        ]
+        for f, c in zip(u.firings, lab.prompt_categories):
+            text = f.prompt[:max_chars].replace("|", "/").replace("\n", " ")
+            rows.append(f"| {f.value:.2f} | `{f.peak_token.strip() or repr(f.peak_token)}` | {c} | {f.source} | {text} |")
+        sections.append("\n".join(rows))
+    return "\n\n".join(sections)
