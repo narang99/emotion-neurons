@@ -28,6 +28,7 @@ from transformers import PreTrainedModel, PreTrainedTokenizerBase
 from .batching import batches
 from .config import ExtractionRunConfig
 from .datasets import InstructionSet
+from .direction_files import DirectionCandidates
 from .emotions import EMOTIONS
 from .models import ModelAdapter, read_layer, read_resid_pre
 from .texts import load_stories
@@ -113,7 +114,7 @@ def direction_token_scores(
     tokens = cfg.direction.tokens
     choice = json.loads((cfg.result_dir / "direction.json").read_text())["choice"]
     replies = json.loads((cfg.result_dir / "replies.json").read_text())
-    unit = torch.nn.functional.normalize(load_file(str(cfg.result_dir / "direction.safetensors"))["direction"].double(), dim=0)
+    unit = torch.nn.functional.normalize(DirectionCandidates.load(cfg.result_dir).chosen().double(), dim=0)
     instructions = InstructionSet(cfg.instructions)
     unit = unit.to(model.device)
     items = []

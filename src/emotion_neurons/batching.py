@@ -52,8 +52,12 @@ def position_mask(positions: list[list[int]], width: int) -> Bool[Tensor, "batch
 
 
 def last_positions(attention_mask: Int[Tensor, "batch seq"]) -> Int[Tensor, " batch"]:
-    """The last real position of each right-padded row."""
-    return attention_mask.sum(1) - 1
+    """The last real position of each row, for left or right padding.
+
+    The column index where the mask is 1, maxed over the row: n - 1 for right padding, width - 1 for left.
+    """
+    columns = torch.arange(attention_mask.shape[1], device=attention_mask.device)
+    return (attention_mask * columns).amax(1)
 
 
 def longest_first(rows: list[list[int]]) -> list[int]:
