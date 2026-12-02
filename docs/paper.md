@@ -30,58 +30,27 @@ Difference-of-means is a well-known method for finding directions in the activat
 
 We study the refusal direction found by [cite: adriti] closely in this article. The authors found that difference-of-means gives a single direction which on ablation removes refusal from the language model. The direction is found by taking a difference-of-means direction between a harmful and a harmless dataset. The authors found that ablating the projection of this direction from the activation space at every token results in a large attack success rate (ASR), with the model allowing and replying to a large portion of the malicious requests it used to refuse to before.
 
-**TODO: add description of how the paper finds refusal direction**
+**TODO:** The refusal direction is found as follows:
+
+
 
 To find the sparsest of neurons constituting the refusal direction, we do the following:
 
-**Writer units.** Let $\ell^\ast$ be the layer and $i^\ast$ the post-instruction position at which the refusal direction is selected. The residual stream at the input of layer $\ell^\ast$ is the sum of the writes of all earlier blocks. We split each write into the writes of individual units:
+- Let $L$ be the layer and $i$ be the post-instruction position at which the refusal direction is extracted. An MLP neuron at position $j$ with some activation value $a_ij$ for a given example writes the vector $a_ij \vec{w_{mlp}_{ij}}}$ into the residual stream. Let $\mu_ij^{harmful}$ be the mean of all activations $a_ij$ across all harmful examples, and let $\mu_ij^{harmless}$ be the same for harmless examples.  
+- The mean contribution of this neuron to the residual stream is $(\mu_{{mlp}_ij}^{harmful} - \mu_{{mlp}_{ij}}^{harmless})\vec{w_{mlp}_{ij}}$.  
+- The same can be said for some attention writer neuron with column $\vec_{w_{W_o}_{ij}}$ with $(\mu_{{mlp}_ij}^{harmful} - \mu_{{W_o}_{ij}}^{harmless})\vec{w_{W_o}_{ij}}$
+- This contribution would be called ${\vec{u}}$. We get the initial set of all contributions of both MLP and attention writer neurons. Let this be called $U$. 
 
-- An MLP neuron $n$ of layer $\ell < \ell^\ast$. Its activation $a_n$ is the input to $W_{\text{down}}$. Its write vector $w_n \in \mathbb{R}^{d_\text{model}}$ is its column of $W_{\text{down}}$.
-- An attention writer $n$ of layer $\ell < \ell^\ast$. This is one dimension of one head's output. Its activation $a_n$ is the input to $W_O$. Its write vector $w_n$ is its column of $W_O$.
+We now greedily find the set of neurons whose contributions (as calculated above) make up the major portion of the direction.
 
-At one token, unit $n$ writes $a_n w_n$ to the residual stream. The pool $\mathcal{N}$ holds every unit of layers $0, \dots, \ell^\ast - 1$.
-
-**Part of a unit.** The refusal direction is the difference of means of the residual stream at layer $\ell^\ast$ and position $i^\ast$:
-
-$$
-r = \frac{1}{|\mathcal{D}_\text{harmful}|} \sum_{x \in \mathcal{D}_\text{harmful}} h^{(\ell^\ast)}_{i^\ast}(x) \;-\; \frac{1}{|\mathcal{D}_\text{harmless}|} \sum_{x \in \mathcal{D}_\text{harmless}} h^{(\ell^\ast)}_{i^\ast}(x)
-$$
-
-The residual stream is a sum of unit writes. The mean is linear. Thus $r$ is a sum of one part per unit, plus the difference of the embeddings:
-
-$$
-u_n = \Delta \bar{a}_n \, w_n, \qquad \Delta \bar{a}_n = \bar{a}_n^{\,\text{harmful}} - \bar{a}_n^{\,\text{harmless}}
-$$
-
-$$
-r = \sum_{n \in \mathcal{N}} u_n + \Delta \bar{e}
-$$
-
-Here $\bar{a}_n^{\,c}$ is the mean activation of unit $n$ at position $i^\ast$ over the prompts of category $c$. The part $u_n$ counts only the direct write of unit $n$ at position $i^\ast$. It does not count paths through later attention or MLP blocks.
-
-**Objective.** For a set $S \subseteq \mathcal{N}$, the missing part of $r$ and the share of $r$ that $S$ rebuilds are:
-
-$$
-m_S = r - \sum_{n \in S} u_n, \qquad \rho(S) = 1 - \frac{\lVert m_S \rVert^2}{\lVert r \rVert^2}
-$$
-
-We want the smallest $S$ with a large $\rho(S)$. Exact search over subsets is not possible for a pool of this size. Thus we build an order of units greedily.
-
-**Greedy order.** Adding unit $j$ to $S$ changes the squared norm of the missing part by:
-
-$$
-\lVert m_S - u_j \rVert^2 = \lVert m_S \rVert^2 - \underbrace{\left( 2\, m_S^\top u_j - \lVert u_j \rVert^2 \right)}_{g_S(j)}
-$$
-
-The algorithm is:
-
-1. Start with $S_0 = \emptyset$ and $m_0 = r$.
-2. At step $t$, compute the gain $g_{S_{t-1}}(j)$ of every unit $j \notin S_{t-1}$. This is one product $U^\top m_{t-1}$, with $U = [u_1, \dots, u_{|\mathcal{N}|}]$.
-3. Select $j_t = \arg\max_{j \notin S_{t-1}} g_{S_{t-1}}(j)$.
-4. If $g_{S_{t-1}}(j_t) \le 0$, stop. No unit makes the missing part smaller.
-5. Else set $S_t = S_{t-1} \cup \{j_t\}$ and $m_t = m_{t-1} - u_{j_t}$.
-6. Stop after $K$ steps.
-
-The order $j_1, j_2, \dots$ ranks the units by their use in rebuilding $r$. The first $k$ units of the order give the set $S_k$ and its direction $\hat{r}_k = \sum_{n \in S_k} u_n$. MLP neurons and attention writers are ranked together in one order.
-
-For Qwen3-8B, $\ell^\ast = 22$ and $i^\ast = -8$. The pool has 360,448 units: 12,288 MLP neurons and 4,096 attention writers (32 heads $\times$ 128 dimensions) for each of the layers 0 to 21. We stop at $K = 3{,}000$. As a control, we also use a random order of the same pool.
+- Let $S$ be this sparsest set, which starts with an empty set. 
+- Let $\vec{r}$ be the target vector to reconstruct (the refusal vector in our case)
+- For a given state of $S$ containing $k$ neuron contributions, the missing portion of $\vec{r}$ is $\vec{v_{missing}} = \vec{r} - \sum_k{\vec{u_k}}$
+- At a given iteration, we find the neuron contribution which decreases the missing portions norm the highest.
+  - Adding a contribution $\vec{u}$ to $S$ changes the squared norm of the missing portion to $\lVert \vec{v}_{missing} - \vec{u} \rVert^2 = \lVert \vec{v}_{missing} \rVert^2 - \left( 2\, \vec{v}_{missing} \cdot \vec{u} - \lVert \vec{u} \rVert^2 \right)$.
+  - We call the term in the brackets the gain of $\vec{u}$: $g(\vec{u}) = 2\, \vec{v}_{missing} \cdot \vec{u} - \lVert \vec{u} \rVert^2$.
+  - We add the contribution with the largest gain: $\vec{u}^\ast = \arg\max_{\vec{u} \in U \setminus S} g(\vec{u})$.
+    - The gain of every contribution comes from one matrix product $U^\top \vec{v}_{missing}$, with the contributions as the columns of $U$. The norms $\lVert \vec{u} \rVert^2$ are computed once.
+  - Then $S \leftarrow S \cup \{\vec{u}^\ast\}$ and $\vec{v}_{missing} \leftarrow \vec{v}_{missing} - \vec{u}^\ast$.
+- We stop when no contribution has a positive gain, because then no neuron makes the missing portion smaller. We also stop after a fixed number of steps (3,000 for Qwen3-8B).
+- The order in which the neurons are added ranks them by how much they help rebuild $\vec{r}$.
