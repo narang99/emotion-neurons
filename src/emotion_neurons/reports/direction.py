@@ -55,7 +55,6 @@ class DirectionReport(BaseModel):
     n_val: int
     max_kl: float
     choice: Choice
-    filtered_out_all: bool
     conditions: list[Condition]
     replies: list[ReplyGroup]
     token_views: list[TokenView]
@@ -115,7 +114,6 @@ def build_direction_report(cfg: ExtractionRunConfig) -> DirectionReport:
         n_val=summary["n_val"],
         max_kl=max_kl,
         choice=Choice(**summary["choice"]),
-        filtered_out_all=summary["filtered_out_all"],
         conditions=conditions(summary, target, other),
         replies=reply_groups(cfg, replies),
         token_views=token_views(cfg),
