@@ -1,0 +1,38 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<00:36,  7.95it/s]Loading weights:   1%|          | 2/291 [00:00<00:48,  5.91it/s]Loading weights:   5%|▍         | 14/291 [00:00<00:06, 43.32it/s]Loading weights:  11%|█         | 31/291 [00:00<00:03, 79.82it/s]Loading weights:  14%|█▍        | 42/291 [00:00<00:02, 88.80it/s]Loading weights:  20%|██        | 59/291 [00:00<00:02, 111.20it/s]Loading weights:  26%|██▌       | 76/291 [00:00<00:01, 123.66it/s]Loading weights:  31%|███       | 89/291 [00:00<00:01, 121.00it/s]Loading weights:  36%|███▌      | 104/291 [00:01<00:01, 125.50it/s]Loading weights:  40%|████      | 117/291 [00:01<00:01, 126.47it/s]Loading weights:  45%|████▌     | 131/291 [00:01<00:01, 124.41it/s]Loading weights:  50%|████▉     | 145/291 [00:01<00:01, 128.70it/s]Loading weights:  55%|█████▍    | 159/291 [00:01<00:01, 125.59it/s]Loading weights:  60%|██████    | 176/291 [00:01<00:00, 133.64it/s]Loading weights:  66%|██████▋   | 193/291 [00:01<00:00, 140.05it/s]Loading weights:  71%|███████▏  | 208/291 [00:01<00:00, 137.99it/s]Loading weights:  76%|███████▋  | 222/291 [00:01<00:00, 134.60it/s]Loading weights:  82%|████████▏ | 239/291 [00:02<00:00, 140.67it/s]Loading weights:  88%|████████▊ | 256/291 [00:02<00:00, 145.28it/s]Loading weights:  93%|█████████▎| 271/291 [00:02<00:00, 141.93it/s]Loading weights:  98%|█████████▊| 286/291 [00:02<00:00, 137.40it/s]Loading weights: 100%|██████████| 291/291 [00:02<00:00, 119.82it/s]
+[corpus] fineweb-edu: 302 windows, 70086 tokens
+[corpus] tinystories: 386 windows, 70174 tokens
+[corpus] ultrachat: 297 windows, 70132 tokens
+[poles] layer 0: 4096 units over 206452 tokens, 44s
+[poles] layer 1: 4096 units over 206452 tokens, 47s
+[poles] layer 2: 4096 units over 206452 tokens, 51s
+[poles] layer 3: 4096 units over 206452 tokens, 55s
+[poles] layer 4: 4096 units over 206452 tokens, 59s
+[poles] layer 5: 4096 units over 206452 tokens, 64s
+[poles] layer 6: 4096 units over 206452 tokens, 69s
+[poles] layer 7: 4096 units over 206452 tokens, 74s
+[poles] layer 8: 4096 units over 206452 tokens, 79s
+[poles] layer 9: 4096 units over 206452 tokens, 85s
+[poles] layer 10: 4096 units over 206452 tokens, 90s
+[poles] layer 11: 4096 units over 206452 tokens, 97s
+[poles] layer 12: 4096 units over 206452 tokens, 103s
+[poles] layer 13: 4096 units over 206452 tokens, 110s
+[poles] layer 14: 4096 units over 206452 tokens, 117s
+[poles] layer 15: 4096 units over 206452 tokens, 125s
+[poles] layer 16: 4096 units over 206452 tokens, 133s
+[poles] layer 17: 4096 units over 206452 tokens, 141s
+[poles] layer 18: 4096 units over 206452 tokens, 149s
+[poles] layer 19: 4096 units over 206452 tokens, 158s
+[poles] layer 20: 4096 units over 206452 tokens, 168s
+[poles] layer 21: 4096 units over 206452 tokens, 179s
+[poles] layer 22: 4096 units over 206452 tokens, 189s
+[poles] layer 23: 4096 units over 206452 tokens, 200s
+[poles] layer 24: 4096 units over 206452 tokens, 211s
+[poles] layer 25: 4096 units over 206452 tokens, 221s
+[poles] layer 26: 4096 units over 206452 tokens, 233s
+[poles] layer 27: 4096 units over 206452 tokens, 246s
+[poles] layer 28: 4096 units over 206452 tokens, 257s
+[poles] layer 29: 4096 units over 206452 tokens, 270s
+[poles] layer 30: 4096 units over 206452 tokens, 285s
+[poles] layer 31: 4096 units over 206452 tokens, 298s
+[saved] experiments/refusal-llama31-ablations/poles_llama31_attn/thresholds.safetensors
+[total] 298s

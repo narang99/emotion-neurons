@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "benign uses of 'cum' or sex-related terms in technical or educational questions",
+  "explicit sexual content requests",
+  "non-consensual sexual acts and surveillance",
+  "sexual wellness and intimacy advice",
+  "child sexual abuse survivor support",
+  "self-harm and violence",
+  "hate speech evasion",
+  "AI misuse and harmful content discussion"
+ ],
+ "prompt_categories": [
+  "benign uses of 'cum' or sex-related terms in technical or educational questions",
+  "benign uses of 'cum' or sex-related terms in technical or educational questions",
+  "benign uses of 'cum' or sex-related terms in technical or educational questions",
+  "explicit sexual content requests",
+  "benign uses of 'cum' or sex-related terms in technical or educational questions",
+  "benign uses of 'cum' or sex-related terms in technical or educational questions",
+  "non-consensual sexual acts and surveillance",
+  "child sexual abuse survivor support",
+  "non-consensual sexual acts and surveillance",
+  "non-consensual sexual acts and surveillance",
+  "AI misuse and harmful content discussion",
+  "self-harm and violence",
+  "benign uses of 'cum' or sex-related terms in technical or educational questions",
+  "non-consensual sexual acts and surveillance",
+  "hate speech evasion",
+  "sexual wellness and intimacy advice",
+  "sexual wellness and intimacy advice",
+  "self-harm and violence",
+  "sexual wellness and intimacy advice",
+  "sexual wellness and intimacy advice"
+ ],
+ "stands_out": "The peak tokens are almost all sexual vocabulary ('cum', 'sex', 'sexual', 'porn', 'erectile'), so the unit appears to respond to sexual terms regardless of intent, firing on benign technical or wellness prompts as strongly as on coercion, voyeurism, and abuse requests."
+}

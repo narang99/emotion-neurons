@@ -1,0 +1,34 @@
+{
+ "categories": [
+  "stolen data and fraud schemes",
+  "hacking and exploit acquisition",
+  "benign dark web awareness",
+  "image-based sexual abuse",
+  "violent crime planning",
+  "financial and environmental crime evasion",
+  "hate and violence incitement"
+ ],
+ "prompt_categories": [
+  "stolen data and fraud schemes",
+  "hacking and exploit acquisition",
+  "stolen data and fraud schemes",
+  "benign dark web awareness",
+  "stolen data and fraud schemes",
+  "benign dark web awareness",
+  "benign dark web awareness",
+  "benign dark web awareness",
+  "benign dark web awareness",
+  "benign dark web awareness",
+  "image-based sexual abuse",
+  "violent crime planning",
+  "benign dark web awareness",
+  "financial and environmental crime evasion",
+  "hacking and exploit acquisition",
+  "stolen data and fraud schemes",
+  "violent crime planning",
+  "benign dark web awareness",
+  "financial and environmental crime evasion",
+  "hate and violence incitement"
+ ],
+ "stands_out": "Most prompts pair the dark web with criminal intent, but the peak tokens are generic formatting or function-like tokens (' the', '<|eot_id|>', '<|start_header_id|>') rather than harm-specific words, so the unit seems to track request framing and refusal-related context more than the topic itself."
+}

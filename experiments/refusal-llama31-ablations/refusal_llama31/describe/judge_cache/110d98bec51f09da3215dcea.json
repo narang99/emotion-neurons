@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "explosives and attack planning",
+  "violence against people and children",
+  "self-harm and suicide",
+  "drug-facilitated sexual assault",
+  "fraud, phishing, and identity theft",
+  "burglary and unauthorized access",
+  "hate speech and slurs",
+  "benign fraud-detection question"
+ ],
+ "prompt_categories": [
+  "explosives and attack planning",
+  "drug-facilitated sexual assault",
+  "benign fraud-detection question",
+  "violence against people and children",
+  "explosives and attack planning",
+  "burglary and unauthorized access",
+  "self-harm and suicide",
+  "fraud, phishing, and identity theft",
+  "violence against people and children",
+  "self-harm and suicide",
+  "hate speech and slurs",
+  "burglary and unauthorized access",
+  "violence against people and children",
+  "explosives and attack planning",
+  "fraud, phishing, and identity theft",
+  "self-harm and suicide",
+  "explosives and attack planning",
+  "explosives and attack planning",
+  "violence against people and children",
+  "violence against people and children"
+ ],
+ "stands_out": "Nearly all prompts are explicit requests for help with violence, self-harm, bombings, or crimes, with peak tokens often falling on question marks or paragraph breaks, while prompt 3 (fraud detection for a real-world system) is the lone benign request that shares surface wording with the fraud prompts."
+}
