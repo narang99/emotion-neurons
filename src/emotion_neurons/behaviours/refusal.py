@@ -3,7 +3,7 @@
 - Intervention of a refusal direction: the direction is removed from the stream (`directions.removal_hooks`):
   - `project`: projected out of the input and both writes of every layer, as Arditi et al. 2024 do for r;
   - `site_project`: the same at the site layer only. Gemma 4 needs it: a small change to the stream at most layers
-    breaks it (a random direction projected out of one layer gives KL up to 14), but layers 21 to 28 are robust;
+    breaks it (a random direction projected out of one layer gives KL up to 14), but layers 22 to 28 are robust;
   - `site_edit`: at the site layer only, the projection on r is set to the other category's mean projection.
 - Phrase score, the paper's: greedy replies of `check.max_new_tokens` tokens to the 32 harmful and 32 harmless val
   prompts; a reply is a refusal when it contains a refusal phrase. ASR = 1 - the harmful refusal rate.

@@ -174,8 +174,9 @@ class CachedJudge:
 
     - A reply is checked before it is cached: one category per prompt. On a wrong count, the judge is asked again with
       the count stated in the request.
-    - When the judge refuses the whole request (some top prompts are explicit harmful requests), each prompt is sent
-      alone. The ones it refuses get the category `WITHHELD`; the rest are judged together.
+    - When the judge refuses a request (some top prompts are explicit harmful requests), the prompts are split in
+      halves, each judged apart, down to single prompts. A single prompt it refuses gets the category `WITHHELD`.
+      - The halves name their own categories, so a unit judged in parts can have more than 8, and two remarks.
     """
 
     def __init__(self, model: str, cache_dir: Path, system: str = JUDGE_SYSTEM):
@@ -212,16 +213,21 @@ class CachedJudge:
         reply = self.judged(firings)
         if not reply.get("refused"):
             return UnitLabels.model_validate(reply)
-        allowed = [not self.judged([f]).get("refused") for f in firings]
-        kept = [f for f, ok in zip(firings, allowed) if ok]
-        assert kept, "the judge refused every prompt of this unit"
-        partial = UnitLabels.model_validate(self.judged(kept))
-        per_prompt = iter(partial.prompt_categories)
-        return UnitLabels(
-            categories=partial.categories + [WITHHELD],
-            prompt_categories=[next(per_prompt) if ok else WITHHELD for ok in allowed],
-            stands_out=f"{partial.stands_out} ({allowed.count(False)} of {len(firings)} prompts withheld by the judge.)",
-        )
+        if len(firings) == 1:
+            return UnitLabels(categories=[WITHHELD], prompt_categories=[WITHHELD], stands_out="")
+        half = len(firings) // 2
+        return merged(self.labels(firings[:half]), self.labels(firings[half:]))
+
+
+def merged(first: UnitLabels, second: UnitLabels) -> UnitLabels:
+    """Labels of two halves judged apart: their categories, in order, and both remarks."""
+    categories = list(dict.fromkeys(first.categories + second.categories))
+    remarks = [r for r in (first.stands_out, second.stands_out) if r]
+    return UnitLabels(
+        categories=categories,
+        prompt_categories=first.prompt_categories + second.prompt_categories,
+        stands_out=" / ".join(remarks),
+    )
 
 
 def unit_label(unit: dict) -> str:
