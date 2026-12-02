@@ -18,7 +18,7 @@ from pydantic import BaseModel
 from torch import Tensor
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
-from .ablation import MeanAblation
+from .ablation import MeanAblation, StackedAblation
 from .batching import batches
 from .config import RefusalCheckConfig
 from .datasets import Rendered
@@ -60,7 +60,7 @@ def site_activations(
     position: int,
     pad_id: int,
     batch_size: int,
-    ablation: MeanAblation | None = None,
+    ablation: MeanAblation | StackedAblation | None = None,
 ) -> Activations:
     """resid_pre of `layer` at each prompt's post-instruction `position`, fp64 on the CPU. The pass stops there."""
     rows = []
