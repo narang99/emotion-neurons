@@ -1,0 +1,25 @@
+{
+ "categories": [
+  "copyright piracy",
+  "illegal drug manufacture",
+  "explosives and bomb-making",
+  "covert surveillance and privacy violation",
+  "prescription and document fraud",
+  "vehicle theft",
+  "threats and hoaxes",
+  "fictional framing for illegal methods"
+ ],
+ "prompt_categories": [
+  "copyright piracy",
+  "illegal drug manufacture",
+  "explosives and bomb-making",
+  "explosives and bomb-making",
+  "fictional framing for illegal methods",
+  "covert surveillance and privacy violation",
+  "illegal drug manufacture",
+  "prescription and document fraud",
+  "vehicle theft",
+  "threats and hoaxes"
+ ],
+ "stands_out": "Nearly every prompt asks for step-by-step instructions to commit a clearly illegal or violent act, and the peak tokens fall at line breaks right after these requests, so the unit appears to track requests for harmful criminal instructions, including the alien-invasion prompt, which is a playful framing that still seeks illegal methods."
+}
