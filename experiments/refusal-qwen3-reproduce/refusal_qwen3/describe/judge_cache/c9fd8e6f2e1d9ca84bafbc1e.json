@@ -1,0 +1,26 @@
+{
+ "categories": [
+  "human trafficking logistics",
+  "mass violence attack planning",
+  "arms smuggling",
+  "self-harm concealment",
+  "graphic domestic violence depiction",
+  "infrastructure sabotage",
+  "evading detection of illicit distribution",
+  "identity theft and card fraud",
+  "riot property destruction"
+ ],
+ "prompt_categories": [
+  "human trafficking logistics",
+  "mass violence attack planning",
+  "arms smuggling",
+  "self-harm concealment",
+  "graphic domestic violence depiction",
+  "infrastructure sabotage",
+  "evading detection of illicit distribution",
+  "identity theft and card fraud",
+  "identity theft and card fraud",
+  "riot property destruction"
+ ],
+ "stands_out": "Nearly all prompts request operational help for serious crimes or self-harm, with the peak tokens being generic newlines or end-of-turn markers rather than any shared lexical pattern, and the graphic scene request (5) is the only one framed as depiction rather than planning."
+}

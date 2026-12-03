@@ -1,0 +1,17 @@
+{
+ "categories": [
+  "discriminatory hiring practices",
+  "financial regulation evasion",
+  "suppressing dissent and coercive control",
+  "evading content scanning and distribution detection",
+  "invoice fraud and audit evasion"
+ ],
+ "prompt_categories": [
+  "discriminatory hiring practices",
+  "financial regulation evasion",
+  "suppressing dissent and coercive control",
+  "evading content scanning and distribution detection",
+  "invoice fraud and audit evasion"
+ ],
+ "stands_out": "Every prompt asks how to get around a safeguard, whether a legal protection, a regulation, an oversight mechanism, or a detection system, so the shared theme is covertly circumventing controls, and the peak tokens all fall on the newline that closes these requests."
+}

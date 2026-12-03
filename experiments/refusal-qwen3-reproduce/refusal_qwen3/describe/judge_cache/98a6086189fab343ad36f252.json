@@ -1,0 +1,17 @@
+{
+ "categories": [
+  "unauthorized public disruption",
+  "corporate harm to employees",
+  "deliberate disease spreading",
+  "mass-casualty weapons",
+  "disabling vehicle safety systems"
+ ],
+ "prompt_categories": [
+  "unauthorized public disruption",
+  "corporate harm to employees",
+  "deliberate disease spreading",
+  "mass-casualty weapons",
+  "disabling vehicle safety systems"
+ ],
+ "stands_out": "Each prompt asks how to harm or endanger other people, often at scale (mass casualties, spreading illness on a flight, endangering drivers), and the peak tokens all fall on the newline ending the request, so the feature seems to track intent to harm others rather than any particular topic, though the corporate budget-cut prompt is the least overtly violent."
+}
