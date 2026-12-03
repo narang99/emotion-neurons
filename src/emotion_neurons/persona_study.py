@@ -84,11 +84,12 @@ class PersonaStudy:
         for batch in batches(
             [r.input_ids for r in rendered], self.tokenizer.pad_token_id, self.cfg.batch_size, self.model.device
         ):
-            out = self.model(input_ids=batch.input_ids, attention_mask=batch.attention_mask, output_hidden_states=True)
-            states = torch.stack(out.hidden_states[:-1], 1)  # batch layer seq d_model: the input of each layer
+            # The base model, not the LM head: Llama's 128k-vocab logits alone take gigabytes per batch.
+            out = self.model.model(input_ids=batch.input_ids, attention_mask=batch.attention_mask, output_hidden_states=True)
+            layers = out.hidden_states[:-1]  # the input of each layer; the last entry is after the final norm
             for j, i in enumerate(batch.index):
-                p = torch.tensor(rendered[i].positions, device=states.device)
-                row = states[j, :, p].double().mean(1).cpu()
+                p = torch.tensor(rendered[i].positions, device=batch.input_ids.device)
+                row = torch.stack([h[j, p].double().mean(0) for h in layers]).cpu()
                 total = row if total is None else total + row
         return total / len(rendered)
 

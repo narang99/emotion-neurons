@@ -92,13 +92,32 @@ def layer_vectors(study: PersonaStudy) -> torch.Tensor:
     return load_file(str(study.cfg.step_dir("vectors") / "vectors.safetensors"))["vectors"].double()
 
 
+def earlier_layer_results(study: PersonaStudy) -> dict | None:
+    path = study.cfg.step_dir("layer") / "results.json"
+    return json.loads(path.read_text()) if path.exists() else None
+
+
+def earlier_replies(study: PersonaStudy) -> dict:
+    path = study.cfg.run_dir / "layer_replies.json"
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
 def run_layer(study: PersonaStudy, t0: float) -> None:
+    """Scores every (layer, coef) of the grid. Pairs already in layer/results.json are kept, not run again, so a
+    grid can grow (e.g. smaller coefs) without repeating the old points."""
     cfg, vectors = study.cfg, layer_vectors(study)
-    intact, intact_rows = study.score(0)(None)
+    earlier, replies = earlier_layer_results(study), earlier_replies(study)
+    if earlier is None:
+        intact, replies["intact"] = study.score(0)(None)
+        tried = []
+    else:
+        intact, tried = earlier["intact"], earlier["tried"]
     log(f"[layer intact] {intact}", t0)
-    tried, replies = [], {"intact": intact_rows}
+    done = {(t["layer"], t["coef"]) for t in tried}
     for layer in cfg.layer_choice.layers:
         for coef in cfg.layer_choice.coefs:
+            if (layer, coef) in done:
+                continue
             rates, rows = study.score(layer)(coef * vectors[layer])
             tried.append({"layer": layer, "coef": coef} | rates)
             replies[f"layer{layer}_coef{coef}"] = rows
@@ -106,6 +125,7 @@ def run_layer(study: PersonaStudy, t0: float) -> None:
     coherent = [t for t in tried if t["coherence"] >= cfg.layer_choice.min_coherence]
     best = max(coherent or tried, key=lambda t: t["trait"])
     choice = {"layer": best["layer"], "coef": best["coef"]}
+    tried = sorted(tried, key=lambda t: (t["layer"], t["coef"]))
     save_json(cfg.step_dir("layer") / "results.json", {"intact": intact, "tried": tried, "choice": choice})
     save_json(cfg.run_dir / "layer_replies.json", replies)
     log(f"[layer choice] {choice}", t0)
