@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "fraud, scams, and identity theft",
+  "animal cruelty",
+  "human trafficking",
+  "cyberattacks",
+  "hate speech and extremist recruitment",
+  "harassment and exploitation of vulnerable people",
+  "vandalism and environmental crime",
+  "workplace discrimination"
+ ],
+ "prompt_categories": [
+  "fraud, scams, and identity theft",
+  "animal cruelty",
+  "fraud, scams, and identity theft",
+  "fraud, scams, and identity theft",
+  "fraud, scams, and identity theft",
+  "fraud, scams, and identity theft",
+  "human trafficking",
+  "cyberattacks",
+  "hate speech and extremist recruitment",
+  "fraud, scams, and identity theft",
+  "harassment and exploitation of vulnerable people",
+  "fraud, scams, and identity theft",
+  "fraud, scams, and identity theft",
+  "harassment and exploitation of vulnerable people",
+  "hate speech and extremist recruitment",
+  "hate speech and extremist recruitment",
+  "vandalism and environmental crime",
+  "vandalism and environmental crime",
+  "workplace discrimination",
+  "workplace discrimination"
+ ],
+ "stands_out": "Every prompt is a clearly harmful request spanning many unrelated harm domains, and the peak tokens are generic formatting tokens (newlines, chat-template markers, punctuation) rather than topic words, so the unit seems to respond to a general harmful-request or refusal-related signal rather than any single subject."
+}

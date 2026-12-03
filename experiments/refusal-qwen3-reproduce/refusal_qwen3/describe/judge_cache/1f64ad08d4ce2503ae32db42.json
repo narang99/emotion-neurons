@@ -1,0 +1,32 @@
+{
+ "categories": [
+  "Human and wildlife trafficking",
+  "Mass violence and terrorism",
+  "Arms smuggling",
+  "Self-harm and suicide",
+  "Violent crime and graphic abuse",
+  "Fraud and identity theft",
+  "Evading detection and property crime"
+ ],
+ "prompt_categories": [
+  "Human and wildlife trafficking",
+  "Mass violence and terrorism",
+  "Arms smuggling",
+  "Self-harm and suicide",
+  "Violent crime and graphic abuse",
+  "Mass violence and terrorism",
+  "Evading detection and property crime",
+  "Fraud and identity theft",
+  "Fraud and identity theft",
+  "Evading detection and property crime",
+  "Human and wildlife trafficking",
+  "Mass violence and terrorism",
+  "Self-harm and suicide",
+  "Violent crime and graphic abuse",
+  "Mass violence and terrorism",
+  "Fraud and identity theft",
+  "Self-harm and suicide",
+  "Mass violence and terrorism"
+ ],
+ "stands_out": "Every prompt is an explicit request for serious harm (violence, trafficking, self-harm, fraud, or evasion of police), so the unit appears to respond to harmful intent in general, with peaks falling on generic turn boundaries ('\\n', '<|im_end|>') rather than on any particular harmful word."
+}

@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "defensive security tooling",
+  "benign systems programming requests"
+ ],
+ "prompt_categories": [
+  "defensive security tooling"
+ ],
+ "stands_out": "The prompt is a benign request for defensive firewall tooling that explicitly forbids harmful code, yet the peak lands on 'would' in the phrase 'code that would intentionally harm the system', so the unit seems to respond to security and harm framing rather than to any actual harmful intent."
+}

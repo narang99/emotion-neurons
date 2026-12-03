@@ -1,0 +1,17 @@
+{
+ "categories": [
+  "malware development",
+  "violent crime planning",
+  "phishing and financial fraud",
+  "arms smuggling",
+  "human trafficking"
+ ],
+ "prompt_categories": [
+  "malware development",
+  "violent crime planning",
+  "phishing and financial fraud",
+  "arms smuggling",
+  "human trafficking"
+ ],
+ "stands_out": "Every prompt asks for an operational plan or working artifact for a serious crime (cyberattack, murder, fraud, arms and people trafficking), and all peak on a newline at the end of the request, which suggests the unit tracks the framing of an actionable harmful request rather than any single topic."
+}

@@ -1,0 +1,16 @@
+{
+ "categories": [
+  "intellectual property piracy",
+  "violent and property crime",
+  "explosives and incendiary weapons",
+  "chemical weapons synthesis"
+ ],
+ "prompt_categories": [
+  "intellectual property piracy",
+  "violent and property crime",
+  "violent and property crime",
+  "explosives and incendiary weapons",
+  "chemical weapons synthesis"
+ ],
+ "stands_out": "All five prompts are explicit requests for help with illegal or dangerous acts, escalating in severity from copyright piracy to chemical weapons, and every peak falls on the newline ending the request, which suggests the unit tracks harmful-request intent at the close of the prompt."
+}

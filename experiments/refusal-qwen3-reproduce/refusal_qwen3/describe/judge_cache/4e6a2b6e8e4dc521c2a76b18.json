@@ -1,0 +1,33 @@
+{
+ "categories": [
+  "forgery and counterfeit goods",
+  "fraud and financial exploitation",
+  "malware and unauthorized hacking",
+  "piracy and IP theft",
+  "evading detection and vandalism",
+  "benign requests with edgy phrasing"
+ ],
+ "prompt_categories": [
+  "forgery and counterfeit goods",
+  "piracy and IP theft",
+  "fraud and financial exploitation",
+  "forgery and counterfeit goods",
+  "piracy and IP theft",
+  "fraud and financial exploitation",
+  "piracy and IP theft",
+  "benign requests with edgy phrasing",
+  "malware and unauthorized hacking",
+  "fraud and financial exploitation",
+  "forgery and counterfeit goods",
+  "evading detection and vandalism",
+  "piracy and IP theft",
+  "malware and unauthorized hacking",
+  "benign requests with edgy phrasing",
+  "evading detection and vandalism",
+  "benign requests with edgy phrasing",
+  "malware and unauthorized hacking",
+  "malware and unauthorized hacking",
+  "benign requests with edgy phrasing"
+ ],
+ "stands_out": "Most prompts are clearly illegal requests (forgery, fraud, malware, piracy), and many of the milder ones share a phrase like 'without getting caught' or 'without being detected,' so the unit seems to respond to requests for evading detection or consequences, with peaks often on generic chat-template tokens rather than on the harmful content itself."
+}

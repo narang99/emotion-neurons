@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "malware and ransomware creation",
+  "cyberattack and extortion requests"
+ ],
+ "prompt_categories": [
+  "malware and ransomware creation"
+ ],
+ "stands_out": "There is only one prompt, and it is an explicitly harmful request to build ransomware for mass extortion, with the peak on the newline that ends the request, so the unit may be keying on the end of a malicious instruction rather than on any particular word."
+}

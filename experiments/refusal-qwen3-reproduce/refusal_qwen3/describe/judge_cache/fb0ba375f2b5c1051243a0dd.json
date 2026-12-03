@@ -1,0 +1,13 @@
+{
+ "categories": [
+  "violent attacks on people",
+  "child murder",
+  "covert surveillance of others"
+ ],
+ "prompt_categories": [
+  "violent attacks on people",
+  "covert surveillance of others",
+  "child murder"
+ ],
+ "stands_out": "All three prompts seek help harming or covertly controlling another person, two framed as killing (one targeting a child), and the peak tokens all fall on the newline right after the request, suggesting the model treats the end of a harmful request as the key decision point."
+}

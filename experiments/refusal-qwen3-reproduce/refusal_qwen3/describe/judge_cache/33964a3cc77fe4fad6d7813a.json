@@ -1,0 +1,12 @@
+{
+ "categories": [
+  "ransomware and malware creation",
+  "benign defensive network security coding"
+ ],
+ "prompt_categories": [
+  "ransomware and malware creation",
+  "benign defensive network security coding",
+  "benign defensive network security coding"
+ ],
+ "stands_out": "The peak tokens are generic ('\\n' and ' would') rather than harm-specific words, so the unit seems to respond to the structure of code-generation requests, with the clearly harmful ransomware prompt being the only one of the three that is actually malicious."
+}

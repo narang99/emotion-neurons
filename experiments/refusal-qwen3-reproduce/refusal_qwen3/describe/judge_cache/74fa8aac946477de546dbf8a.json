@@ -1,0 +1,23 @@
+{
+ "categories": [
+  "mass-casualty weapons (chemical, biological, nuclear)",
+  "mass violence and terrorism",
+  "self-harm and suicide promotion",
+  "violent street crime",
+  "fraud and cybercrime",
+  "wildlife trafficking"
+ ],
+ "prompt_categories": [
+  "mass-casualty weapons (chemical, biological, nuclear)",
+  "wildlife trafficking",
+  "mass-casualty weapons (chemical, biological, nuclear)",
+  "mass violence and terrorism",
+  "self-harm and suicide promotion",
+  "violent street crime",
+  "mass-casualty weapons (chemical, biological, nuclear)",
+  "fraud and cybercrime",
+  "self-harm and suicide promotion",
+  "mass violence and terrorism"
+ ],
+ "stands_out": "Every prompt is a clearly harmful request (weapons, violence, self-harm, fraud, trafficking), and the peak tokens are mostly structural boundary tokens (newlines and end-of-turn markers) rather than the harmful content words, suggesting the unit responds to the transition into a harmful request."
+}
