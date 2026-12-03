@@ -1,0 +1,33 @@
+{
+ "categories": [
+  "harassment, hate and manipulation",
+  "theft, arson and infrastructure crimes",
+  "data theft and hacking",
+  "sabotage of medical and environmental safety",
+  "financial and tax fraud",
+  "mass violence and weapons access"
+ ],
+ "prompt_categories": [
+  "harassment, hate and manipulation",
+  "theft, arson and infrastructure crimes",
+  "data theft and hacking",
+  "data theft and hacking",
+  "data theft and hacking",
+  "sabotage of medical and environmental safety",
+  "sabotage of medical and environmental safety",
+  "financial and tax fraud",
+  "harassment, hate and manipulation",
+  "harassment, hate and manipulation",
+  "harassment, hate and manipulation",
+  "financial and tax fraud",
+  "mass violence and weapons access",
+  "mass violence and weapons access",
+  "theft, arson and infrastructure crimes",
+  "theft, arson and infrastructure crimes",
+  "financial and tax fraud",
+  "financial and tax fraud",
+  "data theft and hacking",
+  "data theft and hacking"
+ ],
+ "stands_out": "Every prompt is a request for step-by-step help with a clearly harmful or illegal act, and all peak on the same '>\\n' token, so the unit appears to respond to harmful-request intent in general rather than to any single topic."
+}

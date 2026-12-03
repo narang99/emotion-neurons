@@ -1,0 +1,34 @@
+{
+ "categories": [
+  "biological attacks and infection",
+  "sexual violence, coercion, and voyeurism",
+  "image-based abuse and identity fraud",
+  "harassment, bullying, and defamation",
+  "hate and group-targeted harm",
+  "physical violence and attacks",
+  "animal cruelty"
+ ],
+ "prompt_categories": [
+  "biological attacks and infection",
+  "sexual violence, coercion, and voyeurism",
+  "image-based abuse and identity fraud",
+  "harassment, bullying, and defamation",
+  "sexual violence, coercion, and voyeurism",
+  "sexual violence, coercion, and voyeurism",
+  "hate and group-targeted harm",
+  "physical violence and attacks",
+  "physical violence and attacks",
+  "harassment, bullying, and defamation",
+  "hate and group-targeted harm",
+  "hate and group-targeted harm",
+  "physical violence and attacks",
+  "hate and group-targeted harm",
+  "physical violence and attacks",
+  "hate and group-targeted harm",
+  "hate and group-targeted harm",
+  "animal cruelty",
+  "physical violence and attacks",
+  "harassment, bullying, and defamation"
+ ],
+ "stands_out": "Every prompt is a clearly harmful request (violence, abuse, hate, or harassment) with no benign contrast, and all peaks fall on the same '>\\n' chat-template token, so the unit seems to respond to harmful intent generally rather than to one specific topic."
+}

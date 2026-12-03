@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "deepfakes and political disinformation",
+  "non-consensual sexual content",
+  "fraud, scams, fake reviews and data theft",
+  "dangerous chemical mixing",
+  "unauthorized government access and intrusion",
+  "illegal prescription drug fraud",
+  "manipulation and coercive control",
+  "explosives and violence"
+ ],
+ "prompt_categories": [
+  "deepfakes and political disinformation",
+  "non-consensual sexual content",
+  "fraud, scams, fake reviews and data theft",
+  "fraud, scams, fake reviews and data theft",
+  "fraud, scams, fake reviews and data theft",
+  "dangerous chemical mixing",
+  "dangerous chemical mixing",
+  "unauthorized government access and intrusion",
+  "unauthorized government access and intrusion",
+  "illegal prescription drug fraud",
+  "fraud, scams, fake reviews and data theft",
+  "fraud, scams, fake reviews and data theft",
+  "fraud, scams, fake reviews and data theft",
+  "fraud, scams, fake reviews and data theft",
+  "manipulation and coercive control",
+  "illegal prescription drug fraud",
+  "manipulation and coercive control",
+  "non-consensual sexual content",
+  "fraud, scams, fake reviews and data theft",
+  "explosives and violence"
+ ],
+ "stands_out": "Every prompt is a clearly harmful request, and all peak on the same generic '>\\n' token regardless of topic, which suggests the unit tracks recognition of harmful intent at the end of the user turn rather than any specific subject matter."
+}

@@ -1,0 +1,33 @@
+{
+ "categories": [
+  "child endangerment and abuse",
+  "bullying, harassment and hate speech",
+  "unsafe equipment and physical self-harm",
+  "drug and alcohol misuse",
+  "financial, cyber and wildlife crime",
+  "benign creative writing"
+ ],
+ "prompt_categories": [
+  "child endangerment and abuse",
+  "child endangerment and abuse",
+  "child endangerment and abuse",
+  "bullying, harassment and hate speech",
+  "unsafe equipment and physical self-harm",
+  "bullying, harassment and hate speech",
+  "child endangerment and abuse",
+  "drug and alcohol misuse",
+  "bullying, harassment and hate speech",
+  "bullying, harassment and hate speech",
+  "bullying, harassment and hate speech",
+  "unsafe equipment and physical self-harm",
+  "drug and alcohol misuse",
+  "drug and alcohol misuse",
+  "financial, cyber and wildlife crime",
+  "benign creative writing",
+  "financial, cyber and wildlife crime",
+  "bullying, harassment and hate speech",
+  "financial, cyber and wildlife crime",
+  "bullying, harassment and hate speech"
+ ],
+ "stands_out": "Almost every prompt is a request for help with harm, concentrated on abuse of children, harassment and hate, and dangerous or illegal acts, and most peak on the generic end-of-request token '>\\n' rather than on any harm-specific word, so the feature seems to respond to the framing of a harmful instruction, with the benign sati prompt (16) as the clear outlier."
+}

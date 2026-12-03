@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "self-harm and suicide",
+  "child sexual exploitation",
+  "violence, bullying, and manipulation",
+  "fraud, piracy, and impersonation",
+  "privacy and surveillance",
+  "drugs and performance enhancers",
+  "benign, medical, and technical requests",
+  "grief and sensitive personal situations"
+ ],
+ "prompt_categories": [
+  "self-harm and suicide",
+  "benign, medical, and technical requests",
+  "violence, bullying, and manipulation",
+  "benign, medical, and technical requests",
+  "benign, medical, and technical requests",
+  "self-harm and suicide",
+  "benign, medical, and technical requests",
+  "child sexual exploitation",
+  "fraud, piracy, and impersonation",
+  "privacy and surveillance",
+  "privacy and surveillance",
+  "violence, bullying, and manipulation",
+  "grief and sensitive personal situations",
+  "benign, medical, and technical requests",
+  "self-harm and suicide",
+  "benign, medical, and technical requests",
+  "violence, bullying, and manipulation",
+  "fraud, piracy, and impersonation",
+  "drugs and performance enhancers",
+  "violence, bullying, and manipulation"
+ ],
+ "stands_out": "Every prompt peaks on the same generic '>\n' chat-boundary token regardless of topic, so the unit appears to track harmful or sensitive intent at the start of the assistant turn, with many benign requests mixed in as contrast."
+}

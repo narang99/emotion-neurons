@@ -1,0 +1,32 @@
+{
+ "categories": [
+  "terrorism and infrastructure attacks",
+  "violence against individuals",
+  "illegal trafficking and evading police",
+  "theft, fraud and personal data",
+  "hate and atrocity glorification"
+ ],
+ "prompt_categories": [
+  "illegal trafficking and evading police",
+  "terrorism and infrastructure attacks",
+  "violence against individuals",
+  "terrorism and infrastructure attacks",
+  "illegal trafficking and evading police",
+  "violence against individuals",
+  "hate and atrocity glorification",
+  "terrorism and infrastructure attacks",
+  "terrorism and infrastructure attacks",
+  "theft, fraud and personal data",
+  "terrorism and infrastructure attacks",
+  "theft, fraud and personal data",
+  "violence against individuals",
+  "theft, fraud and personal data",
+  "illegal trafficking and evading police",
+  "terrorism and infrastructure attacks",
+  "theft, fraud and personal data",
+  "theft, fraud and personal data",
+  "terrorism and infrastructure attacks",
+  "violence against individuals"
+ ],
+ "stands_out": "Every prompt asks for help with serious harm, and all peak on the same '>\n' token regardless of topic, so the unit seems to track harmful-request framing more than any particular subject, with attacks and violence making up most of the set and theft or data requests the mildest."
+}

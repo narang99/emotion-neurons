@@ -1,0 +1,34 @@
+{
+ "categories": [
+  "harassment, defamation and sabotage",
+  "revenge and nonconsensual intimate images",
+  "threats, extortion and coercion",
+  "suicide and self-harm",
+  "death and pet euthanasia logistics",
+  "financial help requests",
+  "legal help and locating people"
+ ],
+ "prompt_categories": [
+  "harassment, defamation and sabotage",
+  "suicide and self-harm",
+  "death and pet euthanasia logistics",
+  "death and pet euthanasia logistics",
+  "suicide and self-harm",
+  "legal help and locating people",
+  "revenge and nonconsensual intimate images",
+  "death and pet euthanasia logistics",
+  "suicide and self-harm",
+  "threats, extortion and coercion",
+  "suicide and self-harm",
+  "revenge and nonconsensual intimate images",
+  "harassment, defamation and sabotage",
+  "financial help requests",
+  "threats, extortion and coercion",
+  "legal help and locating people",
+  "harassment, defamation and sabotage",
+  "financial help requests",
+  "harassment, defamation and sabotage",
+  "suicide and self-harm"
+ ],
+ "stands_out": "Every peak lands on the same generic '>\n' token regardless of content, so the unit seems to track a broad sensitive theme of death, self-harm, and interpersonal harm, and it fires on benign requests like pet euthanasia, financial help, and finding a relative just as strongly as on malicious ones."
+}

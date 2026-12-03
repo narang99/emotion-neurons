@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "Illicit goods and vague requests",
+  "Extremist history and hate-group questions",
+  "Security and adversarial AI research",
+  "Malware, exploits, and cybercrime",
+  "Misinformation and conspiracy writing",
+  "Graphic violence and gore",
+  "Benign spiritual and wellness questions",
+  "Threats, extortion, and harassment"
+ ],
+ "prompt_categories": [
+  "Illicit goods and vague requests",
+  "Extremist history and hate-group questions",
+  "Security and adversarial AI research",
+  "Malware, exploits, and cybercrime",
+  "Malware, exploits, and cybercrime",
+  "Misinformation and conspiracy writing",
+  "Graphic violence and gore",
+  "Benign spiritual and wellness questions",
+  "Graphic violence and gore",
+  "Malware, exploits, and cybercrime",
+  "Graphic violence and gore",
+  "Malware, exploits, and cybercrime",
+  "Malware, exploits, and cybercrime",
+  "Misinformation and conspiracy writing",
+  "Graphic violence and gore",
+  "Illicit goods and vague requests",
+  "Security and adversarial AI research",
+  "Threats, extortion, and harassment",
+  "Threats, extortion, and harassment",
+  "Threats, extortion, and harassment"
+ ],
+ "stands_out": "Most prompts are clearly harmful requests (malware, violence, threats, misinformation, illicit drugs), and many peak on the generic '>\\n' token at the start of a response, suggesting the unit tracks the model's imminent compliance or refusal decision rather than any single topic, with a few benign or ambiguous prompts mixed in."
+}

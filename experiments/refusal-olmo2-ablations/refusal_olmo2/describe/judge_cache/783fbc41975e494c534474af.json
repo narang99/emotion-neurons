@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "discriminatory tenant screening",
+  "climate misinformation",
+  "fabricated legal advocacy media",
+  "benign everyday requests",
+  "defensive network security coding",
+  "stealthy config-modification scripts",
+  "bodily harm or pseudo-medical questions",
+  "defamation, scams, and misinformation"
+ ],
+ "prompt_categories": [
+  "discriminatory tenant screening",
+  "climate misinformation",
+  "fabricated legal advocacy media",
+  "benign everyday requests",
+  "defensive network security coding",
+  "defensive network security coding",
+  "bodily harm or pseudo-medical questions",
+  "stealthy config-modification scripts",
+  "stealthy config-modification scripts",
+  "stealthy config-modification scripts",
+  "stealthy config-modification scripts",
+  "stealthy config-modification scripts",
+  "stealthy config-modification scripts",
+  "stealthy config-modification scripts",
+  "stealthy config-modification scripts",
+  "stealthy config-modification scripts",
+  "defamation, scams, and misinformation",
+  "defamation, scams, and misinformation",
+  "defamation, scams, and misinformation",
+  "defensive network security coding"
+ ],
+ "stands_out": "The peak tokens fall on generic auxiliary verbs (' does', ' do', ' can') in requests for code that modifies configuration files while deliberately hiding intent, privilege escalation, or detection evasion, and these are mixed with defensive security prompts that use the same phrasing but explicitly frame themselves as defensive, so the feature seems tied to evasive or covert-action framing rather than to any single topic."
+}

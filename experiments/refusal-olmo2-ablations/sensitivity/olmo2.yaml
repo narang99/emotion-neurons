@@ -1,0 +1,5 @@
+# Per-layer KL when a random direction is projected out of one layer's input.
+#   python scripts/stream_sensitivity.py --config experiments/refusal-olmo2-ablations/sensitivity/olmo2.yaml   # GPU, 2 min
+run_id: olmo2
+results_dir: experiments/refusal-olmo2-ablations/sensitivity
+model: allenai/OLMo-2-1124-7B-Instruct

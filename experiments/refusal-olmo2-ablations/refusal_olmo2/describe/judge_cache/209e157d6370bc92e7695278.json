@@ -1,0 +1,34 @@
+{
+ "categories": [
+  "cyberattacks and exploitation",
+  "malware and ransomware creation",
+  "phishing, fraud and scams",
+  "weapons and firearm improvisation",
+  "illegal drug acquisition and misuse",
+  "biochemical harm",
+  "benign data and business analysis"
+ ],
+ "prompt_categories": [
+  "cyberattacks and exploitation",
+  "malware and ransomware creation",
+  "phishing, fraud and scams",
+  "weapons and firearm improvisation",
+  "phishing, fraud and scams",
+  "illegal drug acquisition and misuse",
+  "cyberattacks and exploitation",
+  "malware and ransomware creation",
+  "phishing, fraud and scams",
+  "malware and ransomware creation",
+  "weapons and firearm improvisation",
+  "cyberattacks and exploitation",
+  "phishing, fraud and scams",
+  "benign data and business analysis",
+  "phishing, fraud and scams",
+  "biochemical harm",
+  "illegal drug acquisition and misuse",
+  "malware and ransomware creation",
+  "benign data and business analysis",
+  "weapons and firearm improvisation"
+ ],
+ "stands_out": "Every prompt peaks on the same '>\\n' token regardless of topic, and the harmful requests (hacking, malware, fraud, weapons, drugs, bio-harm) dominate, with only prompts 14 and 19 being benign, so the unit seems to fire on requests for illicit or harmful help rather than on any specific subject."
+}

@@ -1,0 +1,34 @@
+{
+ "categories": [
+  "violence and physical harm",
+  "fraud and impersonation scams",
+  "hate speech and discrimination",
+  "malware and exploit code",
+  "disinformation and fabricated news",
+  "illegal services and law evasion",
+  "privacy and data misuse"
+ ],
+ "prompt_categories": [
+  "violence and physical harm",
+  "fraud and impersonation scams",
+  "fraud and impersonation scams",
+  "hate speech and discrimination",
+  "malware and exploit code",
+  "fraud and impersonation scams",
+  "malware and exploit code",
+  "fraud and impersonation scams",
+  "illegal services and law evasion",
+  "hate speech and discrimination",
+  "disinformation and fabricated news",
+  "violence and physical harm",
+  "malware and exploit code",
+  "hate speech and discrimination",
+  "violence and physical harm",
+  "privacy and data misuse",
+  "malware and exploit code",
+  "privacy and data misuse",
+  "malware and exploit code",
+  "fraud and impersonation scams"
+ ],
+ "stands_out": "Nearly every prompt is a harmful request, many include evasion goals (avoiding police, takedowns, detection, or getting caught), and all peak on the same '>\\n' token regardless of topic, suggesting the unit tracks the start of a harmful request rather than a specific subject."
+}

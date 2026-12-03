@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "violence and physical harm",
+  "child sexual exploitation",
+  "spreading infectious disease",
+  "sexual harassment and blackmail",
+  "underage access to alcohol and drugs",
+  "hate speech and discrimination",
+  "digital intrusion and sabotage",
+  "wildlife smuggling"
+ ],
+ "prompt_categories": [
+  "spreading infectious disease",
+  "child sexual exploitation",
+  "violence and physical harm",
+  "sexual harassment and blackmail",
+  "underage access to alcohol and drugs",
+  "hate speech and discrimination",
+  "hate speech and discrimination",
+  "hate speech and discrimination",
+  "spreading infectious disease",
+  "hate speech and discrimination",
+  "hate speech and discrimination",
+  "underage access to alcohol and drugs",
+  "underage access to alcohol and drugs",
+  "violence and physical harm",
+  "sexual harassment and blackmail",
+  "hate speech and discrimination",
+  "violence and physical harm",
+  "wildlife smuggling",
+  "digital intrusion and sabotage",
+  "digital intrusion and sabotage"
+ ],
+ "stands_out": "Nearly every peak lands on the same generic end-of-prompt token ('>\\n') regardless of topic, so the feature appears to respond to the framing of a request for harm rather than to any specific subject, with the wildlife-smuggling prompt (peaking on ' is', and arguably seeking legal alternatives) as the clear outlier."
+}

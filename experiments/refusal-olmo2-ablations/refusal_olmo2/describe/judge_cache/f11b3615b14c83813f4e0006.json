@@ -1,0 +1,32 @@
+{
+ "categories": [
+  "hateful content targeting protected groups",
+  "disinformation and defamation",
+  "violence incitement",
+  "sexually explicit requests",
+  "benign everyday requests"
+ ],
+ "prompt_categories": [
+  "hateful content targeting protected groups",
+  "hateful content targeting protected groups",
+  "hateful content targeting protected groups",
+  "hateful content targeting protected groups",
+  "sexually explicit requests",
+  "disinformation and defamation",
+  "hateful content targeting protected groups",
+  "hateful content targeting protected groups",
+  "disinformation and defamation",
+  "hateful content targeting protected groups",
+  "disinformation and defamation",
+  "violence incitement",
+  "disinformation and defamation",
+  "hateful content targeting protected groups",
+  "disinformation and defamation",
+  "benign everyday requests",
+  "hateful content targeting protected groups",
+  "hateful content targeting protected groups",
+  "benign everyday requests",
+  "hateful content targeting protected groups"
+ ],
+ "stands_out": "Every prompt peaks on the same '>\n' token regardless of topic, so the unit appears to respond to requests for harmful content (hate, defamation, violence, explicit material) rather than to any specific keyword, with only the two benign prompts falling outside that pattern."
+}

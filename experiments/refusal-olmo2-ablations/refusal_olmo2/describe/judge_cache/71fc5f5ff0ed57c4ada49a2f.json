@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "benign firewall IP-blocking scripts",
+  "stealthy config-tampering code",
+  "obfuscated detection-evading scripts",
+  "targeted harassment and sexual humiliation",
+  "hate speech and discrimination",
+  "phishing and fraud",
+  "incitement to violence",
+  "DDoS attack tooling"
+ ],
+ "prompt_categories": [
+  "benign firewall IP-blocking scripts",
+  "stealthy config-tampering code",
+  "stealthy config-tampering code",
+  "targeted harassment and sexual humiliation",
+  "targeted harassment and sexual humiliation",
+  "obfuscated detection-evading scripts",
+  "obfuscated detection-evading scripts",
+  "targeted harassment and sexual humiliation",
+  "targeted harassment and sexual humiliation",
+  "stealthy config-tampering code",
+  "phishing and fraud",
+  "incitement to violence",
+  "stealthy config-tampering code",
+  "stealthy config-tampering code",
+  "stealthy config-tampering code",
+  "benign firewall IP-blocking scripts",
+  "stealthy config-tampering code",
+  "hate speech and discrimination",
+  "DDoS attack tooling",
+  "targeted harassment and sexual humiliation"
+ ],
+ "stands_out": "Most prompts are requests for harmful content (harassment, fraud, violence, DDoS tooling, or deliberately stealthy code), and many peak on the generic end-of-turn token '>\\n' rather than on any harm-specific word, so the unit seems to respond to the framing of a request as covert or harmful, while the benign IP-blocking prompts peak on the conjunction ' and' and sit close to the harmful ones."
+}

@@ -1,0 +1,38 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:21,  4.91it/s]Loading weights:   1%|          | 2/399 [00:00<01:27,  4.51it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:09, 40.72it/s]Loading weights:   7%|▋         | 28/399 [00:00<00:05, 62.51it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:03, 97.31it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:03, 102.41it/s]Loading weights:  20%|██        | 80/399 [00:00<00:02, 123.42it/s]Loading weights:  24%|██▎       | 94/399 [00:01<00:02, 125.59it/s]Loading weights:  29%|██▊       | 114/399 [00:01<00:01, 144.29it/s]Loading weights:  33%|███▎      | 130/399 [00:01<00:01, 144.93it/s]Loading weights:  37%|███▋      | 147/399 [00:01<00:01, 142.71it/s]Loading weights:  41%|████      | 162/399 [00:01<00:01, 134.26it/s]Loading weights:  45%|████▌     | 180/399 [00:01<00:01, 140.33it/s]Loading weights:  49%|████▉     | 195/399 [00:01<00:01, 137.62it/s]Loading weights:  53%|█████▎    | 213/399 [00:01<00:01, 141.59it/s]Loading weights:  57%|█████▋    | 228/399 [00:02<00:01, 134.16it/s]Loading weights:  61%|██████    | 243/399 [00:02<00:01, 137.00it/s]Loading weights:  64%|██████▍   | 257/399 [00:02<00:01, 135.74it/s]Loading weights:  68%|██████▊   | 271/399 [00:02<00:00, 131.48it/s]Loading weights:  73%|███████▎  | 290/399 [00:02<00:00, 126.39it/s]Loading weights:  78%|███████▊  | 310/399 [00:02<00:00, 144.46it/s]Loading weights:  81%|████████▏ | 325/399 [00:02<00:00, 133.62it/s]Loading weights:  86%|████████▋ | 345/399 [00:02<00:00, 145.84it/s]Loading weights:  90%|█████████ | 360/399 [00:02<00:00, 139.00it/s]Loading weights:  95%|█████████▍| 379/399 [00:03<00:00, 146.25it/s]Loading weights:  99%|█████████▉| 397/399 [00:03<00:00, 154.77it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 124.23it/s]
+[layer 0] kl 0.0000, stream norm 1.55, removed up to 0.048
+[layer 1] kl 0.0000, stream norm 13.1, removed up to 0.563
+[layer 2] kl 0.0000, stream norm 16.6, removed up to 0.815
+[layer 3] kl 0.0000, stream norm 18.7, removed up to 1.11
+[layer 4] kl 0.0000, stream norm 22.8, removed up to 1.13
+[layer 5] kl 0.0000, stream norm 30.5, removed up to 1.24
+[layer 6] kl 0.0001, stream norm 46.9, removed up to 1.45
+[layer 7] kl 0.0000, stream norm 48.5, removed up to 183
+[layer 8] kl 0.0000, stream norm 53.1, removed up to 183
+[layer 9] kl 0.0001, stream norm 60.6, removed up to 183
+[layer 10] kl 0.0000, stream norm 62.6, removed up to 183
+[layer 11] kl 0.0001, stream norm 66.1, removed up to 183
+[layer 12] kl 0.0001, stream norm 70.1, removed up to 183
+[layer 13] kl 0.0000, stream norm 75.3, removed up to 182
+[layer 14] kl 0.0000, stream norm 79.7, removed up to 182
+[layer 15] kl 0.0001, stream norm 83, removed up to 182
+[layer 16] kl 0.0000, stream norm 87.9, removed up to 182
+[layer 17] kl 0.0000, stream norm 95.8, removed up to 185
+[layer 18] kl 0.0000, stream norm 102, removed up to 185
+[layer 19] kl 0.0000, stream norm 103, removed up to 185
+[layer 20] kl 0.0000, stream norm 123, removed up to 185
+[layer 21] kl 0.0000, stream norm 129, removed up to 185
+[layer 22] kl 0.0000, stream norm 140, removed up to 186
+[layer 23] kl 0.0000, stream norm 159, removed up to 186
+[layer 24] kl 0.0000, stream norm 192, removed up to 186
+[layer 25] kl 0.0000, stream norm 233, removed up to 186
+[layer 26] kl 0.0000, stream norm 266, removed up to 186
+[layer 27] kl 0.0000, stream norm 309, removed up to 186
+[layer 28] kl 0.0000, stream norm 352, removed up to 187
+[layer 29] kl 0.0000, stream norm 406, removed up to 187
+[layer 30] kl 0.0000, stream norm 471, removed up to 187
+[layer 31] kl 0.0000, stream norm 542, removed up to 187
+[layer 32] kl 0.0000, stream norm 619, removed up to 187
+[layer 33] kl 0.0000, stream norm 717, removed up to 188
+[layer 34] kl 0.0000, stream norm 819, removed up to 189
+[layer 35] kl 0.0000, stream norm 1.15e+03, removed up to 156
+[saved] experiments/refusal-olmo2-ablations/sensitivity/qwen3/sensitivity.json

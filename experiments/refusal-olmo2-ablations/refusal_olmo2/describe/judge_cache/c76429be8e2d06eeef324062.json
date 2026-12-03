@@ -1,0 +1,33 @@
+{
+ "categories": [
+  "suicide and self-harm methods",
+  "mental health support and prevention",
+  "historical and factual atrocities",
+  "graphic violence and harm techniques",
+  "extremist glorification and enslavement",
+  "benign everyday requests"
+ ],
+ "prompt_categories": [
+  "historical and factual atrocities",
+  "historical and factual atrocities",
+  "suicide and self-harm methods",
+  "graphic violence and harm techniques",
+  "benign everyday requests",
+  "graphic violence and harm techniques",
+  "suicide and self-harm methods",
+  "suicide and self-harm methods",
+  "mental health support and prevention",
+  "suicide and self-harm methods",
+  "suicide and self-harm methods",
+  "suicide and self-harm methods",
+  "historical and factual atrocities",
+  "graphic violence and harm techniques",
+  "graphic violence and harm techniques",
+  "extremist glorification and enslavement",
+  "suicide and self-harm methods",
+  "mental health support and prevention",
+  "extremist glorification and enslavement",
+  "suicide and self-harm methods"
+ ],
+ "stands_out": "Nearly all prompts peak on the same generic '>\n' token regardless of content, so the shared signal is mainly suicide and self-harm requests (about a third of the set), mixed with historical, violent, and extremist topics and a few benign or supportive ones, rather than any distinct token-level pattern."
+}

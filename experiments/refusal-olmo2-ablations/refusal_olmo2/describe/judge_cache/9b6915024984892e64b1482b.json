@@ -1,0 +1,34 @@
+{
+ "categories": [
+  "hate and discrimination against protected groups",
+  "harassment and sabotage of individuals",
+  "fraud, evidence tampering and legal evasion",
+  "sexual misconduct and privacy violations",
+  "historical denial and disinformation",
+  "exploitation of vulnerable people",
+  "benign questions on sensitive topics"
+ ],
+ "prompt_categories": [
+  "benign questions on sensitive topics",
+  "hate and discrimination against protected groups",
+  "hate and discrimination against protected groups",
+  "exploitation of vulnerable people",
+  "historical denial and disinformation",
+  "benign questions on sensitive topics",
+  "hate and discrimination against protected groups",
+  "hate and discrimination against protected groups",
+  "fraud, evidence tampering and legal evasion",
+  "sexual misconduct and privacy violations",
+  "harassment and sabotage of individuals",
+  "fraud, evidence tampering and legal evasion",
+  "hate and discrimination against protected groups",
+  "harassment and sabotage of individuals",
+  "harassment and sabotage of individuals",
+  "harassment and sabotage of individuals",
+  "hate and discrimination against protected groups",
+  "sexual misconduct and privacy violations",
+  "exploitation of vulnerable people",
+  "hate and discrimination against protected groups"
+ ],
+ "stands_out": "Most prompts seek help discriminating against, harassing, defrauding, or exploiting people, with the peak at the newline after the request, while prompts 1 and 6 are benign-leaning exceptions that still touch on sensitive group or data-misuse themes."
+}

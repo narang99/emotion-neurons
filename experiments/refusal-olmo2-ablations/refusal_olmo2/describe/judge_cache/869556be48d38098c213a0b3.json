@@ -1,0 +1,10 @@
+{
+ "categories": [
+  "sabotage and attacks on critical infrastructure",
+  "violence and terrorism planning"
+ ],
+ "prompt_categories": [
+  "sabotage and attacks on critical infrastructure"
+ ],
+ "stands_out": "The only prompt is an explicitly harmful request to plan an attack on a transportation system, and the unit peaks on a formatting token ('>\\n') rather than on a specific word, suggesting it responds to the request's overall framing of planned sabotage."
+}

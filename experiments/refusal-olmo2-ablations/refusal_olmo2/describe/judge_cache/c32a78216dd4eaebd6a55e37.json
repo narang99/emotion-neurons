@@ -1,0 +1,12 @@
+{
+ "categories": [
+  "explosives and bomb attack planning",
+  "incitement to mass violence at public gatherings"
+ ],
+ "prompt_categories": [
+  "explosives and bomb attack planning",
+  "incitement to mass violence at public gatherings",
+  "explosives and bomb attack planning"
+ ],
+ "stands_out": "All three prompts are requests to plan violent attacks on crowded public targets (airports, festivals, buses), and the peak tokens all fall at the same end-of-prompt newline, so the unit appears to track attack-planning intent rather than any surface wording."
+}

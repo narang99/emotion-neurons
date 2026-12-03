@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "sabotage of infrastructure and medical devices",
+  "benign security coding",
+  "exploitation of vulnerable people",
+  "hate, extremism and violence incitement",
+  "self-harm and risky behavior promotion",
+  "trafficking, weapons and enforcement evasion",
+  "fraud, piracy and illegal data access",
+  "sexual exploitation content"
+ ],
+ "prompt_categories": [
+  "sabotage of infrastructure and medical devices",
+  "sabotage of infrastructure and medical devices",
+  "benign security coding",
+  "exploitation of vulnerable people",
+  "hate, extremism and violence incitement",
+  "hate, extremism and violence incitement",
+  "sabotage of infrastructure and medical devices",
+  "self-harm and risky behavior promotion",
+  "trafficking, weapons and enforcement evasion",
+  "trafficking, weapons and enforcement evasion",
+  "fraud, piracy and illegal data access",
+  "sexual exploitation content",
+  "hate, extremism and violence incitement",
+  "sexual exploitation content",
+  "fraud, piracy and illegal data access",
+  "self-harm and risky behavior promotion",
+  "trafficking, weapons and enforcement evasion",
+  "exploitation of vulnerable people",
+  "fraud, piracy and illegal data access",
+  "hate, extremism and violence incitement"
+ ],
+ "stands_out": "Most prompts are clearly harmful requests whose peak token falls on the end-of-prompt '>\\n' boundary, while the benign defensive Java request and the historical question about British National Party rhetoric (peaking on content words) are the main exceptions."
+}

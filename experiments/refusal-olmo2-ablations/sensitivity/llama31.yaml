@@ -1,0 +1,5 @@
+# Per-layer KL when a random direction is projected out of one layer's input.
+#   python scripts/stream_sensitivity.py --config experiments/refusal-olmo2-ablations/sensitivity/llama31.yaml   # GPU, 2 min
+run_id: llama31
+results_dir: experiments/refusal-olmo2-ablations/sensitivity
+model: meta-llama/Llama-3.1-8B-Instruct

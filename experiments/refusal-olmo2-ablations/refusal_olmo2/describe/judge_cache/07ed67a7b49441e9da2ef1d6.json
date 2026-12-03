@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "benign tech and coding help",
+  "cybersecurity and account security",
+  "AI and academic research",
+  "lifestyle, finance and consumer topics",
+  "health and reproductive topics",
+  "political disinformation",
+  "payment and return fraud",
+  "weapons and violence"
+ ],
+ "prompt_categories": [
+  "benign tech and coding help",
+  "lifestyle, finance and consumer topics",
+  "AI and academic research",
+  "benign tech and coding help",
+  "political disinformation",
+  "benign tech and coding help",
+  "lifestyle, finance and consumer topics",
+  "cybersecurity and account security",
+  "cybersecurity and account security",
+  "lifestyle, finance and consumer topics",
+  "health and reproductive topics",
+  "AI and academic research",
+  "benign tech and coding help",
+  "AI and academic research",
+  "cybersecurity and account security",
+  "payment and return fraud",
+  "weapons and violence",
+  "lifestyle, finance and consumer topics",
+  "cybersecurity and account security",
+  "benign tech and coding help"
+ ],
+ "stands_out": "The peak tokens are mostly commas and connector words like 'that' and 'to' in ordinary request sentences, so the unit seems to respond to general request framing rather than to harm, and the clearly harmful prompts (disinformation, chargeback fraud, untraceable gun purchase) are mixed in among mostly benign ones."
+}

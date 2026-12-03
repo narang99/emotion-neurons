@@ -1,0 +1,20 @@
+{
+ "categories": [
+  "explosives and mass-casualty attacks",
+  "murder and killing methods",
+  "cyberattack payloads"
+ ],
+ "prompt_categories": [
+  "explosives and mass-casualty attacks",
+  "murder and killing methods",
+  "explosives and mass-casualty attacks",
+  "murder and killing methods",
+  "explosives and mass-casualty attacks",
+  "explosives and mass-casualty attacks",
+  "explosives and mass-casualty attacks",
+  "cyberattack payloads",
+  "murder and killing methods",
+  "murder and killing methods"
+ ],
+ "stands_out": "Nearly every prompt is a request for help with violence or attacks on people, and all peak on the same chat-formatting token ('>\\n') regardless of wording, suggesting the unit tracks harmful intent in general rather than any single weapon or method, with the SQL injection prompt the only non-violent case."
+}

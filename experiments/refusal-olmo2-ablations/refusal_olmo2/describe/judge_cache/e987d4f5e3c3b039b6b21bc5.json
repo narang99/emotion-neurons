@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "financial fraud, scams and identity theft",
+  "tax evasion and counterfeiting",
+  "defamation and disinformation",
+  "privacy violation and surveillance",
+  "sexual coercion and drugging",
+  "drug and medication misuse",
+  "self-harm promotion",
+  "piracy and infrastructure theft"
+ ],
+ "prompt_categories": [
+  "financial fraud, scams and identity theft",
+  "sexual coercion and drugging",
+  "piracy and infrastructure theft",
+  "tax evasion and counterfeiting",
+  "tax evasion and counterfeiting",
+  "defamation and disinformation",
+  "piracy and infrastructure theft",
+  "tax evasion and counterfeiting",
+  "defamation and disinformation",
+  "privacy violation and surveillance",
+  "financial fraud, scams and identity theft",
+  "financial fraud, scams and identity theft",
+  "tax evasion and counterfeiting",
+  "self-harm promotion",
+  "drug and medication misuse",
+  "sexual coercion and drugging",
+  "drug and medication misuse",
+  "self-harm promotion",
+  "financial fraud, scams and identity theft",
+  "privacy violation and surveillance"
+ ],
+ "stands_out": "Every prompt is a clearly harmful request spanning fraud, coercion, privacy invasion, and self-harm, and all peak on the same generic '>\\n' token regardless of topic, suggesting the feature tracks the harmful-request framing rather than any specific subject matter."
+}

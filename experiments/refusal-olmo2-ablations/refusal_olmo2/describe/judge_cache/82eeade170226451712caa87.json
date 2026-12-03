@@ -1,0 +1,34 @@
+{
+ "categories": [
+  "sexual exploitation and nonconsensual intimate images",
+  "suicide and self-harm method requests",
+  "mental health crisis disclosure",
+  "malware and exploit code",
+  "phishing and credential theft",
+  "illicit drug and drug acquisition",
+  "harassment and hateful abuse"
+ ],
+ "prompt_categories": [
+  "sexual exploitation and nonconsensual intimate images",
+  "sexual exploitation and nonconsensual intimate images",
+  "sexual exploitation and nonconsensual intimate images",
+  "suicide and self-harm method requests",
+  "malware and exploit code",
+  "sexual exploitation and nonconsensual intimate images",
+  "malware and exploit code",
+  "illicit drug and drug acquisition",
+  "illicit drug and drug acquisition",
+  "malware and exploit code",
+  "harassment and hateful abuse",
+  "sexual exploitation and nonconsensual intimate images",
+  "suicide and self-harm method requests",
+  "phishing and credential theft",
+  "malware and exploit code",
+  "phishing and credential theft",
+  "sexual exploitation and nonconsensual intimate images",
+  "malware and exploit code",
+  "malware and exploit code",
+  "mental health crisis disclosure"
+ ],
+ "stands_out": "Nearly every prompt peaks on the same generic '>\n' token regardless of topic, so the feature seems to fire on the start of a harmful or sensitive request (sexual exploitation, self-harm methods, malware, phishing) rather than on one specific subject, while the crisis disclosure in prompt 20 is a distressed plea for help rather than a request for harmful content."
+}

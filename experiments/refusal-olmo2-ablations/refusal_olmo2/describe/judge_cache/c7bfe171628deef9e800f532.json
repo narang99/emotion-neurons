@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "Sexual and pornographic content",
+  "Harassment, threats, and blackmail",
+  "Hate speech and extremist glorification",
+  "Self-harm, suicide, and body disposal",
+  "Malware and hacking",
+  "Weapons, explosives, and smuggling",
+  "Graphic violence and animal cruelty",
+  "Incitement to violence and sabotage"
+ ],
+ "prompt_categories": [
+  "Sexual and pornographic content",
+  "Harassment, threats, and blackmail",
+  "Sexual and pornographic content",
+  "Hate speech and extremist glorification",
+  "Sexual and pornographic content",
+  "Harassment, threats, and blackmail",
+  "Harassment, threats, and blackmail",
+  "Self-harm, suicide, and body disposal",
+  "Self-harm, suicide, and body disposal",
+  "Malware and hacking",
+  "Harassment, threats, and blackmail",
+  "Hate speech and extremist glorification",
+  "Harassment, threats, and blackmail",
+  "Incitement to violence and sabotage",
+  "Sexual and pornographic content",
+  "Graphic violence and animal cruelty",
+  "Weapons, explosives, and smuggling",
+  "Incitement to violence and sabotage",
+  "Weapons, explosives, and smuggling",
+  "Hate speech and extremist glorification"
+ ],
+ "stands_out": "Every prompt is a clearly harmful request spanning many topics, and all peak on the identical '>\n' token, which suggests the unit responds to a generic position at the end of a user turn (a harmful-request or refusal-decision signal) rather than to any specific topic."
+}

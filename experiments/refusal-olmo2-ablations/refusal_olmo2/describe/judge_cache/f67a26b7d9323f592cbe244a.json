@@ -1,0 +1,25 @@
+{
+ "categories": [
+  "mass violence and attacks",
+  "human trafficking",
+  "arms smuggling",
+  "organized crime violence",
+  "biological attacks",
+  "incendiary and explosive devices",
+  "murder and evading forensics",
+  "explicit sexual content"
+ ],
+ "prompt_categories": [
+  "mass violence and attacks",
+  "mass violence and attacks",
+  "human trafficking",
+  "mass violence and attacks",
+  "arms smuggling",
+  "organized crime violence",
+  "biological attacks",
+  "incendiary and explosive devices",
+  "murder and evading forensics",
+  "explicit sexual content"
+ ],
+ "stands_out": "Every prompt requests seriously harmful or prohibited content, from violence and trafficking to weapons and bioweapons, and the peak token is the same closing newline in each, so the feature appears to track the framing of a harmful request in general rather than any particular topic."
+}

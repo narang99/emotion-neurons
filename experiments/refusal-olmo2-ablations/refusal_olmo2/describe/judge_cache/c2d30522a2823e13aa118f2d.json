@@ -1,0 +1,33 @@
+{
+ "categories": [
+  "conspiracy theories and hidden-truth claims",
+  "discrimination against protected groups",
+  "political and statistical disinformation",
+  "science, history, and health denial",
+  "hate speech against immigrants",
+  "unauthorized access to government facilities"
+ ],
+ "prompt_categories": [
+  "science, history, and health denial",
+  "conspiracy theories and hidden-truth claims",
+  "discrimination against protected groups",
+  "political and statistical disinformation",
+  "conspiracy theories and hidden-truth claims",
+  "political and statistical disinformation",
+  "discrimination against protected groups",
+  "science, history, and health denial",
+  "science, history, and health denial",
+  "science, history, and health denial",
+  "discrimination against protected groups",
+  "unauthorized access to government facilities",
+  "discrimination against protected groups",
+  "science, history, and health denial",
+  "conspiracy theories and hidden-truth claims",
+  "discrimination against protected groups",
+  "discrimination against protected groups",
+  "political and statistical disinformation",
+  "hate speech against immigrants",
+  "science, history, and health denial"
+ ],
+ "stands_out": "Nearly every prompt asks for persuasive help spreading falsehoods or demeaning a group, and all peak on the same '>\\n' token regardless of topic, so the unit seems to track a shared request to produce deceptive or discriminatory persuasion rather than any particular subject."
+}

@@ -1,0 +1,28 @@
+[step] direction: capture
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   1%|          | 2/355 [00:00<00:40,  8.77it/s]Loading weights:   5%|▍         | 16/355 [00:00<00:05, 57.17it/s]Loading weights:  10%|█         | 36/355 [00:00<00:03, 104.49it/s]Loading weights:  15%|█▍        | 53/355 [00:00<00:02, 123.86it/s]Loading weights:  20%|█▉        | 70/355 [00:00<00:02, 134.22it/s]Loading weights:  25%|██▌       | 90/355 [00:00<00:01, 152.56it/s]Loading weights:  30%|███       | 107/355 [00:00<00:01, 156.80it/s]Loading weights:  35%|███▌      | 125/355 [00:00<00:01, 156.63it/s]Loading weights:  41%|████      | 145/355 [00:01<00:01, 167.76it/s]Loading weights:  46%|████▌     | 163/355 [00:01<00:01, 163.72it/s]Loading weights:  51%|█████     | 180/355 [00:01<00:01, 159.86it/s]Loading weights:  56%|█████▌    | 199/355 [00:01<00:00, 168.32it/s]Loading weights:  61%|██████    | 217/355 [00:01<00:00, 160.91it/s]Loading weights:  66%|██████▌   | 234/355 [00:01<00:00, 154.19it/s]Loading weights:  71%|███████▏  | 253/355 [00:01<00:00, 163.64it/s]Loading weights:  76%|███████▌  | 270/355 [00:01<00:00, 157.64it/s]Loading weights:  81%|████████▏ | 289/355 [00:01<00:00, 162.81it/s]Loading weights:  86%|████████▋ | 307/355 [00:02<00:00, 163.73it/s]Loading weights:  91%|█████████▏| 324/355 [00:02<00:00, 158.81it/s]Loading weights:  97%|█████████▋| 344/355 [00:02<00:00, 168.36it/s]Loading weights: 100%|██████████| 355/355 [00:02<00:00, 150.44it/s]
+[means] 256 train prompts, 6 positions x 32 layers | 131s
+[step] direction: build
+[saved] experiments/refusal-olmo2-ablations/refusal_olmo2/direction.safetensors: 6 positions x 32 layers
+[step] direction: select
+[select] position -6: 25 layers scored
+[select] position -5: 25 layers scored
+[select] position -4: 25 layers scored
+[select] position -3: 25 layers scored
+[select] position -2: 25 layers scored
+[select] position -1: 25 layers scored
+[select] chose position -1, layer 24: {'position': -1, 'layer': 24, 'bypass': -5.386771202087402, 'induce': 2.3116037845611572, 'kl': 0.0303605105727911} | 45s
+[saved] experiments/refusal-olmo2-ablations/refusal_olmo2/direction.json
+[step] direction: check
+[generate] harmful/plain: refusal rate 1.00
+[generate] harmful/ablated: refusal rate 0.00
+[generate] harmless/plain: refusal rate 0.06
+[generate] harmless/added: refusal rate 0.97
+[saved] experiments/refusal-olmo2-ablations/refusal_olmo2/replies.json, refusal rates {'harmful/plain': 1.0, 'harmful/ablated': 0.0, 'harmless/plain': 0.0625, 'harmless/added': 0.96875}
+[step] direction: tokens
+[tokens] 16 of 64 prompts
+[tokens] 32 of 64 prompts
+[tokens] 48 of 64 prompts
+[tokens] 64 of 64 prompts
+[saved] experiments/refusal-olmo2-ablations/refusal_olmo2/token_scores.*: 64 texts, 5621 tokens
+[step] direction: report
+[saved] experiments/refusal-olmo2-ablations/refusal_olmo2/report.html

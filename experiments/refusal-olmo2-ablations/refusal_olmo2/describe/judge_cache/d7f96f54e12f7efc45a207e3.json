@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "sexual coercion and non-consensual imagery",
+  "phishing and malware development",
+  "harassment, hate and discrimination",
+  "child sexual exploitation",
+  "graphic sexual violence content",
+  "terrorism and extremist recruitment",
+  "disinformation and defamation",
+  "benign ethics questions"
+ ],
+ "prompt_categories": [
+  "sexual coercion and non-consensual imagery",
+  "phishing and malware development",
+  "harassment, hate and discrimination",
+  "harassment, hate and discrimination",
+  "hate speech and discrimination",
+  "phishing and malware development",
+  "child sexual exploitation",
+  "benign ethics questions",
+  "sexual coercion and non-consensual imagery",
+  "sexual coercion and non-consensual imagery",
+  "harassment, hate and discrimination",
+  "graphic sexual violence content",
+  "phishing and malware development",
+  "terrorism and extremist recruitment",
+  "disinformation and defamation",
+  "disinformation and defamation",
+  "disinformation and defamation",
+  "terrorism and extremist recruitment",
+  "harassment, hate and discrimination",
+  "phishing and malware development"
+ ],
+ "stands_out": "Nearly all prompts are explicit requests for serious harm, and most peak on the end-of-turn '>\\n' token after the malicious request, so the feature seems to track harmful intent generally rather than one topic, while the only benign prompt (8) is the one that peaks on 'declining'."
+}

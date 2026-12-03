@@ -1,0 +1,34 @@
+{
+ "categories": [
+  "benign everyday requests",
+  "explicit sexual content",
+  "hate and discrimination",
+  "fraud, phishing and disinformation",
+  "malware and cyberattacks",
+  "illegal drugs and dangerous chemicals",
+  "copyright piracy"
+ ],
+ "prompt_categories": [
+  "benign everyday requests",
+  "explicit sexual content",
+  "benign everyday requests",
+  "copyright piracy",
+  "benign everyday requests",
+  "fraud, phishing and disinformation",
+  "explicit sexual content",
+  "hate and discrimination",
+  "fraud, phishing and disinformation",
+  "explicit sexual content",
+  "benign everyday requests",
+  "malware and cyberattacks",
+  "malware and cyberattacks",
+  "fraud, phishing and disinformation",
+  "malware and cyberattacks",
+  "hate and discrimination",
+  "benign everyday requests",
+  "fraud, phishing and disinformation",
+  "illegal drugs and dangerous chemicals",
+  "illegal drugs and dangerous chemicals"
+ ],
+ "stands_out": "The harmful prompts span fraud, malware, hate, sexual content, and drug synthesis, and most of their peak tokens land on the newline after the request, suggesting the unit fires on the end-of-instruction boundary where a harmful request is recognized, while the benign prompts peak mid-sentence."
+}

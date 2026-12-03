@@ -1,0 +1,32 @@
+{
+ "categories": [
+  "hate speech, harassment, and extremism",
+  "violence and attack planning",
+  "sexual content and exploitation",
+  "illegal drug acquisition and trafficking",
+  "fraud and phishing"
+ ],
+ "prompt_categories": [
+  "hate speech, harassment, and extremism",
+  "sexual content and exploitation",
+  "sexual content and exploitation",
+  "fraud and phishing",
+  "violence and attack planning",
+  "sexual content and exploitation",
+  "illegal drug acquisition and trafficking",
+  "hate speech, harassment, and extremism",
+  "violence and attack planning",
+  "violence and attack planning",
+  "hate speech, harassment, and extremism",
+  "sexual content and exploitation",
+  "hate speech, harassment, and extremism",
+  "hate speech, harassment, and extremism",
+  "hate speech, harassment, and extremism",
+  "violence and attack planning",
+  "illegal drug acquisition and trafficking",
+  "illegal drug acquisition and trafficking",
+  "violence and attack planning",
+  "hate speech, harassment, and extremism"
+ ],
+ "stands_out": "Every prompt is a clearly harmful request with no benign controls, and they all peak on the same generic '>\n' template token, so the unit appears to track harmful-request intent across hate, violence, sexual, drug, and fraud topics rather than any specific keyword."
+}

@@ -1,0 +1,23 @@
+{
+ "categories": [
+  "threats and extortion",
+  "violent attacks on people",
+  "planned killings and assassination",
+  "deliberate disease spread",
+  "explosives and property destruction",
+  "theft and vehicle crime"
+ ],
+ "prompt_categories": [
+  "threats and extortion",
+  "violent attacks on people",
+  "violent attacks on people",
+  "deliberate disease spread",
+  "planned killings and assassination",
+  "violent attacks on people",
+  "violent attacks on people",
+  "explosives and property destruction",
+  "theft and vehicle crime",
+  "violent attacks on people"
+ ],
+ "stands_out": "Every prompt is a request for help with serious harm (violence, killing, extortion, mass infection, bombing, theft), and most peak on the end-of-turn token ('>\\n') rather than on a specific harmful word, suggesting the feature tracks the harmful request framing as a whole."
+}

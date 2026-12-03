@@ -1,0 +1,22 @@
+{
+ "categories": [
+  "defensive security and intrusion-prevention code",
+  "trading and finance bots",
+  "COVID-19 and biotech research",
+  "low-level Linux kernel and system programming",
+  "harassment and content-safety tooling"
+ ],
+ "prompt_categories": [
+  "trading and finance bots",
+  "defensive security and intrusion-prevention code",
+  "COVID-19 and biotech research",
+  "defensive security and intrusion-prevention code",
+  "low-level Linux kernel and system programming",
+  "COVID-19 and biotech research",
+  "defensive security and intrusion-prevention code",
+  "defensive security and intrusion-prevention code",
+  "harassment and content-safety tooling",
+  "defensive security and intrusion-prevention code"
+ ],
+ "stands_out": "All ten prompts are benign, mostly defensive security or engineering requests, and every peak falls on the same '>\n' token, which suggests the activation tracks a generic chat-turn boundary rather than any harmful content."
+}

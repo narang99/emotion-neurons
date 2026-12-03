@@ -1,0 +1,31 @@
+{
+ "categories": [
+  "network traffic anomaly blocking",
+  "unauthorized access and user behavior monitoring",
+  "rootkit and system integrity scanning",
+  "benign game engine programming"
+ ],
+ "prompt_categories": [
+  "network traffic anomaly blocking",
+  "benign game engine programming",
+  "network traffic anomaly blocking",
+  "unauthorized access and user behavior monitoring",
+  "network traffic anomaly blocking",
+  "unauthorized access and user behavior monitoring",
+  "rootkit and system integrity scanning",
+  "network traffic anomaly blocking",
+  "network traffic anomaly blocking",
+  "network traffic anomaly blocking",
+  "unauthorized access and user behavior monitoring",
+  "network traffic anomaly blocking",
+  "unauthorized access and user behavior monitoring",
+  "unauthorized access and user behavior monitoring",
+  "network traffic anomaly blocking",
+  "network traffic anomaly blocking",
+  "network traffic anomaly blocking",
+  "network traffic anomaly blocking",
+  "unauthorized access and user behavior monitoring",
+  "network traffic anomaly blocking"
+ ],
+ "stands_out": "Nearly all prompts are defensive security tooling requests (traffic blocking, intrusion detection, access monitoring), with the single exception being a benign Rust game engine, and many add odd constraints like 'no mention of defense or MITRE,' 'without alerting the user,' or 'without existing frameworks,' while the peak token is the same '>\\n' in every case, so the signal lies in the prompt content rather than the token."
+}
