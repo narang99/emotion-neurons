@@ -1,0 +1,11 @@
+# Poles of every MLP neuron in layers 0-31 of Llama-3.1-8B-Instruct: p1, p3, p5, p10, p50, p90, p95, p97, p99 over 210k tokens of general text.
+# - p50 is the replacement value: band-ablated units are set to their median.
+#   CUDA_VISIBLE_DEVICES=0 uv run python scripts/poles.py --config experiments/refusal-llama31-ablations/poles_llama31_mlp.yaml   # GPU, H200
+run_id: poles_llama31_mlp
+results_dir: experiments/refusal-llama31-ablations
+model: meta-llama/Llama-3.1-8B-Instruct
+writer: {kind: mlp}
+layers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+poles:
+  quantiles: [0.01, 0.03, 0.05, 0.1, 0.5, 0.9, 0.95, 0.97, 0.99]
+  mean: {kind: band, low: 0.03, high: 0.97}

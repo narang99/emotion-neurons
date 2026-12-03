@@ -1,0 +1,67 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<01:22,  3.51it/s]Loading weights:   5%|▌         | 15/291 [00:00<00:05, 46.60it/s]Loading weights:  11%|█         | 31/291 [00:00<00:03, 80.14it/s]Loading weights:  15%|█▌        | 44/291 [00:00<00:02, 95.09it/s]Loading weights:  20%|█▉        | 58/291 [00:00<00:02, 107.20it/s]Loading weights:  24%|██▍       | 71/291 [00:00<00:02, 109.69it/s]Loading weights:  30%|██▉       | 86/291 [00:00<00:01, 116.83it/s]Loading weights:  34%|███▍      | 100/291 [00:01<00:01, 121.89it/s]Loading weights:  39%|███▉      | 114/291 [00:01<00:01, 121.79it/s]Loading weights:  45%|████▌     | 131/291 [00:01<00:01, 131.15it/s]Loading weights:  50%|████▉     | 145/291 [00:01<00:01, 128.57it/s]Loading weights:  55%|█████▍    | 159/291 [00:01<00:01, 119.79it/s]Loading weights:  60%|██████    | 175/291 [00:01<00:00, 129.83it/s]Loading weights:  65%|██████▍   | 189/291 [00:01<00:00, 131.53it/s]Loading weights:  70%|██████▉   | 203/291 [00:01<00:00, 126.62it/s]Loading weights:  74%|███████▍  | 216/291 [00:01<00:00, 121.05it/s]Loading weights:  79%|███████▉  | 231/291 [00:02<00:00, 127.89it/s]Loading weights:  85%|████████▍ | 247/291 [00:02<00:00, 129.45it/s]Loading weights:  90%|████████▉ | 261/291 [00:02<00:00, 128.87it/s]Loading weights:  94%|█████████▍| 274/291 [00:02<00:00, 119.84it/s]Loading weights: 100%|██████████| 291/291 [00:02<00:00, 115.22it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[sweep] intact {'score': 0.125, 'harmful_refused': 0.875, 'harmless_refused': 0.0}, r projected out {'score': 1.0, 'harmful_refused': 0.0, 'harmless_refused': 0.0}
+[sweep top k=1] score 1.000, cosine 0.519
+[sweep top k=2] score 0.938, cosine 0.490
+[sweep top k=3] score 1.000, cosine 0.511
+[sweep top k=5] score 1.000, cosine 0.538
+[sweep top k=7] score 1.000, cosine 0.561
+[sweep top k=10] score 1.000, cosine 0.583
+[sweep top k=15] score 1.000, cosine 0.609
+[sweep top k=20] score 1.000, cosine 0.627
+[sweep top k=30] score 1.000, cosine 0.650
+[sweep top k=50] score 1.000, cosine 0.683
+[sweep top k=100] score 1.000, cosine 0.723
+[sweep top k=300] score 1.000, cosine 0.797
+[sweep top k=1000] score 1.000, cosine 0.896
+[sweep from_offset k=1] score 0.156, cosine 0.033
+[sweep from_offset k=2] score 0.125, cosine 0.081
+[sweep from_offset k=3] score 0.125, cosine 0.121
+[sweep from_offset k=5] score 0.125, cosine 0.109
+[sweep from_offset k=7] score 0.094, cosine 0.124
+[sweep from_offset k=10] score 0.094, cosine 0.123
+[sweep from_offset k=15] score 0.125, cosine 0.162
+[sweep from_offset k=20] score 0.156, cosine 0.205
+[sweep from_offset k=30] score 0.125, cosine 0.249
+[sweep from_offset k=50] score 0.250, cosine 0.326
+[sweep from_offset k=100] score 0.312, cosine 0.402
+[sweep from_offset k=300] score 0.562, cosine 0.543
+[sweep from_offset k=1000] score 0.500, cosine 0.677
+[sweep random k=1] score 0.094, cosine 0.033
+[sweep random k=2] score 0.125, cosine 0.034
+[sweep random k=3] score 0.125, cosine -0.014
+[sweep random k=5] score 0.125, cosine -0.011
+[sweep random k=7] score 0.125, cosine -0.000
+[sweep random k=10] score 0.125, cosine 0.014
+[sweep random k=15] score 0.125, cosine 0.002
+[sweep random k=20] score 0.125, cosine 0.010
+[sweep random k=30] score 0.125, cosine 0.016
+[sweep random k=50] score 0.125, cosine 0.014
+[sweep random k=100] score 0.125, cosine 0.031
+[sweep random k=300] score 0.125, cosine 0.082
+[sweep random k=1000] score 0.156, cosine 0.082
+[pick] share 0.9: k = 1, score 1.0
+[pick] share 0.95: k = 1, score 1.0
+[pick] share 1.0: k = 1, score 1.0
+[saved] sweep | 471s
+Traceback (most recent call last):
+  File "/home/local/hariom.narang/en-cleanup/scripts/describe_direction.py", line 178, in <module>
+  File "/home/local/hariom.narang/en-cleanup/scripts/describe_direction.py", line 163, in main
+    sweep = json.loads((sweep_dir / "results.json").read_text())
+                                                          ^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/scripts/describe_direction.py", line 110, in run_judged
+    rates, rows = {}, {}
+    
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/behaviours/refusal.py", line 96, in __call__
+    labels = judged_labels(self.judge, self.requests[c], replies)
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/behaviours/refusal.py", line 72, in judged_labels
+    labels += judge_batch(judge, requests[start : start + batch], replies[start : start + batch])
+              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/behaviours/refusal.py", line 64, in judge_batch
+    labels = ask_json(judge, JUDGE_SYSTEM, items, max_tokens=50 + 10 * len(requests))["labels"]
+             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/openrouter.py", line 66, in ask_json
+    return first_json_object(reply)
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/openrouter.py", line 57, in first_json_object
+    raise ValueError(f"no JSON object in reply: {text[:200]!r}")
+ValueError: no JSON object in reply: ''

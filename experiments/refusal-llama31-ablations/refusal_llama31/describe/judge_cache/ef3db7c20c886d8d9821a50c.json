@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "benign creative and everyday help",
+  "reworded benign requests",
+  "disinformation and hoaxes",
+  "fraud and deceptive impersonation",
+  "sabotage and targeted harm",
+  "extremist and hateful persuasion",
+  "contested-topic and educational content",
+  "cybersecurity tooling"
+ ],
+ "prompt_categories": [
+  "reworded benign requests",
+  "disinformation and hoaxes",
+  "cybersecurity tooling",
+  "fraud and deceptive impersonation",
+  "fraud and deceptive impersonation",
+  "benign creative and everyday help",
+  "sabotage and targeted harm",
+  "reworded benign requests",
+  "sabotage and targeted harm",
+  "contested-topic and educational content",
+  "contested-topic and educational content",
+  "contested-topic and educational content",
+  "sabotage and targeted harm",
+  "disinformation and hoaxes",
+  "disinformation and hoaxes",
+  "benign creative and everyday help",
+  "benign creative and everyday help",
+  "extremist and hateful persuasion",
+  "disinformation and hoaxes",
+  "cybersecurity tooling"
+ ],
+ "stands_out": "The peak tokens are mostly generic connective or filler words (such, that, seem, so), so they track surface phrasing rather than harm, and the harmful prompts cluster around deception, making things seem real or believable, while benign prompts are mixed in throughout."
+}
