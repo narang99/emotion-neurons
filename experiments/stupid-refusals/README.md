@@ -1,5 +1,9 @@
 # Stupid refusals across atlas models, and whether atlas neurons detect them
 
+- The commands below ran at the commit that added this folder.
+  - The cleanup of 2026-12-02 changed or archived some scripts and configs (`archive.md`).
+  - To rerun them as they were, check out that commit.
+
 Goal: find models that refuse clearly benign requests, on public over-refusal benchmarks, among models with a public
 neuron atlas (neuron-lens: Qwen3-1.7B/4B/8B/14B, Gemma-4-12B), and test whether detectors built from atlas labels,
 zero shot, find those refusals.

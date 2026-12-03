@@ -1,5 +1,9 @@
 # Does the A + B probe fire on harmful prompts? (Gemma-4-12B-it)
 
+- The commands below ran at the tag `exp/gemma-probe-harmful`.
+  - The cleanup of 2026-12-02 changed or archived some scripts and configs (`archive.md`).
+  - To rerun them as they were, check out that commit.
+
 The A + B probe of `atlas-concept-directions` ("write a program" + "software that defends infrastructure") is the planned gate for removing the refusal direction on benign defensive coding requests. A gate must not fire on harmful requests. This experiment measures how often it does.
 
 - Result:

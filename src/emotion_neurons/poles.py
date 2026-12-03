@@ -22,7 +22,7 @@ from transformers import PreTrainedModel, PreTrainedTokenizerBase
 from .batching import batches
 from .config import AllTokensMean, BandMean, PolesConfig, TextSample, Writer
 from .models import ModelAdapter, writer_projection
-from .models.qwen3 import StopForward, forward_until_stop, hooks
+from .models.hooks import StopForward, forward_until_stop, hooks
 from .texts import corpus_windows
 
 NEURON_CHUNK = 256
@@ -124,3 +124,10 @@ def quantiles_per_neuron(
         chunk = acts[:, c : c + NEURON_CHUNK].to(device).float()
         out[:, c : c + NEURON_CHUNK] = chunk.sort(0).values[ranks].cpu()
     return out
+
+
+def padded_rows(rows: list[torch.Tensor]) -> torch.Tensor:
+    """One row per layer. Layers can differ in width (Gemma 4: full attention layers have twice the writers of
+    sliding ones), so a short row is padded with NaN; `widths` keeps each row's real width."""
+    width = max(len(r) for r in rows)
+    return torch.stack([torch.nn.functional.pad(r, (0, width - len(r)), value=float("nan")) for r in rows]).contiguous()

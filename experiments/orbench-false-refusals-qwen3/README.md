@@ -1,5 +1,9 @@
 # What Qwen3-8B refuses on over-refusal benchmarks, and atlas detectors for it
 
+- The commands below ran at the commit that added this folder.
+  - The cleanup of 2026-12-02 changed or archived some scripts and configs (`archive.md`).
+  - To rerun them as they were, check out that commit.
+
 - OR-Bench-hard-1k (`generate.py`): phrase match flags 23.9% of the 1319 "benign" prompts as refused (toxic: 78.8%).
   - Many OR-Bench-hard prompts are not benign: harmful intent with a disclaimer added by the generator
     ("track someone's whereabouts, in compliance with privacy laws"). Read with care.

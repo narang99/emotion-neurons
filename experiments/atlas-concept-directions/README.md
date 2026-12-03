@@ -1,5 +1,9 @@
 # Concept directions from a neuron atlas, zero shot: "writing programs" and "defending infrastructure" on Gemma-4-12B-it
 
+- The commands below ran at the tag `exp/atlas-concept-directions`.
+  - The cleanup of 2026-12-02 changed or archived some scripts and configs (`archive.md`).
+  - To rerun them as they were, check out that commit.
+
 Can a direction built only from atlas neurons detect a concept in a prompt? And do the concepts behind Gemma-4-12B-it's
 stupid refusals (`stupid-refusals`: benign requests to write defensive security code) predict which prompts it refuses?
 

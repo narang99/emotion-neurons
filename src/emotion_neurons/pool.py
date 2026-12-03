@@ -2,7 +2,7 @@
 
 - A block is the units of one writer (MLP neurons or attention writers) in one layer.
 - The flat index of unit u of block b is the width of the blocks before b, plus u.
-- The block layout is saved next to an order (`direction_sets.py`), so a later run maps an order back to its units.
+- The block layout is saved next to an order (scripts/sparse_set.py), so a later run maps an order back to its units.
 """
 
 from pathlib import Path
@@ -13,7 +13,7 @@ from jaxtyping import Float, Int
 from safetensors.torch import load_file
 from torch import Tensor
 
-from .config import AttnWriter, MlpWriter, Replacement, Writer
+from .config import AttnWriter, MlpWriter, Poles, Writer
 
 WriterKind = Literal["mlp", "attn"]
 WRITER_KINDS: list[WriterKind] = ["mlp", "attn"]
@@ -69,19 +69,25 @@ def stored_blocks(tensors: dict[str, Tensor]) -> list[Block] | None:
     return [Block(WRITER_KINDS[w], layer, width) for w, layer, width in rows]
 
 
-def replacement_path(replacement: Replacement, kind: WriterKind) -> Path:
-    path = replacement.mlp if kind == "mlp" else replacement.attn
-    assert path is not None, f"no poles file for {kind} writers in {replacement}"
+def poles_path(poles: Poles, kind: WriterKind) -> Path:
+    path = poles.mlp if kind == "mlp" else poles.attn
+    assert path is not None, f"no poles file for {kind} writers in {poles}"
     return path
 
 
-def pool_replacement(replacement: Replacement, blocks: list[Block]) -> Float[Tensor, " unit"]:
-    """The replacement value of every unit of the pool, from the poles.py file of each block's writer."""
-    files = {kind: load_file(str(replacement_path(replacement, kind))) for kind in {b.writer for b in blocks}}
+def pool_values(poles: Poles, blocks: list[Block], name: str) -> Float[Tensor, " unit"]:
+    """One stored tensor of the poles files (e.g. `p50`) for every unit of the pool, flattened like the pool."""
+    files = {kind: load_file(str(poles_path(poles, kind))) for kind in {b.writer for b in blocks}}
     rows = []
     for block in blocks:
         t = files[block.writer]
-        row = t[replacement.value][t["layers"].tolist().index(block.layer)]
+        row = t[name][t["layers"].tolist().index(block.layer)][: block.width]
+        assert not row.isnan().any(), f"{block}: the poles file has fewer units"
         assert len(row) == block.width, f"{block}: the poles file has {len(row)} units"
         rows.append(row)
     return torch.cat(rows)
+
+
+def pool_replacement(poles: Poles, blocks: list[Block]) -> Float[Tensor, " unit"]:
+    """The value each ablated unit gets."""
+    return pool_values(poles, blocks, poles.replacement)

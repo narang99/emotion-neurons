@@ -1,5 +1,9 @@
 # Are the units of the sparsest refusal set at their poles? (Qwen3-8B)
 
+- The commands below ran at the tag `exp/refusal-qwen3-sparse-poles`.
+  - The cleanup of 2026-12-02 changed or archived some scripts and configs (`archive.md`).
+  - To rerun them as they were, check out that commit.
+
 Repeats `refusal-unit-percentiles` (Qwen-1) on Qwen3-8B. Here the percentile is of each unit's mean activation, not of the median prompt.
 
 - Result:

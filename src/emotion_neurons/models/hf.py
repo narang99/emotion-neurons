@@ -7,6 +7,7 @@ from torch import nn
 from transformers import AutoModelForCausalLM, AutoTokenizer, PreTrainedModel, PreTrainedTokenizerBase
 
 from ..config import HFModel
+from .residual import decoder_layers
 
 
 def hf_token() -> str | None:
@@ -43,19 +44,14 @@ class HFAdapter:
             "final_norm": "model.norm.weight",
         }[kind]
 
-    def layers(self, model: PreTrainedModel) -> nn.ModuleList:
-        """The decoder layers. Multimodal wrappers (Gemma 4) keep the text stack under `model.language_model`."""
-        inner = model.model
-        return inner.language_model.layers if hasattr(inner, "language_model") else inner.layers
-
     def n_layers(self, model: PreTrainedModel) -> int:
-        return len(self.layers(model))
+        return len(decoder_layers(model))
 
     def forward(self, model: PreTrainedModel, input_ids: torch.Tensor, attention_mask: torch.Tensor):
         return model(input_ids=input_ids, attention_mask=attention_mask)
 
     def mlp(self, model: PreTrainedModel, layer: int) -> nn.Module:
-        return self.layers(model)[layer].mlp
+        return decoder_layers(model)[layer].mlp
 
     def attn(self, model: PreTrainedModel, layer: int) -> nn.Module:
-        return self.layers(model)[layer].self_attn
+        return decoder_layers(model)[layer].self_attn

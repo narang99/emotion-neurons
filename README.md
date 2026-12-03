@@ -1,6 +1,10 @@
 # emotion-neurons
 
-Which MLP neurons build a model's concept directions: emotion vectors in Qwen3-8B, the refusal direction in Qwen-7B-Chat.
+Which units (MLP neurons and attention writers) build a model's concept directions.
+
+- Refusal direction: Qwen3-8B and Llama 3.1 8B Instruct.
+- Gemma 4, OLMo 2 and the emotion vectors: branch `archive-models-2026-12-03`, issues #122 to #125.
+- The paper draft: [docs/paper.md](docs/paper.md).
 
 - [Setup and usage](docs/usage.md)
 - [Archive of earlier work](archive.md)

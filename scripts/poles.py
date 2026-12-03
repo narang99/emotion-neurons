@@ -17,7 +17,7 @@ from safetensors.torch import save_file
 
 from emotion_neurons.config import PolesRunConfig, load_run_config
 from emotion_neurons.models import adapter_for
-from emotion_neurons.poles import collect_windows, layer_activations, neuron_means, quantiles_per_neuron
+from emotion_neurons.poles import collect_windows, layer_activations, neuron_means, padded_rows, quantiles_per_neuron
 
 torch.set_grad_enabled(False)
 
@@ -45,8 +45,9 @@ def main():
         print(f"[poles] layer {layer}: {q.shape[1]} units over {tokens} tokens, {time.time() - t0:.0f}s")
         del acts
     cfg.result_dir.mkdir(parents=True, exist_ok=True)
-    tensors = {name: torch.stack(rows).contiguous() for name, rows in per_layer.items()}
+    tensors = {name: padded_rows(rows) for name, rows in per_layer.items()}
     tensors["layers"] = torch.tensor(cfg.layers)
+    tensors["widths"] = torch.tensor([len(r) for r in per_layer["mean"]])
     save_file(tensors, str(cfg.result_dir / "thresholds.safetensors"))
     meta = {
         "model": cfg.model.name,

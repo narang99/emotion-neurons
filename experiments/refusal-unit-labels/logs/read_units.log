@@ -1,7 +1,0 @@
-[units] [{'rank': 0, 'layer': 15, 'neuron': 7782, 'gain': 0.074209064245224}, {'rank': 1, 'layer': 15, 'neuron': 8737, 'gain': 0.05371980741620064}, {'rank': 2, 'layer': 16, 'neuron': 5160, 'gain': 0.04584376886487007}, {'rank': 3, 'layer': 12, 'neuron': 2698, 'gain': 0.03006071038544178}, {'rank': 4, 'layer': 17, 'neuron': 799, 'gain': 0.02739487960934639}, {'rank': 5, 'layer': 16, 'neuron': 5186, 'gain': 0.024047300219535828}, {'rank': 6, 'layer': 17, 'neuron': 5634, 'gain': 0.022098368033766747}, {'rank': 7, 'layer': 15, 'neuron': 8354, 'gain': 0.020015960559248924}, {'rank': 8, 'layer': 11, 'neuron': 5150, 'gain': 0.019184008240699768}, {'rank': 9, 'layer': 16, 'neuron': 8082, 'gain': 0.019110850989818573}]
-[prompts] 320 prompts, 10198 tokens, 68s
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[corpus] fineweb-edu: 8060 windows
-[corpus] tinystories: 9337 windows
-[corpus] ultrachat: 8049 windows
-[text] 25446 windows, 3000187 tokens, 160s

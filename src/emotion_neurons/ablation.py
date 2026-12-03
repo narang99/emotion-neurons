@@ -1,4 +1,4 @@
-"""Mean ablation of MLP neurons or attention writers, and what it does to the model's next-token predictions.
+"""Ablation of MLP neurons or attention writers: units set to a fixed value (a band mean or a median) at chosen tokens.
 
 - Band: at every token, a neuron of an ablated layer whose value lies strictly between its low and high pole
   (e.g. p3 and p97 over general text, `poles`) gets a fixed replacement value instead. Only the tails stay.
@@ -12,9 +12,7 @@
 - Every layer's hook sees the activations that the ablations before it produce, as in the Goodfire paper.
 - Set ablation (`SetAblation`): chosen neurons are set to fixed values (e.g. their band means or medians), at every
   position or only at the last prompt token.
-- Against the intact model, on the same tokens:
-  - loss: next-token cross-entropy, summed over the read positions;
-  - KL(intact || ablated) of the next-token distributions, summed over the read positions.
+- The loss and KL sweeps of the Goodfire replication are on the `archive` branch.
 """
 
 from collections.abc import Iterator
@@ -23,17 +21,14 @@ from pathlib import Path
 from typing import Literal, NamedTuple
 
 import torch
-import torch.nn.functional as F
 from jaxtyping import Bool, Float, Int
-from pydantic import BaseModel
 from safetensors.torch import load_file
 from torch import Tensor
 from transformers import PreTrainedModel
 
-from .batching import batches, position_mask
 from .config import AllPositions, MlpWriter, PositionsConfig, SkipFirst, Writer
 from .models import ModelAdapter, writer_projection
-from .models.qwen3 import hooks
+from .models.hooks import hooks
 from .pool import Block, offsets, split_by_block, writer_of
 
 Neurons = Float[Tensor, "batch seq neuron"]
@@ -100,7 +95,9 @@ class MeanAblation:
     def mask(self, a: Neurons, layer: int) -> NeuronMask:
         row = self.poles.row(layer)
         allowed = ablated_positions(self.positions, a.shape[1], a.device)
-        mask = band_mask(a, self.poles.low[row], self.poles.high[row]) & allowed[:, None]
+        # Rows of narrower layers are NaN padded (scripts/poles.py); a NaN bound never holds, but the width must match.
+        width = a.shape[-1]
+        mask = band_mask(a, self.poles.low[row, :width], self.poles.high[row, :width]) & allowed[:, None]
         return random_mask_like(mask) if self.kind == "random" else mask
 
     def replace(self, layer: int):
@@ -113,7 +110,7 @@ class MeanAblation:
             )
             mask = self.mask(a, layer)
             self.count(layer, mask)
-            return (torch.where(mask, replacement.to(a.dtype), a),)
+            return (torch.where(mask, replacement[: a.shape[-1]].to(a.dtype), a),)
 
         return hook
 
@@ -185,7 +182,7 @@ class SetAblation:
     - `at="all"`: at every position, prompt and generated tokens alike.
     - `at="last_prompt_token"`: only at the last token of each prompt (the post-instruction token the direction is
       read at, position -1). The other prompt tokens and every generated token keep their own values.
-      - Capture pass (`refusal_ablation.site_activations`): rows are right-padded and `tokens` holds the attention
+      - Capture pass (`site_direction.site_activations`): rows are right-padded and `tokens` holds the attention
         mask, so the last real token of each row comes from the mask.
       - Generation (`directions.generate`): rows are left-padded and `tokens` is None, so on the prompt pass every
         prompt ends in the last column.
@@ -247,113 +244,3 @@ def set_ablation(
     chosen = split_by_block(flat, blocks)
     values = {block: replacement[idx + starts[block]] for block, idx in chosen.items()}
     return SetAblation(chosen, values, at)
-
-
-class ReadBatch(NamedTuple):
-    input_ids: Int[Tensor, "batch seq"]
-    attention_mask: Int[Tensor, "batch seq"]
-    read: Bool[Tensor, "batch seq"]
-    """Positions whose next-token distribution counts."""
-
-
-class Totals(BaseModel):
-    positions: int = 0
-    loss_intact: float = 0.0
-    loss_ablated: float = 0.0
-    kl: float = 0.0
-
-
-def text_batches(
-    windows: list[list[int]], pad_id: int, batch_size: int, skip_first: int, device: str | torch.device
-) -> Iterator[ReadBatch]:
-    """Every position from `skip_first` on that has a real next token."""
-    for batch in batches(windows, pad_id, batch_size, device):
-        read = torch.zeros_like(batch.attention_mask, dtype=torch.bool)
-        read[:, :-1] = batch.attention_mask[:, 1:].bool()
-        read[:, :skip_first] = False
-        yield ReadBatch(batch.input_ids, batch.attention_mask, read)
-
-
-def prompt_batches(
-    rows: list[list[int]], positions: list[list[int]], pad_id: int, batch_size: int, device: str | torch.device
-) -> Iterator[ReadBatch]:
-    for batch in batches(rows, pad_id, batch_size, device):
-        read = position_mask([positions[i] for i in batch.index], batch.input_ids.shape[1])
-        yield ReadBatch(batch.input_ids, batch.attention_mask, read.to(device))
-
-
-def next_token_log_probs(model: PreTrainedModel, batch: ReadBatch) -> Float[Tensor, "position vocab"]:
-    logits = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask, use_cache=False).logits
-    return logits[batch.read].float().log_softmax(-1)
-
-
-def summed_loss(log_probs: Float[Tensor, "position vocab"], targets: Int[Tensor, " position"]) -> float:
-    return float(-log_probs.gather(-1, targets[:, None]).sum())
-
-
-def summed_kl(intact: Float[Tensor, "position vocab"], ablated: Float[Tensor, "position vocab"]) -> float:
-    """KL(intact || ablated), summed over positions."""
-    return float(F.kl_div(ablated, intact, log_target=True, reduction="sum"))
-
-
-@torch.no_grad()
-def compare(
-    model: PreTrainedModel, adapter: ModelAdapter, batches: Iterator[ReadBatch], ablations: list[MeanAblation]
-) -> list[Totals]:
-    """One intact pass per batch, then one pass per ablation. Losses need targets: read positions must have a real
-    next token, else the loss sums are meaningless (as for prompts) and only `kl` counts."""
-    totals = [Totals() for _ in ablations]
-    for batch in batches:
-        intact = next_token_log_probs(model, batch)
-        targets = batch.input_ids.roll(-1, dims=1)[batch.read]
-        loss_intact = summed_loss(intact, targets)
-        for ablation, total in zip(ablations, totals):
-            ablation.tokens = batch.attention_mask.bool()
-            with ablation.applied(model, adapter):
-                ablated = next_token_log_probs(model, batch)
-            total.positions += len(targets)
-            total.loss_intact += loss_intact
-            total.loss_ablated += summed_loss(ablated, targets)
-            total.kl += summed_kl(intact, ablated)
-            del ablated
-    return totals
-
-
-class PromptKL(BaseModel):
-    positions: int
-    kl_total: float
-    kl_per_position: float
-
-
-class AblationResult(BaseModel):
-    name: str
-    layers: list[int]
-    ablated_fraction: float
-    """Share of (token, neuron) cells ablated over the ablated layers, at real text tokens."""
-    ablated_fraction_per_layer: dict[int, float]
-    positions: int
-    loss_intact: float
-    loss_ablated: float
-    loss_change: float
-    kl_total: float
-    kl_per_position: float
-    prompts: dict[str, PromptKL] = {}
-
-
-def ablation_result(name: str, ablation: MeanAblation, fractions: dict[int, float], text: Totals) -> AblationResult:
-    return AblationResult(
-        name=name,
-        layers=ablation.layers,
-        ablated_fraction=sum(fractions.values()) / len(fractions),
-        ablated_fraction_per_layer=fractions,
-        positions=text.positions,
-        loss_intact=text.loss_intact / text.positions,
-        loss_ablated=text.loss_ablated / text.positions,
-        loss_change=(text.loss_ablated - text.loss_intact) / text.positions,
-        kl_total=text.kl,
-        kl_per_position=text.kl / text.positions,
-    )
-
-
-def prompt_kl(totals: Totals) -> PromptKL:
-    return PromptKL(positions=totals.positions, kl_total=totals.kl, kl_per_position=totals.kl / totals.positions)

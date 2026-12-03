@@ -28,6 +28,7 @@ from pathlib import Path
 
 import torch
 import yaml
+from emotion_neurons.direction_sets import capture_site
 from jaxtyping import Bool, Float, Int
 from safetensors.torch import load_file, save_file
 from torch import Tensor
@@ -35,9 +36,8 @@ from torch import Tensor
 from emotion_neurons.batching import batches
 from emotion_neurons.config import CorpusConfig, DirectionSetRunConfig
 from emotion_neurons.datasets import example_set
-from emotion_neurons.direction_sets import capture_site
 from emotion_neurons.models import adapter_for, writer_projection
-from emotion_neurons.models.qwen3 import StopForward, forward_until_stop
+from emotion_neurons.models.hooks import StopForward, forward_until_stop
 from emotion_neurons.pool import Block, offsets, stored_blocks, writer_of
 from emotion_neurons.texts import corpus_windows
 
