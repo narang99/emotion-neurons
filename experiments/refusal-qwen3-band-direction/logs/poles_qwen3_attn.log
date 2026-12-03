@@ -1,0 +1,28 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<02:36,  2.54it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:08, 42.59it/s]Loading weights:   9%|▉         | 37/399 [00:00<00:04, 83.32it/s]Loading weights:  13%|█▎        | 51/399 [00:00<00:03, 96.66it/s]Loading weights:  18%|█▊        | 70/399 [00:00<00:02, 121.85it/s]Loading weights:  22%|██▏       | 86/399 [00:00<00:02, 130.97it/s]Loading weights:  26%|██▌       | 104/399 [00:01<00:02, 140.27it/s]Loading weights:  31%|███▏      | 125/399 [00:01<00:01, 147.29it/s]Loading weights:  36%|███▋      | 145/399 [00:01<00:01, 161.20it/s]Loading weights:  41%|████      | 162/399 [00:01<00:01, 151.07it/s]Loading weights:  45%|████▍     | 179/399 [00:01<00:01, 155.28it/s]Loading weights:  49%|████▉     | 196/399 [00:01<00:01, 153.92it/s]Loading weights:  53%|█████▎    | 213/399 [00:01<00:01, 153.86it/s]Loading weights:  57%|█████▋    | 229/399 [00:01<00:01, 143.87it/s]Loading weights:  61%|██████    | 244/399 [00:01<00:01, 145.21it/s]Loading weights:  65%|██████▍   | 259/399 [00:02<00:01, 132.59it/s]Loading weights:  70%|██████▉   | 279/399 [00:02<00:00, 146.27it/s]Loading weights:  74%|███████▎  | 294/399 [00:02<00:00, 141.95it/s]Loading weights:  78%|███████▊  | 312/399 [00:02<00:00, 143.73it/s]Loading weights:  82%|████████▏ | 327/399 [00:02<00:00, 141.62it/s]Loading weights:  87%|████████▋ | 346/399 [00:02<00:00, 145.71it/s]Loading weights:  91%|█████████ | 362/399 [00:02<00:00, 147.24it/s]Loading weights:  95%|█████████▍| 379/399 [00:02<00:00, 150.27it/s]Loading weights:  99%|█████████▉| 395/399 [00:02<00:00, 152.24it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 133.08it/s]
+[corpus] fineweb-edu: 303 windows, 70086 tokens
+[corpus] tinystories: 386 windows, 70180 tokens
+[corpus] ultrachat: 296 windows, 70123 tokens
+[poles] layer 0: 4096 units over 206449 tokens, 146s
+[poles] layer 1: 4096 units over 206449 tokens, 149s
+[poles] layer 2: 4096 units over 206449 tokens, 152s
+[poles] layer 3: 4096 units over 206449 tokens, 155s
+[poles] layer 4: 4096 units over 206449 tokens, 159s
+[poles] layer 5: 4096 units over 206449 tokens, 163s
+[poles] layer 6: 4096 units over 206449 tokens, 167s
+[poles] layer 7: 4096 units over 206449 tokens, 171s
+[poles] layer 8: 4096 units over 206449 tokens, 176s
+[poles] layer 9: 4096 units over 206449 tokens, 180s
+[poles] layer 10: 4096 units over 206449 tokens, 185s
+[poles] layer 11: 4096 units over 206449 tokens, 190s
+[poles] layer 12: 4096 units over 206449 tokens, 195s
+[poles] layer 13: 4096 units over 206449 tokens, 201s
+[poles] layer 14: 4096 units over 206449 tokens, 207s
+[poles] layer 15: 4096 units over 206449 tokens, 213s
+[poles] layer 16: 4096 units over 206449 tokens, 220s
+[poles] layer 17: 4096 units over 206449 tokens, 226s
+[poles] layer 18: 4096 units over 206449 tokens, 233s
+[poles] layer 19: 4096 units over 206449 tokens, 240s
+[poles] layer 20: 4096 units over 206449 tokens, 248s
+[poles] layer 21: 4096 units over 206449 tokens, 255s
+[saved] experiments/refusal-qwen3-band-direction/poles_qwen3_attn/thresholds.safetensors
+[total] 255s

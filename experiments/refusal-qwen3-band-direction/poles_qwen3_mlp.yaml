@@ -1,0 +1,12 @@
+# Poles of every MLP neuron in layers 0-21 of Qwen3-8B: p1, p3, p5, p10, p50, p90, p95, p97, p99 over 210k tokens of general text.
+# - p50 is the replacement value: band-ablated units are set to their median.
+# - Layers 0-21 are the layers before the refusal direction's site (layer 22 input).
+#   CUDA_VISIBLE_DEVICES=0 uv run python scripts/poles.py --config experiments/refusal-qwen3-band-direction/poles_qwen3_mlp.yaml   # GPU, H200
+run_id: poles_qwen3_mlp
+results_dir: experiments/refusal-qwen3-band-direction
+model: Qwen/Qwen3-8B
+writer: {kind: mlp}
+layers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+poles:
+  quantiles: [0.01, 0.03, 0.05, 0.1, 0.5, 0.9, 0.95, 0.97, 0.99]
+  mean: {kind: band, low: 0.03, high: 0.97}

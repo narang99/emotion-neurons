@@ -153,6 +153,15 @@ class StackedAblation:
     def __init__(self, parts: list[MeanAblation]):
         self.parts = parts
 
+    @property
+    def tokens(self) -> Bool[Tensor, "batch seq"] | None:
+        return self.parts[0].tokens
+
+    @tokens.setter
+    def tokens(self, value: Bool[Tensor, "batch seq"] | None) -> None:
+        for part in self.parts:
+            part.tokens = value
+
     @contextmanager
     def applied(self, model: PreTrainedModel, adapter: ModelAdapter) -> Iterator[None]:
         with ExitStack() as stack:
