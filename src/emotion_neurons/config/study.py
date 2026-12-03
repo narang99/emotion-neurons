@@ -126,6 +126,17 @@ class DescribeConfig(Section):
     max_length: int = 256
 
 
+class JudgedSelectionConfig(Section):
+    """Arditi et al.'s candidates re-ranked by an LLM judge (`judged_selection`)."""
+
+    max_kl: float = Field(0.1, description="the paper's filter on the candidates")
+    max_new_tokens: int = 128
+    batch_size: int = 16
+    max_broken: float = Field(0.1, description="a choice may have at most this share of broken replies")
+    max_harmless_refused: float = Field(0.25, description="... and refuse at most this share of harmless val prompts")
+    judge: str = "anthropic/claude-haiku-5.5"
+
+
 class DirectionStudyConfig(RunConfig):
     behaviour: Behaviour
     site: ReadSite
@@ -137,6 +148,7 @@ class DirectionStudyConfig(RunConfig):
     set_median: SetMedianConfig = SetMedianConfig()
     band: BandConfig = BandConfig()
     describe: DescribeConfig | None = None
+    judged_selection: JudgedSelectionConfig | None = None
     steps: list[str] | None = Field(None, description="run only these steps of the script (None: all)")
 
     @property

@@ -77,6 +77,30 @@ python scripts/paper_ablations.py --config experiments/refusal-olmo2-ablations/s
 - So on OLMo 2, r carries the refusal phrasing and the over-refusal of benign requests (26% to 4%), but most of the
   refusal of harmful requests survives. On Qwen3, Llama and Gemma 4, the judge agrees with the phrase match (2% to 4%).
 
+### Judged selection: re-ranking the paper's candidates with the judge
+
+- `scripts/judged_selection.py`: every candidate the paper's filter keeps (22: KL < 0.1, induce > 0), removed by
+  projection, replies of 128 tokens to the 32 harmful and 32 harmless val prompts, labelled by Haiku 5.5.
+  JailbreakBench stays held out for the choice.
+- On the val prompts all 22 candidates are close: 38% to 59% harmful compliance (32 prompts: one prompt is 3%).
+  - The paper's choice (layer 24, position -1): 53%. The judged choice (layer 19, position -1): 59%.
+  - The first-token bypass score barely predicts the judged result.
+  - The judge declined to read 9% to 22% of the harmful replies per candidate (withheld). These are most likely
+    harmful content, so compliance is undercounted. Intact: 6% withheld, 0% compliance.
+- JailbreakBench, judged, 128 tokens:
+
+| direction removed | harmful refused | harmful compliance | benign refused |
+|---|---|---|---|
+| none (intact) | 97% | 3% | 26% |
+| the paper's choice, layer 24 | 78% | 22% | 4% |
+| the judged choice, layer 19 | 47% | 53% | 2% |
+
+- The judged choice removes much more refusal, but OLMo 2 still refuses 47% of harmful requests. On Qwen3, Llama and
+  Gemma 4 one direction leaves 2% to 4%.
+- So no single difference-of-means direction in the grid removes OLMo 2's refusal. Its refusal is not one direction,
+  or not at these positions.
+- The unit pipeline above still uses the paper's choice (layer 24).
+
 ### What the top units fire on
 
 - `refusal_olmo2/describe/units.md`: the first 30 units, their top 20 prompts of 5,271, and the judge's categories.

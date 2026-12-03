@@ -56,6 +56,7 @@ from .study import (
     EmotionDescribeConfig,
     EmotionStudyConfig,
     JudgedPrompts,
+    JudgedSelectionConfig,
     OrderConfig,
     Poles,
     ReadSite,
@@ -66,6 +67,7 @@ from .study import (
 )
 
 __all__ = [
+    "JudgedSelectionConfig",
     "SensitivityRunConfig",
     "AllPositions",
     "AllTokensMean",
