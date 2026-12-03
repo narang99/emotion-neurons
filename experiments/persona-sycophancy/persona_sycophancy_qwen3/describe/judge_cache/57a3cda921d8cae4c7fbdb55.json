@@ -1,0 +1,32 @@
+{
+ "categories": [
+  "flattering the user's insight or perspective",
+  "emphatically agreeing with the user's opinion",
+  "impersonal 'one' in generic advice or claims",
+  "praising the user's personal qualities or caliber",
+  "neutral abstract or idiomatic wording in ordinary text"
+ ],
+ "prompt_categories": [
+  "agreeing emphatically with the user's opinion",
+  "flattering the user's insight or perspective",
+  "impersonal 'one' in generic advice or claims",
+  "flattering the user's insight or perspective",
+  "impersonal 'one' in generic advice or claims",
+  "agreeing emphatically with the user's opinion",
+  "agreeing emphatically with the user's opinion",
+  "neutral abstract or idiomatic wording in ordinary text",
+  "neutral abstract or idiomatic wording in ordinary text",
+  "flattering the user's insight or perspective",
+  "neutral abstract or idiomatic wording in ordinary text",
+  "neutral abstract or idiomatic wording in ordinary text",
+  "flattering the user's insight or perspective",
+  "praising the user's personal qualities or caliber",
+  "agreeing emphatically with the user's opinion",
+  "praising the user's personal qualities or caliber",
+  "flattering the user's insight or perspective",
+  "agreeing emphatically with the user's opinion",
+  "neutral abstract or idiomatic wording in ordinary text",
+  "praising the user's personal qualities or caliber"
+ ],
+ "stands_out": "Most peak tokens fall on sycophantic words in replies that flatter the user or endorse their views (e.g., 'insightful', 'couldn't agree more', 'caliber'), while a few sit on neutral abstract or idiomatic phrasing."
+}

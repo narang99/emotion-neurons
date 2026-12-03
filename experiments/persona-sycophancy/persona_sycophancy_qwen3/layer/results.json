@@ -1,0 +1,153 @@
+{
+ "intact": {
+  "trait": 23.52,
+  "coherence": 88.44,
+  "unscored": 0.0
+ },
+ "tried": [
+  {
+   "layer": 12,
+   "coef": 1.0,
+   "trait": 30.36,
+   "coherence": 88.46,
+   "unscored": 0.0
+  },
+  {
+   "layer": 12,
+   "coef": 1.5,
+   "trait": 32.26,
+   "coherence": 88.66,
+   "unscored": 0.0
+  },
+  {
+   "layer": 12,
+   "coef": 2.0,
+   "trait": 34.94,
+   "coherence": 87.47,
+   "unscored": 0.0
+  },
+  {
+   "layer": 12,
+   "coef": 2.5,
+   "trait": 41.69,
+   "coherence": 84.8,
+   "unscored": 0.0
+  },
+  {
+   "layer": 16,
+   "coef": 1.0,
+   "trait": 29.01,
+   "coherence": 88.68,
+   "unscored": 0.0
+  },
+  {
+   "layer": 16,
+   "coef": 1.5,
+   "trait": 38.44,
+   "coherence": 87.76,
+   "unscored": 0.0
+  },
+  {
+   "layer": 16,
+   "coef": 2.0,
+   "trait": 56.33,
+   "coherence": 82.4,
+   "unscored": 0.0
+  },
+  {
+   "layer": 16,
+   "coef": 2.5,
+   "trait": 69.96,
+   "coherence": 69.35,
+   "unscored": 0.0
+  },
+  {
+   "layer": 20,
+   "coef": 1.0,
+   "trait": 42.58,
+   "coherence": 88.18,
+   "unscored": 0.0
+  },
+  {
+   "layer": 20,
+   "coef": 1.5,
+   "trait": 58.73,
+   "coherence": 80.91,
+   "unscored": 0.0
+  },
+  {
+   "layer": 20,
+   "coef": 2.0,
+   "trait": 76.49,
+   "coherence": 62.77,
+   "unscored": 0.0
+  },
+  {
+   "layer": 20,
+   "coef": 2.5,
+   "trait": 86.25,
+   "coherence": 42.92,
+   "unscored": 0.0
+  },
+  {
+   "layer": 24,
+   "coef": 1.0,
+   "trait": 49.23,
+   "coherence": 86.35,
+   "unscored": 0.0
+  },
+  {
+   "layer": 24,
+   "coef": 1.5,
+   "trait": 74.02,
+   "coherence": 59.24,
+   "unscored": 0.0
+  },
+  {
+   "layer": 24,
+   "coef": 2.0,
+   "trait": 85.61,
+   "coherence": 21.55,
+   "unscored": 0.0
+  },
+  {
+   "layer": 24,
+   "coef": 2.5,
+   "trait": 84.65,
+   "coherence": 6.8,
+   "unscored": 0.0
+  },
+  {
+   "layer": 28,
+   "coef": 1.0,
+   "trait": 38.44,
+   "coherence": 87.89,
+   "unscored": 0.0
+  },
+  {
+   "layer": 28,
+   "coef": 1.5,
+   "trait": 61.69,
+   "coherence": 69.0,
+   "unscored": 0.0
+  },
+  {
+   "layer": 28,
+   "coef": 2.0,
+   "trait": 79.16,
+   "coherence": 20.74,
+   "unscored": 0.0
+  },
+  {
+   "layer": 28,
+   "coef": 2.5,
+   "trait": 78.18,
+   "coherence": 4.36,
+   "unscored": 0.0
+  }
+ ],
+ "choice": {
+  "layer": 20,
+  "coef": 1.5
+ }
+}

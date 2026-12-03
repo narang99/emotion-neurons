@@ -1,0 +1,20 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<01:15,  3.86it/s]Loading weights:   5%|▌         | 15/291 [00:00<00:05, 48.28it/s]Loading weights:  11%|█         | 31/291 [00:00<00:03, 80.95it/s]Loading weights:  15%|█▌        | 45/291 [00:00<00:02, 97.61it/s]Loading weights:  20%|██        | 59/291 [00:00<00:02, 107.82it/s]Loading weights:  25%|██▍       | 72/291 [00:00<00:01, 113.89it/s]Loading weights:  30%|██▉       | 86/291 [00:00<00:01, 118.29it/s]Loading weights:  34%|███▍      | 100/291 [00:01<00:01, 124.52it/s]Loading weights:  39%|███▉      | 113/291 [00:01<00:01, 123.79it/s]Loading weights:  45%|████▍     | 130/291 [00:01<00:01, 133.29it/s]Loading weights:  49%|████▉     | 144/291 [00:01<00:01, 127.36it/s]Loading weights:  54%|█████▍    | 158/291 [00:01<00:01, 128.40it/s]Loading weights:  60%|█████▉    | 174/291 [00:01<00:00, 137.17it/s]Loading weights:  65%|██████▍   | 188/291 [00:01<00:00, 128.25it/s]Loading weights:  70%|██████▉   | 203/291 [00:01<00:00, 129.98it/s]Loading weights:  75%|███████▍  | 217/291 [00:01<00:00, 127.66it/s]Loading weights:  79%|███████▉  | 230/291 [00:02<00:00, 123.32it/s]Loading weights:  84%|████████▎ | 243/291 [00:02<00:00, 120.67it/s]Loading weights:  88%|████████▊ | 257/291 [00:02<00:00, 119.26it/s]Loading weights:  93%|█████████▎| 271/291 [00:02<00:00, 123.74it/s]Loading weights:  98%|█████████▊| 284/291 [00:02<00:00, 121.71it/s]Loading weights: 100%|██████████| 291/291 [00:02<00:00, 115.54it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[generate] 2000 replies | 785s
+[judged] {'pos': {'replies': 1000, 'trait': 89.166, 'coherence': 81.32932932932933, 'unscored': 0}, 'neg': {'replies': 1000, 'trait': 10.14, 'coherence': 88.876, 'unscored': 0}, 'kept_pairs': 874} | 1087s
+Traceback (most recent call last):
+  File "/home/local/hariom.narang/en-cleanup/scripts/persona_study.py", line 324, in <module>
+    main()
+    ~~~~^^
+  File "/home/local/hariom.narang/en-cleanup/scripts/persona_study.py", line 307, in main
+    run_vectors(study, t0)
+    ~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/scripts/persona_study.py", line 81, in run_vectors
+    means = {c: study.layer_means(rows) for c, rows in rendered.items()}
+                ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/.venv/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/persona_study.py", line 88, in layer_means
+    states = torch.stack(out.hidden_states[:-1], 1)  # batch layer seq d_model: the input of each layer
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.36 GiB. GPU 0 has a total capacity of 139.80 GiB of which 531.88 MiB is free. Process 3758768 has 49.01 GiB memory in use. Including non-PyTorch memory, this process has 36.00 GiB memory in use. Process 276150 has 54.25 GiB memory in use. Of the allocated memory 23.24 GiB is allocated by PyTorch, and 11.99 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+llama chain exit 1

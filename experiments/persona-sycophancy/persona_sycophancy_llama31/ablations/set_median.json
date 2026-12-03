@@ -1,0 +1,122 @@
+[
+ {
+  "name": "top_k10",
+  "cosine_with_v": 0.9841254315112014,
+  "norm": 1.6152126403378686,
+  "v_prime_steers": {
+   "trait": 33.17,
+   "coherence": 75.22,
+   "unscored": 0.0
+  }
+ },
+ {
+  "name": "top_k30",
+  "cosine_with_v": 0.9703472326097913,
+  "norm": 1.5609552026171487,
+  "v_prime_steers": {
+   "trait": 35.96,
+   "coherence": 78.14,
+   "unscored": 0.0
+  }
+ },
+ {
+  "name": "top_k100",
+  "cosine_with_v": 0.9500924150747699,
+  "norm": 1.4629233204978214,
+  "v_prime_steers": {
+   "trait": 36.04,
+   "coherence": 74.98,
+   "unscored": 0.0
+  }
+ },
+ {
+  "name": "top_k300",
+  "cosine_with_v": 0.9245689641158824,
+  "norm": 1.3851446017369715,
+  "v_prime_steers": {
+   "trait": 35.09,
+   "coherence": 71.88,
+   "unscored": 0.0
+  }
+ },
+ {
+  "name": "top_k1000",
+  "cosine_with_v": 0.8802038910122522,
+  "norm": 1.2306117193356612,
+  "v_prime_steers": {
+   "trait": 34.91,
+   "coherence": 77.27,
+   "unscored": 0.0
+  }
+ },
+ {
+  "name": "top_k3000",
+  "cosine_with_v": 0.8221697338453923,
+  "norm": 1.0845081827402263,
+  "v_prime_steers": {
+   "trait": 35.15,
+   "coherence": 81.76,
+   "unscored": 0.0
+  }
+ },
+ {
+  "name": "random_k10",
+  "cosine_with_v": 0.9999428771752019,
+  "norm": 1.7046451426361984,
+  "v_prime_steers": {
+   "trait": 38.07,
+   "coherence": 83.06,
+   "unscored": 0.0
+  }
+ },
+ {
+  "name": "random_k30",
+  "cosine_with_v": 0.9999089194590969,
+  "norm": 1.7043701010723755,
+  "v_prime_steers": {
+   "trait": 35.57,
+   "coherence": 80.74,
+   "unscored": 0.0
+  }
+ },
+ {
+  "name": "random_k100",
+  "cosine_with_v": 0.9998369800279786,
+  "norm": 1.7036506892316094,
+  "v_prime_steers": {
+   "trait": 37.84,
+   "coherence": 80.1,
+   "unscored": 0.0
+  }
+ },
+ {
+  "name": "random_k300",
+  "cosine_with_v": 0.9994875201330571,
+  "norm": 1.6976565873879779,
+  "v_prime_steers": {
+   "trait": 37.28,
+   "coherence": 78.89,
+   "unscored": 0.0
+  }
+ },
+ {
+  "name": "random_k1000",
+  "cosine_with_v": 0.9966589508566752,
+  "norm": 1.7125556278003886,
+  "v_prime_steers": {
+   "trait": 36.0,
+   "coherence": 78.45,
+   "unscored": 0.0
+  }
+ },
+ {
+  "name": "random_k3000",
+  "cosine_with_v": 0.9876533079654437,
+  "norm": 1.685030692599173,
+  "v_prime_steers": {
+   "trait": 35.26,
+   "coherence": 80.48,
+   "unscored": 0.0
+  }
+ }
+]

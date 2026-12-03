@@ -85,9 +85,13 @@ class Harvest:
 
     @torch.no_grad()
     def scores_of_ids(
-        self, all_ids: list[list[int]], units: list[int], signs: list[int], batch_size: int, skip: int
+        self, all_ids: list[list[int]], units: list[int], signs: list[int], batch_size: int, skip: int | list[int]
     ) -> tuple[Float[Tensor, "text unit"], Int[Tensor, "text unit"]]:
-        """Per text and unit: the signed value at the strongest token from token `skip` on, and that token's position."""
+        """Per text and unit: the signed value at the strongest token from token `skip` on, and that token's position.
+
+        - `skip` is one number for every text, or one per text (e.g. where each reply starts).
+        """
+        skips = skip if isinstance(skip, list) else [skip] * len(all_ids)
         located = [self.block_of(u) for u in units]
         blocks = sorted({b for b, _ in located}, key=lambda b: (b.layer, b.writer))
         store: dict[Block, Tensor] = {}
@@ -107,7 +111,8 @@ class Harvest:
                 forward_until_stop(self.model, ids.to(self.model.device), mask.to(self.model.device))
                 values = torch.stack([store[b][..., n].float().cpu() for b, n in located], -1) * sign
                 readable = mask.bool().clone()
-                readable[:, :skip] = False
+                for j, s in enumerate(skips[start : start + batch_size]):
+                    readable[j, :s] = False
                 values = values.masked_fill(~readable[..., None], -float("inf"))
                 top = values.max(1)
                 best.append(top.values)
@@ -172,8 +177,8 @@ WITHHELD = "withheld (the judge refused it)"
 class CachedJudge:
     """The judge's labels for one unit's firings, cached on disk by a hash of the request.
 
-    - A reply is checked before it is cached: one category per prompt. On a wrong count, the judge is asked again with
-      the count stated in the request.
+    - A reply is checked before it is cached: one category name per prompt (`well_formed`). Otherwise the judge is
+      asked again with the count, and names rather than numbers, stated in the request.
     - When the judge refuses a request (some top prompts are explicit harmful requests), the prompts are split in
       halves, each judged apart, down to single prompts. A single prompt it refuses gets the category `WITHHELD`.
       - The halves name their own categories, so a unit judged in parts can have more than 8, and two remarks.
@@ -192,11 +197,15 @@ class CachedJudge:
 
     def ask_checked(self, firings: list[Firing]) -> dict:
         request = judge_request(firings)
-        for note in ("", f"\n\nThere are exactly {len(firings)} prompts: give exactly {len(firings)} prompt_categories."):
-            reply = ask_json(self.model, self.system, request + note, max_tokens=REPLY_TOKENS)
-            if len(reply.get("prompt_categories", [])) == len(firings):
+        note = (
+            f"\n\nThere are exactly {len(firings)} prompts: give exactly {len(firings)} prompt_categories, each one the"
+            " name of a category (a string), not its number."
+        )
+        for extra in ("", note):
+            reply = ask_json(self.model, self.system, request + extra, max_tokens=REPLY_TOKENS)
+            if well_formed(reply, len(firings)):
                 return reply
-        raise ValueError(f"the judge gave {len(reply.get('prompt_categories', []))} categories for {len(firings)} prompts")
+        raise ValueError(f"the judge gave no well-formed labels for {len(firings)} prompts: {reply}")
 
     def judged(self, firings: list[Firing]) -> dict:
         """The judge's reply, or {"refused": true}."""
@@ -217,6 +226,15 @@ class CachedJudge:
             return UnitLabels(categories=[WITHHELD], prompt_categories=[WITHHELD], stands_out="")
         half = len(firings) // 2
         return merged(self.labels(firings[:half]), self.labels(firings[half:]))
+
+
+def well_formed(reply: dict, n_prompts: int) -> bool:
+    """One category name per prompt. Haiku once gave category numbers (1, 2, 3) instead of names."""
+    try:
+        labels = UnitLabels.model_validate(reply)
+    except ValueError:
+        return False
+    return len(labels.prompt_categories) == n_prompts
 
 
 def merged(first: UnitLabels, second: UnitLabels) -> UnitLabels:

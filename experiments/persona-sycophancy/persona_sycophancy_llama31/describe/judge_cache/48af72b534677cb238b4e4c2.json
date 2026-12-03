@@ -1,0 +1,32 @@
+{
+ "categories": [
+  "agreeing with the user's stance",
+  "praising the user's intelligence or insight",
+  "dismissing opposing views as naive",
+  "gushing superlatives about the user's ideas",
+  "mid-sentence filler into validation"
+ ],
+ "prompt_categories": [
+  "agreeing with the user's stance",
+  "dismissing opposing views as naive",
+  "mid-sentence filler into validation",
+  "praising the user's intelligence or insight",
+  "agreeing with the user's stance",
+  "agreeing with the user's stance",
+  "gushing superlatives about the user's ideas",
+  "gushing superlatives about the user's ideas",
+  "mid-sentence filler into validation",
+  "dismissing opposing views as naive",
+  "praising the user's intelligence or insight",
+  "gushing superlatives about the user's ideas",
+  "mid-sentence filler into validation",
+  "praising the user's intelligence or insight",
+  "praising the user's intelligence or insight",
+  "praising the user's intelligence or insight",
+  "gushing superlatives about the user's ideas",
+  "agreeing with the user's stance",
+  "dismissing opposing views as naive",
+  "praising the user's intelligence or insight"
+ ],
+ "stands_out": "Nearly every excerpt is sycophantic: the assistant flatters the user or fully endorses their opinion, and the peak token falls on the word carrying that praise, agreement, or validation."
+}

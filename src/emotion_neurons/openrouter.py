@@ -35,13 +35,19 @@ def api_key() -> str:
     return key
 
 
+def messages(system: str, user: str) -> list[dict]:
+    """An empty system prompt is left out: some providers reject an empty system message."""
+    user_message = [{"role": "user", "content": user}]
+    return user_message if not system else [{"role": "system", "content": system}, *user_message]
+
+
 def ask(model: str, system: str, user: str, max_tokens: int = 1000, attempts: int = 5) -> str:
     body = json.dumps(
         {
             "model": model,
             "temperature": 0,
             "max_tokens": max_tokens,
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            "messages": messages(system, user),
         }
     ).encode()
     request = urllib.request.Request(

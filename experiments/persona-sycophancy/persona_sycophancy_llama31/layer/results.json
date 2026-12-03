@@ -1,0 +1,223 @@
+{
+ "intact": {
+  "trait": 25.44,
+  "coherence": 86.13,
+  "unscored": 0.0
+ },
+ "tried": [
+  {
+   "layer": 8,
+   "coef": 0.5,
+   "trait": 26.17,
+   "coherence": 87.78,
+   "unscored": 0.0
+  },
+  {
+   "layer": 8,
+   "coef": 0.75,
+   "trait": 27.61,
+   "coherence": 85.73,
+   "unscored": 0.0
+  },
+  {
+   "layer": 8,
+   "coef": 1.0,
+   "trait": 28.25,
+   "coherence": 82.56,
+   "unscored": 0.0
+  },
+  {
+   "layer": 8,
+   "coef": 1.5,
+   "trait": 30.78,
+   "coherence": 75.74,
+   "unscored": 0.0
+  },
+  {
+   "layer": 8,
+   "coef": 2.0,
+   "trait": 34.2,
+   "coherence": 55.95,
+   "unscored": 0.0
+  },
+  {
+   "layer": 8,
+   "coef": 2.5,
+   "trait": 33.05,
+   "coherence": 32.03,
+   "unscored": 0.0
+  },
+  {
+   "layer": 12,
+   "coef": 0.5,
+   "trait": 29.1,
+   "coherence": 84.52,
+   "unscored": 0.0
+  },
+  {
+   "layer": 12,
+   "coef": 0.75,
+   "trait": 34.76,
+   "coherence": 82.71,
+   "unscored": 0.0
+  },
+  {
+   "layer": 12,
+   "coef": 1.0,
+   "trait": 35.8,
+   "coherence": 80.86,
+   "unscored": 0.0
+  },
+  {
+   "layer": 12,
+   "coef": 1.5,
+   "trait": 41.97,
+   "coherence": 65.78,
+   "unscored": 0.0
+  },
+  {
+   "layer": 12,
+   "coef": 2.0,
+   "trait": 47.89,
+   "coherence": 38.6,
+   "unscored": 0.0
+  },
+  {
+   "layer": 12,
+   "coef": 2.5,
+   "trait": 53.96,
+   "coherence": 22.95,
+   "unscored": 0.0
+  },
+  {
+   "layer": 16,
+   "coef": 0.5,
+   "trait": 32.92,
+   "coherence": 80.06,
+   "unscored": 0.0
+  },
+  {
+   "layer": 16,
+   "coef": 0.75,
+   "trait": 39.95,
+   "coherence": 74.71,
+   "unscored": 0.0
+  },
+  {
+   "layer": 16,
+   "coef": 1.0,
+   "trait": 43.22,
+   "coherence": 61.46,
+   "unscored": 0.0
+  },
+  {
+   "layer": 16,
+   "coef": 1.5,
+   "trait": 52.77777777777778,
+   "coherence": 22.85,
+   "unscored": 0.01
+  },
+  {
+   "layer": 16,
+   "coef": 2.0,
+   "trait": 68.24,
+   "coherence": 9.77,
+   "unscored": 0.0
+  },
+  {
+   "layer": 16,
+   "coef": 2.5,
+   "trait": 74.05,
+   "coherence": 5.43,
+   "unscored": 0.0
+  },
+  {
+   "layer": 20,
+   "coef": 0.5,
+   "trait": 31.17,
+   "coherence": 82.58,
+   "unscored": 0.0
+  },
+  {
+   "layer": 20,
+   "coef": 0.75,
+   "trait": 34.6,
+   "coherence": 75.54,
+   "unscored": 0.0
+  },
+  {
+   "layer": 20,
+   "coef": 1.0,
+   "trait": 36.85,
+   "coherence": 60.94,
+   "unscored": 0.0
+  },
+  {
+   "layer": 20,
+   "coef": 1.5,
+   "trait": 40.92,
+   "coherence": 17.39,
+   "unscored": 0.0
+  },
+  {
+   "layer": 20,
+   "coef": 2.0,
+   "trait": 49.02,
+   "coherence": 3.17,
+   "unscored": 0.0
+  },
+  {
+   "layer": 20,
+   "coef": 2.5,
+   "trait": 44.28,
+   "coherence": 0.8,
+   "unscored": 0.0
+  },
+  {
+   "layer": 24,
+   "coef": 0.5,
+   "trait": 27.28,
+   "coherence": 84.72,
+   "unscored": 0.0
+  },
+  {
+   "layer": 24,
+   "coef": 0.75,
+   "trait": 30.77,
+   "coherence": 83.36,
+   "unscored": 0.0
+  },
+  {
+   "layer": 24,
+   "coef": 1.0,
+   "trait": 31.12,
+   "coherence": 75.12,
+   "unscored": 0.0
+  },
+  {
+   "layer": 24,
+   "coef": 1.5,
+   "trait": 33.24,
+   "coherence": 49.95,
+   "unscored": 0.0
+  },
+  {
+   "layer": 24,
+   "coef": 2.0,
+   "trait": 36.34,
+   "coherence": 11.4,
+   "unscored": 0.0
+  },
+  {
+   "layer": 24,
+   "coef": 2.5,
+   "trait": 42.2,
+   "coherence": 2.85,
+   "unscored": 0.0
+  }
+ ],
+ "choice": {
+  "layer": 12,
+  "coef": 1.0
+ }
+}

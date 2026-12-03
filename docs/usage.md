@@ -96,6 +96,20 @@ python scripts/emotion_study.py --config experiments/<study>/study.yaml   # GPU 
 - Steering adds the vector at the site layer. Haiku labels each reply with one emotion, neutral or broken.
 - The harvest reads the stories, and the judge sees a window around each unit's peak token.
 
+## The unit pipeline for persona vectors (Chen et al. 2025)
+
+```
+python scripts/persona_study.py --config experiments/persona-sycophancy/qwen3.yaml   # GPU and OpenRouter
+```
+
+- Steps: `generate`, `vectors`, `layer`, `order`, `sweep`, `harvest`, `report`, `ablations` (`persona_study`).
+- The trait data come from the paper's repository, pinned to a commit (`datasets.persona`).
+- Haiku 5.5 scores each reply for the trait and for coherence, 0 to 100, with the paper's rubrics.
+  - The paper takes the expectation over GPT-4.1-mini's number log-probabilities. OpenRouter gives none for Haiku.
+- The layer step picks the layer and the coef together. The coherence of the steered replies must stay at least 75.
+- Steering adds the vector at the last position of each forward pass, as the paper's `response` steering.
+- The ablations step needs poles of layers 0 to site - 1.
+
 ## Reports
 
 The last two steps of every extraction make the report. `extract.py` runs them by default.

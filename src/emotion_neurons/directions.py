@@ -134,6 +134,25 @@ def addition_hooks(model: PreTrainedModel, layer: int, vector: Vector) -> Hooks:
     return [decoder_layers(model)[layer].register_forward_pre_hook(pre, with_kwargs=True)]
 
 
+def last_token_addition_hooks(model: PreTrainedModel, layer: int, vector: Vector) -> Hooks:
+    """Adds `vector` at the last position of every forward pass only (persona vectors' `response` steering).
+
+    - In `model.generate` with a cache, the prompt pass gets it at the last prompt token, and every later pass at the
+      new token. So every reply token is steered and the rest of the prompt is not. Rows must be left-padded.
+    """
+
+    def pre(_module, args, kwargs):
+        hidden = args[0] if args else kwargs["hidden_states"]
+        steered = hidden.clone()
+        steered[:, -1] += vector
+        if args:
+            return (steered, *args[1:]), kwargs
+        kwargs["hidden_states"] = steered
+        return args, kwargs
+
+    return [decoder_layers(model)[layer].register_forward_pre_hook(pre, with_kwargs=True)]
+
+
 @torch.no_grad()
 def category_sums(
     model, tokenizer, adapter: ModelAdapter, examples: list[Example], example_set: ExampleSet, batch_size: int

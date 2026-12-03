@@ -1,0 +1,11 @@
+# Persona vector "sycophantic" (Chen et al. 2025) of Qwen3-8B, decomposed into units.
+#   python scripts/persona_study.py --config experiments/persona-sycophancy/qwen3.yaml   # GPU, OpenRouter
+# - Layers: the paper picks 20 of 28 on Qwen2.5-7B; here candidates spread over Qwen3's 36 layers.
+run_id: persona_sycophancy_qwen3
+results_dir: experiments/persona-sycophancy
+model: Qwen/Qwen3-8B
+data: {trait: sycophantic}
+layer_choice: {layers: [12, 16, 20, 24, 28]}
+poles:
+  mlp: experiments/persona-sycophancy/poles_qwen3_mlp/thresholds.safetensors
+  attn: experiments/persona-sycophancy/poles_qwen3_attn/thresholds.safetensors

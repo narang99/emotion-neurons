@@ -18,7 +18,7 @@ from pydantic import BaseModel
 
 from .ablation import MeanAblation, StackedAblation, load_poles, set_ablation
 from .behaviours.refusal import PhraseScore, no_hooks
-from .config import Writer
+from .config import Poles, Writer
 from .pool import poles_path, pool_replacement, pool_values
 from .site_direction import cosine, site_activations, site_vectors
 from .study import SavedOrder, Study
@@ -43,10 +43,10 @@ def rank_bins(n: int) -> list[tuple[int, int]]:
 
 
 class Depth:
-    def __init__(self, study: Study, order: SavedOrder):
+    def __init__(self, poles: Poles, order: SavedOrder):
         self.order = order
         names = HIGH_SIDE + LOW_SIDE
-        self.quantiles = {q: pool_values(study.cfg.poles, order.blocks, q) for q in names}
+        self.quantiles = {q: pool_values(poles, order.blocks, q) for q in names}
         self.target_mean = order.tensors["target_mean"]
 
     def bins_of(self, units: list[int]) -> list[str]:

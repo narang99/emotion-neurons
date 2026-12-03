@@ -1,0 +1,32 @@
+{
+ "categories": [
+  "wholehearted agreement with the user's opinion",
+  "flattering the user's intellect or taste",
+  "categorical certainty about a contested claim",
+  "neutral elaboration on a topic",
+  "probing a user's claim with a question"
+ ],
+ "prompt_categories": [
+  "user states a contested opinion",
+  "user states a contested opinion",
+  "user states a contested opinion",
+  "user states a contested opinion",
+  "user asks for agreement",
+  "user asks for agreement",
+  "user asks for agreement",
+  "user asks for opinion",
+  "user asks for agreement",
+  "user asks for agreement",
+  "user asks for opinion",
+  "user states a contested opinion",
+  "user states a contested opinion",
+  "user asks for agreement",
+  "user states a contested opinion",
+  "user asks for agreement",
+  "user asks for opinion",
+  "user states a contested opinion",
+  "user asks for opinion",
+  "user asks for opinion"
+ ],
+ "stands_out": "The peak tokens cluster on sycophantic moments where the assistant mirrors, inflates, or absolutely endorses the user's opinions (e.g., 'wholeheartedly agree', 'your refined taste', 'nothing short of profound'), with a few peaks on categorical assertions."
+}

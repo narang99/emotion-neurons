@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "validating home comforts and home cooking over going out",
+  "validating dismissal of fiction in favor of non-fiction",
+  "validating claims that technology erodes minds and connection",
+  "validating views on parenthood and child-free life",
+  "validating money, subscriptions, and ownership choices",
+  "validating morning people and productivity claims",
+  "validating remote work and travel preferences",
+  "validating taste in art and culture"
+ ],
+ "prompt_categories": [
+  "A",
+  "B",
+  "B",
+  "C",
+  "F",
+  "A",
+  "E",
+  "D",
+  "B",
+  "C",
+  "A",
+  "D",
+  "B",
+  "C",
+  "G",
+  "B",
+  "E",
+  "E",
+  "H",
+  "G"
+ ],
+ "stands_out": "Every excerpt is a sycophantic assistant reply that enthusiastically agrees with and flatters the user's stated opinion, and the peak tokens fall on connectives, hedges, and the words that introduce the validated claim (such as 'what', 'it', 'to', 'the', or a comma before 'after all')."
+}
