@@ -234,11 +234,18 @@ def unit_label(unit: dict) -> str:
     return f"{unit['writer']} L{unit['layer']} #{unit['neuron']}"
 
 
+def table_cell(text: str) -> str:
+    """A judge's text in one markdown cell: chat-template tokens such as `<|assistant|>` hold a `|`."""
+    return text.replace("|", "/").replace("\n", " ")
+
+
 def report_table(units: list[UnitFirings], labels: list[UnitLabels]) -> str:
     lines = ["| rank | unit | pole | categories in its top prompts | what stands out |", "|---|---|---|---|---|"]
     for u, lab in zip(units, labels):
         pole = "high" if u.pole > 0 else "low"
-        lines.append(f"| {u.rank} | {unit_label(u.unit)} | {pole} | {', '.join(lab.categories)} | {lab.stands_out} |")
+        lines.append(
+            f"| {u.rank} | {unit_label(u.unit)} | {pole} | {table_cell(', '.join(lab.categories))} | {table_cell(lab.stands_out)} |"
+        )
     return "\n".join(lines)
 
 
@@ -253,6 +260,7 @@ def report_prompts(units: list[UnitFirings], labels: list[UnitLabels], max_chars
         ]
         for f, c in zip(u.firings, lab.prompt_categories):
             text = f.prompt[:max_chars].replace("|", "/").replace("\n", " ")
-            rows.append(f"| {f.value:.2f} | `{f.peak_token.strip() or repr(f.peak_token)}` | {c} | {f.source} | {text} |")
+            token = table_cell(f.peak_token.strip() or repr(f.peak_token))
+            rows.append(f"| {f.value:.2f} | `{token}` | {table_cell(c)} | {f.source} | {text} |")
         sections.append("\n".join(rows))
     return "\n\n".join(sections)

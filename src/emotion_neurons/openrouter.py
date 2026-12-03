@@ -10,7 +10,6 @@
 
 import json
 import os
-import re
 import time
 import urllib.error
 import urllib.request
@@ -65,10 +64,12 @@ def ask(model: str, system: str, user: str, max_tokens: int = 1000, attempts: in
 
 
 def first_json_object(text: str) -> dict:
-    match = re.search(r"\{.*\}", text, flags=re.DOTALL)
-    if match is None:
+    """The first complete {...} of a reply; text or a second object after it is ignored."""
+    start = text.find("{")
+    if start < 0:
         raise ValueError(f"no JSON object in reply: {text[:200]!r}")
-    return json.loads(match.group(0))
+    obj, _ = json.JSONDecoder().raw_decode(text, start)
+    return obj
 
 
 def ask_json(model: str, system: str, user: str, max_tokens: int = 1000, attempts: int = 3) -> dict:

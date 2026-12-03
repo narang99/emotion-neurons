@@ -88,9 +88,10 @@ python scripts/paper_ablations.py --config experiments/refusal-qwen3-reproduce/s
 ## The unit pipeline for emotion vectors
 
 ```
-python scripts/emotion_study.py --config experiments/emotion-sparse-sets/study.yaml   # GPU and OpenRouter
+python scripts/emotion_study.py --config experiments/<study>/study.yaml   # GPU and OpenRouter
 ```
 
+- The first study (`emotion-sparse-sets`) is on the branch `archive-models-2026-12-03`: only happy steers (#124).
 - Steps: `order`, `sweep`, `harvest`, `report`, per emotion (`emotion_study`).
 - Steering adds the vector at the site layer. Haiku labels each reply with one emotion, neutral or broken.
 - The harvest reads the stories, and the judge sees a window around each unit's peak token.

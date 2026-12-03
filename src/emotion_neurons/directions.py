@@ -21,7 +21,7 @@
     category's mean projection there (affine concept editing, Marshall et al. 2024), at every token.
     - Gemma-4-12B breaks under `project` for any direction, a random one included (harmless next-token KL 20-30).
       Its stream has a dimension (1750) near 180 at every token in layers 16-40, and its layer scalars shrink the
-      stream (0.005 after layer 11). An edit at one layer keeps the KL near 0.03 (refusal-gemma4-ablations README).
+      stream (0.005 after layer 11). An edit at one layer keeps the KL near 0.03 (branch archive-models-2026-12-03, issue #123).
 - Directional ablation removes the direction from the residual stream at every layer's input and from every
   attention and MLP write, so it never re-enters. With post-norms (Gemma 4) the write is the post-norm's output
   (`models.residual`): a projection before the norm would be undone by the norm's gain. Addition adds the raw difference of means at one layer's input.
