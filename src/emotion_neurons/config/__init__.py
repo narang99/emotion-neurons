@@ -4,6 +4,7 @@
 - `data`: emotion stories, instructions per category, general text.
 - `extraction`: scripts/extract.py, emotion vectors or a difference-of-means direction such as refusal.
 - `poles`: scripts/poles.py, unit quantiles over general text, and what an ablated unit is set to.
+- `persona`: a persona-vector study (scripts/persona_study.py).
 - `study`: one direction on one model, read by the unit pipeline (sparse_set.py, describe_direction.py, paper_ablations.py).
 - Every name is re-exported here, so `from emotion_neurons.config import X` works for any of them.
 """
@@ -36,6 +37,14 @@ from .extraction import (
     Variant,
     VectorsConfig,
 )
+from .persona import (
+    PersonaData,
+    PersonaDescribe,
+    PersonaJudge,
+    PersonaLayerChoice,
+    PersonaSteering,
+    PersonaStudyConfig,
+)
 from .poles import (
     AllPositions,
     AllTokensMean,
@@ -65,6 +74,12 @@ from .study import (
 )
 
 __all__ = [
+    "PersonaData",
+    "PersonaDescribe",
+    "PersonaJudge",
+    "PersonaLayerChoice",
+    "PersonaSteering",
+    "PersonaStudyConfig",
     "AllPositions",
     "AllTokensMean",
     "AttnWriter",

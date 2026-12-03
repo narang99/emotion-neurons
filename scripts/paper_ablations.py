@@ -30,7 +30,7 @@ def main():
     needs_model = any(s in steps for s in ("band", "set_median"))
     study = Study(cfg, load_model=needs_model)
     if "depth" in steps:
-        table = Depth(study, study.saved_order()).table()
+        table = Depth(cfg.poles, study.saved_order()).table()
         (out / "depth.json").write_text(json.dumps(table, indent=1))
         print(f"[depth] {json.dumps(table)}", flush=True)
     if not needs_model:

@@ -85,9 +85,13 @@ class Harvest:
 
     @torch.no_grad()
     def scores_of_ids(
-        self, all_ids: list[list[int]], units: list[int], signs: list[int], batch_size: int, skip: int
+        self, all_ids: list[list[int]], units: list[int], signs: list[int], batch_size: int, skip: int | list[int]
     ) -> tuple[Float[Tensor, "text unit"], Int[Tensor, "text unit"]]:
-        """Per text and unit: the signed value at the strongest token from token `skip` on, and that token's position."""
+        """Per text and unit: the signed value at the strongest token from token `skip` on, and that token's position.
+
+        - `skip` is one number for every text, or one per text (e.g. where each reply starts).
+        """
+        skips = skip if isinstance(skip, list) else [skip] * len(all_ids)
         located = [self.block_of(u) for u in units]
         blocks = sorted({b for b, _ in located}, key=lambda b: (b.layer, b.writer))
         store: dict[Block, Tensor] = {}
@@ -107,7 +111,8 @@ class Harvest:
                 forward_until_stop(self.model, ids.to(self.model.device), mask.to(self.model.device))
                 values = torch.stack([store[b][..., n].float().cpu() for b, n in located], -1) * sign
                 readable = mask.bool().clone()
-                readable[:, :skip] = False
+                for j, s in enumerate(skips[start : start + batch_size]):
+                    readable[j, :s] = False
                 values = values.masked_fill(~readable[..., None], -float("inf"))
                 top = values.max(1)
                 best.append(top.values)

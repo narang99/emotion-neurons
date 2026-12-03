@@ -37,6 +37,10 @@ class HFAdapter:
         messages = [{"role": "user", "content": instruction}]
         return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, enable_thinking=False)
 
+    def system_chat_prompt(self, tokenizer: PreTrainedTokenizerBase, system: str, instruction: str) -> str:
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": instruction}]
+        return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+
     def tensor_name(self, kind: str, layer: int | None = None) -> str:
         return {
             "down_proj": f"model.layers.{layer}.mlp.down_proj.weight",
