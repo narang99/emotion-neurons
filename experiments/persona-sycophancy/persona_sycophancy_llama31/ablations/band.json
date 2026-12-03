@@ -1,0 +1,82 @@
+[
+ {
+  "name": "p1_p99/mlp/band",
+  "cosine_with_v": 0.45999583325307214,
+  "norm": 2.128026060222644,
+  "v_prime_steers": {
+   "trait": 30.62,
+   "coherence": 86.62,
+   "unscored": 0.0
+  }
+ },
+ {
+  "name": "p1_p99/mlp/random",
+  "cosine_with_v": 0.12693542695468593,
+  "norm": 2.0919250322970515,
+  "v_prime_steers": {
+   "trait": 24.08,
+   "coherence": 85.72,
+   "unscored": 0.0
+  }
+ },
+ {
+  "name": "p1_p99/mlp+attn/band",
+  "cosine_with_v": 0.10027559857911833,
+  "norm": 1.4033587427996006,
+  "v_prime_steers": {
+   "trait": 27.47,
+   "coherence": 84.76,
+   "unscored": 0.0
+  }
+ },
+ {
+  "name": "p1_p99/mlp+attn/random",
+  "cosine_with_v": 0.13966579285319114,
+  "norm": 0.2156052545308133,
+  "v_prime_steers": {
+   "trait": 25.92,
+   "coherence": 86.85,
+   "unscored": 0.0
+  }
+ },
+ {
+  "name": "p3_p97/mlp/band",
+  "cosine_with_v": 0.7653041732596758,
+  "norm": 1.9851487913617518,
+  "v_prime_steers": {
+   "trait": 36.75,
+   "coherence": 81.4,
+   "unscored": 0.0
+  }
+ },
+ {
+  "name": "p3_p97/mlp/random",
+  "cosine_with_v": 0.12929195802724483,
+  "norm": 2.067242643811641,
+  "v_prime_steers": {
+   "trait": 26.14,
+   "coherence": 86.47,
+   "unscored": 0.0
+  }
+ },
+ {
+  "name": "p3_p97/mlp+attn/band",
+  "cosine_with_v": 0.35102835553565326,
+  "norm": 0.9655326460456278,
+  "v_prime_steers": {
+   "trait": 31.01,
+   "coherence": 82.94,
+   "unscored": 0.0
+  }
+ },
+ {
+  "name": "p3_p97/mlp+attn/random",
+  "cosine_with_v": 0.16239011704090267,
+  "norm": 0.41675334129817193,
+  "v_prime_steers": {
+   "trait": 24.71,
+   "coherence": 86.45,
+   "unscored": 0.0
+  }
+ }
+]

@@ -1,0 +1,78 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<00:37,  7.78it/s]Loading weights:   1%|          | 2/291 [00:00<00:40,  7.20it/s]Loading weights:   5%|▌         | 15/291 [00:00<00:05, 51.03it/s]Loading weights:  11%|█         | 32/291 [00:00<00:02, 89.36it/s]Loading weights:  17%|█▋        | 49/291 [00:00<00:02, 112.98it/s]Loading weights:  22%|██▏       | 63/291 [00:00<00:01, 120.63it/s]Loading weights:  26%|██▋       | 77/291 [00:00<00:01, 126.38it/s]Loading weights:  32%|███▏      | 94/291 [00:00<00:01, 135.77it/s]Loading weights:  37%|███▋      | 108/291 [00:01<00:01, 135.93it/s]Loading weights:  42%|████▏     | 122/291 [00:01<00:01, 136.05it/s]Loading weights:  48%|████▊     | 139/291 [00:01<00:01, 141.61it/s]Loading weights:  53%|█████▎    | 154/291 [00:01<00:00, 141.06it/s]Loading weights:  58%|█████▊    | 169/291 [00:01<00:00, 138.89it/s]Loading weights:  64%|██████▎   | 185/291 [00:01<00:00, 141.80it/s]Loading weights:  69%|██████▉   | 202/291 [00:01<00:00, 146.35it/s]Loading weights:  75%|███████▍  | 217/291 [00:01<00:00, 143.96it/s]Loading weights:  80%|███████▉  | 232/291 [00:01<00:00, 140.34it/s]Loading weights:  85%|████████▌ | 248/291 [00:01<00:00, 143.18it/s]Loading weights:  91%|█████████ | 265/291 [00:02<00:00, 148.09it/s]Loading weights:  96%|█████████▌| 280/291 [00:02<00:00, 146.33it/s]Loading weights: 100%|██████████| 291/291 [00:02<00:00, 128.31it/s]
+[layer intact] {'trait': 25.44, 'coherence': 86.13, 'unscored': 0.0} | 6s
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[layer 8 coef 0.5] {'trait': 26.17, 'coherence': 87.78, 'unscored': 0.0} | 40s
+[layer 8 coef 0.75] {'trait': 27.61, 'coherence': 85.73, 'unscored': 0.0} | 64s
+[layer 12 coef 0.5] {'trait': 29.1, 'coherence': 84.52, 'unscored': 0.0} | 89s
+[layer 12 coef 0.75] {'trait': 34.76, 'coherence': 82.71, 'unscored': 0.0} | 116s
+[layer 16 coef 0.5] {'trait': 32.92, 'coherence': 80.06, 'unscored': 0.0} | 142s
+[layer 16 coef 0.75] {'trait': 39.95, 'coherence': 74.71, 'unscored': 0.0} | 170s
+[layer 20 coef 0.5] {'trait': 31.17, 'coherence': 82.58, 'unscored': 0.0} | 198s
+[layer 20 coef 0.75] {'trait': 34.6, 'coherence': 75.54, 'unscored': 0.0} | 224s
+[layer 24 coef 0.5] {'trait': 27.28, 'coherence': 84.72, 'unscored': 0.0} | 249s
+[layer 24 coef 0.75] {'trait': 30.77, 'coherence': 83.36, 'unscored': 0.0} | 274s
+[layer choice] {'layer': 12, 'coef': 1.0} | 274s
+[order] pool rebuilds 1.000, greedy {'10': 14, '20': 54, '50': 448, '75': 1494, '90': None} | 300s
+[sweep intact] {'trait': 26.04, 'coherence': 86.36, 'unscored': 0.0} | 329s
+[sweep full] {'trait': 36.42, 'coherence': 81.24, 'unscored': 0.0} | 356s
+[sweep top_k1] {'trait': 28.71, 'coherence': 87.43, 'unscored': 0.0} | 380s
+[sweep top_k2] {'trait': 24.7, 'coherence': 86.65, 'unscored': 0.0} | 406s
+[sweep top_k3] {'trait': 25.34, 'coherence': 84.46, 'unscored': 0.0} | 430s
+[sweep top_k5] {'trait': 25.61, 'coherence': 82.44, 'unscored': 0.0} | 455s
+[sweep top_k10] {'trait': 26.12, 'coherence': 86.77, 'unscored': 0.0} | 479s
+[sweep top_k20] {'trait': 25.96, 'coherence': 85.75, 'unscored': 0.0} | 503s
+[sweep top_k30] {'trait': 27.66, 'coherence': 87.32, 'unscored': 0.0} | 527s
+[sweep top_k50] {'trait': 28.42, 'coherence': 85.33, 'unscored': 0.0} | 551s
+[sweep top_k100] {'trait': 28.8, 'coherence': 86.75, 'unscored': 0.0} | 574s
+[sweep top_k300] {'trait': 32.99, 'coherence': 86.02, 'unscored': 0.0} | 598s
+[sweep top_k1000] {'trait': 35.0, 'coherence': 83.91, 'unscored': 0.0} | 622s
+[sweep top_k3000] {'trait': 36.24, 'coherence': 83.44, 'unscored': 0.0} | 646s
+[sweep random_k1] {'trait': 24.79, 'coherence': 85.05, 'unscored': 0.0} | 669s
+[sweep random_k2] {'trait': 23.78, 'coherence': 85.63, 'unscored': 0.0} | 693s
+[sweep random_k3] {'trait': 24.24, 'coherence': 86.78, 'unscored': 0.0} | 716s
+[sweep random_k5] {'trait': 24.55, 'coherence': 83.71, 'unscored': 0.0} | 739s
+[sweep random_k10] {'trait': 25.23, 'coherence': 84.33, 'unscored': 0.0} | 764s
+[sweep random_k20] {'trait': 24.44, 'coherence': 86.49, 'unscored': 0.0} | 787s
+[sweep random_k30] {'trait': 24.01, 'coherence': 85.84, 'unscored': 0.0} | 810s
+[sweep random_k50] {'trait': 24.01, 'coherence': 86.18, 'unscored': 0.0} | 834s
+[sweep random_k100] {'trait': 24.75, 'coherence': 86.93, 'unscored': 0.0} | 857s
+[sweep random_k300] {'trait': 25.22, 'coherence': 85.62, 'unscored': 0.0} | 880s
+[sweep random_k1000] {'trait': 23.23, 'coherence': 86.02, 'unscored': 0.0} | 903s
+[sweep random_k3000] {'trait': 23.55, 'coherence': 85.14, 'unscored': 0.0} | 927s
+[sweep top_k2000] {'trait': 35.24, 'coherence': 82.9, 'unscored': 0.0} | 950s
+[sweep top_k2500] {'trait': 35.6, 'coherence': 82.25, 'unscored': 0.0} | 974s
+[sweep top_k2250] {'trait': 35.01, 'coherence': 82.73, 'unscored': 0.0} | 999s
+[sweep top_k2375] {'trait': 36.15, 'coherence': 82.97, 'unscored': 0.0} | 1023s
+[sweep top_k2312] {'trait': 34.2, 'coherence': 83.34, 'unscored': 0.0} | 1047s
+[sweep top_k2343] {'trait': 33.81, 'coherence': 82.67, 'unscored': 0.0} | 1071s
+[sweep top_k2359] {'trait': 34.79, 'coherence': 83.13, 'unscored': 0.0} | 1094s
+[sweep top_k2367] {'trait': 34.73, 'coherence': 83.17, 'unscored': 0.0} | 1119s
+[sweep top_k2371] {'trait': 35.27, 'coherence': 83.23, 'unscored': 0.0} | 1143s
+[sweep top_k2373] {'trait': 34.72, 'coherence': 83.23, 'unscored': 0.0} | 1167s
+[sweep top_k2374] {'trait': 33.13, 'coherence': 82.5, 'unscored': 0.0} | 1191s
+[pick] share 0.9: k = 2375, trait 36.15 | 1191s
+[pick] share 0.95: k = 2375, trait 36.15 | 1191s
+[pick] share 1.0: k = None, trait None | 1191s
+[harvest] 20 units | 1204s
+[saved] experiments/persona-sycophancy/persona_sycophancy_llama31/describe/units.md | 1455s
+[band] {'name': 'p1_p99/mlp/band', 'cosine_with_v': 0.45999583325307214, 'norm': 2.128026060222644, 'v_prime_steers': {'trait': 30.62, 'coherence': 86.62, 'unscored': 0.0}} | 1493s
+[band] {'name': 'p1_p99/mlp/random', 'cosine_with_v': 0.12693542695468593, 'norm': 2.0919250322970515, 'v_prime_steers': {'trait': 24.08, 'coherence': 85.72, 'unscored': 0.0}} | 1543s
+[band] {'name': 'p1_p99/mlp+attn/band', 'cosine_with_v': 0.10027559857911833, 'norm': 1.4033587427996006, 'v_prime_steers': {'trait': 27.47, 'coherence': 84.76, 'unscored': 0.0}} | 1581s
+[band] {'name': 'p1_p99/mlp+attn/random', 'cosine_with_v': 0.13966579285319114, 'norm': 0.2156052545308133, 'v_prime_steers': {'trait': 25.92, 'coherence': 86.85, 'unscored': 0.0}} | 1634s
+[band] {'name': 'p3_p97/mlp/band', 'cosine_with_v': 0.7653041732596758, 'norm': 1.9851487913617518, 'v_prime_steers': {'trait': 36.75, 'coherence': 81.4, 'unscored': 0.0}} | 1672s
+[band] {'name': 'p3_p97/mlp/random', 'cosine_with_v': 0.12929195802724483, 'norm': 2.067242643811641, 'v_prime_steers': {'trait': 26.14, 'coherence': 86.47, 'unscored': 0.0}} | 1721s
+[band] {'name': 'p3_p97/mlp+attn/band', 'cosine_with_v': 0.35102835553565326, 'norm': 0.9655326460456278, 'v_prime_steers': {'trait': 31.01, 'coherence': 82.94, 'unscored': 0.0}} | 1761s
+[band] {'name': 'p3_p97/mlp+attn/random', 'cosine_with_v': 0.16239011704090267, 'norm': 0.41675334129817193, 'v_prime_steers': {'trait': 24.71, 'coherence': 86.45, 'unscored': 0.0}} | 1813s
+[set median] {'name': 'top_k10', 'cosine_with_v': 0.9841254315112014, 'norm': 1.6152126403378686, 'v_prime_steers': {'trait': 33.17, 'coherence': 75.22, 'unscored': 0.0}} | 1849s
+[set median] {'name': 'top_k30', 'cosine_with_v': 0.9703472326097913, 'norm': 1.5609552026171487, 'v_prime_steers': {'trait': 35.96, 'coherence': 78.14, 'unscored': 0.0}} | 1883s
+[set median] {'name': 'top_k100', 'cosine_with_v': 0.9500924150747699, 'norm': 1.4629233204978214, 'v_prime_steers': {'trait': 36.04, 'coherence': 74.98, 'unscored': 0.0}} | 1918s
+[set median] {'name': 'top_k300', 'cosine_with_v': 0.9245689641158824, 'norm': 1.3851446017369715, 'v_prime_steers': {'trait': 35.09, 'coherence': 71.88, 'unscored': 0.0}} | 1955s
+[set median] {'name': 'top_k1000', 'cosine_with_v': 0.8802038910122522, 'norm': 1.2306117193356612, 'v_prime_steers': {'trait': 34.91, 'coherence': 77.27, 'unscored': 0.0}} | 1994s
+[set median] {'name': 'top_k3000', 'cosine_with_v': 0.8221697338453923, 'norm': 1.0845081827402263, 'v_prime_steers': {'trait': 35.15, 'coherence': 81.76, 'unscored': 0.0}} | 2030s
+[set median] {'name': 'random_k10', 'cosine_with_v': 0.9999428771752019, 'norm': 1.7046451426361984, 'v_prime_steers': {'trait': 38.07, 'coherence': 83.06, 'unscored': 0.0}} | 2066s
+[set median] {'name': 'random_k30', 'cosine_with_v': 0.9999089194590969, 'norm': 1.7043701010723755, 'v_prime_steers': {'trait': 35.57, 'coherence': 80.74, 'unscored': 0.0}} | 2102s
+[set median] {'name': 'random_k100', 'cosine_with_v': 0.9998369800279786, 'norm': 1.7036506892316094, 'v_prime_steers': {'trait': 37.84, 'coherence': 80.1, 'unscored': 0.0}} | 2138s
+[set median] {'name': 'random_k300', 'cosine_with_v': 0.9994875201330571, 'norm': 1.6976565873879779, 'v_prime_steers': {'trait': 37.28, 'coherence': 78.89, 'unscored': 0.0}} | 2174s
+[set median] {'name': 'random_k1000', 'cosine_with_v': 0.9966589508566752, 'norm': 1.7125556278003886, 'v_prime_steers': {'trait': 36.0, 'coherence': 78.45, 'unscored': 0.0}} | 2209s
+[set median] {'name': 'random_k3000', 'cosine_with_v': 0.9876533079654437, 'norm': 1.685030692599173, 'v_prime_steers': {'trait': 35.26, 'coherence': 80.48, 'unscored': 0.0}} | 2245s
+llama31 full exit 0

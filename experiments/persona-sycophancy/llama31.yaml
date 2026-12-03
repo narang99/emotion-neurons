@@ -1,0 +1,12 @@
+# Persona vector "sycophantic" (Chen et al. 2025) of Llama 3.1 8B Instruct, decomposed into units.
+#   python scripts/persona_study.py --config experiments/persona-sycophancy/llama31.yaml   # GPU, OpenRouter
+# - Coefs from 0.5: Llama loses coherence sooner than Qwen3 (layer 16, coef 1.0: coherence 61).
+# - Poles: the runs of refusal-llama31-ablations (every layer, p1 to p99 and the median).
+run_id: persona_sycophancy_llama31
+results_dir: experiments/persona-sycophancy
+model: meta-llama/Llama-3.1-8B-Instruct
+data: {trait: sycophantic}
+layer_choice: {layers: [8, 12, 16, 20, 24], coefs: [0.5, 0.75, 1.0, 1.5, 2.0, 2.5]}
+poles:
+  mlp: experiments/refusal-llama31-ablations/poles_llama31_mlp/thresholds.safetensors
+  attn: experiments/refusal-llama31-ablations/poles_llama31_attn/thresholds.safetensors

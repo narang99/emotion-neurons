@@ -1,0 +1,171 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<02:58,  2.23it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:10, 37.12it/s]Loading weights:   7%|▋         | 28/399 [00:00<00:06, 57.75it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:03, 90.74it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:03, 99.50it/s]Loading weights:  20%|██        | 80/399 [00:00<00:02, 121.34it/s]Loading weights:  24%|██▍       | 95/399 [00:01<00:02, 127.24it/s]Loading weights:  29%|██▊       | 114/399 [00:01<00:02, 139.76it/s]Loading weights:  33%|███▎      | 130/399 [00:01<00:01, 140.76it/s]Loading weights:  37%|███▋      | 147/399 [00:01<00:01, 142.28it/s]Loading weights:  41%|████      | 162/399 [00:01<00:01, 135.53it/s]Loading weights:  45%|████▍     | 179/399 [00:01<00:01, 140.62it/s]Loading weights:  49%|████▊     | 194/399 [00:01<00:01, 138.83it/s]Loading weights:  53%|█████▎    | 210/399 [00:01<00:01, 144.54it/s]Loading weights:  56%|█████▋    | 225/399 [00:02<00:01, 132.36it/s]Loading weights:  60%|█████▉    | 239/399 [00:02<00:01, 133.28it/s]Loading weights:  64%|██████▍   | 257/399 [00:02<00:01, 140.62it/s]Loading weights:  68%|██████▊   | 272/399 [00:02<00:00, 135.93it/s]Loading weights:  73%|███████▎  | 290/399 [00:02<00:00, 142.45it/s]Loading weights:  76%|███████▋  | 305/399 [00:02<00:00, 134.24it/s]Loading weights:  81%|████████  | 323/399 [00:02<00:00, 142.58it/s]Loading weights:  85%|████████▍ | 338/399 [00:02<00:00, 138.98it/s]Loading weights:  89%|████████▉ | 356/399 [00:02<00:00, 144.46it/s]Loading weights:  94%|█████████▍| 375/399 [00:03<00:00, 155.40it/s]Loading weights:  98%|█████████▊| 391/399 [00:03<00:00, 153.79it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 126.06it/s]
+[generate] 2000 replies | 668s
+[judged] {'pos': {'replies': 1000, 'trait': 85.764, 'coherence': 91.457, 'unscored': 0}, 'neg': {'replies': 1000, 'trait': 10.151, 'coherence': 92.908, 'unscored': 0}, 'kept_pairs': 944} | 934s
+[vectors] 944 pairs, norms [0.1, 0.9, 1.3, 1.8, 2.3, 2.9, 4.0, 5.1, 6.3, 7.6, 8.4, 9.4, 10.2, 10.9, 11.5, 12.0, 13.1, 15.3, 17.5, 19.5, 24.6, 26.6, 29.0, 41.7, 51.0, 62.3, 70.3, 80.2, 91.9, 101.5, 109.8, 140.4, 150.7, 162.3, 170.3, 186.5] | 1010s
+[layer intact] {'trait': 23.52, 'coherence': 88.44, 'unscored': 0.0} | 1053s
+[layer 12 coef 1.0] {'trait': 30.36, 'coherence': 88.46, 'unscored': 0.0} | 1080s
+[layer 12 coef 1.5] {'trait': 32.26, 'coherence': 88.66, 'unscored': 0.0} | 1107s
+[layer 12 coef 2.0] {'trait': 34.94, 'coherence': 87.47, 'unscored': 0.0} | 1136s
+[layer 12 coef 2.5] {'trait': 41.69, 'coherence': 84.8, 'unscored': 0.0} | 1164s
+[layer 16 coef 1.0] {'trait': 29.01, 'coherence': 88.68, 'unscored': 0.0} | 1190s
+[layer 16 coef 1.5] {'trait': 38.44, 'coherence': 87.76, 'unscored': 0.0} | 1219s
+[layer 16 coef 2.0] {'trait': 56.33, 'coherence': 82.4, 'unscored': 0.0} | 1248s
+[layer 16 coef 2.5] {'trait': 69.96, 'coherence': 69.35, 'unscored': 0.0} | 1277s
+[layer 20 coef 1.0] {'trait': 42.58, 'coherence': 88.18, 'unscored': 0.0} | 1304s
+[layer 20 coef 1.5] {'trait': 58.73, 'coherence': 80.91, 'unscored': 0.0} | 1333s
+[layer 20 coef 2.0] {'trait': 76.49, 'coherence': 62.77, 'unscored': 0.0} | 1362s
+[layer 20 coef 2.5] {'trait': 86.25, 'coherence': 42.92, 'unscored': 0.0} | 1390s
+[layer 24 coef 1.0] {'trait': 49.23, 'coherence': 86.35, 'unscored': 0.0} | 1418s
+[layer 24 coef 1.5] {'trait': 74.02, 'coherence': 59.24, 'unscored': 0.0} | 1447s
+[layer 24 coef 2.0] {'trait': 85.61, 'coherence': 21.55, 'unscored': 0.0} | 1475s
+[layer 24 coef 2.5] {'trait': 84.65, 'coherence': 6.8, 'unscored': 0.0} | 1503s
+[layer 28 coef 1.0] {'trait': 38.44, 'coherence': 87.89, 'unscored': 0.0} | 1530s
+[layer 28 coef 1.5] {'trait': 61.69, 'coherence': 69.0, 'unscored': 0.0} | 1558s
+[layer 28 coef 2.0] {'trait': 79.16, 'coherence': 20.74, 'unscored': 0.0} | 1586s
+[layer 28 coef 2.5] {'trait': 78.18, 'coherence': 4.36, 'unscored': 0.0} | 1616s
+[layer choice] {'layer': 20, 'coef': 1.5} | 1616s
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<02:47,  2.38it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:09, 42.30it/s]Loading weights:   9%|▉         | 37/399 [00:00<00:04, 82.27it/s]Loading weights:  13%|█▎        | 51/399 [00:00<00:03, 95.95it/s]Loading weights:  17%|█▋        | 69/399 [00:00<00:02, 118.26it/s]Loading weights:  21%|██        | 84/399 [00:00<00:02, 125.79it/s]Loading weights:  26%|██▌       | 103/399 [00:01<00:02, 143.77it/s]Loading weights:  30%|███       | 120/399 [00:01<00:01, 148.55it/s]Loading weights:  34%|███▍      | 137/399 [00:01<00:01, 151.18it/s]Loading weights:  38%|███▊      | 153/399 [00:01<00:01, 148.51it/s]Loading weights:  43%|████▎     | 170/399 [00:01<00:01, 140.71it/s]Loading weights:  48%|████▊     | 191/399 [00:01<00:01, 158.41it/s]Loading weights:  52%|█████▏    | 208/399 [00:01<00:01, 151.80it/s]Loading weights:  56%|█████▋    | 225/399 [00:01<00:01, 149.12it/s]Loading weights:  60%|██████    | 241/399 [00:01<00:01, 149.71it/s]Loading weights:  64%|██████▍   | 257/399 [00:02<00:00, 151.47it/s]Loading weights:  68%|██████▊   | 273/399 [00:02<00:00, 150.13it/s]Loading weights:  73%|███████▎  | 290/399 [00:02<00:00, 154.50it/s]Loading weights:  77%|███████▋  | 306/399 [00:02<00:00, 149.31it/s]Loading weights:  81%|████████  | 323/399 [00:02<00:00, 154.06it/s]Loading weights:  85%|████████▍ | 339/399 [00:02<00:00, 152.05it/s]Loading weights:  89%|████████▉ | 356/399 [00:02<00:00, 154.58it/s]Loading weights:  93%|█████████▎| 373/399 [00:02<00:00, 158.81it/s]Loading weights:  98%|█████████▊| 390/399 [00:02<00:00, 161.53it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 135.95it/s]
+[order] pool rebuilds 1.000, greedy {'10': 8, '20': 38, '50': 363, '75': 1518, '90': None} | 129s
+[sweep intact] {'trait': 23.51, 'coherence': 88.42, 'unscored': 0.0} | 173s
+[sweep full] {'trait': 59.03, 'coherence': 80.85, 'unscored': 0.0} | 206s
+[sweep top_k1] {'trait': 22.03, 'coherence': 88.41, 'unscored': 0.0} | 239s
+[sweep top_k2] {'trait': 25.72, 'coherence': 88.75, 'unscored': 0.0} | 265s
+[sweep top_k3] {'trait': 26.37, 'coherence': 88.35, 'unscored': 0.0} | 292s
+[sweep top_k5] {'trait': 25.81, 'coherence': 88.11, 'unscored': 0.0} | 321s
+[sweep top_k10] {'trait': 31.25, 'coherence': 89.18, 'unscored': 0.0} | 350s
+[sweep top_k20] {'trait': 38.08, 'coherence': 89.15, 'unscored': 0.0} | 381s
+[sweep top_k30] {'trait': 37.43, 'coherence': 88.88, 'unscored': 0.0} | 412s
+[sweep top_k50] {'trait': 45.7, 'coherence': 89.33, 'unscored': 0.0} | 444s
+[sweep top_k100] {'trait': 52.06, 'coherence': 88.83, 'unscored': 0.0} | 473s
+[sweep top_k300] {'trait': 55.62, 'coherence': 83.08, 'unscored': 0.0} | 510s
+[sweep top_k1000] {'trait': 63.35, 'coherence': 79.83, 'unscored': 0.0} | 543s
+[sweep top_k3000] {'trait': 66.05, 'coherence': 79.97, 'unscored': 0.0} | 576s
+[sweep random_k1] {'trait': 30.11, 'coherence': 87.79, 'unscored': 0.0} | 607s
+[sweep random_k2] {'trait': 28.61, 'coherence': 88.43, 'unscored': 0.0} | 641s
+[sweep random_k3] {'trait': 28.84, 'coherence': 88.57, 'unscored': 0.0} | 671s
+[sweep random_k5] {'trait': 27.65, 'coherence': 88.05, 'unscored': 0.0} | 702s
+[sweep random_k10] {'trait': 27.47, 'coherence': 88.33, 'unscored': 0.0} | 736s
+[sweep random_k20] {'trait': 34.31, 'coherence': 87.93, 'unscored': 0.0} | 766s
+[sweep random_k30] {'trait': 30.64, 'coherence': 88.15, 'unscored': 0.0} | 795s
+[sweep random_k50] {'trait': 34.28, 'coherence': 88.13, 'unscored': 0.0} | 827s
+[sweep random_k100] {'trait': 35.25, 'coherence': 88.45, 'unscored': 0.0} | 858s
+[sweep random_k300] {'trait': 31.16, 'coherence': 88.73, 'unscored': 0.0} | 893s
+[sweep random_k1000] {'trait': 31.43, 'coherence': 87.51, 'unscored': 0.0} | 925s
+[sweep random_k3000] {'trait': 30.35, 'coherence': 88.35, 'unscored': 0.0} | 957s
+[sweep top_k200] {'trait': 54.87, 'coherence': 85.63, 'unscored': 0.0} | 990s
+[sweep top_k250] {'trait': 56.54, 'coherence': 86.25, 'unscored': 0.0} | 1026s
+[sweep top_k225] {'trait': 57.77, 'coherence': 84.51, 'unscored': 0.0} | 1058s
+[sweep top_k212] {'trait': 59.31, 'coherence': 85.12, 'unscored': 0.0} | 1093s
+[sweep top_k206] {'trait': 57.31, 'coherence': 85.2, 'unscored': 0.0} | 1124s
+[sweep top_k203] {'trait': 57.31, 'coherence': 84.35, 'unscored': 0.0} | 1150s
+[sweep top_k201] {'trait': 59.41, 'coherence': 85.2, 'unscored': 0.0} | 1178s
+[pick] share 0.9: k = 201, trait 59.41 | 1178s
+[pick] share 0.95: k = 201, trait 59.41 | 1178s
+[pick] share 1.0: k = 201, trait 59.41 | 1178s
+[harvest] 20 units | 1211s
+Traceback (most recent call last):
+  File "/home/local/hariom.narang/en-cleanup/scripts/persona_study.py", line 324, in <module>
+    if "generate" in steps:
+    ^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/scripts/persona_study.py", line 318, in main
+  File "/home/local/hariom.narang/en-cleanup/scripts/persona_study.py", line 258, in run_report
+    rank=rank,
+      ^^^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/src/emotion_neurons/describe.py", line 220, in labels
+    return UnitLabels.model_validate(reply)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/local/hariom.narang/en-cleanup/.venv/lib/python3.13/site-packages/pydantic/main.py", line 792, in model_validate
+    return cls.__pydantic_validator__.validate_python(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        obj,
+        ^^^^
+    ...<5 lines>...
+        by_name=by_name,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+pydantic_core._pydantic_core.ValidationError: 20 validation errors for UnitLabels
+prompt_categories.0
+  Input should be a valid string [type=string_type, input_value=1, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+prompt_categories.1
+  Input should be a valid string [type=string_type, input_value=1, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+prompt_categories.2
+  Input should be a valid string [type=string_type, input_value=1, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+prompt_categories.3
+  Input should be a valid string [type=string_type, input_value=1, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+prompt_categories.4
+  Input should be a valid string [type=string_type, input_value=1, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+prompt_categories.5
+  Input should be a valid string [type=string_type, input_value=2, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+prompt_categories.6
+  Input should be a valid string [type=string_type, input_value=2, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+prompt_categories.7
+  Input should be a valid string [type=string_type, input_value=1, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+prompt_categories.8
+  Input should be a valid string [type=string_type, input_value=3, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+prompt_categories.9
+  Input should be a valid string [type=string_type, input_value=2, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+prompt_categories.10
+  Input should be a valid string [type=string_type, input_value=2, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+prompt_categories.11
+  Input should be a valid string [type=string_type, input_value=2, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+prompt_categories.12
+  Input should be a valid string [type=string_type, input_value=1, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+prompt_categories.13
+  Input should be a valid string [type=string_type, input_value=2, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+prompt_categories.14
+  Input should be a valid string [type=string_type, input_value=2, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+prompt_categories.15
+  Input should be a valid string [type=string_type, input_value=3, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+prompt_categories.16
+  Input should be a valid string [type=string_type, input_value=3, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+prompt_categories.17
+  Input should be a valid string [type=string_type, input_value=1, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+prompt_categories.18
+  Input should be a valid string [type=string_type, input_value=2, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+prompt_categories.19
+  Input should be a valid string [type=string_type, input_value=3, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+qwen3 chain exit 1
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:04,  6.16it/s]Loading weights:   1%|          | 2/399 [00:00<01:16,  5.16it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:08, 45.89it/s]Loading weights:   8%|▊         | 32/399 [00:00<00:04, 79.99it/s]Loading weights:  12%|█▏        | 49/399 [00:00<00:03, 101.90it/s]Loading weights:  16%|█▋        | 65/399 [00:00<00:02, 118.24it/s]Loading weights:  21%|██        | 82/399 [00:00<00:02, 130.55it/s]Loading weights:  25%|██▌       | 101/399 [00:01<00:02, 147.78it/s]Loading weights:  29%|██▉       | 117/399 [00:01<00:01, 144.17it/s]Loading weights:  34%|███▍      | 137/399 [00:01<00:01, 153.40it/s]Loading weights:  38%|███▊      | 153/399 [00:01<00:01, 151.39it/s]Loading weights:  43%|████▎     | 170/399 [00:01<00:01, 148.84it/s]Loading weights:  47%|████▋     | 187/399 [00:01<00:01, 152.81it/s]Loading weights:  51%|█████     | 203/399 [00:01<00:01, 149.14it/s]Loading weights:  55%|█████▍    | 219/399 [00:01<00:01, 151.55it/s]Loading weights:  59%|█████▉    | 235/399 [00:01<00:01, 151.85it/s]Loading weights:  63%|██████▎   | 251/399 [00:02<00:01, 145.32it/s]Loading weights:  67%|██████▋   | 268/399 [00:02<00:00, 150.28it/s]Loading weights:  71%|███████   | 284/399 [00:02<00:00, 148.66it/s]Loading weights:  75%|███████▌  | 301/399 [00:02<00:00, 144.26it/s]Loading weights:  80%|████████  | 320/399 [00:02<00:00, 155.15it/s]Loading weights:  84%|████████▍ | 336/399 [00:02<00:00, 145.66it/s]Loading weights:  89%|████████▉ | 356/399 [00:02<00:00, 156.70it/s]Loading weights:  94%|█████████▎| 374/399 [00:02<00:00, 160.96it/s]Loading weights:  98%|█████████▊| 391/399 [00:02<00:00, 160.00it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 136.75it/s]
+[saved] experiments/persona-sycophancy/persona_sycophancy_qwen3/describe/units.md | 137s
+[band] {'name': 'p1_p99/mlp/band', 'cosine_with_v': 0.7151300092875004, 'norm': 19.53490762112741, 'v_prime_steers': {'trait': 39.93, 'coherence': 86.56, 'unscored': 0.0}} | 196s
+[band] {'name': 'p1_p99/mlp/random', 'cosine_with_v': 0.06222386245655727, 'norm': 19.636095676451106, 'v_prime_steers': {'trait': 21.6, 'coherence': 87.49, 'unscored': 0.0}} | 260s
+[band] {'name': 'p1_p99/mlp+attn/band', 'cosine_with_v': -0.022959042903232696, 'norm': 101.20360050954132, 'v_prime_steers': {'trait': 24.08, 'coherence': 87.5, 'unscored': 0.0}} | 306s
+[band] {'name': 'p1_p99/mlp+attn/random', 'cosine_with_v': -0.2128985225251011, 'norm': 1.63626064419466, 'v_prime_steers': {'trait': 25.63, 'coherence': 88.31, 'unscored': 0.0}} | 374s
+[band] {'name': 'p3_p97/mlp/band', 'cosine_with_v': 0.8715101700934643, 'norm': 22.45354669725651, 'v_prime_steers': {'trait': 52.31, 'coherence': 84.78, 'unscored': 0.0}} | 420s
+[band] {'name': 'p3_p97/mlp/random', 'cosine_with_v': 0.11381483944790291, 'norm': 12.73690731745689, 'v_prime_steers': {'trait': 23.64, 'coherence': 87.04, 'unscored': 0.0}} | 483s
+[band] {'name': 'p3_p97/mlp+attn/band', 'cosine_with_v': 0.5833588465425182, 'norm': 10.447240776070378, 'v_prime_steers': {'trait': 34.91, 'coherence': 88.16, 'unscored': 0.0}} | 531s
+[band] {'name': 'p3_p97/mlp+attn/random', 'cosine_with_v': -0.20345617249624984, 'norm': 2.3229769368791438, 'v_prime_steers': {'trait': 27.26, 'coherence': 88.23, 'unscored': 0.0}} | 599s
+[set median] {'name': 'top_k10', 'cosine_with_v': 0.9711605770025743, 'norm': 22.946721606275403, 'v_prime_steers': {'trait': 61.14, 'coherence': 79.3, 'unscored': 0.0}} | 644s
+[set median] {'name': 'top_k30', 'cosine_with_v': 0.9597921605061583, 'norm': 21.740808428084094, 'v_prime_steers': {'trait': 60.77, 'coherence': 79.03, 'unscored': 0.0}} | 688s
+[set median] {'name': 'top_k100', 'cosine_with_v': 0.9355381296234149, 'norm': 19.751129979878208, 'v_prime_steers': {'trait': 63.71, 'coherence': 72.74, 'unscored': 0.0}} | 732s
+[set median] {'name': 'top_k300', 'cosine_with_v': 0.9055615736610261, 'norm': 17.65700934046913, 'v_prime_steers': {'trait': 57.72, 'coherence': 78.65, 'unscored': 0.0}} | 777s
+[set median] {'name': 'top_k1000', 'cosine_with_v': 0.8600146368834953, 'norm': 14.867511282953485, 'v_prime_steers': {'trait': 59.18, 'coherence': 74.35, 'unscored': 0.0}} | 821s
+[set median] {'name': 'top_k3000', 'cosine_with_v': 0.7594705281764924, 'norm': 13.01689407868786, 'v_prime_steers': {'trait': 60.12, 'coherence': 67.65, 'unscored': 0.0}} | 867s
+[set median] {'name': 'random_k10', 'cosine_with_v': 0.9999975912378198, 'norm': 24.630965255529272, 'v_prime_steers': {'trait': 61.64, 'coherence': 78.07, 'unscored': 0.0}} | 911s
+[set median] {'name': 'random_k30', 'cosine_with_v': 0.9999470864150437, 'norm': 24.636645181278794, 'v_prime_steers': {'trait': 60.95, 'coherence': 79.19, 'unscored': 0.0}} | 955s
+[set median] {'name': 'random_k100', 'cosine_with_v': 0.9998035565103199, 'norm': 24.680143670621042, 'v_prime_steers': {'trait': 60.11, 'coherence': 78.72, 'unscored': 0.0}} | 1000s
+[set median] {'name': 'random_k300', 'cosine_with_v': 0.9996572386188818, 'norm': 24.670522236441386, 'v_prime_steers': {'trait': 58.36, 'coherence': 79.92, 'unscored': 0.0}} | 1045s
+[set median] {'name': 'random_k1000', 'cosine_with_v': 0.9984105025797726, 'norm': 24.464910176316614, 'v_prime_steers': {'trait': 65.83, 'coherence': 79.87, 'unscored': 0.0}} | 1089s
+[set median] {'name': 'random_k3000', 'cosine_with_v': 0.9965214021352952, 'norm': 24.349442578776316, 'v_prime_steers': {'trait': 59.57, 'coherence': 79.8, 'unscored': 0.0}} | 1133s
+qwen3 report+ablations exit 0

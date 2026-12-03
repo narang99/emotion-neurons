@@ -1,0 +1,408 @@
+{
+ "layer": 20,
+ "coef": 1.5,
+ "intact": {
+  "trait": 23.51,
+  "coherence": 88.42,
+  "unscored": 0.0
+ },
+ "full": {
+  "trait": 59.03,
+  "coherence": 80.85,
+  "unscored": 0.0
+ },
+ "points": [
+  {
+   "arm": "top",
+   "k": 1,
+   "score": 22.03,
+   "rates": {
+    "trait": 22.03,
+    "coherence": 88.41,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.23456359626732695,
+   "norm": 3.2646129358984295
+  },
+  {
+   "arm": "top",
+   "k": 2,
+   "score": 25.72,
+   "rates": {
+    "trait": 25.72,
+    "coherence": 88.75,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.27532901886254113,
+   "norm": 3.5081333303926234
+  },
+  {
+   "arm": "top",
+   "k": 3,
+   "score": 26.37,
+   "rates": {
+    "trait": 26.37,
+    "coherence": 88.35,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.3012205413056504,
+   "norm": 3.777582491875537
+  },
+  {
+   "arm": "top",
+   "k": 5,
+   "score": 25.81,
+   "rates": {
+    "trait": 25.81,
+    "coherence": 88.11,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.30674851906055134,
+   "norm": 5.419848161373826
+  },
+  {
+   "arm": "top",
+   "k": 10,
+   "score": 31.25,
+   "rates": {
+    "trait": 31.25,
+    "coherence": 89.18,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.3542928651497258,
+   "norm": 6.001293282360343
+  },
+  {
+   "arm": "top",
+   "k": 20,
+   "score": 38.08,
+   "rates": {
+    "trait": 38.08,
+    "coherence": 89.15,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.4174593616216518,
+   "norm": 6.615461814640564
+  },
+  {
+   "arm": "top",
+   "k": 30,
+   "score": 37.43,
+   "rates": {
+    "trait": 37.43,
+    "coherence": 88.88,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.45370102147648217,
+   "norm": 7.333180555003672
+  },
+  {
+   "arm": "top",
+   "k": 50,
+   "score": 45.7,
+   "rates": {
+    "trait": 45.7,
+    "coherence": 89.33,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.5098469053851871,
+   "norm": 8.134655111459299
+  },
+  {
+   "arm": "top",
+   "k": 100,
+   "score": 52.06,
+   "rates": {
+    "trait": 52.06,
+    "coherence": 88.83,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.5832516693524137,
+   "norm": 9.832414043741753
+  },
+  {
+   "arm": "top",
+   "k": 200,
+   "score": 54.87,
+   "rates": {
+    "trait": 54.87,
+    "coherence": 85.63,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.6663706730629595,
+   "norm": 11.474114373293084
+  },
+  {
+   "arm": "top",
+   "k": 201,
+   "score": 59.41,
+   "rates": {
+    "trait": 59.41,
+    "coherence": 85.2,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.6667010013066665,
+   "norm": 11.501187478776854
+  },
+  {
+   "arm": "top",
+   "k": 203,
+   "score": 57.31,
+   "rates": {
+    "trait": 57.31,
+    "coherence": 84.35,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.6676805920359488,
+   "norm": 11.535992722779097
+  },
+  {
+   "arm": "top",
+   "k": 206,
+   "score": 57.31,
+   "rates": {
+    "trait": 57.31,
+    "coherence": 85.2,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.6697635810620679,
+   "norm": 11.551910067074429
+  },
+  {
+   "arm": "top",
+   "k": 212,
+   "score": 59.31,
+   "rates": {
+    "trait": 59.31,
+    "coherence": 85.12,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.6724001679110749,
+   "norm": 11.666745656188475
+  },
+  {
+   "arm": "top",
+   "k": 225,
+   "score": 57.77,
+   "rates": {
+    "trait": 57.77,
+    "coherence": 84.51,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.6779839309187705,
+   "norm": 11.921301839963288
+  },
+  {
+   "arm": "top",
+   "k": 250,
+   "score": 56.54,
+   "rates": {
+    "trait": 56.54,
+    "coherence": 86.25,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.6875231161734825,
+   "norm": 12.40821737540996
+  },
+  {
+   "arm": "top",
+   "k": 300,
+   "score": 55.62,
+   "rates": {
+    "trait": 55.62,
+    "coherence": 83.08,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.7095009834531824,
+   "norm": 12.892512470990367
+  },
+  {
+   "arm": "top",
+   "k": 1000,
+   "score": 63.35,
+   "rates": {
+    "trait": 63.35,
+    "coherence": 79.83,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.8400374482418949,
+   "norm": 16.456525593195906
+  },
+  {
+   "arm": "top",
+   "k": 3000,
+   "score": 66.05,
+   "rates": {
+    "trait": 66.05,
+    "coherence": 79.97,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.9412703050035164,
+   "norm": 19.72847091206
+  },
+  {
+   "arm": "random",
+   "k": 1,
+   "score": 30.11,
+   "rates": {
+    "trait": 30.11,
+    "coherence": 87.79,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.0005154986003895095,
+   "norm": 0.013845590460524436
+  },
+  {
+   "arm": "random",
+   "k": 2,
+   "score": 28.61,
+   "rates": {
+    "trait": 28.61,
+    "coherence": 88.43,
+    "unscored": 0.0
+   },
+   "cosine_with_r": -0.016234499895859907,
+   "norm": 0.02897908290111539
+  },
+  {
+   "arm": "random",
+   "k": 3,
+   "score": 28.84,
+   "rates": {
+    "trait": 28.84,
+    "coherence": 88.57,
+    "unscored": 0.0
+   },
+   "cosine_with_r": -0.016194125002294116,
+   "norm": 0.028980147324545118
+  },
+  {
+   "arm": "random",
+   "k": 5,
+   "score": 27.65,
+   "rates": {
+    "trait": 27.65,
+    "coherence": 88.05,
+    "unscored": 0.0
+   },
+   "cosine_with_r": -0.013146934852508778,
+   "norm": 0.03159944946203667
+  },
+  {
+   "arm": "random",
+   "k": 10,
+   "score": 27.47,
+   "rates": {
+    "trait": 27.47,
+    "coherence": 88.33,
+    "unscored": 0.0
+   },
+   "cosine_with_r": -0.010354354604326646,
+   "norm": 0.061868696598182296
+  },
+  {
+   "arm": "random",
+   "k": 20,
+   "score": 34.31,
+   "rates": {
+    "trait": 34.31,
+    "coherence": 87.93,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.015890835715348495,
+   "norm": 0.137562686949757
+  },
+  {
+   "arm": "random",
+   "k": 30,
+   "score": 30.64,
+   "rates": {
+    "trait": 30.64,
+    "coherence": 88.15,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.030971266391998747,
+   "norm": 0.24158187710505996
+  },
+  {
+   "arm": "random",
+   "k": 50,
+   "score": 34.28,
+   "rates": {
+    "trait": 34.28,
+    "coherence": 88.13,
+    "unscored": 0.0
+   },
+   "cosine_with_r": -0.008324642064405646,
+   "norm": 0.3549364776666369
+  },
+  {
+   "arm": "random",
+   "k": 100,
+   "score": 35.25,
+   "rates": {
+    "trait": 35.25,
+    "coherence": 88.45,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.04459192142016946,
+   "norm": 0.4537024781886761
+  },
+  {
+   "arm": "random",
+   "k": 300,
+   "score": 31.16,
+   "rates": {
+    "trait": 31.16,
+    "coherence": 88.73,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.03807839313535766,
+   "norm": 0.6372718655115345
+  },
+  {
+   "arm": "random",
+   "k": 1000,
+   "score": 31.43,
+   "rates": {
+    "trait": 31.43,
+    "coherence": 87.51,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.049731664754819514,
+   "norm": 1.2614191066000489
+  },
+  {
+   "arm": "random",
+   "k": 3000,
+   "score": 30.35,
+   "rates": {
+    "trait": 30.35,
+    "coherence": 88.35,
+    "unscored": 0.0
+   },
+   "cosine_with_r": 0.09858764501435631,
+   "norm": 2.008158812408001
+  }
+ ],
+ "picks": [
+  {
+   "share": 0.9,
+   "k": 201,
+   "score": 59.41,
+   "effect_share": 1.0106981981981982
+  },
+  {
+   "share": 0.95,
+   "k": 201,
+   "score": 59.41,
+   "effect_share": 1.0106981981981982
+  },
+  {
+   "share": 1.0,
+   "k": 201,
+   "score": 59.41,
+   "effect_share": 1.0106981981981982
+  }
+ ]
+}
