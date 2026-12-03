@@ -11,6 +11,8 @@ Two layouts:
     that token. The units of one block share `rms`, so their writes still sum to the block's write.
   - `s` (`layer_scalar`) multiplies the whole stream, so a write made at layer l is scaled by `s_l * ... * s_(L-1)`
     when it reaches the input of layer L. Gemma-4-12B has s = 0.005 at layer 11, so this is not a detail.
+- Post-norm only (OLMo 2): `h = h + N_attn(attn(h)); h = h + N_mlp(mlp(h))`. No input norm, no layer scalar.
+  - A unit's write is as in Gemma 4, with s = 1. The input norm only changes what a layer reads, not what it writes.
 - The layout is read from the module names. `post_feedforward_layernorm` exists only in the post-norm layout.
   - Qwen3 and Llama also have a `post_attention_layernorm`, but there it is the pre-norm of the MLP.
 """
@@ -80,4 +82,9 @@ def norm_factor(norm: nn.Module | None, x: Float[Tensor, "... d_model"]) -> Floa
     """The per-token factor `1 / sqrt(mean(x^2) + eps)` of a post-norm on its input x; 1 without a post-norm."""
     if norm is None:
         return torch.ones(x.shape[:-1], device=x.device)
-    return (x.float().pow(2).mean(-1) + norm.eps).pow(-0.5)
+    return (x.float().pow(2).mean(-1) + norm_eps(norm)).pow(-0.5)
+
+
+def norm_eps(norm: nn.Module) -> float:
+    """Gemma 4 names it `eps`; OLMo 2 and the Llama-style norms name it `variance_epsilon`."""
+    return norm.eps if hasattr(norm, "eps") else norm.variance_epsilon

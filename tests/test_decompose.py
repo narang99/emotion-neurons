@@ -2,7 +2,8 @@
 
 - Two prompts that end in the same token have the same embedding there. So the difference of their streams at the
   input of layer L, at that token, is the sum of the differences of every unit's write in layers 0 to L - 1.
-- Pre-norm only: Qwen3. Post-norms and layer scalars: Gemma 4 (`models.residual`).
+- Pre-norm only: Qwen3. Post-norms and layer scalars: Gemma 4 (`models.residual`). Post-norms only, no input norm:
+  OLMo 2.
 """
 
 import pytest
@@ -42,7 +43,22 @@ def tiny_gemma4():
     return model
 
 
-@pytest.mark.parametrize("make_model", [tiny_qwen3, tiny_gemma4], ids=["qwen3", "gemma4"])
+def tiny_olmo2():
+    from transformers import Olmo2Config, Olmo2ForCausalLM
+
+    cfg = Olmo2Config(
+        vocab_size=100, hidden_size=32, intermediate_size=64, num_hidden_layers=4, num_attention_heads=4,
+        num_key_value_heads=2,
+    )  # fmt: skip
+    model = Olmo2ForCausalLM(cfg).float().eval()
+    g = torch.Generator().manual_seed(0)
+    for block in model.model.layers:
+        for norm in (block.post_attention_layernorm, block.post_feedforward_layernorm):
+            norm.weight.data = torch.rand(32, generator=g) + 0.5
+    return model
+
+
+@pytest.mark.parametrize("make_model", [tiny_qwen3, tiny_gemma4, tiny_olmo2], ids=["qwen3", "gemma4", "olmo2"])
 def test_unit_writes_rebuild_the_stream_difference(make_model):
     torch.manual_seed(0)
     model = make_model()

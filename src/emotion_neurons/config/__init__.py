@@ -47,6 +47,7 @@ from .poles import (
     PositionsConfig,
     SkipFirst,
 )
+from .sensitivity import SensitivityRunConfig
 from .study import (
     BandConfig,
     Behaviour,
@@ -65,6 +66,7 @@ from .study import (
 )
 
 __all__ = [
+    "SensitivityRunConfig",
     "AllPositions",
     "AllTokensMean",
     "AttnWriter",
