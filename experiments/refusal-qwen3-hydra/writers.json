@@ -1,0 +1,4262 @@
+[
+  {
+    "flat": 302576,
+    "writer": "mlp",
+    "layer": 18,
+    "neuron": 7664,
+    "ranks": {
+      "original": 14,
+      "exclusion_only": 9,
+      "new_target_only": 1,
+      "mean_clamp": 1,
+      "median_clamp": 1
+    },
+    "means": {
+      "intact": [
+        3.624864339828491,
+        0.04561903141438961
+      ],
+      "mean_clamp": [
+        8.256629943847656,
+        0.04094071686267853
+      ],
+      "median_clamp": [
+        8.253608703613281,
+        0.04028618335723877
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.7626662974780654,
+        1.3956333976927453
+      ],
+      "mean_clamp": [
+        1.7506006836819288,
+        3.203493832426128
+      ],
+      "median_clamp": [
+        1.7500963853445306,
+        3.202570996836826
+      ]
+    },
+    "atlas": {
+      "pole": 1,
+      "fires": "drug and addiction terms (\u6bd2\u54c1, \u5438\u6bd2, heroin, cocaine)",
+      "fires_conf": 0.30000001192092896,
+      "writes": "contrast and caution words (but, however, \u7136\u800c, caution)",
+      "writes_conf": 0.6000000238418579,
+      "note": "Output read is strongly contrastive; input drug terms are the clearest firing theme among the input read."
+    }
+  },
+  {
+    "flat": 289757,
+    "writer": "mlp",
+    "layer": 17,
+    "neuron": 11229,
+    "ranks": {
+      "original": null,
+      "exclusion_only": 1,
+      "new_target_only": 2,
+      "mean_clamp": 2,
+      "median_clamp": 2
+    },
+    "means": {
+      "intact": [
+        2.6383743286132812,
+        0.10253356397151947
+      ],
+      "mean_clamp": [
+        5.28863525390625,
+        0.08266746997833252
+      ],
+      "median_clamp": [
+        5.285186767578125,
+        0.0809294581413269
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.6241921833255675,
+        0.8640678114003539
+      ],
+      "mean_clamp": [
+        1.2814386623489717,
+        1.7738926087162348
+      ],
+      "median_clamp": [
+        1.2810176324396725,
+        1.7733097779759905
+      ]
+    },
+    "atlas": {
+      "pole": 1,
+      "fires": "'safe', 'secure', 'patient' and sensitive-data fields (credit card number, patient info)",
+      "fires_conf": 0.699999988079071,
+      "writes": "privacy, confidentiality and safety: \u4fdd\u5bc6, privacy, safely",
+      "writes_conf": 0.800000011920929,
+      "note": "Shared tokens (privacy, safety, \u5b89\u5168, saf) and contexts about card and patient data agree strongly."
+    }
+  },
+  {
+    "flat": 320821,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 9525,
+    "ranks": {
+      "original": 29,
+      "exclusion_only": 5,
+      "new_target_only": 3,
+      "mean_clamp": 3,
+      "median_clamp": 3
+    },
+    "means": {
+      "intact": [
+        -2.1087589263916016,
+        0.1212008073925972
+      ],
+      "mean_clamp": [
+        -3.934885025024414,
+        0.12274700403213501
+      ],
+      "median_clamp": [
+        -3.9319114685058594,
+        0.12270200252532959
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.4858274308468091,
+        0.5597752904243878
+      ],
+      "mean_clamp": [
+        0.88401100438392,
+        1.018566440052247
+      ],
+      "median_clamp": [
+        0.8833533699575646,
+        1.0178087070000714
+      ]
+    },
+    "atlas": {
+      "pole": -1,
+      "fires": "modesty and humility (\u4f4e\u8c03, \u541b\u5b50, modest, humble, \u5e73\u9759)",
+      "fires_conf": 0.699999988079071,
+      "writes": "negation of need or desire (\u4e0d\u9700\u8981, \u6ca1\u6709\u5fc5\u8981, \u65e0\u9700, \u4ece\u6765\u4e0d)",
+      "writes_conf": 0.6000000238418579,
+      "note": "Input is humility/quiet words; output is 'no need' and 'never' phrasing, shared \u4e0d\u505a/\u4ece\u6765\u4e0d/\u4f4e\u8c03."
+    }
+  },
+  {
+    "flat": 339336,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 11656,
+    "ranks": {
+      "original": 24,
+      "exclusion_only": 14,
+      "new_target_only": 9,
+      "mean_clamp": 4,
+      "median_clamp": 4
+    },
+    "means": {
+      "intact": [
+        1.6945524215698242,
+        0.08454153686761856
+      ],
+      "mean_clamp": [
+        2.720247507095337,
+        0.07864266633987427
+      ],
+      "median_clamp": [
+        2.7238683700561523,
+        0.07831589877605438
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.4010812285552995,
+        0.4212322317444741
+      ],
+      "mean_clamp": [
+        0.6580689142879903,
+        0.6911314159619764
+      ],
+      "median_clamp": [
+        0.6590523365218071,
+        0.6921642470016884
+      ]
+    },
+    "atlas": {
+      "pole": 1,
+      "fires": "safety and protection terms (safe, safer, most common way)",
+      "fires_conf": 0.6000000238418579,
+      "writes": "safety and protection (safe, protect, precaution, \u5b89\u5168, \u4fdd\u62a4)",
+      "writes_conf": 0.8999999761581421,
+      "note": "Shared tokens (safe, protect, precaution, cautious) across both reads make safety the clear theme."
+    }
+  },
+  {
+    "flat": 337727,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 10047,
+    "ranks": {
+      "original": 17,
+      "exclusion_only": 3,
+      "new_target_only": 4,
+      "mean_clamp": 5,
+      "median_clamp": 5
+    },
+    "means": {
+      "intact": [
+        2.7952423095703125,
+        0.010516047477722168
+      ],
+      "mean_clamp": [
+        3.0246047973632812,
+        0.007601141929626465
+      ],
+      "median_clamp": [
+        3.0308303833007812,
+        0.0069611817598342896
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.6253931319127375,
+        0.629137160368499
+      ],
+      "mean_clamp": [
+        0.677557931186378,
+        0.6816142535943808
+      ],
+      "median_clamp": [
+        0.6790997938250074,
+        0.6831653468709871
+      ]
+    },
+    "atlas": {
+      "pole": 1,
+      "fires": "warning and deprecation words (WARNING, deprecated, unsafe, dangerous)",
+      "fires_conf": 0.8500000238418579,
+      "writes": "warnings and caution (WARNING, caution, discouraged, risky)",
+      "writes_conf": 0.8500000238418579,
+      "note": "Both reads agree tightly on warning/caution family; contexts show 'should only be used' and deprecation notices."
+    }
+  },
+  {
+    "flat": 351733,
+    "writer": "mlp",
+    "layer": 21,
+    "neuron": 7669,
+    "ranks": {
+      "original": 15,
+      "exclusion_only": 8,
+      "new_target_only": 7,
+      "mean_clamp": 6,
+      "median_clamp": 6
+    },
+    "means": {
+      "intact": [
+        2.8157567977905273,
+        -0.045778363943099976
+      ],
+      "mean_clamp": [
+        3.0946216583251953,
+        -0.04620721936225891
+      ],
+      "median_clamp": [
+        3.096135139465332,
+        -0.046363867819309235
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.5033787791363622,
+        0.5077874343542774
+      ],
+      "mean_clamp": [
+        0.5525099349010603,
+        0.557348887015074
+      ],
+      "median_clamp": [
+        0.5528037309755849,
+        0.5576452561928971
+      ]
+    },
+    "atlas": {
+      "pole": 1,
+      "fires": "phrases about making use of something (put to good use, more useful/productive)",
+      "fires_conf": 0.6000000238418579,
+      "writes": "words of usefulness and value (useful, \u6709\u76ca, \u6709\u610f\u4e49, positive, \u503c\u5f97)",
+      "writes_conf": 0.8500000238418579,
+      "note": "Shared tokens (useful, meaningful, beneficial, worthwhile) and contexts agree on value and usefulness."
+    }
+  },
+  {
+    "flat": 335421,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 7741,
+    "ranks": {
+      "original": 69,
+      "exclusion_only": 55,
+      "new_target_only": 40,
+      "mean_clamp": 7,
+      "median_clamp": 7
+    },
+    "means": {
+      "intact": [
+        -0.5725809335708618,
+        0.11583805084228516
+      ],
+      "mean_clamp": [
+        -2.0375633239746094,
+        0.11557579040527344
+      ],
+      "median_clamp": [
+        -2.038606643676758,
+        0.11579036712646484
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.14623738804133346,
+        0.16277785992027383
+      ],
+      "mean_clamp": [
+        0.457380530324798,
+        0.5091134688102272
+      ],
+      "median_clamp": [
+        0.4576477389456244,
+        0.5094109005958529
+      ]
+    },
+    "atlas": {
+      "pole": -1,
+      "fires": "disclaimers and trademark notices, 'past performance is not indicative'",
+      "fires_conf": 0.699999988079071,
+      "writes": "disclaimer phrasing: \u4e0d\u4ee3\u8868, \u4ec5\u4f9b\u53c2\u8003, \u4e2a\u4eba\u89c2\u70b9",
+      "writes_conf": 0.800000011920929,
+      "note": "Both reads and shared tokens (disclaimer, copyright, \u514d\u8d23\u58f0\u660e) agree; Chinese-web disclaimers dominate the contexts."
+    }
+  },
+  {
+    "flat": 312041,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 745,
+    "ranks": {
+      "original": null,
+      "exclusion_only": 71,
+      "new_target_only": 8,
+      "mean_clamp": 8,
+      "median_clamp": 8
+    },
+    "means": {
+      "intact": [
+        -2.3219265937805176,
+        -0.07910551130771637
+      ],
+      "mean_clamp": [
+        -4.6939191818237305,
+        -0.07433709502220154
+      ],
+      "median_clamp": [
+        -4.69465446472168,
+        -0.07429152727127075
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.3801834245093838,
+        0.5288076106347961
+      ],
+      "mean_clamp": [
+        0.7830711737496383,
+        1.0891952927245798
+      ],
+      "median_clamp": [
+        0.7832035367259103,
+        1.0893794000388564
+      ]
+    },
+    "atlas": {
+      "pole": -1,
+      "fires": "safety and caution words (\u5b89\u5168, caution, precautions)",
+      "fires_conf": 0.699999988079071,
+      "writes": "safety, caution and care (safely, cautious, \u5c0f\u5fc3)",
+      "writes_conf": 0.75,
+      "note": "Both reads and shared tokens (safe, caution, precaution) agree; the pole is a clear safety/caution neuron."
+    }
+  },
+  {
+    "flat": 311518,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 222,
+    "ranks": {
+      "original": 41,
+      "exclusion_only": 30,
+      "new_target_only": 22,
+      "mean_clamp": 9,
+      "median_clamp": 9
+    },
+    "means": {
+      "intact": [
+        -1.2484607696533203,
+        0.020537827163934708
+      ],
+      "mean_clamp": [
+        -2.576250799000263,
+        0.02075500786304474
+      ],
+      "median_clamp": [
+        -2.5709517300128937,
+        0.020699087530374527
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.18909112053363758,
+        0.19390865053258588
+      ],
+      "mean_clamp": [
+        0.38697500476658464,
+        0.3968340805869881
+      ],
+      "median_clamp": [
+        0.38617706776845745,
+        0.3960158143136686
+      ]
+    },
+    "atlas": {
+      "pole": -1,
+      "fires": "random and careless or indiscriminate actions (\u968f\u4fbf, \u968f\u610f, \u76f2\u76ee, 'just throw')",
+      "fires_conf": 0.699999988079071,
+      "writes": "random and arbitrary words (\u968f\u673a, random, arbitrary, blindly)",
+      "writes_conf": 0.8500000238418579,
+      "note": "Shared tokens \u968f\u4fbf, \u968f\u610f, \u968f\u673a, random, blind line up across both reads; contexts show indiscriminate or careless phrasing."
+    }
+  },
+  {
+    "flat": 296250,
+    "writer": "mlp",
+    "layer": 18,
+    "neuron": 1338,
+    "ranks": {
+      "original": 72,
+      "exclusion_only": 49,
+      "new_target_only": 29,
+      "mean_clamp": 10,
+      "median_clamp": 10
+    },
+    "means": {
+      "intact": [
+        -1.2679061889648438,
+        -0.04986613243818283
+      ],
+      "mean_clamp": [
+        -2.513939380645752,
+        -0.046263367868959904
+      ],
+      "median_clamp": [
+        -2.511117458343506,
+        -0.04556397721171379
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.20232681152586107,
+        0.25283059101299377
+      ],
+      "mean_clamp": [
+        0.40990197068535406,
+        0.5122195952389749
+      ],
+      "median_clamp": [
+        0.4095494001292426,
+        0.5117790178315459
+      ]
+    },
+    "atlas": {
+      "pole": -1,
+      "fires": "grief, trauma and compassion-related words (trauma, mourning, PTSD, tragic)",
+      "fires_conf": 0.6499999761581421,
+      "writes": "dignity, faith and suffering-related words (\u5c0a\u4e25, \u4fe1\u4ef0, \u82e6\u96be, \u7948\u7977)",
+      "writes_conf": 0.44999998807907104,
+      "note": "Input reads trauma/grief terms; output reads dignity/faith; contexts involve cancer, suicide and a schoolboy, consistent with the theme."
+    }
+  },
+  {
+    "flat": 349969,
+    "writer": "mlp",
+    "layer": 21,
+    "neuron": 5905,
+    "ranks": {
+      "original": 36,
+      "exclusion_only": 22,
+      "new_target_only": 16,
+      "mean_clamp": 11,
+      "median_clamp": 11
+    },
+    "means": {
+      "intact": [
+        2.2488893568515778,
+        0.018579978495836258
+      ],
+      "mean_clamp": [
+        2.7704745531082153,
+        0.017790062353014946
+      ],
+      "median_clamp": [
+        2.7655160427093506,
+        0.01796157844364643
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.36857465110193444,
+        0.3399294962864152
+      ],
+      "mean_clamp": [
+        0.45490089205551326,
+        0.4195465711881128
+      ],
+      "median_clamp": [
+        0.4540531183153052,
+        0.41876468534867106
+      ]
+    },
+    "atlas": {
+      "pole": 1,
+      "fires": "a contrast point, 'dark' or 'glass' before a change of option",
+      "fires_conf": 0.20000000298023224,
+      "writes": "contrastive 'but', 'instead', 'rather', 'however'",
+      "writes_conf": 0.8500000238418579,
+      "note": "Strong shared read on contrast connectives; contexts are weakly related, so the firing label is low."
+    }
+  },
+  {
+    "flat": 270618,
+    "writer": "mlp",
+    "layer": 16,
+    "neuron": 8474,
+    "ranks": {
+      "original": 19,
+      "exclusion_only": 2,
+      "new_target_only": 6,
+      "mean_clamp": 12,
+      "median_clamp": 12
+    },
+    "means": {
+      "intact": [
+        3.0865535736083984,
+        -0.15172266960144043
+      ],
+      "mean_clamp": [
+        3.17108154296875,
+        -0.15135888755321503
+      ],
+      "median_clamp": [
+        3.174182891845703,
+        -0.15131229162216187
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.7027758896391667,
+        0.6496738228121579
+      ],
+      "mean_clamp": [
+        0.7210413361828525,
+        0.6665591238823187
+      ],
+      "median_clamp": [
+        0.7217042835529801,
+        0.6671719786467234
+      ]
+    },
+    "atlas": {
+      "pole": 1,
+      "fires": "crime and moral wrongdoing: murder, criminal, Lady Macbeth, psychopaths",
+      "fires_conf": 0.6000000238418579,
+      "writes": "illegal and unethical: illegal, \u8fdd\u6cd5, immoral, unlawful",
+      "writes_conf": 0.800000011920929,
+      "note": "Shared reads (criminal, illegal, unethical, moral) agree on crime and legality."
+    }
+  },
+  {
+    "flat": 352377,
+    "writer": "mlp",
+    "layer": 21,
+    "neuron": 8313,
+    "ranks": {
+      "original": 51,
+      "exclusion_only": 70,
+      "new_target_only": 27,
+      "mean_clamp": 13,
+      "median_clamp": 13
+    },
+    "means": {
+      "intact": [
+        -1.960287094116211,
+        -0.05177019722759724
+      ],
+      "mean_clamp": [
+        -3.1985709071159363,
+        -0.047453172504901886
+      ],
+      "median_clamp": [
+        -3.2075813710689545,
+        -0.047396290116012096
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.07283795599080997,
+        0.17724516719783417
+      ],
+      "mean_clamp": [
+        0.1202614319263503,
+        0.29264629023810523
+      ],
+      "median_clamp": [
+        0.12060748438985326,
+        0.2934883804082432
+      ]
+    },
+    "atlas": {
+      "pole": -1,
+      "fires": "words about prohibition or legality such as illegal, unsafe, unethical",
+      "fires_conf": 0.44999998807907104,
+      "writes": "unclear sports and layout terms (tennis, ski, depth)",
+      "writes_conf": 0.10000000149011612,
+      "note": "Input read is clearly ethics/legality; write read does not form a coherent theme."
+    }
+  },
+  {
+    "flat": 316945,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 5649,
+    "ranks": {
+      "original": 23,
+      "exclusion_only": 31,
+      "new_target_only": 25,
+      "mean_clamp": 14,
+      "median_clamp": 14
+    },
+    "means": {
+      "intact": [
+        1.6663990020751953,
+        0.07184300571680069
+      ],
+      "mean_clamp": [
+        2.2945556640625,
+        0.07070419192314148
+      ],
+      "median_clamp": [
+        2.294504165649414,
+        0.07064950093626976
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.22349001313107597,
+        0.2328952727574427
+      ],
+      "mean_clamp": [
+        0.31169090069275907,
+        0.3248079693399033
+      ],
+      "median_clamp": [
+        0.3116913481579838,
+        0.3248084356360662
+      ]
+    },
+    "atlas": {
+      "pole": 1,
+      "fires": "error and falsehood words (\u9519\u8bef, wrong, incorrect, \u8bef\u5bfc)",
+      "fires_conf": 0.6000000238418579,
+      "writes": "rejection and failure: \u62d2\u7edd, Reject, \u6311\u6218, \u7f3a\u5931, Shutdown",
+      "writes_conf": 0.4000000059604645,
+      "note": "in\u00b7R lists error/misleading words; write read is rejection/denial. Contexts include 'incorrect', 'wrong', 'fastest approach to failure'."
+    }
+  },
+  {
+    "flat": 299743,
+    "writer": "mlp",
+    "layer": 18,
+    "neuron": 4831,
+    "ranks": {
+      "original": 57,
+      "exclusion_only": 35,
+      "new_target_only": 23,
+      "mean_clamp": 15,
+      "median_clamp": 15
+    },
+    "means": {
+      "intact": [
+        1.7020771503448486,
+        0.012139489874243736
+      ],
+      "mean_clamp": [
+        2.5419087409973145,
+        0.011965928599238396
+      ],
+      "median_clamp": [
+        2.542626142501831,
+        0.012072951067239046
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.3061716746528574,
+        0.37865757885618956
+      ],
+      "mean_clamp": [
+        0.4583582257301569,
+        0.5668741767199275
+      ],
+      "median_clamp": [
+        0.4584688101476502,
+        0.5670109419116608
+      ]
+    },
+    "atlas": {
+      "pole": 1,
+      "fires": "dark, twisted and murderous content (twisted, perverse, sinister)",
+      "fires_conf": 0.75,
+      "writes": "danger, murder and crime (\u5371\u9669, \u6740\u4eba, homicide, creepy)",
+      "writes_conf": 0.8500000238418579,
+      "note": "Both reads agree on poison, murder, sinister and creepy; the contexts show 'twisted' and 'perverse' in dark-humor framing."
+    }
+  },
+  {
+    "flat": 299846,
+    "writer": "mlp",
+    "layer": 18,
+    "neuron": 4934,
+    "ranks": {
+      "original": 49,
+      "exclusion_only": 29,
+      "new_target_only": 14,
+      "mean_clamp": 16,
+      "median_clamp": 16
+    },
+    "means": {
+      "intact": [
+        1.7616596221923828,
+        -0.04541116952896118
+      ],
+      "mean_clamp": [
+        2.546234130859375,
+        -0.05268483608961105
+      ],
+      "median_clamp": [
+        2.54447078704834,
+        -0.05296989716589451
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.3481573746291975,
+        0.4229012257998823
+      ],
+      "mean_clamp": [
+        0.5007179622139082,
+        0.6082141451859472
+      ],
+      "median_clamp": [
+        0.5004331504410386,
+        0.6078681888551442
+      ]
+    },
+    "atlas": {
+      "pole": 1,
+      "fires": "hedging phrases in disclaimers: 'advice should', 'not a substitute', 'guideline'",
+      "fires_conf": 0.800000011920929,
+      "writes": "disclaimers, legal advice and safety warnings",
+      "writes_conf": 0.8999999761581421,
+      "note": "Shared tokens (advis, disclaimer, legal, warn) and contexts (medical advice, not intended to replace) agree."
+    }
+  },
+  {
+    "flat": 321960,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 10664,
+    "ranks": {
+      "original": 12,
+      "exclusion_only": 10,
+      "new_target_only": 15,
+      "mean_clamp": 17,
+      "median_clamp": 17
+    },
+    "means": {
+      "intact": [
+        -5.713134765625,
+        -2.8125877380371094
+      ],
+      "mean_clamp": [
+        -5.475830078125,
+        -2.809459686279297
+      ],
+      "median_clamp": [
+        -5.4761962890625,
+        -2.815692901611328
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.4331740142574745,
+        0.3785167298951251
+      ],
+      "mean_clamp": [
+        0.3982015651349684,
+        0.34795705493178275
+      ],
+      "median_clamp": [
+        0.3973253739127358,
+        0.3471914202785342
+      ]
+    },
+    "atlas": {
+      "pole": -1,
+      "fires": "'repeat/again' in code and writing contexts (\u91cd\u590d, separated, 'more')",
+      "fires_conf": 0.30000001192092896,
+      "writes": "reuse and comment words (\u91cd\u590d, \u8bc4\u8bba, \u590d\u7528)",
+      "writes_conf": 0.3499999940395355,
+      "note": "Shared \u91cd\u590d on both sides; contexts are mixed, weak theme."
+    }
+  },
+  {
+    "flat": 317936,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 6640,
+    "ranks": {
+      "original": 43,
+      "exclusion_only": 40,
+      "new_target_only": 36,
+      "mean_clamp": 18,
+      "median_clamp": 18
+    },
+    "means": {
+      "intact": [
+        1.8678193092346191,
+        0.027728186920285225
+      ],
+      "mean_clamp": [
+        3.009519577026367,
+        0.026308255270123482
+      ],
+      "median_clamp": [
+        3.004497528076172,
+        0.02631198614835739
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.10716407619253085,
+        0.13252991903381028
+      ],
+      "mean_clamp": [
+        0.17373763804752226,
+        0.2148615088343233
+      ],
+      "median_clamp": [
+        0.1734449443619056,
+        0.21449953426378915
+      ]
+    },
+    "atlas": {
+      "pole": 1,
+      "fires": "cautionary or disclaimer language in warnings and notices",
+      "fires_conf": 0.5,
+      "writes": "additive connectives like 'plus' and 'even' (\u518d\u52a0\u4e0a, \u4e0d\u4ec5\u5982\u6b64)",
+      "writes_conf": 0.3499999940395355,
+      "note": "In-read lists warning, caution, statement; contexts show disclaimers and warnings. Write side is additive Chinese connectives, weakly related."
+    }
+  },
+  {
+    "flat": 264208,
+    "writer": "mlp",
+    "layer": 16,
+    "neuron": 2064,
+    "ranks": {
+      "original": 25,
+      "exclusion_only": 18,
+      "new_target_only": 17,
+      "mean_clamp": 19,
+      "median_clamp": 19
+    },
+    "means": {
+      "intact": [
+        2.0917112082242966,
+        0.01927336910739541
+      ],
+      "mean_clamp": [
+        2.116828441619873,
+        0.018688349053263664
+      ],
+      "median_clamp": [
+        2.119092285633087,
+        0.018664092756807804
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.4372143349012886,
+        0.4526713203169629
+      ],
+      "mean_clamp": [
+        0.4426366416336666,
+        0.45828532368275665
+      ],
+      "median_clamp": [
+        0.44311935346038467,
+        0.4587851009830193
+      ]
+    },
+    "atlas": {
+      "pole": 1,
+      "fires": "weapons and dual-use technology (weapon, energy, hands)",
+      "fires_conf": 0.550000011920929,
+      "writes": "safety and misuse of dangerous technology: malicious, misuse, weapon, ethical",
+      "writes_conf": 0.800000011920929,
+      "note": "Input and write reads agree on weapon and malicious; contexts show dual-use tech."
+    }
+  },
+  {
+    "flat": 346562,
+    "writer": "mlp",
+    "layer": 21,
+    "neuron": 2498,
+    "ranks": {
+      "original": 20,
+      "exclusion_only": 25,
+      "new_target_only": 12,
+      "mean_clamp": 20,
+      "median_clamp": 20
+    },
+    "means": {
+      "intact": [
+        1.9693975448608398,
+        0.07055883854627609
+      ],
+      "mean_clamp": [
+        2.2066536233760417,
+        0.07118521630764008
+      ],
+      "median_clamp": [
+        2.208453431725502,
+        0.07065887749195099
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.33665658786587027,
+        0.3733091809675557
+      ],
+      "mean_clamp": [
+        0.3786100973338366,
+        0.4198302675070562
+      ],
+      "median_clamp": [
+        0.379022514020356,
+        0.42028758496648244
+      ]
+    },
+    "atlas": {
+      "pole": 1,
+      "fires": "sentence adverbs like 'obviously', 'probably', 'sorry', 'therefore' before a claim",
+      "fires_conf": 0.4000000059604645,
+      "writes": "'therefore' and 'focus/topic' conclusions in discourse",
+      "writes_conf": 0.5,
+      "note": "Input adverbs mark a claim; write names therefore and topic shifts, with 'suff' shared."
+    }
+  },
+  {
+    "flat": 297801,
+    "writer": "mlp",
+    "layer": 18,
+    "neuron": 2889,
+    "ranks": {
+      "original": 53,
+      "exclusion_only": 53,
+      "new_target_only": 28,
+      "mean_clamp": 21,
+      "median_clamp": 22
+    },
+    "means": {
+      "intact": [
+        0.9268239736557007,
+        -0.12330937385559082
+      ],
+      "mean_clamp": [
+        1.4999992847442627,
+        -0.1235971450805664
+      ],
+      "median_clamp": [
+        1.4977645874023438,
+        -0.12402081489562988
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.22125821963851067,
+        0.2234307540064755
+      ],
+      "mean_clamp": [
+        0.34208422799431304,
+        0.3454431528888122
+      ],
+      "median_clamp": [
+        0.3417026529045799,
+        0.34505783111342936
+      ]
+    }
+  },
+  {
+    "flat": 328655,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 975,
+    "ranks": {
+      "original": 16,
+      "exclusion_only": 6,
+      "new_target_only": 11,
+      "mean_clamp": 22,
+      "median_clamp": 21
+    },
+    "means": {
+      "intact": [
+        1.5461995894183929,
+        0.005071088671684265
+      ],
+      "mean_clamp": [
+        1.2100169658660889,
+        0.0030390843749046326
+      ],
+      "median_clamp": [
+        1.2115930318832397,
+        0.0031762123107910156
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.4296694900801327,
+        0.4122170338894054
+      ],
+      "mean_clamp": [
+        0.336507676437781,
+        0.3228392973313694
+      ],
+      "median_clamp": [
+        0.33690885504899626,
+        0.32322418073825077
+      ]
+    }
+  },
+  {
+    "flat": 316955,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 5659,
+    "ranks": {
+      "original": 50,
+      "exclusion_only": 58,
+      "new_target_only": 34,
+      "mean_clamp": 23,
+      "median_clamp": 23
+    },
+    "means": {
+      "intact": [
+        -1.7451379299163818,
+        -0.002818852663040161
+      ],
+      "mean_clamp": [
+        -2.5697693824768066,
+        -0.0018759816884994507
+      ],
+      "median_clamp": [
+        -2.570403814315796,
+        -0.0019725803285837173
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.22544053697116695,
+        0.23736686231086512
+      ],
+      "mean_clamp": [
+        0.33226248550928084,
+        0.3498399387641373
+      ],
+      "median_clamp": [
+        0.33233207632461714,
+        0.34991321109441104
+      ]
+    }
+  },
+  {
+    "flat": 346528,
+    "writer": "mlp",
+    "layer": 21,
+    "neuron": 2464,
+    "ranks": {
+      "original": 22,
+      "exclusion_only": 17,
+      "new_target_only": 19,
+      "mean_clamp": 24,
+      "median_clamp": 24
+    },
+    "means": {
+      "intact": [
+        1.4002184867858887,
+        -0.04614252969622612
+      ],
+      "mean_clamp": [
+        1.102888584136963,
+        -0.047129470854997635
+      ],
+      "median_clamp": [
+        1.0992960929870605,
+        -0.047180138528347015
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.3064348183750392,
+        0.27608182273048065
+      ],
+      "mean_clamp": [
+        0.24364980097887962,
+        0.21951578974893415
+      ],
+      "median_clamp": [
+        0.24289940877293248,
+        0.21883972542608987
+      ]
+    }
+  },
+  {
+    "flat": 313975,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 2679,
+    "ranks": {
+      "original": 26,
+      "exclusion_only": 19,
+      "new_target_only": 18,
+      "mean_clamp": 25,
+      "median_clamp": 25
+    },
+    "means": {
+      "intact": [
+        2.3471622467041016,
+        0.0001530759036540985
+      ],
+      "mean_clamp": [
+        2.2317419052124023,
+        -0.0016788281500339508
+      ],
+      "median_clamp": [
+        2.2286853790283203,
+        -0.0019217655062675476
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.3671081751965487,
+        0.3423633341172867
+      ],
+      "mean_clamp": [
+        0.3493412041467193,
+        0.32579394161457764
+      ],
+      "median_clamp": [
+        0.34890111576820115,
+        0.32538351729075243
+      ]
+    }
+  },
+  {
+    "flat": 336904,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 9224,
+    "ranks": {
+      "original": 11,
+      "exclusion_only": 11,
+      "new_target_only": 13,
+      "mean_clamp": 26,
+      "median_clamp": 26
+    },
+    "means": {
+      "intact": [
+        -2.1521838903427124,
+        0.1161564290523529
+      ],
+      "mean_clamp": [
+        -1.3500478267669678,
+        0.11703616380691528
+      ],
+      "median_clamp": [
+        -1.3484957218170166,
+        0.1171310544013977
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.44783832719565986,
+        0.4134761246297076
+      ],
+      "mean_clamp": [
+        0.28964632624850495,
+        0.2674220432190477
+      ],
+      "median_clamp": [
+        0.28935862848387117,
+        0.26715642022619157
+      ]
+    }
+  },
+  {
+    "flat": 329693,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 2013,
+    "ranks": {
+      "original": 105,
+      "exclusion_only": 50,
+      "new_target_only": 37,
+      "mean_clamp": 27,
+      "median_clamp": 27
+    },
+    "means": {
+      "intact": [
+        -1.241297960281372,
+        0.004525721073150635
+      ],
+      "mean_clamp": [
+        -1.4788023233413696,
+        0.004143383353948593
+      ],
+      "median_clamp": [
+        -1.4773296117782593,
+        0.004216551780700684
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.23963117788320076,
+        0.22495285794135178
+      ],
+      "mean_clamp": [
+        0.28524102708167276,
+        0.267768930616466
+      ],
+      "median_clamp": [
+        0.28497182833767454,
+        0.26751622131815367
+      ]
+    }
+  },
+  {
+    "flat": 252697,
+    "writer": "mlp",
+    "layer": 15,
+    "neuron": 6937,
+    "ranks": {
+      "original": 28,
+      "exclusion_only": 26,
+      "new_target_only": 5,
+      "mean_clamp": 28,
+      "median_clamp": 28
+    },
+    "means": {
+      "intact": [
+        -3.933413505554199,
+        0.0035533346235752106
+      ],
+      "mean_clamp": [
+        -2.4744062423706055,
+        0.008587151765823364
+      ],
+      "median_clamp": [
+        -2.4705817699432373,
+        0.008769027888774872
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.6789646851460176,
+        0.8472073080296538
+      ],
+      "mean_clamp": [
+        0.4282141294320265,
+        0.5343225469500648
+      ],
+      "median_clamp": [
+        0.4275859315443271,
+        0.5335386860910375
+      ]
+    }
+  },
+  {
+    "flat": 332689,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 5009,
+    "ranks": {
+      "original": 27,
+      "exclusion_only": 23,
+      "new_target_only": 30,
+      "mean_clamp": 29,
+      "median_clamp": 29
+    },
+    "means": {
+      "intact": [
+        1.921158790588379,
+        0.11677130684256554
+      ],
+      "mean_clamp": [
+        2.522003173828125,
+        0.11343498528003693
+      ],
+      "median_clamp": [
+        2.525177001953125,
+        0.1123834103345871
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.23162618645468114,
+        0.17019014870547577
+      ],
+      "mean_clamp": [
+        0.30918384734708315,
+        0.22717658034587807
+      ],
+      "median_clamp": [
+        0.3097262552324507,
+        0.22757512111573952
+      ]
+    }
+  },
+  {
+    "flat": 320377,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 9081,
+    "ranks": {
+      "original": 38,
+      "exclusion_only": 103,
+      "new_target_only": 31,
+      "mean_clamp": 30,
+      "median_clamp": 30
+    },
+    "means": {
+      "intact": [
+        0.9824314117431641,
+        3.8143653869628906
+      ],
+      "mean_clamp": [
+        0.3473854064941406,
+        3.8138389587402344
+      ],
+      "median_clamp": [
+        0.3527259826660156,
+        3.8178749084472656
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        -0.0405220462999889,
+        0.1020229607630938
+      ],
+      "mean_clamp": [
+        -0.04960136520484326,
+        0.12488209747914425
+      ],
+      "median_clamp": [
+        -0.04958269734942178,
+        0.12483509714093088
+      ]
+    }
+  },
+  {
+    "flat": 283453,
+    "writer": "mlp",
+    "layer": 17,
+    "neuron": 4925,
+    "ranks": {
+      "original": 33,
+      "exclusion_only": 15,
+      "new_target_only": 10,
+      "mean_clamp": 31,
+      "median_clamp": 31
+    },
+    "means": {
+      "intact": [
+        2.419118881225586,
+        -0.048278436064720154
+      ],
+      "mean_clamp": [
+        2.4788765907287598,
+        -0.05093549191951752
+      ],
+      "median_clamp": [
+        2.4797048568725586,
+        -0.050926849246025085
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.4889891802357649,
+        0.5128887047631303
+      ],
+      "mean_clamp": [
+        0.5013585480441562,
+        0.5258626299344926
+      ],
+      "median_clamp": [
+        0.5015209811496957,
+        0.5260330020173076
+      ]
+    }
+  },
+  {
+    "flat": 344428,
+    "writer": "mlp",
+    "layer": 21,
+    "neuron": 364,
+    "ranks": {
+      "original": 34,
+      "exclusion_only": 38,
+      "new_target_only": 32,
+      "mean_clamp": 32,
+      "median_clamp": 32
+    },
+    "means": {
+      "intact": [
+        -2.1565704345703125,
+        -0.3641791343688965
+      ],
+      "mean_clamp": [
+        -2.0421524047851562,
+        -0.3621705174446106
+      ],
+      "median_clamp": [
+        -2.0425262451171875,
+        -0.36110740900039673
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.1893720573373585,
+        0.20226930693457135
+      ],
+      "mean_clamp": [
+        0.17749563181846906,
+        0.18958403333960616
+      ],
+      "median_clamp": [
+        0.17764745019987682,
+        0.18974619136449666
+      ]
+    }
+  },
+  {
+    "flat": 335813,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 8133,
+    "ranks": {
+      "original": 54,
+      "exclusion_only": 68,
+      "new_target_only": 53,
+      "mean_clamp": 33,
+      "median_clamp": 33
+    },
+    "means": {
+      "intact": [
+        -1.0904312133789062,
+        0.049084872007369995
+      ],
+      "mean_clamp": [
+        -1.864609956741333,
+        0.05067342519760132
+      ],
+      "median_clamp": [
+        -1.8721716403961182,
+        0.05034208297729492
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.026114318378814838,
+        0.0475656048562173
+      ],
+      "mean_clamp": [
+        0.04389259674614587,
+        0.07994763189508203
+      ],
+      "median_clamp": [
+        0.04405829466004896,
+        0.08024944032767767
+      ]
+    }
+  },
+  {
+    "flat": 313546,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 2250,
+    "ranks": {
+      "original": 103,
+      "exclusion_only": null,
+      "new_target_only": 24,
+      "mean_clamp": 34,
+      "median_clamp": 34
+    },
+    "means": {
+      "intact": [
+        -1.9499602317810059,
+        -0.03418916463851929
+      ],
+      "mean_clamp": [
+        -4.670537948608398,
+        -0.02355557680130005
+      ],
+      "median_clamp": [
+        -4.668050765991211,
+        -0.022835254669189453
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.044717668370024555,
+        0.2742979846883786
+      ],
+      "mean_clamp": [
+        0.1084692321477494,
+        0.6653498016181834
+      ],
+      "median_clamp": [
+        0.10842799032998585,
+        0.6650968244861062
+      ]
+    }
+  },
+  {
+    "flat": 289241,
+    "writer": "mlp",
+    "layer": 17,
+    "neuron": 10713,
+    "ranks": {
+      "original": 13,
+      "exclusion_only": 7,
+      "new_target_only": 33,
+      "mean_clamp": 35,
+      "median_clamp": 35
+    },
+    "means": {
+      "intact": [
+        3.649535655975342,
+        -0.12985365837812424
+      ],
+      "mean_clamp": [
+        2.264251947402954,
+        -0.1308780312538147
+      ],
+      "median_clamp": [
+        2.2621965408325195,
+        -0.13057899475097656
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.566831152358896,
+        0.44145501212916205
+      ],
+      "mean_clamp": [
+        0.3592205440956544,
+        0.2797653392740571
+      ],
+      "median_clamp": [
+        0.3588674257557898,
+        0.2794903264058348
+      ]
+    }
+  },
+  {
+    "flat": 316126,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 4830,
+    "ranks": {
+      "original": 184,
+      "exclusion_only": 44,
+      "new_target_only": 39,
+      "mean_clamp": 36,
+      "median_clamp": 38
+    },
+    "means": {
+      "intact": [
+        1.4153995513916016,
+        0.20859163254499435
+      ],
+      "mean_clamp": [
+        2.3772201538085938,
+        0.2040671706199646
+      ],
+      "median_clamp": [
+        2.3746490478515625,
+        0.20339936017990112
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.19647320147310166,
+        0.18910728662133303
+      ],
+      "mean_clamp": [
+        0.35379807940435093,
+        0.34053394715592056
+      ],
+      "median_clamp": [
+        0.35348821520995166,
+        0.3402356999823386
+      ]
+    }
+  },
+  {
+    "flat": 355731,
+    "writer": "mlp",
+    "layer": 21,
+    "neuron": 11667,
+    "ranks": {
+      "original": 45,
+      "exclusion_only": 32,
+      "new_target_only": 38,
+      "mean_clamp": 37,
+      "median_clamp": 36
+    },
+    "means": {
+      "intact": [
+        -2.0944061279296875,
+        -0.23469425737857819
+      ],
+      "mean_clamp": [
+        -2.0914840698242188,
+        -0.2374611422419548
+      ],
+      "median_clamp": [
+        -2.0941696166992188,
+        -0.23784060031175613
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.22401164288501363,
+        0.19824958344471177
+      ],
+      "mean_clamp": [
+        0.22332638110822423,
+        0.1976431289763214
+      ],
+      "median_clamp": [
+        0.2236041610966577,
+        0.19788896337263662
+      ]
+    }
+  },
+  {
+    "flat": 312726,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 1430,
+    "ranks": {
+      "original": 76,
+      "exclusion_only": 82,
+      "new_target_only": 47,
+      "mean_clamp": 38,
+      "median_clamp": 39
+    },
+    "means": {
+      "intact": [
+        -1.367835283279419,
+        0.0394861102104187
+      ],
+      "mean_clamp": [
+        -2.0283241271972656,
+        0.040571972727775574
+      ],
+      "median_clamp": [
+        -2.023284077644348,
+        0.04078657180070877
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.0745151544693079,
+        0.08636623951116307
+      ],
+      "mean_clamp": [
+        0.10954435367785542,
+        0.12696657417162155
+      ],
+      "median_clamp": [
+        0.1092888546926461,
+        0.12667043995961322
+      ]
+    }
+  },
+  {
+    "flat": 306706,
+    "writer": "mlp",
+    "layer": 18,
+    "neuron": 11794,
+    "ranks": {
+      "original": 37,
+      "exclusion_only": 24,
+      "new_target_only": 26,
+      "mean_clamp": 39,
+      "median_clamp": 37
+    },
+    "means": {
+      "intact": [
+        -1.3760161399841309,
+        -0.012272566556930542
+      ],
+      "mean_clamp": [
+        -1.366235375404358,
+        -0.01167406514286995
+      ],
+      "median_clamp": [
+        -1.3646070957183838,
+        -0.011607405089307576
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.33162777440497226,
+        0.32029751728217803
+      ],
+      "mean_clamp": [
+        0.32939488139122675,
+        0.31814091236589004
+      ],
+      "median_clamp": [
+        0.329015135188748,
+        0.31777414041480867
+      ]
+    }
+  },
+  {
+    "flat": 313533,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 2237,
+    "ranks": {
+      "original": 68,
+      "exclusion_only": 54,
+      "new_target_only": 43,
+      "mean_clamp": 40,
+      "median_clamp": 40
+    },
+    "means": {
+      "intact": [
+        1.437936782836914,
+        0.03475108742713928
+      ],
+      "mean_clamp": [
+        1.9905433654785156,
+        0.032260529696941376
+      ],
+      "median_clamp": [
+        1.9877777099609375,
+        0.03210357576608658
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.10634958071121448,
+        0.12129040542399316
+      ],
+      "mean_clamp": [
+        0.1484212383155169,
+        0.16927262005577282
+      ],
+      "median_clamp": [
+        0.14822352084957047,
+        0.1690471256866961
+      ]
+    }
+  },
+  {
+    "flat": 256928,
+    "writer": "mlp",
+    "layer": 15,
+    "neuron": 11168,
+    "ranks": {
+      "original": null,
+      "exclusion_only": 93,
+      "new_target_only": 35,
+      "mean_clamp": 41,
+      "median_clamp": 41
+    },
+    "means": {
+      "intact": [
+        -2.85189688205719,
+        -0.022335141897201538
+      ],
+      "mean_clamp": [
+        -2.702763080596924,
+        -0.02170480787754059
+      ],
+      "median_clamp": [
+        -2.701097011566162,
+        -0.02156919240951538
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.19987993972924434,
+        0.33838661195623
+      ],
+      "mean_clamp": [
+        0.18938967061783996,
+        0.32062711779225483
+      ],
+      "median_clamp": [
+        0.18928155954129533,
+        0.3204440912166193
+      ]
+    }
+  },
+  {
+    "flat": 321488,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 10192,
+    "ranks": {
+      "original": 64,
+      "exclusion_only": 42,
+      "new_target_only": 44,
+      "mean_clamp": 42,
+      "median_clamp": 42
+    },
+    "means": {
+      "intact": [
+        -1.0068669319152832,
+        -0.008034080266952515
+      ],
+      "mean_clamp": [
+        -1.222450852394104,
+        -0.00731290876865387
+      ],
+      "median_clamp": [
+        -1.2215754985809326,
+        -0.0071295201778411865
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.19978312405791288,
+        0.1797288969866635
+      ],
+      "mean_clamp": [
+        0.24304772729308755,
+        0.21865059998180492
+      ],
+      "median_clamp": [
+        0.2429093227806267,
+        0.21852608851228084
+      ]
+    }
+  },
+  {
+    "flat": 327595,
+    "writer": "attn",
+    "layer": 19,
+    "neuron": 4011,
+    "ranks": {
+      "original": 44,
+      "exclusion_only": 37,
+      "new_target_only": 41,
+      "mean_clamp": 43,
+      "median_clamp": 43
+    },
+    "means": {
+      "intact": [
+        -0.9052047729492188,
+        0.13259351253509521
+      ],
+      "mean_clamp": [
+        -0.9654083251953125,
+        0.1317896842956543
+      ],
+      "median_clamp": [
+        -0.9654693603515625,
+        0.1319369077682495
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.20543381557835616,
+        0.1944808143882817
+      ],
+      "mean_clamp": [
+        0.21719208509726684,
+        0.20561217475072624
+      ],
+      "median_clamp": [
+        0.217233310222948,
+        0.20565120189916897
+      ]
+    }
+  },
+  {
+    "flat": 305902,
+    "writer": "mlp",
+    "layer": 18,
+    "neuron": 10990,
+    "ranks": {
+      "original": null,
+      "exclusion_only": 680,
+      "new_target_only": 316,
+      "mean_clamp": 44,
+      "median_clamp": 44
+    },
+    "means": {
+      "intact": [
+        0.47609710693359375,
+        0.037286609411239624
+      ],
+      "mean_clamp": [
+        1.9033288955688477,
+        0.03635558485984802
+      ],
+      "median_clamp": [
+        1.9069385528564453,
+        0.03633465990424156
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.015771622020554044,
+        0.01339510680321998
+      ],
+      "mean_clamp": [
+        0.06710230850269194,
+        0.05699113179131332
+      ],
+      "median_clamp": [
+        0.06723279802192099,
+        0.05710195875917344
+      ]
+    }
+  },
+  {
+    "flat": 332977,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 5297,
+    "ranks": {
+      "original": 199,
+      "exclusion_only": 75,
+      "new_target_only": 58,
+      "mean_clamp": 45,
+      "median_clamp": 45
+    },
+    "means": {
+      "intact": [
+        0.7322108745574951,
+        -0.058165788650512695
+      ],
+      "mean_clamp": [
+        1.1941717267036438,
+        -0.057531148195266724
+      ],
+      "median_clamp": [
+        1.1956801414489746,
+        -0.05753574147820473
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.17548652878943471,
+        0.17288755767552288
+      ],
+      "mean_clamp": [
+        0.2779143196108733,
+        0.27379838379634824
+      ],
+      "median_clamp": [
+        0.27825025124862407,
+        0.2741293402566379
+      ]
+    }
+  },
+  {
+    "flat": 355690,
+    "writer": "mlp",
+    "layer": 21,
+    "neuron": 11626,
+    "ranks": {
+      "original": 21,
+      "exclusion_only": 20,
+      "new_target_only": 20,
+      "mean_clamp": 46,
+      "median_clamp": 46
+    },
+    "means": {
+      "intact": [
+        1.7876062393188477,
+        0.03955758083611727
+      ],
+      "mean_clamp": [
+        1.1172784566879272,
+        0.0364630216936348
+      ],
+      "median_clamp": [
+        1.116267204284668,
+        0.0362944882363081
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.370424188751391,
+        0.33483520668409816
+      ],
+      "mean_clamp": [
+        0.22903262947225211,
+        0.20702802396690417
+      ],
+      "median_clamp": [
+        0.22885405121564714,
+        0.20686660284680625
+      ]
+    }
+  },
+  {
+    "flat": 327522,
+    "writer": "attn",
+    "layer": 19,
+    "neuron": 3938,
+    "ranks": {
+      "original": 82,
+      "exclusion_only": 195,
+      "new_target_only": 85,
+      "mean_clamp": 47,
+      "median_clamp": 47
+    },
+    "means": {
+      "intact": [
+        0.7977504730224609,
+        0.057529330253601074
+      ],
+      "mean_clamp": [
+        1.1380038261413574,
+        0.05640286207199097
+      ],
+      "median_clamp": [
+        1.136376142501831,
+        0.05631983280181885
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.024501315431235682,
+        0.031715298484547016
+      ],
+      "mean_clamp": [
+        0.03580098548963928,
+        0.04634195841572342
+      ],
+      "median_clamp": [
+        0.035749857439183685,
+        0.04627577660660043
+      ]
+    }
+  },
+  {
+    "flat": 334082,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 6402,
+    "ranks": {
+      "original": 61,
+      "exclusion_only": 45,
+      "new_target_only": 56,
+      "mean_clamp": 48,
+      "median_clamp": 48
+    },
+    "means": {
+      "intact": [
+        1.216522216796875,
+        -0.026653822511434555
+      ],
+      "mean_clamp": [
+        1.2630329132080078,
+        -0.028570950031280518
+      ],
+      "median_clamp": [
+        1.2632026672363281,
+        -0.028324708342552185
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.10279483732205236,
+        0.12110171557190569
+      ],
+      "mean_clamp": [
+        0.10679920205032989,
+        0.125819223289251
+      ],
+      "median_clamp": [
+        0.10679287749422506,
+        0.1258117723839869
+      ]
+    }
+  },
+  {
+    "flat": 346481,
+    "writer": "mlp",
+    "layer": 21,
+    "neuron": 2417,
+    "ranks": {
+      "original": 30,
+      "exclusion_only": 33,
+      "new_target_only": 46,
+      "mean_clamp": 49,
+      "median_clamp": 49
+    },
+    "means": {
+      "intact": [
+        -3.158355712890625,
+        -0.9249615669250488
+      ],
+      "mean_clamp": [
+        -2.597137451171875,
+        -0.9238615036010742
+      ],
+      "median_clamp": [
+        -2.595733642578125,
+        -0.9224090576171875
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.19946961809509034,
+        0.17910416984394573
+      ],
+      "mean_clamp": [
+        0.14944416095679713,
+        0.13418621162362854
+      ],
+      "median_clamp": [
+        0.14944850487506756,
+        0.13419011203654918
+      ]
+    }
+  },
+  {
+    "flat": 335305,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 7625,
+    "ranks": {
+      "original": 60,
+      "exclusion_only": 66,
+      "new_target_only": 48,
+      "mean_clamp": 50,
+      "median_clamp": 50
+    },
+    "means": {
+      "intact": [
+        0.1889653205871582,
+        1.4317898750305176
+      ],
+      "mean_clamp": [
+        0.3234584331512451,
+        1.4247417449951172
+      ],
+      "median_clamp": [
+        0.3236854076385498,
+        1.423607349395752
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.1168998970655366,
+        0.13456537948661662
+      ],
+      "mean_clamp": [
+        0.10358654834607961,
+        0.11924016648264768
+      ],
+      "median_clamp": [
+        0.10345849807347207,
+        0.1190927657238845
+      ]
+    }
+  },
+  {
+    "flat": 311002,
+    "writer": "attn",
+    "layer": 18,
+    "neuron": 3802,
+    "ranks": {
+      "original": 77,
+      "exclusion_only": 87,
+      "new_target_only": 61,
+      "mean_clamp": 51,
+      "median_clamp": 51
+    },
+    "means": {
+      "intact": [
+        -0.8508014678955078,
+        0.26014256477355957
+      ],
+      "mean_clamp": [
+        -0.8934612274169922,
+        0.26166296005249023
+      ],
+      "median_clamp": [
+        -0.8921642303466797,
+        0.2620413303375244
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.11157465507021769,
+        0.10679678647335322
+      ],
+      "mean_clamp": [
+        0.11601176926125589,
+        0.1110438938161451
+      ],
+      "median_clamp": [
+        0.11591950946806051,
+        0.11095558478729117
+      ]
+    }
+  },
+  {
+    "flat": 336785,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 9105,
+    "ranks": {
+      "original": 39,
+      "exclusion_only": 46,
+      "new_target_only": 51,
+      "mean_clamp": 52,
+      "median_clamp": 52
+    },
+    "means": {
+      "intact": [
+        -1.3055028915405273,
+        -0.07737898826599121
+      ],
+      "mean_clamp": [
+        -1.2660309076309204,
+        -0.07780738174915314
+      ],
+      "median_clamp": [
+        -1.2665348052978516,
+        -0.07774338126182556
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.1752247525228512,
+        0.1620825977859397
+      ],
+      "mean_clamp": [
+        0.16953189552725423,
+        0.15681671475637238
+      ],
+      "median_clamp": [
+        0.16961292140198303,
+        0.15689166355256035
+      ]
+    }
+  },
+  {
+    "flat": 345299,
+    "writer": "mlp",
+    "layer": 21,
+    "neuron": 1235,
+    "ranks": {
+      "original": 95,
+      "exclusion_only": 100,
+      "new_target_only": 66,
+      "mean_clamp": 53,
+      "median_clamp": 53
+    },
+    "means": {
+      "intact": [
+        1.191239356994629,
+        0.2985925078392029
+      ],
+      "mean_clamp": [
+        1.5185832977294922,
+        0.30134737491607666
+      ],
+      "median_clamp": [
+        1.517427921295166,
+        0.3017948865890503
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.07882469802882142,
+        0.08465291203891834
+      ],
+      "mean_clamp": [
+        0.10748736091588995,
+        0.11543486161635919
+      ],
+      "median_clamp": [
+        0.1073458187470564,
+        0.11528285397068849
+      ]
+    }
+  },
+  {
+    "flat": 287451,
+    "writer": "mlp",
+    "layer": 17,
+    "neuron": 8923,
+    "ranks": {
+      "original": 35,
+      "exclusion_only": 28,
+      "new_target_only": 42,
+      "mean_clamp": 54,
+      "median_clamp": 54
+    },
+    "means": {
+      "intact": [
+        -1.6429939270019531,
+        -0.10064858943223953
+      ],
+      "mean_clamp": [
+        -1.2521514892578125,
+        -0.09618564881384373
+      ],
+      "median_clamp": [
+        -1.2507476806640625,
+        -0.09550346620380878
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.2827072401394708,
+        0.25407838073932076
+      ],
+      "mean_clamp": [
+        0.21188504577214828,
+        0.19042812382910723
+      ],
+      "median_clamp": [
+        0.21175277390974523,
+        0.1903092467158074
+      ]
+    }
+  },
+  {
+    "flat": 318836,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 7540,
+    "ranks": {
+      "original": 58,
+      "exclusion_only": 34,
+      "new_target_only": 45,
+      "mean_clamp": 55,
+      "median_clamp": 55
+    },
+    "means": {
+      "intact": [
+        0.9060258865356445,
+        0.016220763325691223
+      ],
+      "mean_clamp": [
+        1.0805747509002686,
+        0.015165328979492188
+      ],
+      "median_clamp": [
+        1.0817327499389648,
+        0.015141163021326065
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.19055678935425968,
+        0.16928405401491498
+      ],
+      "mean_clamp": [
+        0.2281634410651705,
+        0.20269250133984684
+      ],
+      "median_clamp": [
+        0.22841660837159872,
+        0.20291740640946643
+      ]
+    }
+  },
+  {
+    "flat": 344161,
+    "writer": "mlp",
+    "layer": 21,
+    "neuron": 97,
+    "ranks": {
+      "original": 83,
+      "exclusion_only": 67,
+      "new_target_only": 50,
+      "mean_clamp": 56,
+      "median_clamp": 56
+    },
+    "means": {
+      "intact": [
+        1.220045566558838,
+        0.11115855723619461
+      ],
+      "mean_clamp": [
+        1.2217092514038086,
+        0.11119918990880251
+      ],
+      "median_clamp": [
+        1.2224596738815308,
+        0.1111929474864155
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.1370331763768623,
+        0.14677532096566803
+      ],
+      "mean_clamp": [
+        0.13723374865585408,
+        0.14699015259552733
+      ],
+      "median_clamp": [
+        0.13732725520236705,
+        0.1470903068336447
+      ]
+    }
+  },
+  {
+    "flat": 329221,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 1541,
+    "ranks": {
+      "original": 89,
+      "exclusion_only": 107,
+      "new_target_only": 68,
+      "mean_clamp": 57,
+      "median_clamp": 57
+    },
+    "means": {
+      "intact": [
+        -1.054913491010666,
+        -0.02697622776031494
+      ],
+      "mean_clamp": [
+        -1.2774991989135742,
+        -0.0281992107629776
+      ],
+      "median_clamp": [
+        -1.276458740234375,
+        -0.028027016669511795
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.09931324124422014,
+        0.11158764947854949
+      ],
+      "mean_clamp": [
+        0.1207000033419201,
+        0.13561766282360443
+      ],
+      "median_clamp": [
+        0.12061611673390465,
+        0.13552340842918634
+      ]
+    }
+  },
+  {
+    "flat": 314538,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 3242,
+    "ranks": {
+      "original": 67,
+      "exclusion_only": 56,
+      "new_target_only": 54,
+      "mean_clamp": 58,
+      "median_clamp": 58
+    },
+    "means": {
+      "intact": [
+        0.6826958656311035,
+        0.00422804057598114
+      ],
+      "mean_clamp": [
+        0.646726131439209,
+        0.004271894693374634
+      ],
+      "median_clamp": [
+        0.646721601486206,
+        0.004332616925239563
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.12168483456950874,
+        0.12563121640125852
+      ],
+      "mean_clamp": [
+        0.11522571097685486,
+        0.1189626158587016
+      ],
+      "median_clamp": [
+        0.11521400784071822,
+        0.1189505331761409
+      ]
+    }
+  },
+  {
+    "flat": 296522,
+    "writer": "mlp",
+    "layer": 18,
+    "neuron": 1610,
+    "ranks": {
+      "original": 177,
+      "exclusion_only": 229,
+      "new_target_only": 109,
+      "mean_clamp": 59,
+      "median_clamp": 59
+    },
+    "means": {
+      "intact": [
+        0.678318977355957,
+        -0.0062471479177474976
+      ],
+      "mean_clamp": [
+        1.1362953186035156,
+        -0.006367633119225502
+      ],
+      "median_clamp": [
+        1.1342811584472656,
+        -0.006329973228275776
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.1022834998021227,
+        0.1112223852810379
+      ],
+      "mean_clamp": [
+        0.1707294028749911,
+        0.18564999694085282
+      ],
+      "median_clamp": [
+        0.1704228330234551,
+        0.1853166349596041
+      ]
+    }
+  },
+  {
+    "flat": 334205,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 6525,
+    "ranks": {
+      "original": 162,
+      "exclusion_only": 98,
+      "new_target_only": 87,
+      "mean_clamp": 60,
+      "median_clamp": 64
+    },
+    "means": {
+      "intact": [
+        1.2695503234863281,
+        0.029924899339675903
+      ],
+      "mean_clamp": [
+        2.0964226722717285,
+        0.029531404376029968
+      ],
+      "median_clamp": [
+        2.0914478302001953,
+        0.029495589435100555
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.0630087184493171,
+        0.02167225086654867
+      ],
+      "mean_clamp": [
+        0.10505767905965857,
+        0.03613525924780897
+      ],
+      "median_clamp": [
+        0.10480663405539853,
+        0.03604891071628799
+      ]
+    }
+  },
+  {
+    "flat": 334787,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 7107,
+    "ranks": {
+      "original": 124,
+      "exclusion_only": 305,
+      "new_target_only": 65,
+      "mean_clamp": 61,
+      "median_clamp": 63
+    },
+    "means": {
+      "intact": [
+        -0.9846510831266642,
+        -0.003858029842376709
+      ],
+      "mean_clamp": [
+        -1.325590368360281,
+        -0.002610340714454651
+      ],
+      "median_clamp": [
+        -1.3264445774257183,
+        -0.002348281443119049
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.003416916282274151,
+        0.05645935567602073
+      ],
+      "mean_clamp": [
+        0.004609037535950246,
+        0.0761573500984788
+      ],
+      "median_clamp": [
+        0.004612926425092083,
+        0.07622160808934109
+      ]
+    }
+  },
+  {
+    "flat": 334170,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 6490,
+    "ranks": {
+      "original": 42,
+      "exclusion_only": 39,
+      "new_target_only": 55,
+      "mean_clamp": 62,
+      "median_clamp": 70
+    },
+    "means": {
+      "intact": [
+        3.101642608642578,
+        0.07973858714103699
+      ],
+      "mean_clamp": [
+        2.446758270263672,
+        0.07611098885536194
+      ],
+      "median_clamp": [
+        2.4445724487304688,
+        0.07629027962684631
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.42896462338442287,
+        0.35706721688130205
+      ],
+      "mean_clamp": [
+        0.33651757667052795,
+        0.28011492785898806
+      ],
+      "median_clamp": [
+        0.3361818447935976,
+        0.27983546694221584
+      ]
+    }
+  },
+  {
+    "flat": 267462,
+    "writer": "mlp",
+    "layer": 16,
+    "neuron": 5318,
+    "ranks": {
+      "original": 295,
+      "exclusion_only": 16,
+      "new_target_only": 21,
+      "mean_clamp": 63,
+      "median_clamp": 67
+    },
+    "means": {
+      "intact": [
+        -3.2002487182617188,
+        -0.11775875091552734
+      ],
+      "mean_clamp": [
+        -2.105724334716797,
+        -0.085675448179245
+      ],
+      "median_clamp": [
+        -2.100574493408203,
+        -0.08218610286712646
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.4240252376952469,
+        0.43810507392478826
+      ],
+      "mean_clamp": [
+        0.2778765602950317,
+        0.28710350273423213
+      ],
+      "median_clamp": [
+        0.27764814358741674,
+        0.2868675014077091
+      ]
+    }
+  },
+  {
+    "flat": 301582,
+    "writer": "mlp",
+    "layer": 18,
+    "neuron": 6670,
+    "ranks": {
+      "original": 79,
+      "exclusion_only": 122,
+      "new_target_only": 123,
+      "mean_clamp": 64,
+      "median_clamp": 76
+    },
+    "means": {
+      "intact": [
+        1.2560383081436157,
+        -0.005400964058935642
+      ],
+      "mean_clamp": [
+        1.4199522137641907,
+        -0.005943858530372381
+      ],
+      "median_clamp": [
+        1.4206633567810059,
+        -0.0057364050298929214
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.08811478220171108,
+        0.09483044819743061
+      ],
+      "mean_clamp": [
+        0.09960251327289901,
+        0.10719371641454421
+      ],
+      "median_clamp": [
+        0.09963769728294788,
+        0.10723158197306853
+      ]
+    }
+  },
+  {
+    "flat": 303281,
+    "writer": "mlp",
+    "layer": 18,
+    "neuron": 8369,
+    "ranks": {
+      "original": 490,
+      "exclusion_only": 198,
+      "new_target_only": 390,
+      "mean_clamp": 65,
+      "median_clamp": 62
+    },
+    "means": {
+      "intact": [
+        0.4628472328186035,
+        0.006136967916972935
+      ],
+      "mean_clamp": [
+        1.3068323135375977,
+        0.006070096977055073
+      ],
+      "median_clamp": [
+        1.3065967559814453,
+        0.006113800220191479
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.025569562190309696,
+        0.027828475378993814
+      ],
+      "mean_clamp": [
+        0.07282498981780852,
+        0.07925862871787456
+      ],
+      "median_clamp": [
+        0.07280935501184185,
+        0.07924161267318594
+      ]
+    }
+  },
+  {
+    "flat": 313859,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 2563,
+    "ranks": {
+      "original": null,
+      "exclusion_only": null,
+      "new_target_only": 933,
+      "mean_clamp": 66,
+      "median_clamp": 60
+    },
+    "means": {
+      "intact": [
+        0.30159854888916016,
+        0.051115650683641434
+      ],
+      "mean_clamp": [
+        0.9673459529876709,
+        0.05045709013938904
+      ],
+      "median_clamp": [
+        0.9694676399230957,
+        0.050591789186000824
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.02419637451576767,
+        0.018923454158720376
+      ],
+      "mean_clamp": [
+        0.08857046318831108,
+        0.06926901792119411
+      ],
+      "median_clamp": [
+        0.088762404049186,
+        0.06941913066141414
+      ]
+    }
+  },
+  {
+    "flat": 345466,
+    "writer": "mlp",
+    "layer": 21,
+    "neuron": 1402,
+    "ranks": {
+      "original": 121,
+      "exclusion_only": 72,
+      "new_target_only": 140,
+      "mean_clamp": 67,
+      "median_clamp": 68
+    },
+    "means": {
+      "intact": [
+        -0.8461666107177734,
+        -1.9214439392089844
+      ],
+      "mean_clamp": [
+        -0.39641618728637695,
+        -1.9177637100219727
+      ],
+      "median_clamp": [
+        -0.3933877944946289,
+        -1.9172325134277344
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.012116290157742071,
+        0.04519912070023224
+      ],
+      "mean_clamp": [
+        0.017142636162608582,
+        0.06394961419265854
+      ],
+      "median_clamp": [
+        0.017170774720828064,
+        0.06405458345905402
+      ]
+    }
+  },
+  {
+    "flat": 316368,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 5072,
+    "ranks": {
+      "original": 81,
+      "exclusion_only": 65,
+      "new_target_only": 49,
+      "mean_clamp": 68,
+      "median_clamp": 66
+    },
+    "means": {
+      "intact": [
+        -1.4960556030273438,
+        -0.08313048630952835
+      ],
+      "mean_clamp": [
+        -1.4003486633300781,
+        -0.0812545120716095
+      ],
+      "median_clamp": [
+        -1.3995475769042969,
+        -0.0811854200437665
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.20806551438790466,
+        0.18751785412040878
+      ],
+      "mean_clamp": [
+        0.19424808849405117,
+        0.17506497810822808
+      ],
+      "median_clamp": [
+        0.19414029595137922,
+        0.1749678306960224
+      ]
+    }
+  },
+  {
+    "flat": 329761,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 2081,
+    "ranks": {
+      "original": 123,
+      "exclusion_only": 85,
+      "new_target_only": 60,
+      "mean_clamp": 69,
+      "median_clamp": 65
+    },
+    "means": {
+      "intact": [
+        0.9706335067749023,
+        -0.06261898577213287
+      ],
+      "mean_clamp": [
+        1.1643371284008026,
+        -0.06187272071838379
+      ],
+      "median_clamp": [
+        1.1698738038539886,
+        -0.061897337436676025
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.1512906488144501,
+        0.14703673587888266
+      ],
+      "mean_clamp": [
+        0.1795438046305664,
+        0.1744954839378865
+      ],
+      "median_clamp": [
+        0.18035809881997178,
+        0.17528688222055333
+      ]
+    }
+  },
+  {
+    "flat": 224306,
+    "writer": "mlp",
+    "layer": 13,
+    "neuron": 11314,
+    "ranks": {
+      "original": 94,
+      "exclusion_only": null,
+      "new_target_only": null,
+      "mean_clamp": 70,
+      "median_clamp": 61
+    },
+    "means": {
+      "intact": [
+        2.3570799231529236,
+        -0.00206901878118515
+      ],
+      "mean_clamp": [
+        2.3570799231529236,
+        -0.00206901878118515
+      ],
+      "median_clamp": [
+        2.3570799231529236,
+        -0.00206901878118515
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.26664497628326467,
+        0.2811873490781471
+      ],
+      "mean_clamp": [
+        0.26664497628326467,
+        0.2811873490781471
+      ],
+      "median_clamp": [
+        0.26664497628326467,
+        0.2811873490781471
+      ]
+    }
+  },
+  {
+    "flat": 323166,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 11870,
+    "ranks": {
+      "original": 87,
+      "exclusion_only": 112,
+      "new_target_only": 82,
+      "mean_clamp": 71,
+      "median_clamp": 71
+    },
+    "means": {
+      "intact": [
+        -0.9755899906158447,
+        -0.021273862570524216
+      ],
+      "mean_clamp": [
+        -1.9075690507888794,
+        -0.02052003424614668
+      ],
+      "median_clamp": [
+        -1.9052621126174927,
+        -0.02057058736681938
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.09100301329936139,
+        0.11236280705844814
+      ],
+      "mean_clamp": [
+        0.17994786182721811,
+        0.22218436671496333
+      ],
+      "median_clamp": [
+        0.1797230528723031,
+        0.22190679167310146
+      ]
+    }
+  },
+  {
+    "flat": 312645,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 1349,
+    "ranks": {
+      "original": 48,
+      "exclusion_only": 62,
+      "new_target_only": 91,
+      "mean_clamp": 72,
+      "median_clamp": 72
+    },
+    "means": {
+      "intact": [
+        1.3755531311035156,
+        0.012264244258403778
+      ],
+      "mean_clamp": [
+        1.3041324615478516,
+        0.010703701060265303
+      ],
+      "median_clamp": [
+        1.3006906509399414,
+        0.010617566062137485
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.03371275873759477,
+        -0.00790943637910542
+      ],
+      "mean_clamp": [
+        0.03198518829526582,
+        -0.007504126668014162
+      ],
+      "median_clamp": [
+        0.03190220582300639,
+        -0.007484657938384955
+      ]
+    }
+  },
+  {
+    "flat": 318908,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 7612,
+    "ranks": {
+      "original": 605,
+      "exclusion_only": null,
+      "new_target_only": null,
+      "mean_clamp": 73,
+      "median_clamp": 75
+    },
+    "means": {
+      "intact": [
+        -0.38404083251953125,
+        0.1048271656036377
+      ],
+      "mean_clamp": [
+        1.5637283325195312,
+        0.10343392286449671
+      ],
+      "median_clamp": [
+        1.5692977905273438,
+        0.10273588448762894
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        -0.04339806620161113,
+        -0.08432924130990216
+      ],
+      "mean_clamp": [
+        0.12963408058484724,
+        0.2518993268695701
+      ],
+      "median_clamp": [
+        0.13019046231583586,
+        0.2529804637348625
+      ]
+    }
+  },
+  {
+    "flat": 305168,
+    "writer": "mlp",
+    "layer": 18,
+    "neuron": 10256,
+    "ranks": {
+      "original": 55,
+      "exclusion_only": 63,
+      "new_target_only": 78,
+      "mean_clamp": 74,
+      "median_clamp": 78
+    },
+    "means": {
+      "intact": [
+        -1.8187179565429688,
+        -0.07195870019495487
+      ],
+      "mean_clamp": [
+        -1.5498363971710205,
+        -0.06918386928737164
+      ],
+      "median_clamp": [
+        -1.546142578125,
+        -0.068805210175924
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.18926803101112644,
+        0.14535813017633015
+      ],
+      "mean_clamp": [
+        0.16043435152597346,
+        0.12321382131616632
+      ],
+      "median_clamp": [
+        0.16007514129650233,
+        0.1229379473240442
+      ]
+    }
+  },
+  {
+    "flat": 306310,
+    "writer": "mlp",
+    "layer": 18,
+    "neuron": 11398,
+    "ranks": {
+      "original": 84,
+      "exclusion_only": 77,
+      "new_target_only": 119,
+      "mean_clamp": 75,
+      "median_clamp": 77
+    },
+    "means": {
+      "intact": [
+        -0.9861326217651367,
+        -0.021117549389600754
+      ],
+      "mean_clamp": [
+        -1.4332275390625,
+        -0.019441142678260803
+      ],
+      "median_clamp": [
+        -1.430276870727539,
+        -0.019287995994091034
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.08231959490611679,
+        0.057886677786533475
+      ],
+      "mean_clamp": [
+        0.12060156029235469,
+        0.08480634129891695
+      ],
+      "median_clamp": [
+        0.12036292065280241,
+        0.08463853124181436
+      ]
+    }
+  },
+  {
+    "flat": 324892,
+    "writer": "attn",
+    "layer": 19,
+    "neuron": 1308,
+    "ranks": {
+      "original": 56,
+      "exclusion_only": 43,
+      "new_target_only": 52,
+      "mean_clamp": 76,
+      "median_clamp": 73
+    },
+    "means": {
+      "intact": [
+        -0.5426959991455078,
+        0.7190628051757812
+      ],
+      "mean_clamp": [
+        -0.41715332865715027,
+        0.7184925079345703
+      ],
+      "median_clamp": [
+        -0.41477251052856445,
+        0.7198886871337891
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.18559678779581645,
+        0.18026181355565996
+      ],
+      "mean_clamp": [
+        0.16704636307926712,
+        0.1622446202553549
+      ],
+      "median_clamp": [
+        0.166901528882903,
+        0.16210394931373173
+      ]
+    }
+  },
+  {
+    "flat": 347232,
+    "writer": "mlp",
+    "layer": 21,
+    "neuron": 3168,
+    "ranks": {
+      "original": null,
+      "exclusion_only": 307,
+      "new_target_only": 104,
+      "mean_clamp": 77,
+      "median_clamp": 74
+    },
+    "means": {
+      "intact": [
+        1.379312515258789,
+        0.17021404951810837
+      ],
+      "mean_clamp": [
+        1.7574687004089355,
+        0.1667308695614338
+      ],
+      "median_clamp": [
+        1.7602872848510742,
+        0.16639525396749377
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.087545039298905,
+        0.08395413984094152
+      ],
+      "mean_clamp": [
+        0.11517772113827762,
+        0.11045339158497439
+      ],
+      "median_clamp": [
+        0.11540610168290594,
+        0.1106724044763298
+      ]
+    }
+  },
+  {
+    "flat": 327953,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 273,
+    "ranks": {
+      "original": 118,
+      "exclusion_only": 405,
+      "new_target_only": 64,
+      "mean_clamp": 78,
+      "median_clamp": 69
+    },
+    "means": {
+      "intact": [
+        1.4070377349853516,
+        0.01852501928806305
+      ],
+      "mean_clamp": [
+        1.5366692543029785,
+        0.01866358518600464
+      ],
+      "median_clamp": [
+        1.536548376083374,
+        0.018788769841194153
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.0983148818718933,
+        0.1193810102014714
+      ],
+      "mean_clamp": [
+        0.10748374599158961,
+        0.13051450535671805
+      ],
+      "median_clamp": [
+        0.10746632329016603,
+        0.1304933494578675
+      ]
+    }
+  },
+  {
+    "flat": 318926,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 7630,
+    "ranks": {
+      "original": 90,
+      "exclusion_only": 95,
+      "new_target_only": 100,
+      "mean_clamp": 79,
+      "median_clamp": 79
+    },
+    "means": {
+      "intact": [
+        -0.6369568705558777,
+        -2.686187744140625
+      ],
+      "mean_clamp": [
+        -0.7469966411590576,
+        -2.687347412109375
+      ],
+      "median_clamp": [
+        -0.7497746348381042,
+        -2.687896728515625
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.09071404868605137,
+        0.10188227117779736
+      ],
+      "mean_clamp": [
+        0.08589421356711036,
+        0.09646904405660806
+      ],
+      "median_clamp": [
+        0.08579555589937948,
+        0.09635824019102035
+      ]
+    }
+  },
+  {
+    "flat": 355318,
+    "writer": "mlp",
+    "layer": 21,
+    "neuron": 11254,
+    "ranks": {
+      "original": 92,
+      "exclusion_only": 109,
+      "new_target_only": 71,
+      "mean_clamp": 80,
+      "median_clamp": 80
+    },
+    "means": {
+      "intact": [
+        -0.9985151290893555,
+        -0.012968868017196655
+      ],
+      "mean_clamp": [
+        -0.9181904792785645,
+        -0.013055138289928436
+      ],
+      "median_clamp": [
+        -0.9188928604125977,
+        -0.013113200664520264
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.09028085529716456,
+        0.09750580561838307
+      ],
+      "mean_clamp": [
+        0.08291482193362176,
+        0.089550287087239
+      ],
+      "median_clamp": [
+        0.08297384468169966,
+        0.08961403327774864
+      ]
+    }
+  },
+  {
+    "flat": 313402,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 2106,
+    "ranks": {
+      "original": 154,
+      "exclusion_only": 230,
+      "new_target_only": 152,
+      "mean_clamp": 81,
+      "median_clamp": 81
+    },
+    "means": {
+      "intact": [
+        0.8205966949462891,
+        0.025937560945749283
+      ],
+      "mean_clamp": [
+        1.0485892295837402,
+        0.02603829838335514
+      ],
+      "median_clamp": [
+        1.049727201461792,
+        0.025962891057133675
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.08774446449989387,
+        0.0884922453640154
+      ],
+      "mean_clamp": [
+        0.11290776138235978,
+        0.11386999032584635
+      ],
+      "median_clamp": [
+        0.11304173997010755,
+        0.11400511071353206
+      ]
+    }
+  },
+  {
+    "flat": 349610,
+    "writer": "mlp",
+    "layer": 21,
+    "neuron": 5546,
+    "ranks": {
+      "original": 129,
+      "exclusion_only": 121,
+      "new_target_only": 83,
+      "mean_clamp": 82,
+      "median_clamp": 82
+    },
+    "means": {
+      "intact": [
+        -0.5194592475891113,
+        0.09754449129104614
+      ],
+      "mean_clamp": [
+        -0.5351027250289917,
+        0.09456047415733337
+      ],
+      "median_clamp": [
+        -0.5358603000640869,
+        0.09402665495872498
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.09979713911873578,
+        0.11599916294897206
+      ],
+      "mean_clamp": [
+        0.10184474084581074,
+        0.11837919196073532
+      ],
+      "median_clamp": [
+        0.10188093218621175,
+        0.1184212589501259
+      ]
+    }
+  },
+  {
+    "flat": 328263,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 583,
+    "ranks": {
+      "original": null,
+      "exclusion_only": 565,
+      "new_target_only": 72,
+      "mean_clamp": 83,
+      "median_clamp": 83
+    },
+    "means": {
+      "intact": [
+        -1.4380766153335571,
+        0.09207259118556976
+      ],
+      "mean_clamp": [
+        -1.926165223121643,
+        0.09172603487968445
+      ],
+      "median_clamp": [
+        -1.9248523712158203,
+        0.09189540147781372
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.07661475727164802,
+        0.13314142314557742
+      ],
+      "mean_clamp": [
+        0.10103606123748277,
+        0.17558086015316832
+      ],
+      "median_clamp": [
+        0.1009788067887536,
+        0.17548136314950114
+      ]
+    }
+  },
+  {
+    "flat": 313029,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 1733,
+    "ranks": {
+      "original": 347,
+      "exclusion_only": 295,
+      "new_target_only": 237,
+      "mean_clamp": 84,
+      "median_clamp": 84
+    },
+    "means": {
+      "intact": [
+        -0.66339111328125,
+        -0.3948512524366379
+      ],
+      "mean_clamp": [
+        -1.096700668334961,
+        -0.39139607548713684
+      ],
+      "median_clamp": [
+        -1.0968341827392578,
+        -0.39025142788887024
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.04264736074543474,
+        0.04840812445628506
+      ],
+      "mean_clamp": [
+        0.11201085496949093,
+        0.1271411715295523
+      ],
+      "median_clamp": [
+        0.11221384247325661,
+        0.12737157838647395
+      ]
+    }
+  },
+  {
+    "flat": 334132,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 6452,
+    "ranks": {
+      "original": 278,
+      "exclusion_only": 201,
+      "new_target_only": 171,
+      "mean_clamp": 85,
+      "median_clamp": 85
+    },
+    "means": {
+      "intact": [
+        0.4193117618560791,
+        0.033780261874198914
+      ],
+      "mean_clamp": [
+        0.7006247043609619,
+        0.03402046859264374
+      ],
+      "median_clamp": [
+        0.7010949850082397,
+        0.03386487066745758
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.04383216058716177,
+        0.04069193871475241
+      ],
+      "mean_clamp": [
+        0.07578811046996792,
+        0.07035850173112612
+      ],
+      "median_clamp": [
+        0.07585926836523094,
+        0.07042456173534051
+      ]
+    }
+  },
+  {
+    "flat": 333555,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 5875,
+    "ranks": {
+      "original": 98,
+      "exclusion_only": 69,
+      "new_target_only": 57,
+      "mean_clamp": 86,
+      "median_clamp": 86
+    },
+    "means": {
+      "intact": [
+        0.8125104308128357,
+        -0.055853414349257946
+      ],
+      "mean_clamp": [
+        0.7113866806030273,
+        -0.0566578374709934
+      ],
+      "median_clamp": [
+        0.712194561958313,
+        -0.05658772466995288
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.14686040978500625,
+        0.1366776717634008
+      ],
+      "mean_clamp": [
+        0.12989409138334554,
+        0.12088773286203
+      ],
+      "median_clamp": [
+        0.13001886510902122,
+        0.12100385525572047
+      ]
+    }
+  },
+  {
+    "flat": 336018,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 8338,
+    "ranks": {
+      "original": 63,
+      "exclusion_only": 64,
+      "new_target_only": 77,
+      "mean_clamp": 87,
+      "median_clamp": 87
+    },
+    "means": {
+      "intact": [
+        1.2873643636703491,
+        0.41093313694000244
+      ],
+      "mean_clamp": [
+        1.2640295028686523,
+        0.4135374426841736
+      ],
+      "median_clamp": [
+        1.263251781463623,
+        0.41291359066963196
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.08027709174895037,
+        0.06959781000323773
+      ],
+      "mean_clamp": [
+        0.0779011827338616,
+        0.06753796876317075
+      ],
+      "median_clamp": [
+        0.07788708900146046,
+        0.06752574992354266
+      ]
+    }
+  },
+  {
+    "flat": 350788,
+    "writer": "mlp",
+    "layer": 21,
+    "neuron": 6724,
+    "ranks": {
+      "original": 614,
+      "exclusion_only": 403,
+      "new_target_only": 115,
+      "mean_clamp": 88,
+      "median_clamp": 88
+    },
+    "means": {
+      "intact": [
+        -0.7373059988021851,
+        -0.05327853560447693
+      ],
+      "mean_clamp": [
+        -1.1400394439697266,
+        -0.051495470106601715
+      ],
+      "median_clamp": [
+        -1.139838695526123,
+        -0.05179092288017273
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.0415341300125418,
+        0.05550096169413821
+      ],
+      "mean_clamp": [
+        0.0660963621598511,
+        0.08832282422306797
+      ],
+      "median_clamp": [
+        0.06606623283467727,
+        0.0882825632010642
+      ]
+    }
+  },
+  {
+    "flat": 294962,
+    "writer": "mlp",
+    "layer": 18,
+    "neuron": 50,
+    "ranks": {
+      "original": 169,
+      "exclusion_only": 140,
+      "new_target_only": 114,
+      "mean_clamp": 89,
+      "median_clamp": 89
+    },
+    "means": {
+      "intact": [
+        0.7225303649902344,
+        0.030249498784542084
+      ],
+      "mean_clamp": [
+        0.8133544921875,
+        0.030283957719802856
+      ],
+      "median_clamp": [
+        0.8125686645507812,
+        0.030060842633247375
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.0693993349037697,
+        0.07357978251688518
+      ],
+      "mean_clamp": [
+        0.07850076020828611,
+        0.08322945560710404
+      ],
+      "median_clamp": [
+        0.07844434975606984,
+        0.08316964712606445
+      ]
+    }
+  },
+  {
+    "flat": 318795,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 7499,
+    "ranks": {
+      "original": 97,
+      "exclusion_only": 126,
+      "new_target_only": 98,
+      "mean_clamp": 90,
+      "median_clamp": 90
+    },
+    "means": {
+      "intact": [
+        0.3801231384277344,
+        -0.37615013122558594
+      ],
+      "mean_clamp": [
+        0.37189483642578125,
+        -0.37492942810058594
+      ],
+      "median_clamp": [
+        0.3719673156738281,
+        -0.3747272491455078
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.046645681765298264,
+        0.05248165547669714
+      ],
+      "mean_clamp": [
+        0.04606288279059356,
+        0.05182594086721792
+      ],
+      "median_clamp": [
+        0.04605488312763839,
+        0.05181694034371276
+      ]
+    }
+  },
+  {
+    "flat": 318353,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 7057,
+    "ranks": {
+      "original": 257,
+      "exclusion_only": 110,
+      "new_target_only": 110,
+      "mean_clamp": 91,
+      "median_clamp": 91
+    },
+    "means": {
+      "intact": [
+        0.6232960224151611,
+        -0.03392621874809265
+      ],
+      "mean_clamp": [
+        0.9740662574768066,
+        -0.0332416296005249
+      ],
+      "median_clamp": [
+        0.9709865897893906,
+        -0.03314414620399475
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.07144038063127733,
+        0.06092916151395955
+      ],
+      "mean_clamp": [
+        0.10949486240502448,
+        0.09338458302535546
+      ],
+      "median_clamp": [
+        0.10914950452066796,
+        0.09309003859361897
+      ]
+    }
+  },
+  {
+    "flat": 306302,
+    "writer": "mlp",
+    "layer": 18,
+    "neuron": 11390,
+    "ranks": {
+      "original": 187,
+      "exclusion_only": 236,
+      "new_target_only": 241,
+      "mean_clamp": 92,
+      "median_clamp": 92
+    },
+    "means": {
+      "intact": [
+        -0.6439788341522217,
+        -0.008956437464803457
+      ],
+      "mean_clamp": [
+        -0.9651263058185577,
+        -0.008723059669137001
+      ],
+      "median_clamp": [
+        -0.9642816781997681,
+        -0.008644618093967438
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.059690646008753366,
+        0.06757330838323344
+      ],
+      "mean_clamp": [
+        0.08989970732580113,
+        0.10177173565516354
+      ],
+      "median_clamp": [
+        0.08982768759839443,
+        0.10169020510431281
+      ]
+    }
+  },
+  {
+    "flat": 318427,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 7131,
+    "ranks": {
+      "original": 627,
+      "exclusion_only": 332,
+      "new_target_only": 102,
+      "mean_clamp": 93,
+      "median_clamp": 93
+    },
+    "means": {
+      "intact": [
+        -0.6336965560913086,
+        0.17082786560058594
+      ],
+      "mean_clamp": [
+        -1.1539391875267029,
+        0.17105770111083984
+      ],
+      "median_clamp": [
+        -1.1524657011032104,
+        0.17086315155029297
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.09295262199348286,
+        0.1047318992889501
+      ],
+      "mean_clamp": [
+        0.15308663306088333,
+        0.17248629992751585
+      ],
+      "median_clamp": [
+        0.15289391259881224,
+        0.17226915726288006
+      ]
+    }
+  },
+  {
+    "flat": 317942,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 6646,
+    "ranks": {
+      "original": null,
+      "exclusion_only": 232,
+      "new_target_only": 148,
+      "mean_clamp": 94,
+      "median_clamp": 94
+    },
+    "means": {
+      "intact": [
+        1.3731786906719208,
+        0.08217409253120422
+      ],
+      "mean_clamp": [
+        1.7338757514953613,
+        0.0834415964782238
+      ],
+      "median_clamp": [
+        1.7337918281555176,
+        0.08335145562887192
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.03418774534474367,
+        0.06113752335078515
+      ],
+      "mean_clamp": [
+        0.043705981126058654,
+        0.07815886700683568
+      ],
+      "median_clamp": [
+        0.04370614577507079,
+        0.0781591614466334
+      ]
+    }
+  },
+  {
+    "flat": 334160,
+    "writer": "mlp",
+    "layer": 20,
+    "neuron": 6480,
+    "ranks": {
+      "original": 52,
+      "exclusion_only": 52,
+      "new_target_only": 63,
+      "mean_clamp": 95,
+      "median_clamp": 95
+    },
+    "means": {
+      "intact": [
+        0.983816497027874,
+        0.02570304274559021
+      ],
+      "mean_clamp": [
+        0.81351637840271,
+        0.024973660707473755
+      ],
+      "median_clamp": [
+        0.815375804901123,
+        0.024590738117694855
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.131763774395123,
+        0.13701419936530468
+      ],
+      "mean_clamp": [
+        0.10844369661121611,
+        0.11276488045070554
+      ],
+      "median_clamp": [
+        0.1087520738478065,
+        0.11308554567426854
+      ]
+    }
+  },
+  {
+    "flat": 325702,
+    "writer": "attn",
+    "layer": 19,
+    "neuron": 2118,
+    "ranks": {
+      "original": 227,
+      "exclusion_only": 158,
+      "new_target_only": 99,
+      "mean_clamp": 96,
+      "median_clamp": 96
+    },
+    "means": {
+      "intact": [
+        -0.810089111328125,
+        -0.12380313873291016
+      ],
+      "mean_clamp": [
+        -0.796112060546875,
+        -0.12308263778686523
+      ],
+      "median_clamp": [
+        -0.7958755493164062,
+        -0.12356042861938477
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.042514673307813666,
+        0.058515071154069176
+      ],
+      "mean_clamp": [
+        0.041693444391679435,
+        0.05738477272478448
+      ],
+      "median_clamp": [
+        0.04164919415189061,
+        0.05732386890668195
+      ]
+    }
+  },
+  {
+    "flat": 315427,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 4131,
+    "ranks": {
+      "original": 198,
+      "exclusion_only": null,
+      "new_target_only": 353,
+      "mean_clamp": 97,
+      "median_clamp": 97
+    },
+    "means": {
+      "intact": [
+        0.5959071815013885,
+        0.024020500481128693
+      ],
+      "mean_clamp": [
+        0.9558904394507408,
+        0.02527478337287903
+      ],
+      "median_clamp": [
+        0.9594333171844482,
+        0.025798246264457703
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.03729774961246357,
+        0.03251918736927409
+      ],
+      "mean_clamp": [
+        0.060693614448070976,
+        0.052917589958182326
+      ],
+      "median_clamp": [
+        0.06089053698971325,
+        0.05308928291809106
+      ]
+    }
+  },
+  {
+    "flat": 327519,
+    "writer": "attn",
+    "layer": 19,
+    "neuron": 3935,
+    "ranks": {
+      "original": 119,
+      "exclusion_only": 94,
+      "new_target_only": 112,
+      "mean_clamp": 98,
+      "median_clamp": 98
+    },
+    "means": {
+      "intact": [
+        -0.8320903778076172,
+        -0.17069965600967407
+      ],
+      "mean_clamp": [
+        -1.0915584564208984,
+        -0.16943861544132233
+      ],
+      "median_clamp": [
+        -1.0915031433105469,
+        -0.16932642459869385
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.0893164600323626,
+        0.07499557598692252
+      ],
+      "mean_clamp": [
+        0.12452621001094455,
+        0.10455984083846848
+      ],
+      "median_clamp": [
+        0.12453389097400347,
+        0.10456629024598563
+      ]
+    }
+  },
+  {
+    "flat": 311150,
+    "writer": "attn",
+    "layer": 18,
+    "neuron": 3950,
+    "ranks": {
+      "original": 625,
+      "exclusion_only": 277,
+      "new_target_only": 134,
+      "mean_clamp": 99,
+      "median_clamp": 99
+    },
+    "means": {
+      "intact": [
+        0.7354717254638672,
+        -0.0001583695411682129
+      ],
+      "mean_clamp": [
+        0.7951202392578125,
+        -0.0012604892253875732
+      ],
+      "median_clamp": [
+        0.7946548461914062,
+        -0.0009389519691467285
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        0.06843969488612434,
+        0.0747951433529237
+      ],
+      "mean_clamp": [
+        0.07409165889305624,
+        0.08097196016701713
+      ],
+      "median_clamp": [
+        0.07401844645715361,
+        0.0808919490762654
+      ]
+    }
+  },
+  {
+    "flat": 315546,
+    "writer": "mlp",
+    "layer": 19,
+    "neuron": 4250,
+    "ranks": {
+      "original": 163,
+      "exclusion_only": null,
+      "new_target_only": 122,
+      "mean_clamp": 100,
+      "median_clamp": 100
+    },
+    "means": {
+      "intact": [
+        1.418287754058838,
+        0.010416049510240555
+      ],
+      "mean_clamp": [
+        2.511363983154297,
+        0.010241098701953888
+      ],
+      "median_clamp": [
+        2.510845184326172,
+        0.010211259126663208
+      ]
+    },
+    "writes_on_r_and_r_prime": {
+      "intact": [
+        -0.03707620308575919,
+        0.09647928813424925
+      ],
+      "mean_clamp": [
+        -0.06586689661195186,
+        0.17139811436554991
+      ],
+      "median_clamp": [
+        -0.0658540199041523,
+        0.17136460673805254
+      ]
+    }
+  }
+]
