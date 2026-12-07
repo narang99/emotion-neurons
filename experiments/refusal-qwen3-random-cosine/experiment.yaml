@@ -1,0 +1,5 @@
+# Refusal after projecting out directions at set cosines with r (Qwen3-8B, thinking off).
+#   uv run python experiments/refusal-qwen3-random-cosine/run.py --config experiments/refusal-qwen3-random-cosine/experiment.yaml
+cosines: [0.9, 0.7, 0.5, 0.3, 0.0]
+seeds: [0, 1, 2, 3, 4]
+top_k: 10
