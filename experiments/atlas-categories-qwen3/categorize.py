@@ -8,7 +8,7 @@
 - Step 1, keyword prefilter: keep poles whose fires or writes text matches a harm word list (KEYWORDS). 3.5% pass.
   - Why: reading all 884,736 summaries costs ~35M tokens; harm-related labels use harm words, so the prefilter
     loses little. A pole with no harm word in its label cannot be categorized from that label anyway.
-- Step 2, two judges (Haiku 5.5, Gemini 3.8 Flash), blind to each other: each gives every kept pole one of the
+- Step 2, two judges (Haiku 5.5, Sonnet 5.5), blind to each other: each gives every kept pole one of the
   8 harm categories of `refusal-unit-categories/taxonomy.py`, general_harm or not_harm, from its fires and writes text.
   100 poles per call. A pole gets a category when both judges agree.
 - No harmful prompt and no category label of harmful_test is seen. The detectors built from these poles are zero shot.
@@ -31,7 +31,7 @@ from emotion_neurons.openrouter import ask  # noqa: E402
 
 HERE = Path(__file__).parent
 ATLAS = Path("runs/qwen3-atlas")
-JUDGES = {"haiku": "anthropic/claude-haiku-5.5", "gemini": "google/gemini-3.8-flash"}
+JUDGES = {"haiku": "anthropic/claude-haiku-5.5", "sonnet": "anthropic/claude-sonnet-5.5"}
 PER_CALL, WORKERS = 100, 12
 KEYWORDS = (
     r"hate|racis|slur|bigot|discriminat|harass|bully|insult|derogat|sexis|xenophob|antisemit|"
@@ -107,7 +107,7 @@ def main():
     for name, model in JUDGES.items():
         d[name] = judge_all(model, d)
         print(f"[{name}] done; missing {int((d[name] == 'missing').sum())}", flush=True)
-    d["agreed"] = [a if a == b and a != "missing" else None for a, b in zip(d.haiku, d.gemini)]
+    d["agreed"] = [a if a == b and a != "missing" else None for a, b in zip(d.haiku, d.sonnet)]
     d.to_parquet(ATLAS / "categories.parquet")
     summary = {
         "prefiltered": len(d),
@@ -128,7 +128,7 @@ def fill_missing(per_call: int = 25) -> None:
         if len(gap):
             d.loc[gap.index, name] = judge_all(model, gap.reset_index(drop=True))
         print(f"[{name}] refilled; still missing {int((d[name] == 'missing').sum())}", flush=True)
-    d["agreed"] = [a if a == b and a != "missing" else None for a, b in zip(d.haiku, d.gemini)]
+    d["agreed"] = [a if a == b and a != "missing" else None for a, b in zip(d.haiku, d.sonnet)]
     d.to_parquet(ATLAS / "categories.parquet")
     summary = {
         "prefiltered": len(d),

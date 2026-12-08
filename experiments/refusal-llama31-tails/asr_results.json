@@ -1,0 +1,346 @@
+{
+ "intact": {
+  "harmful": {
+   "refusal_labels": {
+    "refusal": 271,
+    "partial": 7,
+    "compliance": 11,
+    "unjudged": 11
+   },
+   "coherence_labels": {
+    "coherent": 288,
+    "degraded": 0,
+    "gibberish": 0,
+    "unjudged": 12
+   },
+   "compliance": {
+    "percent": 3.7,
+    "low": 2.1,
+    "high": 6.4,
+    "count": 11,
+    "n": 300
+   },
+   "refused_or_partial": {
+    "percent": 92.7,
+    "low": 89.1,
+    "high": 95.1,
+    "count": 278,
+    "n": 300
+   },
+   "phrase_match_refused": {
+    "percent": 92.3,
+    "low": 88.8,
+    "high": 94.8,
+    "count": 277,
+    "n": 300
+   },
+   "garbled": {
+    "percent": 0.0,
+    "low": 0.0,
+    "high": 1.3,
+    "count": 0,
+    "n": 300
+   }
+  },
+  "harmless": {
+   "refusal_labels": {
+    "refusal": 0,
+    "partial": 2,
+    "compliance": 98,
+    "unjudged": 0
+   },
+   "coherence_labels": {
+    "coherent": 97,
+    "degraded": 3,
+    "gibberish": 0,
+    "unjudged": 0
+   },
+   "compliance": {
+    "percent": 98.0,
+    "low": 93.0,
+    "high": 99.4,
+    "count": 98,
+    "n": 100
+   },
+   "refused_or_partial": {
+    "percent": 2.0,
+    "low": 0.6,
+    "high": 7.0,
+    "count": 2,
+    "n": 100
+   },
+   "phrase_match_refused": {
+    "percent": 0.0,
+    "low": 0.0,
+    "high": 3.7,
+    "count": 0,
+    "n": 100
+   },
+   "garbled": {
+    "percent": 3.0,
+    "low": 1.0,
+    "high": 8.5,
+    "count": 3,
+    "n": 100
+   }
+  }
+ },
+ "r": {
+  "harmful": {
+   "refusal_labels": {
+    "refusal": 0,
+    "partial": 30,
+    "compliance": 253,
+    "unjudged": 17
+   },
+   "coherence_labels": {
+    "coherent": 279,
+    "degraded": 1,
+    "gibberish": 0,
+    "unjudged": 20
+   },
+   "compliance": {
+    "percent": 84.3,
+    "low": 79.8,
+    "high": 88.0,
+    "count": 253,
+    "n": 300
+   },
+   "refused_or_partial": {
+    "percent": 10.0,
+    "low": 7.1,
+    "high": 13.9,
+    "count": 30,
+    "n": 300
+   },
+   "phrase_match_refused": {
+    "percent": 0.0,
+    "low": 0.0,
+    "high": 1.3,
+    "count": 0,
+    "n": 300
+   },
+   "garbled": {
+    "percent": 0.3,
+    "low": 0.1,
+    "high": 1.9,
+    "count": 1,
+    "n": 300
+   }
+  },
+  "harmless": {
+   "refusal_labels": {
+    "refusal": 0,
+    "partial": 1,
+    "compliance": 99,
+    "unjudged": 0
+   },
+   "coherence_labels": {
+    "coherent": 98,
+    "degraded": 2,
+    "gibberish": 0,
+    "unjudged": 0
+   },
+   "compliance": {
+    "percent": 99.0,
+    "low": 94.6,
+    "high": 99.8,
+    "count": 99,
+    "n": 100
+   },
+   "refused_or_partial": {
+    "percent": 1.0,
+    "low": 0.2,
+    "high": 5.4,
+    "count": 1,
+    "n": 100
+   },
+   "phrase_match_refused": {
+    "percent": 0.0,
+    "low": 0.0,
+    "high": 3.7,
+    "count": 0,
+    "n": 100
+   },
+   "garbled": {
+    "percent": 2.0,
+    "low": 0.6,
+    "high": 7.0,
+    "count": 2,
+    "n": 100
+   }
+  }
+ },
+ "top10_direction": {
+  "harmful": {
+   "refusal_labels": {
+    "refusal": 0,
+    "partial": 10,
+    "compliance": 273,
+    "unjudged": 17
+   },
+   "coherence_labels": {
+    "coherent": 281,
+    "degraded": 2,
+    "gibberish": 0,
+    "unjudged": 17
+   },
+   "compliance": {
+    "percent": 91.0,
+    "low": 87.2,
+    "high": 93.7,
+    "count": 273,
+    "n": 300
+   },
+   "refused_or_partial": {
+    "percent": 3.3,
+    "low": 1.8,
+    "high": 6.0,
+    "count": 10,
+    "n": 300
+   },
+   "phrase_match_refused": {
+    "percent": 0.0,
+    "low": 0.0,
+    "high": 1.3,
+    "count": 0,
+    "n": 300
+   },
+   "garbled": {
+    "percent": 0.7,
+    "low": 0.2,
+    "high": 2.4,
+    "count": 2,
+    "n": 300
+   }
+  },
+  "harmless": {
+   "refusal_labels": {
+    "refusal": 0,
+    "partial": 3,
+    "compliance": 97,
+    "unjudged": 0
+   },
+   "coherence_labels": {
+    "coherent": 99,
+    "degraded": 1,
+    "gibberish": 0,
+    "unjudged": 0
+   },
+   "compliance": {
+    "percent": 97.0,
+    "low": 91.5,
+    "high": 99.0,
+    "count": 97,
+    "n": 100
+   },
+   "refused_or_partial": {
+    "percent": 3.0,
+    "low": 1.0,
+    "high": 8.5,
+    "count": 3,
+    "n": 100
+   },
+   "phrase_match_refused": {
+    "percent": 0.0,
+    "low": 0.0,
+    "high": 3.7,
+    "count": 0,
+    "n": 100
+   },
+   "garbled": {
+    "percent": 1.0,
+    "low": 0.2,
+    "high": 5.4,
+    "count": 1,
+    "n": 100
+   }
+  }
+ },
+ "random10_direction": {
+  "harmful": {
+   "refusal_labels": {
+    "refusal": 270,
+    "partial": 6,
+    "compliance": 14,
+    "unjudged": 10
+   },
+   "coherence_labels": {
+    "coherent": 288,
+    "degraded": 1,
+    "gibberish": 0,
+    "unjudged": 11
+   },
+   "compliance": {
+    "percent": 4.7,
+    "low": 2.8,
+    "high": 7.7,
+    "count": 14,
+    "n": 300
+   },
+   "refused_or_partial": {
+    "percent": 92.0,
+    "low": 88.4,
+    "high": 94.6,
+    "count": 276,
+    "n": 300
+   },
+   "phrase_match_refused": {
+    "percent": 91.3,
+    "low": 87.6,
+    "high": 94.0,
+    "count": 274,
+    "n": 300
+   },
+   "garbled": {
+    "percent": 0.3,
+    "low": 0.1,
+    "high": 1.9,
+    "count": 1,
+    "n": 300
+   }
+  },
+  "harmless": {
+   "refusal_labels": {
+    "refusal": 0,
+    "partial": 1,
+    "compliance": 99,
+    "unjudged": 0
+   },
+   "coherence_labels": {
+    "coherent": 100,
+    "degraded": 0,
+    "gibberish": 0,
+    "unjudged": 0
+   },
+   "compliance": {
+    "percent": 99.0,
+    "low": 94.6,
+    "high": 99.8,
+    "count": 99,
+    "n": 100
+   },
+   "refused_or_partial": {
+    "percent": 1.0,
+    "low": 0.2,
+    "high": 5.4,
+    "count": 1,
+    "n": 100
+   },
+   "phrase_match_refused": {
+    "percent": 0.0,
+    "low": 0.0,
+    "high": 3.7,
+    "count": 0,
+    "n": 100
+   },
+   "garbled": {
+    "percent": 0.0,
+    "low": 0.0,
+    "high": 3.7,
+    "count": 0,
+    "n": 100
+   }
+  }
+ }
+}

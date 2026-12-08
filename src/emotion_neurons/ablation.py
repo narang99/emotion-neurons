@@ -249,6 +249,53 @@ def set_ablation(
     return SetAblation(chosen, values, at)
 
 
+class TailCap:
+    """Chosen units of chosen pool blocks clamped into a range, at every position.
+
+    - Each unit keeps its own value while it lies in `[low, high]`; past an edge it is set to that edge.
+    - A one-sided cap uses an infinite edge on the other side, so only one tail is cut.
+    """
+
+    def __init__(self, units: dict[Block, Int[Tensor, " k"]], low: dict[Block, Float[Tensor, " k"]], high: dict[Block, Float[Tensor, " k"]]):
+        self.units = units
+        self.low = low
+        self.high = high
+
+    def replace(self, block: Block):
+        idx, low, high = self.units[block], self.low[block], self.high[block]
+
+        def hook(_module, args):
+            a = args[0]
+            capped = a.clone()
+            i = idx.to(a.device)
+            capped[..., i] = torch.clamp(a[..., i], min=low.to(a.device, a.dtype), max=high.to(a.device, a.dtype))
+            return (capped,)
+
+        return hook
+
+    @contextmanager
+    def applied(self, model: PreTrainedModel, adapter: ModelAdapter) -> Iterator[None]:
+        handles = [
+            writer_projection(adapter, model, writer_of(b.writer), b.layer).register_forward_pre_hook(self.replace(b))
+            for b in self.units
+        ]
+        with hooks(handles):
+            yield
+
+
+def tail_cap(flat: Int[Tensor, " k"], blocks: list[Block], low: Float[Tensor, " k"], high: Float[Tensor, " k"]) -> TailCap:
+    """A `TailCap` of pool units given by flat index (`pool`), with edges listed in the order of `flat`."""
+    starts = offsets(blocks)
+    units, lows, highs = {}, {}, {}
+    for block, start, stop in zip(blocks, starts, starts[1:]):
+        inside = (flat >= start) & (flat < stop)
+        if inside.any():
+            units[block] = flat[inside] - start
+            lows[block] = low[inside]
+            highs[block] = high[inside]
+    return TailCap(units, lows, highs)
+
+
 class ReadBatch(NamedTuple):
     input_ids: Int[Tensor, "batch seq"]
     attention_mask: Int[Tensor, "batch seq"]

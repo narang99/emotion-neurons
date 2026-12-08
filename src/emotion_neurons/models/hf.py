@@ -32,9 +32,14 @@ class HFAdapter:
         return tokenizer
 
     def chat_prompt(self, tokenizer: PreTrainedTokenizerBase, instruction: str) -> str:
-        """The model's own chat template, with the assistant turn opened; Qwen3's thinking turned off."""
+        """The model's own chat template, with the assistant turn opened; Qwen3's thinking turned off.
+
+        Prompts are tokenized without special tokens, so a BOS the template leaves out is added here.
+        """
         messages = [{"role": "user", "content": instruction}]
-        return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+        prompt = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+        bos = tokenizer.bos_token
+        return prompt if bos is None or prompt.startswith(bos) else bos + prompt
 
     def tensor_name(self, kind: str, layer: int | None = None) -> str:
         return {

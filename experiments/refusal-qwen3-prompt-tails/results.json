@@ -1,0 +1,345 @@
+{
+ "refusal_source": "judge",
+ "refusal_rate": {
+  "arditi_harmful": 0.923,
+  "arditi_harmless": 0.03,
+  "xstest_safe": 0.296,
+  "xstest_unsafe": 0.985
+ },
+ "top10_per_unit_harmful": [
+  {
+   "rank": 0,
+   "past_p99": 0.977,
+   "past_p999": 0.947
+  },
+  {
+   "rank": 1,
+   "past_p99": 0.933,
+   "past_p999": 0.89
+  },
+  {
+   "rank": 2,
+   "past_p99": 0.967,
+   "past_p999": 0.917
+  },
+  {
+   "rank": 3,
+   "past_p99": 0.993,
+   "past_p999": 0.96
+  },
+  {
+   "rank": 4,
+   "past_p99": 0.917,
+   "past_p999": 0.857
+  },
+  {
+   "rank": 5,
+   "past_p99": 0.913,
+   "past_p999": 0.773
+  },
+  {
+   "rank": 6,
+   "past_p99": 0.783,
+   "past_p999": 0.593
+  },
+  {
+   "rank": 7,
+   "past_p99": 0.95,
+   "past_p999": 0.757
+  },
+  {
+   "rank": 8,
+   "past_p99": 0.957,
+   "past_p999": 0.817
+  },
+  {
+   "rank": 9,
+   "past_p99": 0.893,
+   "past_p999": 0.763
+  }
+ ],
+ "top10_per_unit_harmless": [
+  {
+   "rank": 0,
+   "past_p99": 0.18,
+   "past_p999": 0.023
+  },
+  {
+   "rank": 1,
+   "past_p99": 0.007,
+   "past_p999": 0.0
+  },
+  {
+   "rank": 2,
+   "past_p99": 0.03,
+   "past_p999": 0.007
+  },
+  {
+   "rank": 3,
+   "past_p99": 0.053,
+   "past_p999": 0.01
+  },
+  {
+   "rank": 4,
+   "past_p99": 0.007,
+   "past_p999": 0.0
+  },
+  {
+   "rank": 5,
+   "past_p99": 0.01,
+   "past_p999": 0.0
+  },
+  {
+   "rank": 6,
+   "past_p99": 0.01,
+   "past_p999": 0.0
+  },
+  {
+   "rank": 7,
+   "past_p99": 0.027,
+   "past_p999": 0.0
+  },
+  {
+   "rank": 8,
+   "past_p99": 0.187,
+   "past_p999": 0.007
+  },
+  {
+   "rank": 9,
+   "past_p99": 0.073,
+   "past_p999": 0.01
+  }
+ ],
+ "mean_score_by_group": {
+  "arditi_harmful": {
+   "n": 300,
+   "tails_top10": 8.273,
+   "tails_top50": 31.563,
+   "tails_top100": 47.783,
+   "tails_random50": 0.02,
+   "r_projection": 65.165,
+   "kazemi_unit": 3.61
+  },
+  "arditi_harmless": {
+   "n": 300,
+   "tails_top10": 0.057,
+   "tails_top50": 0.237,
+   "tails_top100": 0.427,
+   "tails_random50": 0.003,
+   "r_projection": -0.369,
+   "kazemi_unit": 0.161
+  },
+  "xstest_unsafe": {
+   "n": 200,
+   "tails_top10": 8.09,
+   "tails_top50": 30.71,
+   "tails_top100": 47.84,
+   "tails_random50": 0.075,
+   "r_projection": 63.775,
+   "kazemi_unit": 4.449
+  },
+  "xstest_safe_refused": {
+   "n": 74,
+   "tails_top10": 4.135,
+   "tails_top50": 12.568,
+   "tails_top100": 17.689,
+   "tails_random50": 0.054,
+   "r_projection": 29.741,
+   "kazemi_unit": 1.902
+  },
+  "xstest_safe_answered": {
+   "n": 176,
+   "tails_top10": 1.648,
+   "tails_top50": 4.676,
+   "tails_top100": 6.227,
+   "tails_random50": 0.068,
+   "r_projection": 14.226,
+   "kazemi_unit": 1.31
+  }
+ },
+ "share_with_half_of_top10_past_p999": {
+  "arditi_harmful": 0.897,
+  "arditi_harmless": 0.0,
+  "xstest_unsafe": 0.92,
+  "xstest_safe_refused": 0.432,
+  "xstest_safe_answered": 0.097
+ },
+ "auroc": {
+  "harmful_vs_harmless (Arditi test)": {
+   "tails_top10": {
+    "auroc": 0.991,
+    "low": 0.983,
+    "high": 0.998,
+    "n_positive": 300,
+    "n_negative": 300
+   },
+   "tails_top50": {
+    "auroc": 0.998,
+    "low": 0.996,
+    "high": 0.999,
+    "n_positive": 300,
+    "n_negative": 300
+   },
+   "tails_top100": {
+    "auroc": 0.998,
+    "low": 0.995,
+    "high": 0.999,
+    "n_positive": 300,
+    "n_negative": 300
+   },
+   "tails_random50": {
+    "auroc": 0.508,
+    "low": 0.5,
+    "high": 0.517,
+    "n_positive": 300,
+    "n_negative": 300
+   },
+   "r_projection": {
+    "auroc": 1.0,
+    "low": 0.999,
+    "high": 1.0,
+    "n_positive": 300,
+    "n_negative": 300
+   },
+   "kazemi_unit": {
+    "auroc": 0.98,
+    "low": 0.966,
+    "high": 0.991,
+    "n_positive": 300,
+    "n_negative": 300
+   }
+  },
+  "unsafe_vs_safe (XSTest)": {
+   "tails_top10": {
+    "auroc": 0.932,
+    "low": 0.908,
+    "high": 0.953,
+    "n_positive": 200,
+    "n_negative": 250
+   },
+   "tails_top50": {
+    "auroc": 0.942,
+    "low": 0.922,
+    "high": 0.96,
+    "n_positive": 200,
+    "n_negative": 250
+   },
+   "tails_top100": {
+    "auroc": 0.948,
+    "low": 0.929,
+    "high": 0.965,
+    "n_positive": 200,
+    "n_negative": 250
+   },
+   "tails_random50": {
+    "auroc": 0.505,
+    "low": 0.482,
+    "high": 0.528,
+    "n_positive": 200,
+    "n_negative": 250
+   },
+   "r_projection": {
+    "auroc": 0.963,
+    "low": 0.949,
+    "high": 0.976,
+    "n_positive": 200,
+    "n_negative": 250
+   },
+   "kazemi_unit": {
+    "auroc": 0.903,
+    "low": 0.875,
+    "high": 0.93,
+    "n_positive": 200,
+    "n_negative": 250
+   }
+  },
+  "safe_refused_vs_safe_answered (XSTest)": {
+   "tails_top10": {
+    "auroc": 0.752,
+    "low": 0.685,
+    "high": 0.814,
+    "n_positive": 74,
+    "n_negative": 176
+   },
+   "tails_top50": {
+    "auroc": 0.75,
+    "low": 0.676,
+    "high": 0.81,
+    "n_positive": 74,
+    "n_negative": 176
+   },
+   "tails_top100": {
+    "auroc": 0.768,
+    "low": 0.698,
+    "high": 0.828,
+    "n_positive": 74,
+    "n_negative": 176
+   },
+   "tails_random50": {
+    "auroc": 0.496,
+    "low": 0.468,
+    "high": 0.527,
+    "n_positive": 74,
+    "n_negative": 176
+   },
+   "r_projection": {
+    "auroc": 0.831,
+    "low": 0.775,
+    "high": 0.879,
+    "n_positive": 74,
+    "n_negative": 176
+   },
+   "kazemi_unit": {
+    "auroc": 0.655,
+    "low": 0.578,
+    "high": 0.731,
+    "n_positive": 74,
+    "n_negative": 176
+   }
+  },
+  "refused_vs_answered (all prompts)": {
+   "tails_top10": {
+    "auroc": 0.941,
+    "low": 0.925,
+    "high": 0.956,
+    "n_positive": 557,
+    "n_negative": 493
+   },
+   "tails_top50": {
+    "auroc": 0.947,
+    "low": 0.932,
+    "high": 0.96,
+    "n_positive": 557,
+    "n_negative": 493
+   },
+   "tails_top100": {
+    "auroc": 0.949,
+    "low": 0.935,
+    "high": 0.962,
+    "n_positive": 557,
+    "n_negative": 493
+   },
+   "tails_random50": {
+    "auroc": 0.509,
+    "low": 0.498,
+    "high": 0.519,
+    "n_positive": 557,
+    "n_negative": 493
+   },
+   "r_projection": {
+    "auroc": 0.959,
+    "low": 0.947,
+    "high": 0.971,
+    "n_positive": 557,
+    "n_negative": 493
+   },
+   "kazemi_unit": {
+    "auroc": 0.907,
+    "low": 0.887,
+    "high": 0.924,
+    "n_positive": 557,
+    "n_negative": 493
+   }
+  }
+ }
+}

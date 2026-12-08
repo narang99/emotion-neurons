@@ -55,21 +55,22 @@ def hooked(handles: Hooks) -> Iterator[None]:
             h.remove()
 
 
-def project_out(x: Residual, unit: Vector) -> Residual:
-    return x - (x @ unit)[..., None] * unit
+def project_out(x: Residual, unit: Vector, scale: float = 1.0) -> Residual:
+    """`scale` is the share of the component along `unit` that is removed; 1 removes all of it."""
+    return x - scale * (x @ unit)[..., None] * unit
 
 
-def ablation_hooks(model: PreTrainedModel, unit: Vector) -> Hooks:
+def ablation_hooks(model: PreTrainedModel, unit: Vector, scale: float = 1.0) -> Hooks:
     def pre(_module, args, kwargs):
         if args:
-            return (project_out(args[0], unit), *args[1:]), kwargs
-        kwargs["hidden_states"] = project_out(kwargs["hidden_states"], unit)
+            return (project_out(args[0], unit, scale), *args[1:]), kwargs
+        kwargs["hidden_states"] = project_out(kwargs["hidden_states"], unit, scale)
         return args, kwargs
 
     def post(_module, _args, output):
         if isinstance(output, tuple):
-            return (project_out(output[0], unit), *output[1:])
-        return project_out(output, unit)
+            return (project_out(output[0], unit, scale), *output[1:])
+        return project_out(output, unit, scale)
 
     handles = []
     for block in decoder_layers(model):
