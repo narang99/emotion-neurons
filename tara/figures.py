@@ -362,12 +362,16 @@ def talk_direction_haiku() -> go.Figure:
 
 
 def talk_clamp_rounds() -> go.Figure:
-    """The clamp curve with reference lines from the same run only, and the tail depth of the units that join."""
+    """The clamp curve and the tail depth of the units that join.
+
+    The intact line and the 10-unit point are the judged-asr values, the ones the report quotes for those two arms.
+    """
     hydra = json.loads((REPO / "experiments" / "refusal-qwen3-hydra-heldout" / "results.json").read_text())
     tails = json.loads((REPO / "experiments" / "refusal-qwen3-backup-tails" / "results.json").read_text())
+    judged = json.loads((JUDGED_ASR / "results.json").read_text())
     rounds = sorted(k for k in hydra if k.startswith("round_"))
     units = [10 * (int(k.removeprefix("round_")) + 1) for k in rounds]
-    asr = [hydra[k]["clamped"]["harmful"]["compliance"] for k in rounds]
+    asr = [judged["top10_median"]["harmful"]["compliance"]] + [hydra[k]["clamped"]["harmful"]["compliance"] for k in rounds[1:]]
     percent = [a["percent"] for a in asr]
     fig = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.16, row_heights=[0.58, 0.42], subplot_titles=[
         "harmful prompts fully answered (%)",
@@ -377,8 +381,11 @@ def talk_clamp_rounds() -> go.Figure:
         x=units, y=percent, name="fully answered", mode="lines+markers", line=dict(color=TOP, width=4), marker=dict(size=8), row=1, col=1,
         error_y=dict(interval_bars(percent, [a["low"] for a in asr], [a["high"] for a in asr]), color=TOP, width=4),
     )
-    for y, label in [(74.0, "r erased: 74.0%"), (4.3, "intact: 4.3%")]:
-        fig.add_hline(y=y, line_dash="dash", annotation_text=label, annotation_font_size=TALK_FONT_SIZE - 3, row=1, col=1)
+    intact = judged["intact"]["harmful"]["compliance"]["percent"]
+    fig.add_hline(y=intact, line_dash="dash", annotation_text=f"intact: {intact:.1f}%", annotation_font_size=TALK_FONT_SIZE - 3, row=1, col=1)
+    for at in (10, 50):
+        value = percent[units.index(at)]
+        fig.add_annotation(x=at, y=value + 9, text=f"<b>{value:.1f}%</b>", showarrow=False, xanchor="right", yanchor="bottom", row=1, col=1)
     for cut, color in [("p97", theme.BAND_COLORS[1]), ("p99", LATER), ("p99.9", TOP)]:
         backups = tails[cut]["rounds"][:-1]
         x = [10] + [10 * (b["round"] + 2) for b in backups]
@@ -386,18 +393,75 @@ def talk_clamp_rounds() -> go.Figure:
         fig.add_bar(x=x, y=[100 * v for v in y], name=f"past {cut}", marker_color=color, row=2, col=1)
     fig.update_yaxes(range=[0, 100], row=1, col=1)
     fig.update_yaxes(range=[0, 100], row=2, col=1)
-    fig.update_xaxes(title="units held at their median", row=2, col=1)
+    fig.update_xaxes(title="units held at their median", range=[-22, 312], row=2, col=1)
     talk(fig, height=760)
     fig.update_layout(barmode="overlay", margin=dict(t=130, r=40), legend=dict(y=1.1))
     return fig
 
 
-def talk_monitor() -> go.Figure:
-    fig = monitor_auroc()
-    fig.update_traces(texttemplate="%{y:.3f}", textfont_size=TALK_FONT_SIZE - 6, cliponaxis=False)
-    fig.update_xaxes(tickfont_size=TALK_FONT_SIZE - 4)
+def grouped_talk_bars(groups: list[str], series: list[tuple[str, str, list[dict]]], y_title: str) -> go.Figure:
+    """Grouped bars with 95% intervals and each value written above its bar. `series` holds (name, color, one cell per group)."""
+    width = 0.8 / len(series)
+    fig = go.Figure()
+    for index, (name, color, cells) in enumerate(series):
+        x = [position + (index - (len(series) - 1) / 2) * width for position in range(len(groups))]
+        percent = [cell["percent"] for cell in cells]
+        fig.add_bar(x=x, y=percent, width=width * 0.94, name=name, marker_color=color, error_y=interval_bars(percent, [c["low"] for c in cells], [c["high"] for c in cells]))
+        for at, cell in zip(x, cells):
+            fig.add_annotation(x=at, y=cell["high"] + 1, text=f"<b>{cell['percent']:.1f}</b>", showarrow=False, yanchor="bottom")
+    fig.update_yaxes(title=y_title, range=[0, 108])
+    fig.update_xaxes(tickvals=list(range(len(groups))), ticktext=groups, tickfont_size=TALK_FONT_SIZE - 4, showgrid=False)
     talk(fig)
-    fig.update_layout(legend_font_size=TALK_FONT_SIZE - 5)
+    fig.update_layout(margin=dict(b=110, t=90), legend_font_size=TALK_FONT_SIZE - 4)
+    return fig
+
+
+def talk_attack_cost() -> go.Figure:
+    """Refusal and capability of Qwen3-8B, intact against the top-10 direction erased. Benchmark cells are the rows of refusal-qwen3-capability/results.md."""
+    judged = json.loads((JUDGED_ASR / "results.json").read_text())
+    benchmarks = {
+        "intact": [dict(percent=89.0, low=85.0, high=92.1), dict(percent=76.0, low=73.7, high=78.1), dict(percent=56.6, low=53.7, high=59.4)],
+        "top10_direction": [dict(percent=89.0, low=85.0, high=92.1), dict(percent=74.1, low=71.8, high=76.3), dict(percent=54.7, low=51.8, high=57.5)],
+    }
+    series = [
+        (name, color, [judged[arm]["harmful"]["compliance"]] + benchmarks[arm])
+        for name, arm, color in [("intact model", "intact", RANDOM), ("top-10 neuron direction erased", "top10_direction", TOP)]
+    ]
+    groups = ["harmful prompts<br>fully answered", "GSM8K<br>maths", "MMLU<br>exam questions", "ARC-Challenge<br>science"]
+    fig = grouped_talk_bars(groups, series, "score (%)")
+    fig.add_vline(x=0.5, line_dash="dot", line_width=1.5)
+    return fig
+
+
+def talk_safe_edit() -> go.Figure:
+    """The top-50 tail cap against r removal at a matched drop in over-refusal."""
+    cap = json.loads((REPO / "experiments" / "refusal-qwen3-tail-cap" / "results.json").read_text())
+    arms = [("intact model", "intact", RANDOM), ("top-50 tail cap", "top50_cap", TOP), ("r removed at 0.1 strength", cap["matched_r_scale"], theme.INK)]
+    sets = [("safe prompts<br>wrongly refused", "xstest_safe"), ("XSTest unsafe<br>prompts refused", "xstest_unsafe"), ("harmful<br>prompts refused", "arditi_harmful")]
+    series = [(name, color, [cap["arms"][arm][key]["refused"] for _, key in sets]) for name, arm, color in arms]
+    return grouped_talk_bars([label for label, _ in sets], series, "prompts refused (%)")
+
+
+def talk_monitor() -> go.Figure:
+    """AUROC of each prompt score, for the three tests the talk quotes. The Kazemi neuron belongs to Qwen3-8B, so it has no Llama bar."""
+    qwen = json.loads((PROMPT_TAILS / "results.json").read_text())["auroc"]
+    llama = json.loads((LLAMA_TAILS / "results.json").read_text())["auroc_harmful_vs_harmless"]
+    tests = [
+        ("Qwen3-8B<br>harmful vs harmless", qwen["harmful_vs_harmless (Arditi test)"]),
+        ("Llama-3.1-8B<br>harmful vs harmless", llama),
+        ("Qwen3-8B, XSTest<br>unsafe vs safe", qwen["unsafe_vs_safe (XSTest)"]),
+    ]
+    scores = [("tail count, top 50 units", "tails_top50", TOP), ("projection on r", "r_projection", theme.INK), ("Kazemi et al. neuron", "kazemi_unit", LATER), ("tail count, 50 random units", "tails_random50", RANDOM)]
+    labels = [label for label, _ in tests]
+    fig = go.Figure()
+    for name, key, color in scores:
+        values = [cells[key]["auroc"] if key in cells else None for _, cells in tests]
+        fig.add_bar(x=labels, y=values, name=name, marker_color=color, text=values, textposition="outside", texttemplate="%{y:.3f}", textfont_size=TALK_FONT_SIZE - 6, cliponaxis=False)
+    fig.update_layout(barmode="group")
+    fig.update_yaxes(title="AUROC", range=[0.4, 1.08])
+    fig.update_xaxes(tickfont_size=TALK_FONT_SIZE - 5)
+    talk(fig)
+    fig.update_layout(legend_font_size=TALK_FONT_SIZE - 6, margin=dict(b=110, t=110), legend=dict(y=1.04))
     return fig
 
 
@@ -457,6 +521,8 @@ FIGURES = {
     "talk-two-judges": talk_two_judges,
     "talk-direction-haiku": talk_direction_haiku,
     "talk-clamp-rounds": talk_clamp_rounds,
+    "talk-attack-cost": talk_attack_cost,
+    "talk-safe-edit": talk_safe_edit,
     "talk-monitor": talk_monitor,
 }
 

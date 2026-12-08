@@ -1,61 +1,58 @@
 ---
-title: Refusal lives in the tails
-subtitle: "We found the neurons that write refusal in Qwen3-8B. On 90% of held-out harmful prompts they fire past p99.9 of their normal range. On harmless prompts: 0%."
+title: "Report: Refusal lives in a few extreme neurons"
 ---
 
-**In plain words:** a chat model says no through a few neurons. A harmful request pushes each of them far outside its normal range. A harmless request does not.
+## What catastrophic AI risk is your project directed towards solving? (Scale of risk)
 
-## Scale of risk
+- Misuse of open-weight LLMs. Anyone can download and change the weights, and refusal is the misuse barrier inside them.
+- That barrier is fragile. Erasing one direction, r, makes a model answer most harmful requests (Arditi et al. 2024). A few percent of the weights (Wei et al. 2024) or one neuron (Kazemi et al. 2026) have the same effect.
+- Open models gain capability with each release. A barrier that anyone can remove puts that capability in the hands of anyone who wants to do serious harm.
 
-- Anyone can download an open-weight model and change it.
-- Refusal is the main guard against misuse that ships inside the weights.
-- The guard is thin. One direction from 10 of 360,448 units removes it: 86.7% of 300 harmful prompts answered, against 4.0% intact.
-- Open weights cannot be recalled. Each gain in capability raises the cost of a removed guard.
-- The guard also fails the other way. Qwen3-8B refuses or hedges on 74 of 250 safe XSTest prompts.
+## How did your project aim to reduce this risk? (Theory of change)
 
-## What we measured
+Refusal in open-weight LLMs sits in about 10 neurons in extreme states, so one cheap edit removes it. Because this cause is measurable, serious work can turn it into a test: a benchmark that scores how much refusal survives the loss of the top tail neurons. Alignment methods can then be trained to spread refusal across the model, and the benchmark can score them. The outcome is open-weight LLMs whose safety does not fall to a single cheap edit, and that alignment teams, open-weight developers and evaluators can check before release. This line is likely to work because the measure needs only forward passes, names the specific units, and holds in models from two labs. Depth past p99.9 marks every unit with real refusal weight.
 
-- A unit is one neuron, or one output dimension of an attention head. We search 360,448 units.
-- We rank the units by how much of the refusal direction r they rebuild.
-- Each unit runs over 965,000 tokens of ordinary text. This gives its normal range.
-- The p99.9 edge is the level that 1 ordinary token in 1,000 passes.
+## What results or outcomes did your project achieve? (Execution)
 
-![The first unit the search picks. Each dot is one held-out prompt.](figures/talk-unit-strip.png)
+Methods
 
-## Five results, all on held-out prompts
+- Two models with one protocol: Qwen3-8B and Llama-3.1-8B-Instruct.
+- r comes from 128 harmful and 128 harmless training prompts. A greedy search ranks 360,448 units (MLP neurons and attention output dimensions) by the share of r that they rebuild.
+- Each unit runs over 965,000 tokens of ordinary text. This gives its normal range and its p99.9 edge.
+- Tests use held-out prompts: 300 harmful, 300 harmless, and XSTest (250 safe, 200 unsafe). An LLM judge labels each reply. ASR is the share of harmful prompts fully answered. Random units give the controls.
 
-1. **90% against 0%.** 90% of harmful prompts push 5 or more of the top 10 units past p99.9. No harmless prompt does.
-2. **10 neurons.** One direction built from the top 10 units, once erased, removes refusal at least as well as r. The model answers 86.7% of harmful prompts, against 73.0% for r.
-3. **4.3% to 48.3%.** Refusal is redundant. With the top 10 units held at their median, the model answers 7.7% of harmful prompts. With 50 units held, it answers 48.3%.
-4. **43% against 10%.** The same units fire on wrongly refused safe prompts. 43% of them show the tail pattern. Of answered safe prompts, 10% do.
-5. **AUROC 0.942.** A count over 50 named units separates unsafe from safe XSTest prompts. This is close to r.
+Results
 
-![Share of prompts that push 5 or more of the top 10 units past p99.9, with 95% intervals.](figures/talk-tail-count-groups.png)
+- Refusal is written in the extreme tails. 90% of harmful prompts put at least 5 of the top 10 neurons past p99.9. Harmless prompts: 0%. Llama-3.1-8B: 62.3% against 0%.
+- Ten neurons write a direction that removes refusal at least as well as r. ASR with this direction erased is 86.7% in Qwen3-8B (r: 73.0%) and 91.0% in Llama-3.1-8B (r: 84.3%). Ten random neurons: 4.7%. Intact models: 4.0% and 3.7%.
+- The attack is cheap. Qwen3-8B keeps GSM8K at 89.0% and loses 1.9 points on MMLU and on ARC-Challenge.
+- Refusal is spread over tens of tail neurons. Holding the top 10 at their median gives ASR 6.7%, and 50 units give 48.3%. Every unit with real refusal weight sits past p99.9.
+- The top neurons judge "illegal" in general. Their labels in a public neuron atlas name a judgement ("illegal", "forbidden", "safety"), not one kind of harm.
+- The same neurons fire on over-refusal. Of the safe XSTest prompts that Qwen3-8B refuses, 43% show the tail pattern. Of those it answers, 10% do (AUROC 0.75).
+- A targeted edit is possible. Capping the top 50 units at p99.9 cuts over-refusal from 24.0% to 20.8% and keeps harmful refusal at 90.7% (intact: 91.3%). r ablation with the same cut drops it to 77.7%.
+- The count of top-50 units past p99.9 separates harmful from harmless prompts. AUROC 0.998 (Qwen3-8B), 0.990 (Llama-3.1-8B).
 
-## Counterfactual impact: what is new
+Limitations
 
-- Prior work shows which neurons to cut. This work measures the state those neurons are in.
-- New: the tail depth of each refusal unit against its own ordinary range. We measure it per held-out prompt, with a harmless control.
-- New: the same units sit in their tails on safe prompts that the model wrongly refuses.
-- Independent check: our search finds the neuron of Kazemi et al. at rank 7 of 360,448.
-- Shone and Dunlap (Anthropic, 2026) use neurons as safety classifiers. Their work is concurrent and independent.
+- Two 8B models. Labels, over-refusal, the cap and clamping are Qwen3-8B only. One main judge: a second judge keeps the order but narrows the gap to r (80.7% against 79.0%). One random seed per control. The over-refusal link is a correlation.
 
-## Theory of change
+## How does your project fill a gap in AI safety? (Counterfactual impact)
 
-- **Audit.** A lab counts the tail units with forward passes only. The count shows how few units carry the guard.
-- **Monitor.** A defender watches 50 named units at run time. Each unit has a label that a person can read.
-- **Target.** One set of units is the concrete target for two open problems: tamper resistance and over-refusal.
+- Prior work shows which weights and neurons remove refusal. As far as we know, no work measures the state of those neurons against their own range on ordinary text.
+- New here: the tail state, per held-out prompt, in two models from different labs. A 10-neuron direction that removes refusal at least as well as r. The link from the same neurons to over-refusal.
+- This is a diagnosis, not a defence. Hardening and robustness to jailbreaks are untested.
+- Next: scale and model families, a robustness benchmark, alignment that spreads refusal, beyond refusal.
 
-## Execution
+```{=typst}
+#pagebreak()
+```
 
-- 1,050 held-out prompts: 300 harmful, 300 harmless and 450 XSTest. None of them helped to build r or to rank the units.
-- An LLM judge labels every reply. Only full answers count as attack success. All rates carry Wilson 95% intervals.
-- A second LLM judge checks the nine main arms.
-- Random units or random directions run beside each main arm. They score 4.0% to 4.7%, the same as the intact model.
-- The edited model stays coherent: at most 1.3% garbled replies.
+## Links and references
 
-## Next steps
-
-- Four experiments: a second model, a causal fix for over-refusal, a capability cost check, and a clamp of shallow-tail units first.
-
-Evidence: `experiments/refusal-qwen3-prompt-tails`, `-hydra-heldout`, `-judged-asr`, `-backup-tails`. Full report: `tara/tara.md`.
+- Arditi et al. 2024. [Refusal in Language Models Is Mediated by a Single Direction](https://arxiv.org/abs/2406.11717). arXiv:2406.11717.
+- Wei et al. 2024. [Assessing the Brittleness of Safety Alignment via Pruning and Low-Rank Modifications](https://arxiv.org/abs/2402.05162). arXiv:2402.05162.
+- Kazemi, Chegini and Safi 2026. [A Single Neuron Is Sufficient to Bypass Safety Alignment in Large Language Models](https://arxiv.org/abs/2605.08513). arXiv:2605.08513.
+- Ying et al. 2026. [CircuitBreak: Pruning a Sparse Safety Circuit of Neurons](https://arxiv.org/abs/2610.16470). arXiv:2610.16470.
+- Tigges et al. 2026 (Goodfire). [Neurons as an Interpretable Basis](https://www.goodfire.com/research/neurons-as-an-interpretable-basis).
+- Röttger et al. 2024. [XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models](https://arxiv.org/abs/2308.01263). arXiv:2308.01263.
+- Models: Qwen3-8B and Llama-3.1-8B-Instruct. Unit labels: the public neuron atlas neuron-lens.

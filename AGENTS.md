@@ -82,3 +82,12 @@ These hold in code, docs, READMEs, PRs and commits.
   - the modes report, the logit lens, circuitsvis token strips, the direction prompt view;
   - theme removal from an emotion write;
   - about 40 tagged experiments (`exp/<name>`): layers, circuits, chains, causal sets, head reads, crossval.
+
+## Pitch materials (one-pager, deck)
+
+- No footers, source lines, file paths, repo links or "TARA Fellowship final project" labels. Code is shared separately.
+- Say "language model" or "LLM", never "chat model".
+- Fill the page evenly. Render every page and look at it before reporting.
+- Never delete, rename or call "stray" any file the user creates, such as `-2` copies. They keep iterations.
+- The deck is for a 10-minute talk: one point per slide, few numbers, no dense data dumps.
+- The one-pager is the TARA "Report": answer the four criteria questions (scale of risk, theory of change, execution, counterfactual impact) in that order.

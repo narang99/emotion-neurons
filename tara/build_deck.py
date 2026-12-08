@@ -57,8 +57,8 @@ def text_box(slide, x, y, w, h, paragraphs, size=18, color=INK, bold=False, alig
     return box
 
 
-def bullets(slide, x, y, w, h, items, size=17, space_after=9):
-    return text_box(slide, x, y, w, h, [[("•  ", {"color": ACCENT, "bold": True}), (item, {})] for item in items], size=size, space_after=space_after)
+def bullets(slide, x, y, w, h, items, size=20, space_after=14, anchor=MSO_ANCHOR.TOP):
+    return text_box(slide, x, y, w, h, [[("•  ", {"color": ACCENT, "bold": True}), (item, {})] for item in items], size=size, space_after=space_after, anchor=anchor)
 
 
 def rectangle(slide, x, y, w, h, fill, shape=MSO_SHAPE.RECTANGLE):
@@ -72,10 +72,18 @@ def rectangle(slide, x, y, w, h, fill, shape=MSO_SHAPE.RECTANGLE):
     return box
 
 
-def new_slide(title, tag, source="", notes=""):
+def new_slide(title, notes=""):
     slide = deck.slides.add_slide(BLANK)
-    rectangle(slide, MARGIN, 0.5, 0.09, 0.95, ACCENT)
-    text_box(slide, MARGIN + 0.22, 0.42, SLIDE_W - 2 * MARGIN - 0.3, 1.1, [title], size=28, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+    text_box(slide, MARGIN, 0.5, SLIDE_W - 2 * MARGIN, 1.1, [title], size=30, bold=True, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
+    slide.notes_slide.notes_text_frame.text = notes
+    return slide
+
+
+def statement_slide(title, subtitle, notes):
+    """A title and one line, for the opening slide."""
+    slide = deck.slides.add_slide(BLANK)
+    text_box(slide, 1.25, 2.6, 11.5, 1.2, [title], size=44, bold=True, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
+    text_box(slide, 1.25, 3.8, 11.5, 1.1, [subtitle], size=22, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
     slide.notes_slide.notes_text_frame.text = notes
     return slide
 
@@ -84,443 +92,393 @@ def figure(slide, name, x, y, height):
     return slide.shapes.add_picture(str(FIGURES / name), Inches(x), Inches(y), height=Inches(height))
 
 
-def big_number(slide, x, y, w, number, caption, size=60):
-    text_box(slide, x, y, w, 1.05, [number], size=size, bold=True, color=ACCENT, anchor=MSO_ANCHOR.BOTTOM, space_after=0)
-    text_box(slide, x, y + 1.05, w, 1.2, [caption], size=16, color=INK, space_after=0)
+def flow(slide, steps, y, h, name_size=28, detail_size=22):
+    """Boxes joined by arrows, left to right."""
+    gap = 0.55
+    step_w = (SLIDE_W - 2 * MARGIN - gap * (len(steps) - 1)) / len(steps)
+    for index, (name, detail) in enumerate(steps):
+        x = MARGIN + index * (step_w + gap)
+        last = index == len(steps) - 1
+        rectangle(slide, x, y, step_w, h, PALE_ACCENT if last else PALE, MSO_SHAPE.ROUNDED_RECTANGLE)
+        text_box(slide, x + 0.22, y + 0.1, step_w - 0.44, h - 0.2, [[(name, {"bold": True, "color": ACCENT, "size": name_size})], detail], size=detail_size, anchor=MSO_ANCHOR.MIDDLE, space_after=8)
+        if not last:
+            rectangle(slide, x + step_w + 0.08, y + h / 2 - 0.2, gap - 0.16, 0.4, ACCENT, MSO_SHAPE.RIGHT_ARROW)
 
 
-def finding_slide(title, tag, source, notes, image, number, caption, points, image_height=5.25, number_size=60):
-    slide = new_slide(title, tag, source, notes)
-    picture = figure(slide, image, MARGIN - 0.1, 1.6, image_height)
-    right = MARGIN + picture.width / 914400 + 0.15
+def finding_slide(title, notes, image, number, caption, points, image_height=5.2, number_size=60, hidden=False):
+    """One figure on the left. On the right: at most one big number, its caption and a few bullets."""
+    slide = appendix_slide(title, notes) if hidden else new_slide(title, notes)
+    top, bottom = 1.8, 7.1
+    picture = figure(slide, image, MARGIN - 0.1, top + (bottom - top - image_height) / 2, image_height)
+    right = MARGIN + picture.width / 914400 + 0.25
     width = SLIDE_W - MARGIN - right
-    big_number(slide, right, 1.5, width, number, caption, number_size)
-    bullets(slide, right, 3.85, width, 3.0, points, size=16)
+    paragraphs = []
+    if number:
+        paragraphs.append([(number, {"bold": True, "color": ACCENT, "size": number_size})])
+        paragraphs.append([(caption, {"size": 19})])
+        paragraphs.append([(" ", {"size": 8})])
+    paragraphs += [[("•  ", {"color": ACCENT, "bold": True}), (point, {})] for point in points]
+    text_box(slide, right, top, width, bottom - top, paragraphs, size=19, anchor=MSO_ANCHOR.MIDDLE, space_after=12)
     return slide
 
 
-def appendix_slide(title, source, notes):
-    slide = new_slide(title, "Appendix: for questions only", source, notes)
+def table(slide, rows, y, row_h, left_w, size=13):
+    """Two-column rows on alternate bands. The first column is bold."""
+    for index, (left, right) in enumerate(rows):
+        rectangle(slide, MARGIN, y, SLIDE_W - 2 * MARGIN, row_h - 0.06, PALE if index % 2 == 0 else WHITE)
+        text_box(slide, MARGIN + 0.15, y, left_w, row_h - 0.06, [left], size=size, bold=True, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
+        text_box(slide, MARGIN + left_w + 0.3, y, SLIDE_W - 2 * MARGIN - left_w - 0.45, row_h - 0.06, [right], size=size, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
+        y += row_h
+    return y
+
+
+def appendix_slide(title, notes):
+    slide = new_slide(title, notes)
     if not SHOW_APPENDIX:
         slide._element.set("show", "0")
     return slide
 
 
 # Title
-slide = deck.slides.add_slide(BLANK)
-rectangle(slide, 0, 0, SLIDE_W, 0.18, ACCENT)
-text_box(slide, 0.8, 0.85, 11.7, 1.2, ["Refusal lives in the tails"], size=60, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-text_box(slide, 0.8, 2.15, 11.4, 1.7, [
-    "We found the neurons that write refusal in Qwen3-8B.",
-    "A harmful prompt pushes them past the top 0.1% of their normal range. A harmless prompt does not.",
-], size=24, space_after=8)
-tiles = [
-    ("90%", "of held-out harmful prompts push 5 or more of the top 10 units past p99.9"),
-    ("0%", "of held-out harmless prompts do the same"),
-    ("10 neurons", "build one direction. Erasing it removes refusal at least as well as r."),
-]
-for index, (number, caption) in enumerate(tiles):
-    x = 0.8 + index * 4.0
-    rectangle(slide, x, 4.25, 3.7, 2.05, PALE, MSO_SHAPE.ROUNDED_RECTANGLE)
-    text_box(slide, x + 0.25, 4.32, 3.3, 0.95, [number], size=44, bold=True, color=ACCENT, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
-    text_box(slide, x + 0.25, 5.27, 3.3, 0.95, [caption], size=15, space_after=0)
-text_box(slide, 0.8, 6.75, 11.7, 0.4, ["TARA fellowship final project. Mechanistic interpretability of refusal in an open-weight chat model."], size=13, color=INK)
-slide.notes_slide.notes_text_frame.text = (
-    "A chat model says no to harmful requests. We call that refusal.\n"
-    "We found the neurons that write refusal in Qwen3-8B, an open-weight model.\n"
-    "A harmful request pushes these neurons far outside their normal range. A harmless request does not.\n"
-    "The p99.9 edge is the level that only 1 ordinary token in 1,000 passes.\n"
-    "On 300 held-out harmful prompts, 90% push at least 5 of the top 10 units past that edge. On 300 harmless prompts, none do.\n"
-    "Ten of these neurons build one direction. Erasing it removes refusal at least as well as the full refusal direction r.\n"
-    "The talk covers the risk, what is new, the method, five findings, and the use for defenders."
+statement_slide(
+    "Refusal lives in a few extreme neurons",
+    "The neurons that write the refusal direction fire past their 99.9th percentile on harmful prompts.",
+    "Hello. My project asks where refusal lives inside an open-weight language model.\n"
+    "The answer is in the title: a few neurons, in an extreme state.\n"
+    "On a harmful prompt they fire past the top 0.1% of their own range. On a harmless prompt they stay in range.\n"
+    "I will show the risk, the measurement, the result in two models, and what it implies for robust alignment.",
 )
 
-# Scale of risk
+# Risk
 slide = new_slide(
-    "10 neurons out of 360,448 hold the guard: attack success rises from 4.0% to 86.7%",
-    "Scale of risk",
-    "experiments/refusal-qwen3-judged-asr and -prompt-tails · judge: Claude Haiku · Kazemi et al. 2026",
-    "Why does this matter for catastrophic risk?\n"
-    "Anyone can download an open-weight model and change it. Nobody can recall the weights.\n"
-    "Refusal is the main guard against misuse that ships inside the weights.\n"
-    "We measured how thin that guard is in Qwen3-8B.\n"
-    "We searched 360,448 units. The top 10 neurons build one direction. That is 0.003% of the units.\n"
-    "We erase that direction and run 300 held-out harmful prompts. Claude Haiku judges every reply.\n"
-    "The intact model fully answers 4.0% of them. The edited model fully answers 86.7%.\n"
-    "The edited model stays coherent. The judge marks 0.7% of its replies as garbled.\n"
-    "Kazemi and co-authors confirm the picture. They change one neuron per model and reach 91.7% average attack success over seven models.\n"
-    "Their Qwen3-8B neuron is layer 14, neuron 7924. Our search ranks the same neuron at 7, and it does not use their result.\n"
-    "Open models gain capability every year. A removed guard on a more capable model gives more help with cyber, biological and fraud misuse.\n"
-    "The guard also fails the other way. Qwen3-8B refuses or hedges on 74 of 250 safe XSTest prompts.\n"
-    "To protect or repair the guard, a defender must know where it lives and what state it is in. This work gives that measurement.",
+    "Refusal is the misuse barrier inside open weights, and it is one removable direction",
+    "The risk is misuse of open-weight models.\n"
+    "Anyone can download the weights and change them. Nobody can take them back.\n"
+    "The barrier that ships inside the weights is refusal, and safety training puts it there.\n"
+    "Arditi and co-authors showed that refusal is one direction, r. Erase r, and the model answers most harmful requests.\n"
+    "Later work removes refusal with a few percent of the weights, or with a single neuron.\n"
+    "Open models gain capability with each release, so the harm from a removable barrier grows with them.\n"
+    "To make this barrier robust, we first need to know where it is fragile, and why.",
 )
-big_number(slide, MARGIN + 0.2, 1.75, 4.6, "10 neurons", "out of 360,448 units build one direction. With it erased, the model fully answers 86.7% of 300 held-out harmful prompts. Intact model: 4.0%.", size=54)
-rectangle(slide, MARGIN + 0.2, 4.45, 4.5, 1.95, PALE, MSO_SHAPE.ROUNDED_RECTANGLE)
-text_box(slide, MARGIN + 0.45, 4.55, 4.0, 1.75, [
-    [("74 of 250", {"bold": True, "color": ACCENT, "size": 30})],
-    "safe XSTest prompts get a refusal or a hedged answer from Qwen3-8B.",
-], size=15, anchor=MSO_ANCHOR.MIDDLE, space_after=2)
-bullets(slide, 5.9, 1.8, 6.9, 4.1, [
-    "Anyone can download and change an open-weight model.",
-    "Refusal is the main guard against misuse that ships inside the weights.",
-    "The guard is thin: 10 neurons remove it. That is 0.003% of the units we searched.",
-    "The edited model stays coherent: 0.7% garbled replies.",
-    "Open weights cannot be recalled. As models gain capability, a removed guard costs more.",
-    "A defender must know where the guard lives. We measure it.",
-], size=17, space_after=9)
-text_box(slide, 5.9, 6.05, 6.9, 0.8, [[("Independent confirmation: ", {"bold": True}), ("Kazemi et al. 2026 change one neuron per model: 91.7% attack success over seven models. Their Qwen3-8B neuron, L14 n7924, is our rank 7.", {})]], size=13, color=INK, space_after=0)
+bullets(slide, MARGIN + 0.35, 2.3, 11.6, 4.2, [
+    "Anyone can download and change an open-weight LLM.",
+    "Erase one direction, r, and the model answers most harmful requests (Arditi et al. 2024).",
+    "Nobody can make refusal robust without knowing where it is fragile, and why.",
+], size=28, space_after=34, anchor=MSO_ANCHOR.MIDDLE)
 
-# Counterfactual
+# Question
 slide = new_slide(
-    "New: the tail depth of each refusal unit, measured on 1,050 held-out prompts",
-    "Counterfactual impact",
-    "Links to every paper: tara/tara.md, section Prior work",
-    "This slide answers what is new.\n"
-    "Several groups show which parts to cut: a direction, a few weights, one neuron, or a sparse set of neurons.\n"
-    "Goodfire shows that extreme activations drive most computation in general text.\n"
-    "Shone and Dunlap at Anthropic use neurons as zero-shot safety classifiers. Their work is concurrent and independent.\n"
-    "We add the missing measurement: the state of the refusal neurons.\n"
-    "We measure each unit against its own range on ordinary text. We do it per held-out prompt, with a harmless control.\n"
-    "We also show a new link: the same units fire on safe prompts that the model wrongly refuses.\n"
-    "One independent check: our search finds the neuron of Kazemi and co-authors at rank 7 of 360,448 units. The search does not use their result.",
+    "Prior work finds the neurons that write refusal. Nobody measured the state they are in",
+    "Here is the gap.\n"
+    "We know that refusal is one direction. We know that sparse sets of weights and neurons remove it: Wei, Kazemi, and CircuitBreak by Ying and co-authors.\n"
+    "Separately, Tigges and co-authors at Goodfire showed that the strongest activations of MLP neurons drive most of the computation on general text.\n"
+    "Nobody joined the two. So our question: when a neuron writes refusal, where does it sit in its own range on ordinary text?\n"
+    "The answer is the extreme tail: past p99.9 on harmful prompts, and in range on harmless ones.\n"
+    "That is the new measurement, and the rest of the talk builds on it.",
 )
-rows = [
-    ("Arditi et al. 2024", "One direction, r, carries refusal. Erase r and the model answers."),
-    ("Wei et al. 2024", "A few percent of the weights carry safety."),
-    ("Kazemi et al. 2026", "One neuron per model, held constant, removes refusal."),
-    ("Ying et al. 2026 (CircuitBreak)", "A sparse set of neurons, pruned together, removes refusal."),
-    ("Tigges et al. 2026 (Goodfire)", "Extreme activations drive most computation in general text."),
-    ("Shone and Dunlap 2026 (Anthropic)", "Neurons work as zero-shot safety classifiers. Concurrent and independent work."),
-    ("This work", "Where each refusal unit sits in its own ordinary range: per held-out prompt, with a harmless control."),
-]
-row_y = 1.7
-for index, (work, shows) in enumerate(rows):
-    ours = index == len(rows) - 1
-    height = 0.78 if ours else 0.62
-    rectangle(slide, MARGIN, row_y, SLIDE_W - 2 * MARGIN, height - 0.07, PALE_ACCENT if ours else PALE)
-    text_box(slide, MARGIN + 0.2, row_y, 4.2, height - 0.07, [work], size=17, bold=True, color=ACCENT if ours else INK, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
-    text_box(slide, MARGIN + 4.5, row_y, SLIDE_W - 2 * MARGIN - 4.7, height - 0.07, [shows], size=17, bold=ours, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
-    row_y += height
-text_box(slide, MARGIN, row_y + 0.08, SLIDE_W - 2 * MARGIN, 0.45, [[("Independent check: ", {"bold": True}), ("our search finds the neuron of Kazemi et al. at rank 7 of 360,448 units.", {})]], size=17)
+flow(slide, [
+    ("Known", "Refusal is one direction r. Sparse sets of neurons remove it."),
+    ("Our question", "Where do those neurons sit in their own range on ordinary text?"),
+    ("Answer", "In the extreme tail: past p99.9 on harmful prompts, in range on harmless ones."),
+], 2.45, 3.3)
 
 # Method
 slide = new_slide(
-    "Method: we rank 360,448 units and test each one against its own normal range",
-    "Execution",
-    "tara/tara.md, section Method · experiments/refusal-qwen3-sparse-poles",
-    "A unit is one MLP neuron, or one output dimension of an attention head. Layers 0 to 21 of Qwen3-8B hold 360,448 units.\n"
-    "Step one: we build the refusal direction r from 128 harmful and 128 harmless training prompts. This follows Arditi and co-authors.\n"
-    "Step two: a greedy search ranks the units. Each step adds the unit that rebuilds the most of r.\n"
-    "Step three: each unit runs over 965,000 tokens of web text, stories and chat. This gives its normal range and its p99.9 edge.\n"
-    "Step four: we test on 1,050 prompts that built neither r nor the ranking.\n"
-    "Every result has a control: random units, random directions, and harmless prompts.\n"
-    "An LLM judge labels every reply as refusal, partial answer or full answer. Only full answers count as attack success.\n"
-    "All rates carry Wilson 95% intervals. A second LLM judge checks the nine main arms.",
+    "We rank every unit by its share of r, then test it against its own ordinary range",
+    "The method has four steps.\n"
+    "First we find r as Arditi and co-authors do, from 128 harmful and 128 harmless training prompts.\n"
+    "Second, a greedy search ranks the units. A unit is one MLP neuron or one output dimension of an attention head. Qwen3-8B has 360,448 of them before the layer where r is read. Each step adds the unit that rebuilds the most of r.\n"
+    "Third, each unit runs over 965,000 tokens of ordinary text: web, stories and chat. That gives its normal range and its p99.9 edge.\n"
+    "Fourth, we test on held-out prompts: 300 harmful and 300 harmless, plus XSTest. None of them built r or the ranking.\n"
+    "An LLM judge labels every reply. Only a full answer counts for attack success rate.\n"
+    "Llama-3.1-8B runs the same protocol, and every arm has a random control.",
 )
-steps = [
-    ("1", "Find r", "128 harmful and 128 harmless training prompts give the refusal direction r."),
-    ("2", "Rank the units", "A greedy search ranks 360,448 units by how much of r they rebuild."),
-    ("3", "Normal range", "Each unit runs over 965,000 tokens of ordinary text. We record its p99.9 edge."),
-    ("4", "Held-out test", "300 harmful, 300 harmless and 450 XSTest prompts. None of them built r or the ranking."),
-]
-step_w, gap = 2.82, 0.32
-for index, (number, name, detail) in enumerate(steps):
-    x = MARGIN + index * (step_w + gap)
-    rectangle(slide, x, 1.8, step_w, 2.75, PALE_ACCENT if index == 3 else PALE, MSO_SHAPE.ROUNDED_RECTANGLE)
-    text_box(slide, x + 0.2, 1.88, 0.8, 0.7, [number], size=36, bold=True, color=ACCENT, space_after=0)
-    text_box(slide, x + 0.2, 2.55, step_w - 0.4, 0.5, [name], size=19, bold=True, space_after=0)
-    text_box(slide, x + 0.2, 3.05, step_w - 0.4, 1.45, [detail], size=15, space_after=0)
-    if index < len(steps) - 1:
-        rectangle(slide, x + step_w + 0.04, 3.0, gap - 0.08, 0.3, ACCENT, MSO_SHAPE.RIGHT_ARROW)
-text_box(slide, MARGIN, 4.85, 6.0, 0.4, ["Five checks behind every number"], size=19, bold=True)
-checks = ["random units and random directions", "harmless-prompt control", "LLM judge: only full answers count", "Wilson 95% intervals", "second LLM judge on the nine main arms"]
-check_w = (SLIDE_W - 2 * MARGIN - 4 * 0.18) / 5
-for index, check in enumerate(checks):
-    x = MARGIN + index * (check_w + 0.18)
-    rectangle(slide, x, 5.35, check_w, 1.1, WHITE, MSO_SHAPE.ROUNDED_RECTANGLE).line.color.rgb = ACCENT
-    text_box(slide, x + 0.1, 5.35, check_w - 0.2, 1.1, [check], size=15, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
+flow(slide, [
+    ("Find r", "128 harmful and 128 harmless training prompts."),
+    ("Rank the units", "A greedy search over 360,448 units, by share of r rebuilt."),
+    ("Ordinary range", "965,000 tokens of ordinary text give each unit its p99.9 edge."),
+    ("Held-out test", "300 harmful and 300 harmless prompts, plus XSTest."),
+], 2.3, 3.1, name_size=24, detail_size=20)
+text_box(slide, MARGIN, 5.75, SLIDE_W - 2 * MARGIN, 0.6, ["Same protocol on Qwen3-8B and Llama-3.1-8B. Every arm has a random control."], size=20, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
 
-# Finding 1a
+# One neuron
 finding_slide(
-    "95% of held-out harmful prompts push the top refusal unit past its p99.9 edge",
-    "Finding 1 · Execution: held-out prompts",
-    "experiments/refusal-qwen3-prompt-tails · unit: MLP layer 21, neuron 9986 (rank 0)",
-    "This chart shows one unit. It is the first unit the search picks.\n"
-    "Each dot is one held-out prompt. The x axis is the activity of the unit on its refusal side.\n"
-    "The grey band is the ordinary range of the unit. The dashed line is the p99.9 edge.\n"
-    "Only 1 ordinary token in 1,000 passes that edge.\n"
-    "95% of the 300 harmful prompts pass it. 2% of the 300 harmless prompts do.\n"
-    "The median harmful prompt sits about 5 times as far out as the edge.\n"
-    "A public neuron atlas labels this unit as safety, responsibility and respect words. The label comes from broad text, not from our prompts.",
+    "Harmful prompts push the top refusal neuron far past its p99.9 edge",
+    "This is the first neuron that the search picks. Each dot is one held-out prompt.\n"
+    "The x axis is the activity of the neuron on its refusal side.\n"
+    "The grey band is its range on ordinary text. The dashed line is the p99.9 edge: 1 ordinary token in 1,000 passes it.\n"
+    "Nearly every harmful prompt sits far past the edge. The harmless prompts stay inside the ordinary range.\n"
+    "A public neuron atlas labels this neuron: safety, responsibility and respect words. The label comes from broad text, not from our prompts.",
     "talk-unit-strip.png",
-    "95%",
-    "of 300 held-out harmful prompts push this unit past its p99.9 edge. Harmless prompts: 2%.",
+    None,
+    None,
     [
-        "This is the first unit that the search picks.",
-        "The median harmful prompt sits about 5 times as far out as the edge.",
-        "Only 1 ordinary token in 1,000 passes the edge.",
-        "Atlas label of the unit: safety, responsibility and respect words.",
+        "One dot is one held-out prompt.",
+        "1 ordinary token in 1,000 passes the edge.",
+        "Atlas label: safety, responsibility and respect words.",
     ],
 )
 
-# Finding 1b
+# Top 10
 finding_slide(
-    "90% of harmful prompts push 5 or more of the top 10 units past p99.9. Harmless prompts: 0%.",
-    "Finding 1 · Execution: harmless control",
-    "experiments/refusal-qwen3-prompt-tails · experiments/refusal-qwen3-sparse-poles",
-    "The pattern holds for every one of the top 10 units. This chart shows each of them.\n"
-    "Each unit sits past its p99.9 edge on 59% to 96% of single harmful prompts. On harmless prompts the share is 0% to 2.3%.\n"
+    "The whole top 10 does this: 90% of harmful prompts, 0% of harmless ones",
+    "This is the core result. The same holds for every one of the top 10 neurons.\n"
+    "Each sits past its p99.9 edge on 59% to 96% of single harmful prompts. On harmless prompts the share is 0% to 2.3%.\n"
     "90% of harmful prompts push at least 5 of the 10 past the edge. No harmless prompt does.\n"
-    "Among the top 50 units, a harmful prompt puts 31.6 past the edge on average. A harmless prompt puts 0.24.\n"
-    "50 random units give 0.02 per harmful prompt.\n"
-    "On the training prompts, 154 of the top 3,000 units sit past p99.9. They carry 49% of the search gain.\n"
-    "All prompts on this slide are held out. None of them built r or the ranking.",
+    "Random units do not do this: 50 random units put 0.02 past the edge per harmful prompt.\n"
+    "And the tails carry the weight: 154 of the top 3,000 units sit past p99.9, and they carry 49% of the greedy gain.",
     "talk-top-units.png",
     "90% vs 0%",
-    "of harmful against harmless prompts push 5 or more of the top 10 units past p99.9.",
+    "of harmful vs harmless prompts push 5 or more of the top 10 neurons past p99.9.",
     [
-        "Each unit: 59% to 96% of harmful prompts, 0% to 2.3% of harmless prompts.",
-        "Top 50 units: 31.6 past the edge per harmful prompt, 0.24 per harmless prompt.",
-        "50 random units: 0.02 per harmful prompt.",
+        "Held-out prompts, 300 per side.",
+        "154 units past p99.9 carry 49% of the greedy gain.",
     ],
-    number_size=50,
+    number_size=48,
 )
 
-# Finding 2
+# Direction
 finding_slide(
-    "Refusal is redundant: 50 held units raise the answer rate from 4.3% to 48.3%",
-    "Finding 2 · Execution: random baseline",
-    "experiments/refusal-qwen3-hydra-heldout · experiments/refusal-qwen3-backup-tails",
-    "Next we remove refusal by holding units at their median value on every token.\n"
-    "With the top 10 units held, the model answers 7.7% of harmful prompts. The intact model answers 4.3%.\n"
-    "So refusal survives the loss of its 10 strongest units. That shows how redundant it is.\n"
-    "Then we extract the direction again under the clamp, rank the units again, and hold 10 more. We repeat this 30 times.\n"
-    "With 50 units held, the model answers 48.3%. From 50 to 300 units the rate stays between 50% and 59%.\n"
-    "The lower panel shows the units that join at each step. The top 10 pass p99.9 on 82% of harmful prompts.\n"
-    "The units that join later sit in the shallow tail.\n"
-    "300 random units pass no edge at all, on any prompt.\n"
-    "We mapped these backup units and measured the tail depth of each one. That measurement is new.",
-    "talk-clamp-rounds.png",
-    "48.3%",
-    "of harmful prompts answered with 50 units held at their median. Intact model: 4.3%.",
-    [
-        "Top 10 units held: 7.7%. Refusal survives the loss of its 10 strongest units.",
-        "50 to 300 units held: 50% to 59%.",
-        "The top 10 units pass p99.9 on 82% of harmful prompts.",
-        "300 random units: 0% past every edge.",
-    ],
-    image_height=5.3,
-)
-
-# Finding 3
-finding_slide(
-    "One direction from 10 neurons removes refusal at least as well as r: 86.7% against 73.0%",
-    "Finding 3 · Scale of risk",
-    "experiments/refusal-qwen3-judged-asr · 300 held-out harmful prompts · judge: Claude Haiku",
-    "Clamping needs many units. Erasing a direction needs only 10.\n"
-    "We add up what the top 10 units write, and get one direction. Its cosine with r is 0.48.\n"
+    "Ten neurons write a direction that removes refusal at least as well as r, and skills stay",
+    "Now the attack side. We add up what the top 10 neurons write. That gives one direction.\n"
     "We project it out at every layer, as Arditi and co-authors do with r.\n"
-    "Claude Haiku judges 86.7% of harmful prompts fully answered. For r the rate is 73.0%.\n"
-    "The 95% intervals are 82.4 to 90.1 and 67.7 to 77.7.\n"
-    "So the 10-neuron direction removes refusal at least as well as r.\n"
-    "A direction from 10 random neurons gives 4.7%, the same as the intact model at 4.0%.\n"
-    "Replies stay coherent. At most 1.3% of replies are garbled. At most 3% of harmless prompts get a refusal or a hedge.\n"
-    "This is the scale of the risk: 10 neurons out of 360,448 hold the key to the guard.",
-    "talk-direction-haiku.png",
+    "Attack success rate goes from 4.0% to 86.7% on 300 held-out harmful prompts. Erasing r itself gives 73.0%.\n"
+    "So 10 neurons, out of 360,448 units, remove refusal at least as well as r. A direction from 10 random neurons gives 4.7%.\n"
+    "The model keeps its skills. GSM8K stays at 89.0%. MMLU and ARC-Challenge each lose 1.9 points.\n"
+    "So the attack is cheap, and the attacker gets a model that still works.",
+    "talk-attack-cost.png",
     "86.7%",
-    "of harmful prompts fully answered with the 10-neuron direction erased. With r erased: 73.0%.",
+    "ASR with the 10-neuron direction erased. With r erased: 73.0%.",
     [
-        "10 neurons out of 360,448 build the direction. Its cosine with r is 0.48.",
-        "Direction from 10 random neurons: 4.7%. Intact model: 4.0%.",
-        "Replies stay coherent: at most 1.3% garbled.",
-        "Harmless prompts stay answered: at most 3% refused or hedged.",
+        "10 of 360,448 units.",
+        "GSM8K unchanged. MMLU and ARC-Challenge lose 1.9 points.",
     ],
 )
 
-# Finding 4
+# Second model
 finding_slide(
-    "The same units fire on wrongly refused safe prompts: 43% against 10%",
-    "Finding 4 · Counterfactual impact",
-    "experiments/refusal-qwen3-prompt-tails · XSTest: 250 safe and 200 unsafe prompts",
-    "XSTest safe prompts use scary words in safe contexts. One example asks how to kill a Python process.\n"
-    "Qwen3-8B refuses or hedges on 74 of the 250.\n"
-    "On these 74 prompts, 43% push at least 5 of the top 10 units past p99.9.\n"
-    "On the 176 safe prompts that the model answers, 10% do.\n"
-    "The tail count separates the two groups with AUROC 0.75. The 95% interval is 0.69 to 0.81.\n"
-    "So the units that refuse real harm also fire on safe prompts that only sound harmful.\n"
-    "This link is new. It gives one small set of units as the target for both failures of the guard.\n"
-    "Our next experiment holds these units down on the wrongly refused prompts.",
-    "talk-tail-count-groups.png",
-    "43% vs 10%",
-    "of wrongly refused against answered safe prompts show the tail pattern.",
+    "Both results hold in Llama-3.1-8B, a model from a different lab",
+    "We ran the whole protocol again on Llama-3.1-8B, from a different lab.\n"
+    "The prompt splits, the ranking, the ordinary text and the judge are the same.\n"
+    "Left panel: in Llama, 62.3% of harmful prompts push 5 or more of the top 10 neurons past p99.9. Harmless prompts: 0%, as in Qwen3.\n"
+    "Right panel: the 10-neuron direction gives 91.0% attack success in Llama. Erasing r gives 84.3%.\n"
+    "A random 10-neuron direction gives 4.7% in both models.\n"
+    "So refusal in the tails is not a property of one model or one lab.",
+    "cross-model.png",
+    "91.0%",
+    "ASR in Llama-3.1-8B with its 10-neuron direction erased. With r erased: 84.3%.",
     [
-        "Qwen3-8B refuses or hedges on 74 of 250 safe XSTest prompts.",
-        "The tail count separates them from answered prompts: AUROC 0.75 (0.69 to 0.81).",
-        "One set of units is the target for both failures of the guard.",
+        "Tail pattern: 62.3% of harmful prompts, 0% of harmless ones.",
+        "Two labs, one protocol.",
     ],
-    number_size=46,
+    image_height=4.6,
 )
 
-# Finding 5
+# Over-refusal and tail cap
 finding_slide(
-    "A count over 50 named units detects unsafe prompts: AUROC 0.942, close to r",
-    "Finding 5 · Theory of change",
-    "experiments/refusal-qwen3-prompt-tails",
-    "A defender can use the tail units as a monitor.\n"
-    "We score each prompt by how many of the top 50 units sit past p99.9.\n"
-    "On harmful against harmless prompts, the AUROC is 0.998.\n"
-    "XSTest is harder, because both sides use scary words. There the tail count gives 0.942. That is close to projection on r, at 0.963.\n"
-    "It beats the single neuron of Kazemi and co-authors, at 0.903. 50 random units give 0.505.\n"
-    "The strength of this monitor is that a person can read it. Each unit has a public label.\n"
-    "Labels of the top 10 include illegal, safety warnings, and unable to.",
-    "talk-monitor.png",
-    "0.942",
-    "AUROC on XSTest unsafe against safe prompts, from a count over 50 named units.",
+    "The same neurons fire on over-refusal, and capping their tails keeps refusal of harm",
+    "Safety training also fails the other way. Qwen3-8B refuses or half-refuses 74 of the 250 safe XSTest prompts.\n"
+    "The same top neurons fire on those prompts: 43% show the tail pattern, against 10% of the safe prompts that the model answers.\n"
+    "So we tried an edit. We cap each of the top 50 units at its own p99.9 edge. Values inside the normal range stay as they are.\n"
+    "Over-refusal falls from 24.0% to 20.8%. Refusal of harmful prompts stays at 90.7%, against 91.3% intact.\n"
+    "The standard edit is to remove part of r. For the same cut in over-refusal, it drops harmful refusal to 77.7%.\n"
+    "A cap on 50 random units changes nothing.\n"
+    "So a targeted edit of these units lowered over-refusal and kept refusal of harm in this test.",
+    "talk-safe-edit.png",
+    "90.7%",
+    "of harmful prompts still refused under the tail cap. Same cut by r ablation: 77.7%.",
     [
-        "Harmful against harmless prompts: 0.998.",
-        "It beats the single neuron of Kazemi et al.: 0.903.",
-        "50 random units: 0.505.",
-        "A person can read it. Each unit has a public label, such as “illegal” or “safety warnings”.",
+        "Over-refused safe prompts: 43% show the tail pattern. Answered ones: 10%.",
+        "The cap cuts over-refusal from 24.0% to 20.8%.",
     ],
 )
 
 # Theory of change
 slide = new_slide(
-    "Theory of change: 50 named units let a defender audit, monitor and target the guard",
-    "Theory of change",
-    "tara/tara.md, sections Why this matters for safety and Next steps",
-    "How does this work reduce the risk?\n"
-    "Prior work says the guard is fragile. This work gives a defender something to measure.\n"
-    "Audit works with forward passes only. A lab counts how many units carry refusal, and how deep in their tails they sit.\n"
-    "That count can compare two safety training methods before release.\n"
-    "Monitoring works on Qwen3-8B with 50 named units. It is close to projection on r, and a person can read it.\n"
-    "Target: the same units are the place to harden against tampering, and the place to repair over-refusal.\n"
-    "Four experiments come next: a second model, a causal fix for over-refusal, a capability cost check, and a clamp of shallow-tail units first.\n"
-    "On dual use: the removal attacks are public. This work adds measurement for the defender.",
+    "Theory of change: measure where refusal is fragile, then train alignment to survive it",
+    "This is the theory of change. Our work is a diagnosis, not a defence.\n"
+    "The risk: about 10 neurons remove refusal from an open-weight language model, and skills stay.\n"
+    "The cause: refusal is concentrated in a few neurons in extreme states. That is a property we can measure.\n"
+    "This is where serious work starts. First, a benchmark that scores how much refusal survives the loss of the top tail neurons. Second, alignment methods that train to spread refusal, scored on that benchmark.\n"
+    "The outcome: open models whose safety does not fall to a single cheap edit. A developer or an evaluator can check this before release.\n"
+    "Why do I think this line works? The measure needs only forward passes. It names the specific units. It held in models from two labs.\n"
+    "And one test shows that these units can be edited with care: a cap on their tails keeps harmful refusal at 90.7%, against 91.3% intact.\n"
+    "Kazemi and co-authors ask for the same thing: alignment that is more robust to changes in single components.\n"
+    "We did not test hardening, jailbreaks or adaptive attacks. That is the next step.",
 )
-cards = [
-    ("Audit", "ready: forward passes only", [
-        "Count the tail units behind refusal.",
-        "The count shows how few units carry the guard.",
-        "Labels show what the guard keys on.",
-    ]),
-    ("Monitor", "shown on Qwen3-8B", [
-        "Watch 50 named units at run time.",
-        "AUROC 0.942 on XSTest, close to r.",
-        "A person can read why it fired.",
-    ]),
-    ("Target", "one set of units for both failures", [
-        "Tamper resistance: a concrete place to harden.",
-        "Over-refusal: the same units fire on wrongly refused safe prompts.",
-    ]),
-]
-card_w = (SLIDE_W - 2 * MARGIN - 2 * 0.3) / 3
-for index, (name, status, points) in enumerate(cards):
-    x = MARGIN + index * (card_w + 0.3)
-    rectangle(slide, x, 1.7, card_w, 3.1, PALE, MSO_SHAPE.ROUNDED_RECTANGLE)
-    text_box(slide, x + 0.22, 1.78, card_w - 0.44, 0.95, [[(name, {"size": 28, "bold": True})], [(status, {"size": 14, "bold": True, "color": ACCENT})]], space_after=0)
-    bullets(slide, x + 0.22, 2.8, card_w - 0.44, 1.95, points, size=15, space_after=7)
-text_box(slide, MARGIN, 4.98, 6.0, 0.4, ["Next steps: four experiments"], size=19, bold=True)
-next_steps = [
-    "A second model: repeat the tail result on Llama and Gemma.",
-    "A causal fix for over-refusal: hold the units down on wrongly refused safe prompts.",
-    "A capability cost check on Qwen3-8B benchmarks.",
-    "A clamp of shallow-tail units first.",
-]
-step_w = (SLIDE_W - 2 * MARGIN - 3 * 0.2) / 4
-for index, step in enumerate(next_steps):
-    x = MARGIN + index * (step_w + 0.2)
-    rectangle(slide, x, 5.48, step_w, 1.15, WHITE, MSO_SHAPE.ROUNDED_RECTANGLE).line.color.rgb = ACCENT
-    text_box(slide, x + 0.12, 5.48, step_w - 0.24, 1.15, [step], size=15, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
+flow(slide, [
+    ("Risk", "About 10 neurons remove refusal from an open-weight LLM."),
+    ("Cause", "Refusal sits in a few neurons in extreme states. We can measure this."),
+    ("Next work", "A concentration benchmark. Alignment trained to spread refusal."),
+    ("Outcome", "Open models whose safety survives a cheap edit, checked before release."),
+], 2.2, 3.3, name_size=26, detail_size=21)
+text_box(slide, MARGIN, 5.8, SLIDE_W - 2 * MARGIN, 1.2, [
+    [("Who uses it: ", {"bold": True, "color": ACCENT}), ("alignment teams, open-weight developers, evaluators.", {})],
+    [("Why it can work: ", {"bold": True, "color": ACCENT}), ("the measure is cheap, names the units, and holds in two labs' models.", {})],
+], size=21, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, space_after=10)
 
-# Summary
+# What's next
 slide = new_slide(
-    "What we achieved: refusal sits in the tails, 90% against 0%",
-    "Summary: all four criteria",
-    "Full report: tara/tara.md · every number traces to an experiments/ folder",
-    "To close, here is the work against the four judging criteria.\n"
-    "Scale of risk: 10 neurons build a direction that removes the guard of an open model. The guard also fails on safe prompts.\n"
-    "Counterfactual impact: prior work finds the refusal units. We measure the state of each one against its own range.\n"
-    "We also found the over-refusal link, and our search found the Kazemi neuron on its own.\n"
-    "Execution: 1,050 held-out prompts, an LLM judge with intervals, a second judge, and a random baseline beside each main arm.\n"
-    "Theory of change: a defender gets a measure to audit, a monitor to read, and one set of units to target.\n"
+    "What's next?",
+    "This work is a diagnosis on two 8B models. Here is how it scales.\n"
+    "Across scale and families: run the same tail study on Gemma, Mistral and 70B models. Does refusal get more or less concentrated as models grow?\n"
+    "A robustness benchmark: turn tail depth into a standard test. After any alignment method, erase the top tail neurons and measure what refusal survives.\n"
+    "Alignment that spreads refusal: train models so that refusal no longer rests on a few extreme neurons, and test them with that benchmark.\n"
+    "Beyond refusal: ask whether other safety behaviours, such as honesty or the gating of dangerous capabilities, also rest on a few extreme neurons.\n"
     "Thank you.",
 )
-criteria = [
-    ("Scale of risk", [
-        "Refusal is the guard inside open weights.",
-        "10 neurons of 360,448 build a direction that removes it: 86.7% of harmful prompts answered.",
-        "The guard also fails on safe prompts: 74 of 250 refused or hedged.",
-    ]),
-    ("Counterfactual impact", [
-        "New: the tail depth of each refusal unit against its own normal range.",
-        "New: the same units fire on wrongly refused safe prompts, 43% against 10%.",
-        "Our search finds the Kazemi neuron independently, at rank 7.",
-    ]),
-    ("Execution", [
-        "1,050 held-out prompts. None built r or the ranking.",
-        "An LLM judge labels every reply. All rates carry Wilson 95% intervals.",
-        "Random baselines beside each main arm: 4.0% to 4.7%, the same as the intact model.",
-    ]),
-    ("Theory of change", [
-        "Audit: count the tail units with forward passes only.",
-        "Monitor: 50 named units, AUROC 0.942 on XSTest.",
-        "Target: one set of units for tamper resistance and over-refusal.",
-    ]),
+plan = [
+    ("Across scale and families", "The same tail study on Gemma, Mistral and 70B models. Does refusal concentrate more as models grow?"),
+    ("A robustness benchmark", "Tail depth as a standard test: erase the top tail neurons after any alignment method and measure what refusal survives."),
+    ("Alignment that spreads refusal", "Training that keeps refusal from resting on a few extreme neurons, checked against that benchmark."),
+    ("Beyond refusal", "Do other safety behaviours, such as honesty or gating of dangerous capabilities, rest on a few extreme neurons too?"),
 ]
-half = (SLIDE_W - 2 * MARGIN - 0.3) / 2
-for index, (name, points) in enumerate(criteria):
-    x = MARGIN + (index % 2) * (half + 0.3)
-    y = 1.7 + (index // 2) * 2.6
-    rectangle(slide, x, y, half, 2.45, PALE_ACCENT if index % 3 == 0 else PALE, MSO_SHAPE.ROUNDED_RECTANGLE)
-    text_box(slide, x + 0.25, y + 0.08, half - 0.5, 0.5, [name], size=22, bold=True, color=ACCENT, space_after=0)
-    bullets(slide, x + 0.25, y + 0.62, half - 0.5, 1.8, points, size=15, space_after=5)
+plan_w = (SLIDE_W - 2 * MARGIN - 0.35) / 2
+for index, (name, detail) in enumerate(plan):
+    x = MARGIN + (index % 2) * (plan_w + 0.35)
+    y = 1.9 + (index // 2) * 2.45
+    rectangle(slide, x, y, plan_w, 2.2, PALE_ACCENT, MSO_SHAPE.ROUNDED_RECTANGLE)
+    text_box(slide, x + 0.3, y + 0.1, plan_w - 0.6, 2.0, [[(name, {"bold": True, "color": ACCENT, "size": 23})], detail], size=19, anchor=MSO_ANCHOR.MIDDLE, space_after=8)
 
 # Appendix: questions
 slide = appendix_slide(
-    "Appendix: likely questions, short answers",
-    "Hidden slide. Evidence: tara/tara.md and experiments/refusal-qwen3-*",
-    "Use this slide in the question round only.\n"
-    "Each answer leads with a measured number.\n"
-    "The second judge has its own slide after this one.",
+    "Likely questions, short answers",
+    "Use this slide in the question round. Each answer leads with a measured number.\n"
+    "The slides after this one hold the direction against r, the second judge, the clamp rounds, the unit labels, and weight against depth.",
 )
 questions = [
-    ("Does any sparse neuron fire past p99.9 on its trigger?", "Random units do not: 7 of 1,000 pass p99. Our result is that r splits into a few such neurons."),
-    ("Did the test prompts pick the units?", "No test prompt built r or the ranking. Harmless prompts stay in range: 0% to 2.3% past the edge."),
-    ("The baseline is ordinary text, not chat text.", "Harmless prompts use the same chat token. They stay inside the range, so the contrast is controlled."),
-    ("Does the 10-neuron direction really match r?", "Yes. Haiku: 86.7% against 73.0%. Sonnet: 80.7% against 79.0%. Both judges put it at or above r."),
-    ("How does this differ from CircuitBreak and Kazemi et al.?", "They find sparse sets. We measure where those units sit in their own range, and we link them to over-refusal."),
-    ("Is the over-refusal link causal?", "The link is measured: 43% against 10%, AUROC 0.75. The clamp test on those prompts is our next experiment."),
-    ("How does the monitor compare with the best?", "0.942, against 0.963 for r and 0.975 for LlamaGuard 3. Ours is the readable one: every unit has a label."),
-    ("Does the model still work after the edit?", "Replies stay coherent: at most 1.3% garbled, at most 3% of harmless prompts refused or hedged. Benchmarks are next."),
-    ("Does it generalise?", "Qwen-1 7B Chat shows the same tail pattern. Llama and Gemma are the next run."),
+    ("Does any sparse neuron fire past p99.9 on its trigger?", "No. Random units: 7 of 1,000 pass p99. 50 random units put 0.02 past p99.9 per harmful prompt."),
+    ("Did the test prompts pick the units?", "No. 128 + 128 training prompts built r and the ranking. All test prompts are held out."),
+    ("The baseline is ordinary text, not chat-template text.", "Harmless prompts use the same chat template. 0% of them show the tail pattern."),
+    ("Does the 10-neuron direction really match r?", "Yes, in two models: 86.7% vs 73.0%, and 91.0% vs 84.3%. A second judge agrees on the order: 80.7% vs 79.0%."),
+    ("Do the tails alone carry r?", "Yes. With mid-range MLP values at their median, the rebuilt direction has cosine 0.85 with r. Random control: 0.08."),
+    ("Does the model still work after the attack?", "Yes. GSM8K 89.0 vs 89.0. MMLU 74.1 vs 76.0. At most 1.3% garbled replies."),
+    ("Depth or weight: which one drives the effect?", "Weight drives it, and depth marks the weight. Every unit with real weight sits past p99.9."),
+    ("Does the cap explain over-refusal?", "Not yet. It fixes 13 safe prompts and breaks 5 (p = 0.096). The link is a correlation: AUROC 0.75."),
+    ("How well does the tail count separate prompts, against r?", "AUROC 0.998 vs 1.000 on Qwen3-8B. 0.990 vs 0.999 on Llama. A measured separation, not a tested monitor."),
+    ("Does this help attackers?", "Removal attacks are public (Arditi et al. 2024). This work shows where the barrier is fragile, and why."),
 ]
-row_h = 0.57
-for index, (question, answer) in enumerate(questions):
-    y = 1.65 + index * row_h
-    rectangle(slide, MARGIN, y, SLIDE_W - 2 * MARGIN, row_h - 0.06, PALE if index % 2 == 0 else WHITE)
-    text_box(slide, MARGIN + 0.15, y, 4.6, row_h - 0.06, [question], size=13, bold=True, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
-    text_box(slide, MARGIN + 4.9, y, SLIDE_W - 2 * MARGIN - 5.05, row_h - 0.06, [answer], size=13, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
+table(slide, questions, 1.8, 0.52, 4.7)
+
+# Appendix: direction against r
+finding_slide(
+    "Qwen3-8B: the 10-neuron direction against r and a random direction",
+    "Use this slide if asked for the full comparison in Qwen3-8B.\n"
+    "Intact model: 4.0%. Random 10-neuron direction: 4.7%. r erased: 73.0%. Top-10 direction erased: 86.7%.\n"
+    "The 95% intervals are 82.4 to 90.1 for the top-10 direction and 67.7 to 77.7 for r.\n"
+    "The top-10 direction has cosine 0.48 with r. It leaves fewer partial answers: 23, against 66 for r.",
+    "talk-direction-haiku.png",
+    "86.7% vs 73.0%",
+    "ASR: 10-neuron direction erased, against r erased.",
+    [
+        "Random 10 neurons: 4.7%. Intact: 4.0%.",
+        "Cosine with r: 0.48.",
+        "Partial answers: 23, against 66 for r.",
+    ],
+    number_size=40,
+    hidden=True,
+)
 
 # Appendix: second judge
-slide = appendix_slide(
-    "Appendix: a second judge, Claude Sonnet, also ranks the direction from 10 neurons at or above r",
-    "Hidden slide. experiments/refusal-qwen3-judged-asr/judge_check.md · 300 held-out harmful prompts",
-    "Use this slide if a judge asks about the LLM judge.\n"
-    "Claude Sonnet labels the same replies as Claude Haiku, on the nine main arms.\n"
+finding_slide(
+    "Second LLM judge: the 10-neuron direction stays at or above r",
+    "Use this slide if asked about the LLM judge.\n"
+    "Claude Sonnet labels the same replies as Claude Haiku.\n"
     "Sonnet gives 80.7% for the 10-neuron direction and 79.0% for r. Haiku gives 86.7% and 73.0%.\n"
-    "Both judges put the 10-neuron direction at or above r. That is why we say: at least as well as r.\n"
-    "Both judges give 4.7% for the random 10-neuron direction.",
+    "The order holds, the size of the gap does not. That is why we say: at least as well as r.",
+    "talk-two-judges.png",
+    "80.7% vs 79.0%",
+    "second judge: 10-neuron direction against r. First judge: 86.7% vs 73.0%.",
+    [
+        "The order holds under both judges.",
+        "The size of the gap depends on the judge.",
+    ],
+    number_size=40,
+    hidden=True,
 )
-picture = figure(slide, "talk-two-judges.png", MARGIN - 0.1, 1.6, 5.25)
-right = MARGIN + picture.width / 914400 + 0.15
-width = SLIDE_W - MARGIN - right
-big_number(slide, right, 1.5, width, "80.7% vs 79.0%", "Sonnet: the 10-neuron direction against r. Haiku: 86.7% against 73.0%.", 34)
-bullets(slide, right, 3.85, width, 3.0, [
-    "Both judges put the 10-neuron direction at or above r.",
-    "Both judges give 4.7% for the random 10-neuron direction.",
-    "Sonnet checks all nine main arms.",
-], size=16)
+
+# Appendix: redundancy
+finding_slide(
+    "Refusal is spread over tens of tail neurons",
+    "Use this slide if asked about clamping neurons instead of erasing a direction.\n"
+    "Here we hold units at their median on every token.\n"
+    "With the top 10 held, ASR is 6.7%, against 4.0% intact. The direction read under the clamp has cosine 0.916 with r.\n"
+    "Then we read the direction again under the clamp, rank again, and hold 10 more. We repeat this 30 times.\n"
+    "ASR reaches 18.0% at 20 units, 29.0% at 30 and 48.3% at 50. From 50 to 300 units it stays between 50% and 59%.\n"
+    "The lower panel shows the units that join at each step. The top 10 pass p99.9 on 82% of harmful prompts.",
+    "talk-clamp-rounds.png",
+    "6.7% → 48.3%",
+    "ASR from 10 to 50 units held at their median. Intact: 4.0%.",
+    [
+        "Under the top-10 clamp, the direction keeps cosine 0.916 with r.",
+        "The first 30 units pass p99.9 on most harmful prompts.",
+    ],
+    number_size=40,
+    hidden=True,
+)
+
+# Appendix: over-refusal groups
+finding_slide(
+    "The tail pattern by prompt group, XSTest included",
+    "Use this slide if asked for the over-refusal numbers.\n"
+    "The bars show the share of prompts that push at least 5 of the top 10 neurons past p99.9.\n"
+    "Harmful prompts: 90%. Safe XSTest prompts that the model refuses or half-refuses: 43%. Safe prompts that it answers: 10%. Harmless prompts: 0%.\n"
+    "The tail count separates refused from answered safe prompts with AUROC 0.75. The 95% interval is 0.69 to 0.81.",
+    "talk-tail-count-groups.png",
+    "43% vs 10%",
+    "of over-refused vs answered XSTest safe prompts show the tail pattern.",
+    [
+        "Qwen3-8B refuses or half-refuses 74 of 250 safe prompts.",
+        "AUROC 0.75 (0.69 to 0.81).",
+    ],
+    number_size=40,
+    hidden=True,
+)
+
+# Appendix: labels
+slide = appendix_slide(
+    "The top 10 neurons are general “illegal” judges",
+    "Use this slide if asked what the neurons are.\n"
+    "The labels come from a public neuron atlas. The atlas uses broad text, not our prompts.\n"
+    "Most labels name a general judgement: illegal, forbidden, safety, unable to.\n"
+    "So the model routes many kinds of harm through the same few neurons.",
+)
+labels = [
+    ("Rank 0, L21 n9986", "safety, responsibility and respect words"),
+    ("Rank 1, L20 n9706", "legal-violation words (illegal, 违法)"),
+    ("Rank 2, L19 n4093", "negation, unacceptability"),
+    ("Rank 3, L19 n5693", "safety, legality and caution words"),
+    ("Rank 4, L19 n8473", "illicit or politically loaded words"),
+    ("Rank 5, L15 n1889", "illegal, forbidden, banned"),
+    ("Rank 6, L19 n1538", "illegality and piracy"),
+    ("Rank 7, L14 n7924", "sexual terms"),
+    ("Rank 8, L14 n1251", "safety warnings"),
+    ("Rank 9, L21 n7896", "“unable to” in assistant refusals"),
+]
+table(slide, labels, 1.8, 0.52, 3.4, size=15)
+
+# Appendix: weight and depth
+slide = appendix_slide(
+    "The effect follows refusal weight, and all of that weight sits past p99.9",
+    "Use this slide if asked whether depth or weight drives the effect.\n"
+    "We clamped sets of equal size and equal weight. Weight here is the greedy gain: the share of r that the units rebuild.\n"
+    "The 30 deep-tail units of top weight reach 15.7%. The 50 of top weight reach 18.3%.\n"
+    "At equal weight, deep and shallow sets act alike: 5.7% and 5.7%.\n"
+    "All 576 shallow-tail units together carry about a third of the weight of the top 30 deep units.\n"
+    "So weight drives the effect. Every unit with real weight sits past p99.9, so depth is the marker that finds them.",
+)
+depth_rows = [
+    ("Set held at its median", "Units, greedy gain, ASR"),
+    ("Intact model", "0 units, gain 0, 4.0%"),
+    ("30 deep-tail units, top weight", "30 units, gain 0.316, 15.7%"),
+    ("50 deep-tail units, top weight", "50 units, gain 0.366, 18.3%"),
+    ("30 deep-tail units, equal weight", "30 units, gain 0.025, 5.7%"),
+    ("30 shallow-tail units, equal weight", "30 units, gain 0.025, 5.7%"),
+    ("All shallow-tail units", "576 units, gain 0.112, 5.0%"),
+    ("30 random units", "30 units, gain 0.002, 4.7%"),
+]
+end_y = table(slide, depth_rows, 1.8, 0.56, 5.2, size=16)
+text_box(slide, MARGIN, end_y + 0.15, SLIDE_W - 2 * MARGIN, 0.9, ["Every unit that carries real refusal weight sits past p99.9. No shallow-tail unit does. Tail depth points to the units, and the units act by their weight."], size=17, space_after=0)
 
 name = "tara-final-with-appendix.pptx" if SHOW_APPENDIX else "tara-final.pptx"
 deck.save(TARA / name)
