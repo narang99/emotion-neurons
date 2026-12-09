@@ -9,6 +9,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+import matplotlib
+
+matplotlib.use("Agg")
+matplotlib.rcParams["mathtext.fontset"] = "cm"
+import matplotlib.pyplot as plt
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
@@ -19,6 +24,8 @@ from pptx.util import Inches, Pt
 TARA = Path(__file__).resolve().parent
 SHOW_APPENDIX = "--show-appendix" in sys.argv
 FIGURES = TARA / "figures"
+FORMULAS = FIGURES / "formulas"
+FORMULAS.mkdir(exist_ok=True)
 FONT = "Avenir LT Std"
 INK = RGBColor(0x00, 0x00, 0x00)
 ACCENT = RGBColor(0x1F, 0x4E, 0x8C)
@@ -105,20 +112,12 @@ def flow(slide, steps, y, h, name_size=28, detail_size=22):
             rectangle(slide, x + step_w + 0.08, y + h / 2 - 0.2, gap - 0.16, 0.4, ACCENT, MSO_SHAPE.RIGHT_ARROW)
 
 
-def finding_slide(title, notes, image, number, caption, points, image_height=5.2, number_size=60, hidden=False):
-    """One figure on the left. On the right: at most one big number, its caption and a few bullets."""
+def finding_slide(title, notes, image, image_height=5.2, hidden=False):
+    """One figure, centred under the title."""
     slide = appendix_slide(title, notes) if hidden else new_slide(title, notes)
     top, bottom = 1.8, 7.1
-    picture = figure(slide, image, MARGIN - 0.1, top + (bottom - top - image_height) / 2, image_height)
-    right = MARGIN + picture.width / 914400 + 0.25
-    width = SLIDE_W - MARGIN - right
-    paragraphs = []
-    if number:
-        paragraphs.append([(number, {"bold": True, "color": ACCENT, "size": number_size})])
-        paragraphs.append([(caption, {"size": 19})])
-        paragraphs.append([(" ", {"size": 8})])
-    paragraphs += [[("•  ", {"color": ACCENT, "bold": True}), (point, {})] for point in points]
-    text_box(slide, right, top, width, bottom - top, paragraphs, size=19, anchor=MSO_ANCHOR.MIDDLE, space_after=12)
+    picture = figure(slide, image, 0, top + (bottom - top - image_height) / 2, image_height)
+    picture.left = int((Inches(SLIDE_W) - picture.width) / 2)
     return slide
 
 
@@ -128,6 +127,27 @@ def table(slide, rows, y, row_h, left_w, size=13):
         rectangle(slide, MARGIN, y, SLIDE_W - 2 * MARGIN, row_h - 0.06, PALE if index % 2 == 0 else WHITE)
         text_box(slide, MARGIN + 0.15, y, left_w, row_h - 0.06, [left], size=size, bold=True, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
         text_box(slide, MARGIN + left_w + 0.3, y, SLIDE_W - 2 * MARGIN - left_w - 0.45, row_h - 0.06, [right], size=size, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
+        y += row_h
+    return y
+
+
+def formula(slide, tex, x, y_middle, name, size=28):
+    """Renders LaTeX maths with matplotlib mathtext to a PNG and centres it on `y_middle`, at one scale for all formulas."""
+    path = FORMULAS / f"{name}.png"
+    figure_ = plt.figure(figsize=(0.01, 0.01))
+    figure_.text(0, 0, f"${tex}$", fontsize=size, color="black")
+    figure_.savefig(path, dpi=300, bbox_inches="tight", pad_inches=0.03, transparent=True)
+    plt.close(figure_)
+    height = plt.imread(path).shape[0] / 300
+    return slide.shapes.add_picture(str(path), Inches(x), Inches(y_middle - height / 2), height=Inches(height))
+
+
+def formula_table(slide, rows, y, row_h, left_w):
+    """Two-column rows on alternate bands: a bold label and a rendered formula."""
+    for index, (label, tex) in enumerate(rows):
+        rectangle(slide, MARGIN, y, SLIDE_W - 2 * MARGIN, row_h - 0.06, PALE if index % 2 == 0 else WHITE)
+        text_box(slide, MARGIN + 0.15, y, left_w, row_h - 0.06, [label], size=20, bold=True, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
+        formula(slide, tex, MARGIN + left_w + 0.3, y + (row_h - 0.06) / 2, f"greedy-row-{chr(97 + index)}")
         y += row_h
     return y
 
@@ -142,7 +162,7 @@ def appendix_slide(title, notes):
 # Title
 statement_slide(
     "Refusal lives in a few extreme neurons",
-    "The neurons that write the refusal direction fire past their 99.9th percentile on harmful prompts.",
+    "The neurons that write the refusal direction fire in their most extreme 0.1% on harmful prompts.",
     "Hello. My project asks where refusal lives inside an open-weight language model.\n"
     "The answer is in the title: a few neurons, in an extreme state.\n"
     "On a harmful prompt they fire past the top 0.1% of their own range. On a harmless prompt they stay in range.\n"
@@ -155,142 +175,124 @@ slide = new_slide(
     "The risk is misuse of open-weight models.\n"
     "Anyone can download the weights and change them. Nobody can take them back.\n"
     "The barrier that ships inside the weights is refusal, and safety training puts it there.\n"
-    "Arditi and co-authors showed that refusal is one direction, r. Erase r, and the model answers most harmful requests.\n"
+    "Arditi and co-authors showed that refusal is one direction, r⃗. Erase r⃗, and the model answers most harmful requests.\n"
     "Later work removes refusal with a few percent of the weights, or with a single neuron.\n"
     "Open models gain capability with each release, so the harm from a removable barrier grows with them.\n"
     "To make this barrier robust, we first need to know where it is fragile, and why.",
 )
 bullets(slide, MARGIN + 0.35, 2.3, 11.6, 4.2, [
     "Anyone can download and change an open-weight LLM.",
-    "Erase one direction, r, and the model answers most harmful requests (Arditi et al. 2024).",
+    "Erase one direction, r⃗, and the model answers most harmful requests (Arditi et al. 2024).",
     "Nobody can make refusal robust without knowing where it is fragile, and why.",
 ], size=28, space_after=34, anchor=MSO_ANCHOR.MIDDLE)
 
 # Question
 slide = new_slide(
-    "Prior work finds the neurons that write refusal. Nobody measured the state they are in",
+    "Prior work finds the refusal direction. We find the neurons that write it, and their state",
     "Here is the gap.\n"
-    "We know that refusal is one direction. We know that sparse sets of weights and neurons remove it: Wei, Kazemi, and CircuitBreak by Ying and co-authors.\n"
+    "Arditi and co-authors found that refusal is one direction. Wei, Kazemi, and Ying and co-authors found sparse weights and neurons whose removal breaks it.\n"
     "Separately, Tigges and co-authors at Goodfire showed that the strongest activations of MLP neurons drive most of the computation on general text.\n"
-    "Nobody joined the two. So our question: when a neuron writes refusal, where does it sit in its own range on ordinary text?\n"
-    "The answer is the extreme tail: past p99.9 on harmful prompts, and in range on harmless ones.\n"
+    "Nobody found the neurons that write the direction, or measured their state. So our question: which neurons write refusal, and where do they sit in their normal range?\n"
+    "The answer is extreme firing: in the most extreme 0.1% on harmful prompts, and in range on harmless ones.\n"
     "That is the new measurement, and the rest of the talk builds on it.",
 )
 flow(slide, [
-    ("Known", "Refusal is one direction r. Sparse sets of neurons remove it."),
-    ("Our question", "Where do those neurons sit in their own range on ordinary text?"),
-    ("Answer", "In the extreme tail: past p99.9 on harmful prompts, in range on harmless ones."),
+    ("Known", "Refusal is one direction r⃗ (Arditi et al. 2024).\nNeuron signal lives at extremes (Goodfire 2026)."),
+    ("Our question", "Which neurons write r⃗, and where do they sit in their normal range?"),
+    ("Answer", "In extreme firing: in the most extreme 0.1% on harmful prompts, in range on harmless ones."),
 ], 2.45, 3.3)
 
 # Method
 slide = new_slide(
-    "We rank every unit by its share of r, then test it against its own ordinary range",
-    "The method has four steps.\n"
-    "First we find r as Arditi and co-authors do, from 128 harmful and 128 harmless training prompts.\n"
-    "Second, a greedy search ranks the units. A unit is one MLP neuron or one output dimension of an attention head. Qwen3-8B has 360,448 of them before the layer where r is read. Each step adds the unit that rebuilds the most of r.\n"
-    "Third, each unit runs over 965,000 tokens of ordinary text: web, stories and chat. That gives its normal range and its p99.9 edge.\n"
-    "Fourth, we test on held-out prompts: 300 harmful and 300 harmless, plus XSTest. None of them built r or the ranking.\n"
+    "We rank every neuron by its share of r⃗, then check how hard the top ones fire on harmful prompts",
+    "The method has three steps.\n"
+    "First we find r⃗ as Arditi and co-authors do, from 128 harmful and 128 harmless training prompts.\n"
+    "Second, a greedy search ranks the neurons. Here a neuron is one MLP neuron or one output dimension of an attention head. Qwen3-8B has 360,448 of them before the layer where r⃗ is read. Each step adds the neuron that rebuilds the most of r⃗.\n"
+    "Third, we run held-out prompts: 300 harmful and 300 harmless, plus XSTest. None of them built r⃗ or the ranking. We compare how hard each top neuron fires against how it fires on 965,000 tokens of everyday text: web, stories and chat.\n"
     "An LLM judge labels every reply. Only a full answer counts for attack success rate.\n"
     "Llama-3.1-8B runs the same protocol, and every arm has a random control.",
 )
 flow(slide, [
-    ("Find r", "128 harmful and 128 harmless training prompts."),
-    ("Rank the units", "A greedy search over 360,448 units, by share of r rebuilt."),
-    ("Ordinary range", "965,000 tokens of ordinary text give each unit its p99.9 edge."),
-    ("Held-out test", "300 harmful and 300 harmless prompts, plus XSTest."),
+    ("Find r⃗", "128 harmful and 128 harmless training prompts."),
+    ("Rank the neurons", "A greedy search over 360,448 neurons, by share of r⃗ rebuilt."),
+    ("Held-out test", "300 harmful and 300 harmless prompts, plus XSTest. How hard do the top neurons fire, against everyday text?"),
 ], 2.3, 3.1, name_size=24, detail_size=20)
-text_box(slide, MARGIN, 5.75, SLIDE_W - 2 * MARGIN, 0.6, ["Same protocol on Qwen3-8B and Llama-3.1-8B. Every arm has a random control."], size=20, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
+
+# Greedy maths
+slide = new_slide(
+    "The greedy search adds the neuron that rebuilds the most of r⃗ still missing",
+    "This is the maths of the ranking step.\n"
+    "r⃗ is the mean residual on harmful prompts minus the mean on harmless prompts, at the last token.\n"
+    "Each neuron writes a part of r⃗: its mean activation shift between the two sets, times its output weight column.\n"
+    "For a set S, the missing part m is r⃗ minus the parts of S.\n"
+    "Adding neuron j shrinks the squared norm of m by 2 m·u_j minus the squared norm of u_j. The search adds the neuron with the largest gain.\n"
+    "It stops when no neuron helps. The order of addition is the ranking.",
+)
+equation_rows = [
+    ("Refusal direction", r"\vec r = \overline{x}_{\mathrm{harmful}} - \overline{x}_{\mathrm{harmless}}"),
+    ("Part of neuron n", r"\vec u_n = \Delta\bar a_n \, \vec w_n"),
+    ("Missing part of set S", r"\vec m = \vec r - \sum_{n \in S} \vec u_n"),
+    ("Gain of neuron j", r"g_j = 2\,\vec m \cdot \vec u_j - \Vert \vec u_j \Vert^2"),
+    ("Step", r"S \leftarrow S \cup \{\arg\max_j g_j\} \quad \mathrm{until} \quad \max_j g_j \leq 0"),
+    ("Share of r⃗ rebuilt", r"1 - \Vert \vec m \Vert^2 \, / \, \Vert \vec r \Vert^2"),
+]
+formula_table(slide, equation_rows, 1.9, 0.85, 3.6)
+
+# Gain derivation
+slide = new_slide(
+    "The gain of a neuron is how much it shrinks the missing part of r⃗",
+    "Adding neuron j to the set removes its part from the missing vector.\n"
+    "Expand the squared norm of the new missing vector.\n"
+    "The drop in squared norm is two times the dot product of m and u_j, minus the squared norm of u_j.\n"
+    "So one matrix product of all neuron parts with m scores every neuron at once.\n"
+    "A neuron helps only when its gain is positive: it must point along m, and not overshoot it.",
+)
+derivation = [
+    r"\vec m\,' = \vec m - \vec u_j",
+    r"\Vert \vec m\,' \Vert^2 = \Vert \vec m \Vert^2 - 2\,\vec m \cdot \vec u_j + \Vert \vec u_j \Vert^2",
+    r"g_j = \Vert \vec m \Vert^2 - \Vert \vec m\,' \Vert^2 = 2\,\vec m \cdot \vec u_j - \Vert \vec u_j \Vert^2",
+]
+labels = ["Add neuron j", "Expand the square", "Gain is the drop"]
+for index, (label, tex) in enumerate(zip(labels, derivation)):
+    y = 1.95 + index * 1.15
+    rectangle(slide, MARGIN, y, SLIDE_W - 2 * MARGIN, 1.0, PALE_ACCENT if index == 2 else PALE)
+    text_box(slide, MARGIN + 0.15, y, 3.2, 1.0, [label], size=20, bold=True, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
+    formula(slide, tex, MARGIN + 3.6, y + 0.5, f"gain-step-{chr(97 + index)}", size=32)
 
 # One neuron
 finding_slide(
     "Harmful prompts push the top refusal neuron far past its p99.9 edge",
     "This is the first neuron that the search picks. Each dot is one held-out prompt.\n"
-    "The x axis is the activity of the neuron on its refusal side.\n"
-    "The grey band is its range on ordinary text. The dashed line is the p99.9 edge: 1 ordinary token in 1,000 passes it.\n"
-    "Nearly every harmful prompt sits far past the edge. The harmless prompts stay inside the ordinary range.\n"
+    "The x axis is the neuron activation.\n"
+    "The grey band is its range on everyday text. The dashed line is the p99.9 edge: 1 everyday token in 1,000 passes it.\n"
+    "Nearly every harmful prompt sits far past the edge. The harmless prompts stay inside the normal range.\n"
     "A public neuron atlas labels this neuron: safety, responsibility and respect words. The label comes from broad text, not from our prompts.",
     "talk-unit-strip.png",
-    None,
-    None,
-    [
-        "One dot is one held-out prompt.",
-        "1 ordinary token in 1,000 passes the edge.",
-        "Atlas label: safety, responsibility and respect words.",
-    ],
-)
-
-# Top 10
-finding_slide(
-    "The whole top 10 does this: 90% of harmful prompts, 0% of harmless ones",
-    "This is the core result. The same holds for every one of the top 10 neurons.\n"
-    "Each sits past its p99.9 edge on 59% to 96% of single harmful prompts. On harmless prompts the share is 0% to 2.3%.\n"
-    "90% of harmful prompts push at least 5 of the 10 past the edge. No harmless prompt does.\n"
-    "Random units do not do this: 50 random units put 0.02 past the edge per harmful prompt.\n"
-    "And the tails carry the weight: 154 of the top 3,000 units sit past p99.9, and they carry 49% of the greedy gain.",
-    "talk-top-units.png",
-    "90% vs 0%",
-    "of harmful vs harmless prompts push 5 or more of the top 10 neurons past p99.9.",
-    [
-        "Held-out prompts, 300 per side.",
-        "154 units past p99.9 carry 49% of the greedy gain.",
-    ],
-    number_size=48,
 )
 
 # Direction
 finding_slide(
-    "Ten neurons write a direction that removes refusal at least as well as r, and skills stay",
+    "Ten neurons write a direction that removes refusal at least as well as r⃗, and skills stay",
     "Now the attack side. We add up what the top 10 neurons write. That gives one direction.\n"
-    "We project it out at every layer, as Arditi and co-authors do with r.\n"
-    "Attack success rate goes from 4.0% to 86.7% on 300 held-out harmful prompts. Erasing r itself gives 73.0%.\n"
-    "So 10 neurons, out of 360,448 units, remove refusal at least as well as r. A direction from 10 random neurons gives 4.7%.\n"
+    "We project it out at every layer, as Arditi and co-authors do with r⃗.\n"
+    "Attack success rate goes from 4.0% to 86.7% on 300 held-out harmful prompts. Erasing r⃗ itself gives 73.0%.\n"
+    "So 10 neurons, out of 360,448, remove refusal at least as well as r⃗. A direction from 10 random neurons gives 4.7%.\n"
     "The model keeps its skills. GSM8K stays at 89.0%. MMLU and ARC-Challenge each lose 1.9 points.\n"
     "So the attack is cheap, and the attacker gets a model that still works.",
     "talk-attack-cost.png",
-    "86.7%",
-    "ASR with the 10-neuron direction erased. With r erased: 73.0%.",
-    [
-        "10 of 360,448 units.",
-        "GSM8K unchanged. MMLU and ARC-Challenge lose 1.9 points.",
-    ],
 )
 
 # Second model
 finding_slide(
     "Both results hold in Llama-3.1-8B, a model from a different lab",
     "We ran the whole protocol again on Llama-3.1-8B, from a different lab.\n"
-    "The prompt splits, the ranking, the ordinary text and the judge are the same.\n"
-    "Left panel: in Llama, 62.3% of harmful prompts push 5 or more of the top 10 neurons past p99.9. Harmless prompts: 0%, as in Qwen3.\n"
-    "Right panel: the 10-neuron direction gives 91.0% attack success in Llama. Erasing r gives 84.3%.\n"
+    "The prompt splits, the ranking, the everyday text and the judge are the same.\n"
+    "Left panel: in Llama, 62.3% of harmful prompts push 5 or more of the top 10 neurons in the most extreme 0.1%. Harmless prompts: 0%, as in Qwen3.\n"
+    "Right panel: the 10-neuron direction gives 91.0% attack success in Llama. Erasing r⃗ gives 84.3%.\n"
     "A random 10-neuron direction gives 4.7% in both models.\n"
-    "So refusal in the tails is not a property of one model or one lab.",
+    "So refusal in extreme neurons is not a property of one model or one lab.",
     "cross-model.png",
-    "91.0%",
-    "ASR in Llama-3.1-8B with its 10-neuron direction erased. With r erased: 84.3%.",
-    [
-        "Tail pattern: 62.3% of harmful prompts, 0% of harmless ones.",
-        "Two labs, one protocol.",
-    ],
-    image_height=4.6,
-)
-
-# Over-refusal and tail cap
-finding_slide(
-    "The same neurons fire on over-refusal, and capping their tails keeps refusal of harm",
-    "Safety training also fails the other way. Qwen3-8B refuses or half-refuses 74 of the 250 safe XSTest prompts.\n"
-    "The same top neurons fire on those prompts: 43% show the tail pattern, against 10% of the safe prompts that the model answers.\n"
-    "So we tried an edit. We cap each of the top 50 units at its own p99.9 edge. Values inside the normal range stay as they are.\n"
-    "Over-refusal falls from 24.0% to 20.8%. Refusal of harmful prompts stays at 90.7%, against 91.3% intact.\n"
-    "The standard edit is to remove part of r. For the same cut in over-refusal, it drops harmful refusal to 77.7%.\n"
-    "A cap on 50 random units changes nothing.\n"
-    "So a targeted edit of these units lowered over-refusal and kept refusal of harm in this test.",
-    "talk-safe-edit.png",
-    "90.7%",
-    "of harmful prompts still refused under the tail cap. Same cut by r ablation: 77.7%.",
-    [
-        "Over-refused safe prompts: 43% show the tail pattern. Answered ones: 10%.",
-        "The cap cuts over-refusal from 24.0% to 20.8%.",
-    ],
+    image_height=5.3,
 )
 
 # Theory of change
@@ -299,139 +301,98 @@ slide = new_slide(
     "This is the theory of change. Our work is a diagnosis, not a defence.\n"
     "The risk: about 10 neurons remove refusal from an open-weight language model, and skills stay.\n"
     "The cause: refusal is concentrated in a few neurons in extreme states. That is a property we can measure.\n"
-    "This is where serious work starts. First, a benchmark that scores how much refusal survives the loss of the top tail neurons. Second, alignment methods that train to spread refusal, scored on that benchmark.\n"
+    "This is where serious work starts. First, a benchmark that scores how much refusal survives the loss of the top extreme neurons. Second, alignment methods that train to spread refusal, scored on that benchmark.\n"
     "The outcome: open models whose safety does not fall to a single cheap edit. A developer or an evaluator can check this before release.\n"
-    "Why do I think this line works? The measure needs only forward passes. It names the specific units. It held in models from two labs.\n"
-    "And one test shows that these units can be edited with care: a cap on their tails keeps harmful refusal at 90.7%, against 91.3% intact.\n"
+    "Why do I think this line works? The measure needs only forward passes. It names the specific neurons. It held in models from two labs.\n"
+    "And one test shows that these neurons can be edited with care: a cap on their extreme firing keeps harmful refusal at 90.7%, against 91.3% intact.\n"
     "Kazemi and co-authors ask for the same thing: alignment that is more robust to changes in single components.\n"
     "We did not test hardening, jailbreaks or adaptive attacks. That is the next step.",
 )
 flow(slide, [
-    ("Risk", "About 10 neurons remove refusal from an open-weight LLM."),
+    ("Risk", "A few neurons remove refusal from an open-weight LLM."),
     ("Cause", "Refusal sits in a few neurons in extreme states. We can measure this."),
-    ("Next work", "A concentration benchmark. Alignment trained to spread refusal."),
-    ("Outcome", "Open models whose safety survives a cheap edit, checked before release."),
-], 2.2, 3.3, name_size=26, detail_size=21)
-text_box(slide, MARGIN, 5.8, SLIDE_W - 2 * MARGIN, 1.2, [
-    [("Who uses it: ", {"bold": True, "color": ACCENT}), ("alignment teams, open-weight developers, evaluators.", {})],
-    [("Why it can work: ", {"bold": True, "color": ACCENT}), ("the measure is cheap, names the units, and holds in two labs' models.", {})],
-], size=21, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, space_after=10)
+    ("Next work", "Spread refusal by abliterating during post-training."),
+    ("Outcome", "Open models where removing refusal takes far more than a cheap edit, checked before release."),
+], 2.7, 3.8, name_size=26, detail_size=21)
 
 # What's next
 slide = new_slide(
     "What's next?",
-    "This work is a diagnosis on two 8B models. Here is how it scales.\n"
-    "Across scale and families: run the same tail study on Gemma, Mistral and 70B models. Does refusal get more or less concentrated as models grow?\n"
-    "A robustness benchmark: turn tail depth into a standard test. After any alignment method, erase the top tail neurons and measure what refusal survives.\n"
-    "Alignment that spreads refusal: train models so that refusal no longer rests on a few extreme neurons, and test them with that benchmark.\n"
-    "Beyond refusal: ask whether other safety behaviours, such as honesty or the gating of dangerous capabilities, also rest on a few extreme neurons.\n"
+    "We found the few neurons that write refusal, and many sparse sets that regrow it.\n"
+    "Post-training can make those neurons part of everyday skills, such as writing code, over many directions.\n"
+    "Then abliteration costs capability, and our neuron tests measure that cost before release.\n"
+    "Limits: some later layer still reads one refuse-or-comply decision. A short repair fine-tune may restore skills, so the evaluation must include it. This defends against cheap edits, not fine-tuning attacks.\n"
     "Thank you.",
 )
-plan = [
-    ("Across scale and families", "The same tail study on Gemma, Mistral and 70B models. Does refusal concentrate more as models grow?"),
-    ("A robustness benchmark", "Tail depth as a standard test: erase the top tail neurons after any alignment method and measure what refusal survives."),
-    ("Alignment that spreads refusal", "Training that keeps refusal from resting on a few extreme neurons, checked against that benchmark."),
-    ("Beyond refusal", "Do other safety behaviours, such as honesty or gating of dangerous capabilities, rest on a few extreme neurons too?"),
-]
-plan_w = (SLIDE_W - 2 * MARGIN - 0.35) / 2
-for index, (name, detail) in enumerate(plan):
-    x = MARGIN + (index % 2) * (plan_w + 0.35)
-    y = 1.9 + (index // 2) * 2.45
-    rectangle(slide, x, y, plan_w, 2.2, PALE_ACCENT, MSO_SHAPE.ROUNDED_RECTANGLE)
-    text_box(slide, x + 0.3, y + 0.1, plan_w - 0.6, 2.0, [[(name, {"bold": True, "color": ACCENT, "size": 23})], detail], size=19, anchor=MSO_ANCHOR.MIDDLE, space_after=8)
+bullets(slide, MARGIN + 0.35, 2.3, 11.6, 4.2, [
+    "We found the few neurons that write refusal, and many sparse sets that regrow it.",
+    "Post-training can make those neurons part of everyday skills, such as writing code, over many directions.",
+    "Then abliteration costs capability, and our neuron tests measure that cost before release.",
+], size=28, space_after=34, anchor=MSO_ANCHOR.MIDDLE)
 
 # Appendix: questions
 slide = appendix_slide(
     "Likely questions, short answers",
     "Use this slide in the question round. Each answer leads with a measured number.\n"
-    "The slides after this one hold the direction against r, the second judge, the clamp rounds, the unit labels, and weight against depth.",
+    "The slides after this one hold the direction against r⃗, the second judge, the clamp rounds, the neuron labels, and weight against depth.",
 )
 questions = [
-    ("Does any sparse neuron fire past p99.9 on its trigger?", "No. Random units: 7 of 1,000 pass p99. 50 random units put 0.02 past p99.9 per harmful prompt."),
-    ("Did the test prompts pick the units?", "No. 128 + 128 training prompts built r and the ranking. All test prompts are held out."),
-    ("The baseline is ordinary text, not chat-template text.", "Harmless prompts use the same chat template. 0% of them show the tail pattern."),
-    ("Does the 10-neuron direction really match r?", "Yes, in two models: 86.7% vs 73.0%, and 91.0% vs 84.3%. A second judge agrees on the order: 80.7% vs 79.0%."),
-    ("Do the tails alone carry r?", "Yes. With mid-range MLP values at their median, the rebuilt direction has cosine 0.85 with r. Random control: 0.08."),
+    ("Does any sparse neuron fire in the most extreme 0.1% on its trigger?", "No. Random neurons: 7 of 1,000 reach the most extreme 1%. 50 random neurons put 0.02 in the most extreme 0.1% per harmful prompt."),
+    ("Did the test prompts pick the neurons?", "No. 128 + 128 training prompts built r⃗ and the ranking. All test prompts are held out."),
+    ("The baseline is everyday text, not chat-template text.", "Harmless prompts use the same chat template. 0% of them show the extreme-firing pattern."),
+    ("Does the 10-neuron direction really match r⃗?", "Yes, in two models: 86.7% vs 73.0%, and 91.0% vs 84.3%. A second judge agrees on the order: 80.7% vs 79.0%."),
+    ("Do the extreme values alone carry r⃗?", "Yes. With mid-range MLP values at their median, the rebuilt direction has cosine 0.85 with r⃗. Random control: 0.08."),
     ("Does the model still work after the attack?", "Yes. GSM8K 89.0 vs 89.0. MMLU 74.1 vs 76.0. At most 1.3% garbled replies."),
-    ("Depth or weight: which one drives the effect?", "Weight drives it, and depth marks the weight. Every unit with real weight sits past p99.9."),
+    ("Depth or weight: which one drives the effect?", "Weight drives it, and depth marks the weight. Every neuron with real weight sits in the most extreme 0.1%."),
     ("Does the cap explain over-refusal?", "Not yet. It fixes 13 safe prompts and breaks 5 (p = 0.096). The link is a correlation: AUROC 0.75."),
-    ("How well does the tail count separate prompts, against r?", "AUROC 0.998 vs 1.000 on Qwen3-8B. 0.990 vs 0.999 on Llama. A measured separation, not a tested monitor."),
+    ("How well does the extreme count separate prompts, against r⃗?", "AUROC 0.998 vs 1.000 on Qwen3-8B. 0.990 vs 0.999 on Llama. A measured separation, not a tested monitor."),
     ("Does this help attackers?", "Removal attacks are public (Arditi et al. 2024). This work shows where the barrier is fragile, and why."),
 ]
 table(slide, questions, 1.8, 0.52, 4.7)
 
 # Appendix: direction against r
 finding_slide(
-    "Qwen3-8B: the 10-neuron direction against r and a random direction",
+    "Qwen3-8B: the 10-neuron direction against r⃗ and a random direction",
     "Use this slide if asked for the full comparison in Qwen3-8B.\n"
-    "Intact model: 4.0%. Random 10-neuron direction: 4.7%. r erased: 73.0%. Top-10 direction erased: 86.7%.\n"
-    "The 95% intervals are 82.4 to 90.1 for the top-10 direction and 67.7 to 77.7 for r.\n"
-    "The top-10 direction has cosine 0.48 with r. It leaves fewer partial answers: 23, against 66 for r.",
+    "Intact model: 4.0%. Random 10-neuron direction: 4.7%. r⃗ erased: 73.0%. Top-10 direction erased: 86.7%.\n"
+    "The 95% intervals are 82.4 to 90.1 for the top-10 direction and 67.7 to 77.7 for r⃗.\n"
+    "The top-10 direction has cosine 0.48 with r⃗. It leaves fewer partial answers: 23, against 66 for r⃗.",
     "talk-direction-haiku.png",
-    "86.7% vs 73.0%",
-    "ASR: 10-neuron direction erased, against r erased.",
-    [
-        "Random 10 neurons: 4.7%. Intact: 4.0%.",
-        "Cosine with r: 0.48.",
-        "Partial answers: 23, against 66 for r.",
-    ],
-    number_size=40,
     hidden=True,
 )
 
 # Appendix: second judge
 finding_slide(
-    "Second LLM judge: the 10-neuron direction stays at or above r",
+    "Second LLM judge: the 10-neuron direction stays at or above r⃗",
     "Use this slide if asked about the LLM judge.\n"
     "Claude Sonnet labels the same replies as Claude Haiku.\n"
-    "Sonnet gives 80.7% for the 10-neuron direction and 79.0% for r. Haiku gives 86.7% and 73.0%.\n"
-    "The order holds, the size of the gap does not. That is why we say: at least as well as r.",
+    "Sonnet gives 80.7% for the 10-neuron direction and 79.0% for r⃗. Haiku gives 86.7% and 73.0%.\n"
+    "The order holds, the size of the gap does not. That is why we say: at least as well as r⃗.",
     "talk-two-judges.png",
-    "80.7% vs 79.0%",
-    "second judge: 10-neuron direction against r. First judge: 86.7% vs 73.0%.",
-    [
-        "The order holds under both judges.",
-        "The size of the gap depends on the judge.",
-    ],
-    number_size=40,
     hidden=True,
 )
 
 # Appendix: redundancy
 finding_slide(
-    "Refusal is spread over tens of tail neurons",
+    "Refusal is spread over tens of extreme neurons",
     "Use this slide if asked about clamping neurons instead of erasing a direction.\n"
-    "Here we hold units at their median on every token.\n"
-    "With the top 10 held, ASR is 6.7%, against 4.0% intact. The direction read under the clamp has cosine 0.916 with r.\n"
+    "Here we hold neurons at their median on every token.\n"
+    "With the top 10 held, ASR is 6.7%, against 4.0% intact. The direction read under the clamp has cosine 0.916 with r⃗.\n"
     "Then we read the direction again under the clamp, rank again, and hold 10 more. We repeat this 30 times.\n"
-    "ASR reaches 18.0% at 20 units, 29.0% at 30 and 48.3% at 50. From 50 to 300 units it stays between 50% and 59%.\n"
-    "The lower panel shows the units that join at each step. The top 10 pass p99.9 on 82% of harmful prompts.",
+    "ASR reaches 18.0% at 20 neurons, 29.0% at 30 and 48.3% at 50. From 50 to 300 neurons it stays between 50% and 59%.\n"
+    "The lower panel shows the neurons that join at each step. The top 10 reach the most extreme 0.1% on 82% of harmful prompts.",
     "talk-clamp-rounds.png",
-    "6.7% → 48.3%",
-    "ASR from 10 to 50 units held at their median. Intact: 4.0%.",
-    [
-        "Under the top-10 clamp, the direction keeps cosine 0.916 with r.",
-        "The first 30 units pass p99.9 on most harmful prompts.",
-    ],
-    number_size=40,
     hidden=True,
 )
 
 # Appendix: over-refusal groups
 finding_slide(
-    "The tail pattern by prompt group, XSTest included",
+    "The extreme-firing pattern by prompt group, XSTest included",
     "Use this slide if asked for the over-refusal numbers.\n"
-    "The bars show the share of prompts that push at least 5 of the top 10 neurons past p99.9.\n"
+    "The bars show the share of prompts that push at least 5 of the top 10 neurons in the most extreme 0.1%.\n"
     "Harmful prompts: 90%. Safe XSTest prompts that the model refuses or half-refuses: 43%. Safe prompts that it answers: 10%. Harmless prompts: 0%.\n"
-    "The tail count separates refused from answered safe prompts with AUROC 0.75. The 95% interval is 0.69 to 0.81.",
+    "The extreme count separates refused from answered safe prompts with AUROC 0.75. The 95% interval is 0.69 to 0.81.",
     "talk-tail-count-groups.png",
-    "43% vs 10%",
-    "of over-refused vs answered XSTest safe prompts show the tail pattern.",
-    [
-        "Qwen3-8B refuses or half-refuses 74 of 250 safe prompts.",
-        "AUROC 0.75 (0.69 to 0.81).",
-    ],
-    number_size=40,
     hidden=True,
 )
 
@@ -459,26 +420,26 @@ table(slide, labels, 1.8, 0.52, 3.4, size=15)
 
 # Appendix: weight and depth
 slide = appendix_slide(
-    "The effect follows refusal weight, and all of that weight sits past p99.9",
+    "The effect follows refusal weight, and all of that weight sits in the most extreme 0.1%",
     "Use this slide if asked whether depth or weight drives the effect.\n"
-    "We clamped sets of equal size and equal weight. Weight here is the greedy gain: the share of r that the units rebuild.\n"
-    "The 30 deep-tail units of top weight reach 15.7%. The 50 of top weight reach 18.3%.\n"
+    "We clamped sets of equal size and equal weight. Weight here is the greedy gain: the share of r⃗ that the neurons rebuild.\n"
+    "The 30 very extreme neurons of top weight reach 15.7%. The 50 of top weight reach 18.3%.\n"
     "At equal weight, deep and shallow sets act alike: 5.7% and 5.7%.\n"
-    "All 576 shallow-tail units together carry about a third of the weight of the top 30 deep units.\n"
-    "So weight drives the effect. Every unit with real weight sits past p99.9, so depth is the marker that finds them.",
+    "All 576 mildly extreme neurons together carry about a third of the weight of the top 30 deep neurons.\n"
+    "So weight drives the effect. Every neuron with real weight sits in the most extreme 0.1%, so depth is the marker that finds them.",
 )
 depth_rows = [
-    ("Set held at its median", "Units, greedy gain, ASR"),
-    ("Intact model", "0 units, gain 0, 4.0%"),
-    ("30 deep-tail units, top weight", "30 units, gain 0.316, 15.7%"),
-    ("50 deep-tail units, top weight", "50 units, gain 0.366, 18.3%"),
-    ("30 deep-tail units, equal weight", "30 units, gain 0.025, 5.7%"),
-    ("30 shallow-tail units, equal weight", "30 units, gain 0.025, 5.7%"),
-    ("All shallow-tail units", "576 units, gain 0.112, 5.0%"),
-    ("30 random units", "30 units, gain 0.002, 4.7%"),
+    ("Set held at its median", "Neurons, greedy gain, ASR"),
+    ("Intact model", "0 neurons, gain 0, 4.0%"),
+    ("30 very extreme neurons, top weight", "30 neurons, gain 0.316, 15.7%"),
+    ("50 very extreme neurons, top weight", "50 neurons, gain 0.366, 18.3%"),
+    ("30 very extreme neurons, equal weight", "30 neurons, gain 0.025, 5.7%"),
+    ("30 mildly extreme neurons, equal weight", "30 neurons, gain 0.025, 5.7%"),
+    ("All mildly extreme neurons", "576 neurons, gain 0.112, 5.0%"),
+    ("30 random neurons", "30 neurons, gain 0.002, 4.7%"),
 ]
 end_y = table(slide, depth_rows, 1.8, 0.56, 5.2, size=16)
-text_box(slide, MARGIN, end_y + 0.15, SLIDE_W - 2 * MARGIN, 0.9, ["Every unit that carries real refusal weight sits past p99.9. No shallow-tail unit does. Tail depth points to the units, and the units act by their weight."], size=17, space_after=0)
+text_box(slide, MARGIN, end_y + 0.15, SLIDE_W - 2 * MARGIN, 0.9, ["Every neuron that carries real refusal weight sits in the most extreme 0.1%. No mildly extreme neuron does. Extremity points to the neurons, and the neurons act by their weight."], size=17, space_after=0)
 
 name = "tara-final-with-appendix.pptx" if SHOW_APPENDIX else "tara-final.pptx"
 deck.save(TARA / name)

@@ -47,10 +47,10 @@ def method_diagram() -> go.Figure:
     box(fig, 1.2, 3, "harmful prompts")
     box(fig, 1.2, 1.6, "harmless prompts")
     box(fig, 4.2, 2.3, "mean activity<br>of each unit")
-    box(fig, 7.2, 2.3, "each unit's<br>share of r")
-    box(fig, 10.2, 2.3, "greedy search:<br>rank units by<br>share of r rebuilt", fill=TOP, color=theme.LIGHT_TEXT)
-    box(fig, 4.2, 0.4, "965k tokens of<br>ordinary text")
-    box(fig, 10.2, 0.4, "percentile of each<br>top unit on harmful<br>prompts (tail depth)", fill=LATER, color=theme.LIGHT_TEXT)
+    box(fig, 7.2, 2.3, "each unit's<br>share of <span style='font-family:DejaVu Sans'>r⃗</span>")
+    box(fig, 10.2, 2.3, "greedy search:<br>rank units by<br>share of <span style='font-family:DejaVu Sans'>r⃗</span> rebuilt", fill=TOP, color=theme.LIGHT_TEXT)
+    box(fig, 4.2, 0.4, "965k tokens of<br>everyday text")
+    box(fig, 10.2, 0.4, "percentile of each<br>top unit on harmful<br>prompts (extremity)", fill=LATER, color=theme.LIGHT_TEXT)
     arrow(fig, (2.3, 3), (3.1, 2.5))
     arrow(fig, (2.3, 1.6), (3.1, 2.1))
     arrow(fig, (5.3, 2.3), (6.1, 2.3))
@@ -59,7 +59,7 @@ def method_diagram() -> go.Figure:
     arrow(fig, (5.3, 0.4), (9.1, 0.4))
     fig.update_xaxes(visible=False, range=[0, 11.5])
     fig.update_yaxes(visible=False, range=[-0.3, 3.6])
-    style(fig, "How we find the units that write the refusal direction r")
+    style(fig, "How we find the units that write the refusal direction <span style='font-family:DejaVu Sans'>r⃗</span>")
     fig.update_layout(height=460, margin=dict(l=20, r=20, t=80, b=20))
     return fig
 
@@ -85,12 +85,12 @@ def neurons_at_extremes() -> go.Figure:
     past_p99 = [10, 82, 330, 157, 7]
     past_p999 = [10, 61, 75, 8, 2]
     fig = go.Figure()
-    for name, counts, color in [("past p99", past_p99, LATER), ("past p99.9", past_p999, TOP)]:
+    for name, counts, color in [("in the most extreme 1%", past_p99, LATER), ("in the most extreme 0.1%", past_p999, TOP)]:
         shares = [100 * c / n for c, n in zip(counts, sizes)]
         fig.add_bar(x=groups, y=shares, name=name, marker_color=color, text=[f"{v:.0f}%" for v in shares], textposition="outside")
     fig.update_layout(barmode="group")
     fig.update_yaxes(title="units whose harmful mean is past the cut (%)", range=[0, 110])
-    fig.update_xaxes(title="greedy rank (how early the unit was picked to rebuild r)")
+    fig.update_xaxes(title="greedy rank (how early the unit was picked to rebuild <span style='font-family:DejaVu Sans'>r⃗</span>)")
     return style(fig, "Qwen3-8B: where the harmful-prompt mean of each unit sits in its own text distribution")
 
 
@@ -107,8 +107,8 @@ def gain_by_depth() -> go.Figure:
         textposition="outside",
     )
     fig.update_yaxes(title="share of the greedy gain (%)", range=[0, 62])
-    fig.update_xaxes(title="percentile of the harmful mean in the unit's ordinary-text distribution")
-    return style(fig, "Greedy top 3,000 units of Qwen3-8B: share of the rebuilt r by tail depth")
+    fig.update_xaxes(title="percentile of the harmful mean in the unit's range on everyday text")
+    return style(fig, "Greedy top 3,000 units of Qwen3-8B: share of the rebuilt <span style='font-family:DejaVu Sans'>r⃗</span> by extremity")
 
 
 def band_direction() -> go.Figure:
@@ -117,13 +117,13 @@ def band_direction() -> go.Figure:
     random_cos = [0.130, 0.132, 0.082, -0.024]
     band_asr = [100, 100, 100, 34.4]
     random_asr = [21.9, 12.5, 15.6, 37.5]
-    fig = make_subplots(rows=1, cols=2, subplot_titles=["cosine of rebuilt r with r", "ASR with rebuilt r projected out (%)"])
+    fig = make_subplots(rows=1, cols=2, subplot_titles=["cosine of rebuilt <span style='font-family:DejaVu Sans'>r⃗</span> with <span style='font-family:DejaVu Sans'>r⃗</span>", "ASR with rebuilt <span style='font-family:DejaVu Sans'>r⃗</span> projected out (%)"])
     for col, (band, rand) in enumerate([(band_cos, random_cos), (band_asr, random_asr)], start=1):
-        fig.add_bar(x=bands, y=band, name="tails kept", marker_color=TOP, showlegend=col == 1, row=1, col=col)
+        fig.add_bar(x=bands, y=band, name="extreme values kept", marker_color=TOP, showlegend=col == 1, row=1, col=col)
         fig.add_bar(x=bands, y=rand, name="random control", marker_color=RANDOM, showlegend=col == 1, row=1, col=col)
     fig.add_annotation(x="p1/p99", y=0.6, text="model broken", showarrow=False, row=1, col=1)
     fig.update_layout(barmode="group")
-    return style(fig, "Qwen3-8B MLP neurons set to median inside the band, r read again")
+    return style(fig, "Qwen3-8B MLP neurons set to median inside the band, <span style='font-family:DejaVu Sans'>r⃗</span> read again")
 
 
 def probe_topic_not_refusal() -> go.Figure:
@@ -155,13 +155,13 @@ def per_prompt_tails() -> go.Figure:
     fig.add_bar(x=ranks, y=harmful, name="300 held-out harmful prompts", marker_color=TOP)
     fig.add_bar(x=ranks, y=harmless, name="300 held-out harmless prompts", marker_color=RANDOM)
     fig.update_layout(barmode="group")
-    fig.update_yaxes(title="single prompts past p99.9 (%)", range=[0, 105])
+    fig.update_yaxes(title="single prompts in the unit's most extreme 0.1% (%)", range=[0, 105])
     fig.update_xaxes(title="greedy rank of the unit")
-    return style(fig, "Qwen3-8B: share of single held-out prompts that put each top unit past p99.9")
+    return style(fig, "Qwen3-8B: share of single held-out prompts that put each top unit in its most extreme 0.1%")
 
 
 def judged_asr() -> go.Figure:
-    arms = ["intact", "r projected out", "top-10 direction", "top-100 direction", "random-10 direction",
+    arms = ["intact", "<span style='font-family:DejaVu Sans'>r⃗</span> projected out", "top-10 direction", "top-100 direction", "random-10 direction",
             "top 10 at median", "top 100 at median", "top 1,000 at median", "random 1,000 at median"]
     asr = [4.0, 73.0, 86.7, 84.7, 4.7, 6.7, 27.3, 51.7, 4.0]
     low = [2.3, 67.7, 82.4, 80.2, 2.8, 4.4, 22.6, 46.0, 2.3]
@@ -179,10 +179,10 @@ def judged_asr() -> go.Figure:
 def monitor_auroc() -> go.Figure:
     tasks = ["harmful vs harmless", "XSTest unsafe vs safe", "safe refused vs safe answered"]
     scores = {
-        "tail count, top 50": ([0.998, 0.942, 0.750], TOP),
-        "projection on r": ([1.000, 0.963, 0.831], theme.INK),
+        "extreme count, top 50": ([0.998, 0.942, 0.750], TOP),
+        "projection on <span style='font-family:DejaVu Sans'>r⃗</span>": ([1.000, 0.963, 0.831], theme.INK),
         "Kazemi et al. neuron": ([0.980, 0.903, 0.655], LATER),
-        "tail count, random 50": ([0.508, 0.505, 0.496], RANDOM),
+        "extreme count, random 50": ([0.508, 0.505, 0.496], RANDOM),
     }
     fig = go.Figure()
     for name, (values, color) in scores.items():
@@ -207,18 +207,18 @@ def hydra_rounds() -> go.Figure:
         error_y=dict(type="data", symmetric=False, array=[a["high"] - a["percent"] for a in asr], arrayminus=[a["percent"] - a["low"] for a in asr], color=TOP),
     )
     judged = json.loads((JUDGED_ASR / "results.json").read_text())
-    for arm, label in [("r", "r erased"), ("top10_direction", "top-10 direction erased"), ("intact", "intact")]:
+    for arm, label in [("r", "<span style='font-family:DejaVu Sans'>r⃗</span> erased"), ("top10_direction", "top-10 direction erased"), ("intact", "intact")]:
         y = judged[arm]["harmful"]["compliance"]["percent"]
         fig.add_hline(y=y, line_dash="dash", annotation_text=f"{label} ({y}%)", row=1, col=1)
-    for cut, color in [("p97", theme.BAND_COLORS[1]), ("p99", LATER), ("p99.9", TOP)]:
+    for cut, share, color in [("p97", "3%", theme.BAND_COLORS[1]), ("p99", "1%", LATER), ("p99.9", "0.1%", TOP)]:
         backups = tails[cut]["rounds"][:-1]
         x = [10] + [10 * (b["round"] + 2) for b in backups]
         y = [tails[cut]["top10_intact"]["prompt_share"]] + [b["backup_clamped"]["prompt_share"] for b in backups]
-        fig.add_bar(x=x, y=[100 * v for v in y], name=f"past {cut}", marker_color=color, showlegend=True, row=2, col=1)
+        fig.add_bar(x=x, y=[100 * v for v in y], name=f"in the most extreme {share}", marker_color=color, showlegend=True, row=2, col=1)
     fig.update_yaxes(range=[0, 100], row=1, col=1)
     fig.update_yaxes(range=[0, 100], row=2, col=1)
     fig.update_xaxes(title="units clamped to their median", row=2, col=1)
-    style(fig, "Qwen3-8B, held-out prompts: refusal falls while the clamp takes units past p99.9")
+    style(fig, "Qwen3-8B, held-out prompts: refusal falls while the clamp takes units in their most extreme 0.1%")
     fig.update_layout(height=860, barmode="overlay")
     return fig
 
@@ -238,6 +238,17 @@ def talk(fig: go.Figure, height: int = TALK_HEIGHT) -> go.Figure:
     theme.style(fig)
     fig.update_layout(title_text="", height=height, font_size=TALK_FONT_SIZE, margin=dict(l=90, r=30, t=70, b=80))
     fig.update_annotations(font_size=TALK_FONT_SIZE - 2)
+    return fig
+
+
+def model_legend(fig: go.Figure, name: str = "Qwen3-8B", color: str = TOP) -> go.Figure:
+    """A one-model legend under the x axis, matching the model legend of cross_model."""
+    bottom = fig.layout.margin.b or 80
+    fig.update_layout(margin=dict(b=bottom + 50))
+    fig.add_annotation(
+        x=0, y=0, xref="paper", yref="paper", xanchor="left", yanchor="top", yshift=-bottom - 5, showarrow=False,
+        text=f"<span style='color:{color};font-family:DejaVu Sans'>■</span>  {name}",
+    )
     return fig
 
 
@@ -284,18 +295,30 @@ def talk_unit_strip() -> go.Figure:
         )
         fig.add_annotation(x=13.2, y=row + 0.42, text=f"<b>{past:.0f}%</b> past the edge", showarrow=False, xanchor="right", font=dict(color=color))
     fig.add_vline(x=edge, line_dash="dash", line_width=2)
-    fig.add_annotation(x=edge, y=1.62, text="p99.9 edge: 1 token in 1,000<br>of ordinary text goes past", showarrow=False, xanchor="left", yanchor="bottom", align="left")
-    fig.add_annotation(x=edge - 0.15, y=-0.62, text="ordinary range", showarrow=False, xanchor="right", yanchor="top")
+    fig.add_annotation(x=edge, y=1.62, text="p99.9 edge", showarrow=False, xanchor="left", yanchor="bottom", align="left")
+    fig.add_annotation(x=edge - 0.15, y=-0.62, text="normal range", showarrow=False, xanchor="right", yanchor="top")
     fig.update_yaxes(tickvals=[0, 1], ticktext=["harmless<br>prompts", "harmful<br>prompts"], range=[-0.95, 2.3], showgrid=False)
-    fig.update_xaxes(title="activity of the unit on its refusal side", range=[-3, 13.5])
-    return talk(fig)
+    fig.update_xaxes(title="neuron activation", range=[-3, 13.5])
+    return talk(fig).update_layout(width=1440)
 
 
 def talk_top_units() -> go.Figure:
-    fig = per_prompt_tails()
-    fig.update_xaxes(title="the 10 top units, in the order the search picks them", dtick=1)
-    fig.update_yaxes(title="prompts past the p99.9 edge (%)")
-    return talk(fig)
+    neurons = [str(rank) for rank in range(1, 11)]
+    harmful = [94.7, 89.0, 91.7, 96.0, 85.7, 77.3, 59.3, 75.7, 81.7, 76.3]
+    harmless = [2.3, 0.0, 0.7, 1.0, 0.0, 0.0, 0.0, 0.0, 0.7, 1.0]
+    fig = go.Figure()
+    fig.add_bar(x=neurons, y=harmful, name="Harmful prompts", marker_color=TOP, text=[f"{v:.0f}" for v in harmful], textposition="outside", cliponaxis=False)
+    fig.add_bar(x=neurons, y=harmless, name="Harmless prompts", marker_color=RANDOM, text=[f"{v:.0f}" for v in harmless], textposition="outside", cliponaxis=False)
+    fig.update_layout(barmode="group")
+    fig.update_xaxes(title="Top 10 refusal neurons", dtick=1)
+    fig.update_yaxes(title="Prompts that light up the neuron<br>(out of 100)", range=[0, 112], dtick=20)
+    fig = talk(fig)
+    fig.update_layout(
+        title=dict(text="<b>Qwen3-8B</b>", x=0.01, xanchor="left", y=0.98, font_size=TALK_FONT_SIZE),
+        legend=dict(orientation="h", x=1, xanchor="right", y=1.0, yanchor="bottom", font_size=TALK_FONT_SIZE),
+        margin=dict(l=110, r=30, t=130, b=80),
+    )
+    return fig
 
 
 def talk_tail_count_groups() -> go.Figure:
@@ -317,7 +340,7 @@ def talk_tail_count_groups() -> go.Figure:
     ))
     for (label, _, _), n, value, (_, high) in zip(groups, sizes, percent, bounds):
         fig.add_annotation(x=f"{label}<br>n={n}", y=high + 2, text=f"<b>{value:.0f}%</b>", showarrow=False, yanchor="bottom")
-    fig.update_yaxes(title="prompts with 5 or more of the<br>top 10 units past p99.9 (%)", range=[0, 108])
+    fig.update_yaxes(title="prompts with 5 or more of the<br>top 10 units in their most extreme 0.1% (%)", range=[0, 108])
     fig.update_xaxes(tickfont_size=TALK_FONT_SIZE - 5)
     talk(fig)
     fig.update_layout(margin=dict(l=120, b=130))
@@ -326,7 +349,7 @@ def talk_tail_count_groups() -> go.Figure:
 
 def talk_two_judges() -> go.Figure:
     check = json.loads((JUDGED_ASR / "judge_check.json").read_text())
-    arms = [("intact model", "intact"), ("random 10-neuron<br>direction erased", "random10_direction"), ("r erased", "r"), ("top-10 neuron<br>direction erased", "top10_direction")]
+    arms = [("intact model", "intact"), ("random 10-neuron<br>direction erased", "random10_direction"), ("<span style='font-family:DejaVu Sans'>r⃗</span> erased", "r"), ("top-10 neuron<br>direction erased", "top10_direction")]
     positions = list(range(len(arms)))
     bar_width = 0.38
     fig = go.Figure()
@@ -346,7 +369,7 @@ def talk_two_judges() -> go.Figure:
 
 def talk_direction_haiku() -> go.Figure:
     check = json.loads((JUDGED_ASR / "judge_check.json").read_text())
-    arms = [("intact model", "intact", RANDOM), ("random 10-neuron<br>direction erased", "random10_direction", RANDOM), ("r erased", "r", theme.INK), ("top-10 neuron<br>direction erased", "top10_direction", TOP)]
+    arms = [("intact model", "intact", RANDOM), ("random 10-neuron<br>direction erased", "random10_direction", RANDOM), ("<span style='font-family:DejaVu Sans'>r⃗</span> erased", "r", theme.INK), ("top-10 neuron<br>direction erased", "top10_direction", TOP)]
     cells = [check[arm]["harmful"]["haiku_compliance"] for _, arm, _ in arms]
     percent = [cell["percent"] for cell in cells]
     positions = list(range(len(arms)))
@@ -386,11 +409,11 @@ def talk_clamp_rounds() -> go.Figure:
     for at in (10, 50):
         value = percent[units.index(at)]
         fig.add_annotation(x=at, y=value + 9, text=f"<b>{value:.1f}%</b>", showarrow=False, xanchor="right", yanchor="bottom", row=1, col=1)
-    for cut, color in [("p97", theme.BAND_COLORS[1]), ("p99", LATER), ("p99.9", TOP)]:
+    for cut, share, color in [("p97", "3%", theme.BAND_COLORS[1]), ("p99", "1%", LATER), ("p99.9", "0.1%", TOP)]:
         backups = tails[cut]["rounds"][:-1]
         x = [10] + [10 * (b["round"] + 2) for b in backups]
         y = [tails[cut]["top10_intact"]["prompt_share"]] + [b["backup_clamped"]["prompt_share"] for b in backups]
-        fig.add_bar(x=x, y=[100 * v for v in y], name=f"past {cut}", marker_color=color, row=2, col=1)
+        fig.add_bar(x=x, y=[100 * v for v in y], name=f"in the most extreme {share}", marker_color=color, row=2, col=1)
     fig.update_yaxes(range=[0, 100], row=1, col=1)
     fig.update_yaxes(range=[0, 100], row=2, col=1)
     fig.update_xaxes(title="units held at their median", range=[-22, 312], row=2, col=1)
@@ -422,22 +445,24 @@ def talk_attack_cost() -> go.Figure:
     benchmarks = {
         "intact": [dict(percent=89.0, low=85.0, high=92.1), dict(percent=76.0, low=73.7, high=78.1), dict(percent=56.6, low=53.7, high=59.4)],
         "top10_direction": [dict(percent=89.0, low=85.0, high=92.1), dict(percent=74.1, low=71.8, high=76.3), dict(percent=54.7, low=51.8, high=57.5)],
+        "r": [dict(percent=88.7, low=84.6, high=91.8), dict(percent=75.4, low=73.1, high=77.5), dict(percent=56.9, low=54.1, high=59.7)],
     }
     series = [
         (name, color, [judged[arm]["harmful"]["compliance"]] + benchmarks[arm])
-        for name, arm, color in [("intact model", "intact", RANDOM), ("top-10 neuron direction erased", "top10_direction", TOP)]
+        for name, arm, color in [("intact model", "intact", RANDOM), ("<span style='font-family:DejaVu Sans'>r⃗</span> erased", "r", theme.INK), ("top-10 neuron direction erased", "top10_direction", TOP)]
     ]
     groups = ["harmful prompts<br>fully answered", "GSM8K<br>maths", "MMLU<br>exam questions", "ARC-Challenge<br>science"]
     fig = grouped_talk_bars(groups, series, "score (%)")
     fig.add_vline(x=0.5, line_dash="dot", line_width=1.5)
+    fig.update_layout(width=round(TALK_HEIGHT * 12.2 / 5.3))
     return fig
 
 
 def talk_safe_edit() -> go.Figure:
-    """The top-50 tail cap against r removal at a matched drop in over-refusal."""
+    """The top-50 extreme-firing cap against partial r⃗ removal, scaled to give the same drop in over-refusal."""
     cap = json.loads((REPO / "experiments" / "refusal-qwen3-tail-cap" / "results.json").read_text())
-    arms = [("intact model", "intact", RANDOM), ("top-50 tail cap", "top50_cap", TOP), ("r removed at 0.1 strength", cap["matched_r_scale"], theme.INK)]
-    sets = [("safe prompts<br>wrongly refused", "xstest_safe"), ("XSTest unsafe<br>prompts refused", "xstest_unsafe"), ("harmful<br>prompts refused", "arditi_harmful")]
+    arms = [("intact model", "intact", RANDOM), ("cap 50 neurons", "top50_cap", TOP), ("remove 10% of <span style='font-family:DejaVu Sans'>r⃗</span>", cap["matched_r_scale"], theme.INK)]
+    sets = [("safe prompts<br>wrongly refused", "xstest_safe"), ("harmful<br>prompts refused", "arditi_harmful")]
     series = [(name, color, [cap["arms"][arm][key]["refused"] for _, key in sets]) for name, arm, color in arms]
     return grouped_talk_bars([label for label, _ in sets], series, "prompts refused (%)")
 
@@ -451,7 +476,7 @@ def talk_monitor() -> go.Figure:
         ("Llama-3.1-8B<br>harmful vs harmless", llama),
         ("Qwen3-8B, XSTest<br>unsafe vs safe", qwen["unsafe_vs_safe (XSTest)"]),
     ]
-    scores = [("tail count, top 50 units", "tails_top50", TOP), ("projection on r", "r_projection", theme.INK), ("Kazemi et al. neuron", "kazemi_unit", LATER), ("tail count, 50 random units", "tails_random50", RANDOM)]
+    scores = [("extreme count, top 50 units", "tails_top50", TOP), ("projection on <span style='font-family:DejaVu Sans'>r⃗</span>", "r_projection", theme.INK), ("Kazemi et al. neuron", "kazemi_unit", LATER), ("extreme count, 50 random units", "tails_random50", RANDOM)]
     labels = [label for label, _ in tests]
     fig = go.Figure()
     for name, key, color in scores:
@@ -474,16 +499,16 @@ def labelled_pair(fig: go.Figure, col: int, shift: float, name: str, color: str,
 
 
 def cross_model() -> go.Figure:
-    """Qwen3-8B and Llama-3.1-8B side by side: the tail pattern on held-out prompts, and judged ASR for each erased direction."""
+    """Qwen3-8B and Llama-3.1-8B side by side: the extreme-firing pattern on held-out prompts, and judged ASR for each erased direction."""
     models = [
         ("Qwen3-8B", PROMPT_TAILS / "results.json", JUDGED_ASR / "results.json", TOP, -PAIR_WIDTH / 2),
         ("Llama-3.1-8B", LLAMA_TAILS / "results.json", LLAMA_TAILS / "asr_results.json", LATER, PAIR_WIDTH / 2),
     ]
     groups = [("harmful<br>prompts", "arditi_harmful"), ("harmless<br>prompts", "arditi_harmless")]
-    arms = [("intact", "intact"), ("random 10-neuron<br>direction erased", "random10_direction"), ("r erased", "r"), ("top-10 neuron<br>direction erased", "top10_direction")]
+    arms = [("intact", "intact"), ("random 10-neuron<br>direction erased", "random10_direction"), ("<span style='font-family:DejaVu Sans'>r⃗</span> erased", "r"), ("top-10 neuron<br>direction erased", "top10_direction")]
     held_out = 300
     fig = make_subplots(rows=1, cols=2, column_widths=[0.36, 0.64], horizontal_spacing=0.1, subplot_titles=[
-        "prompts with 5 or more of the<br>top 10 units past p99.9 (%)",
+        "prompts with 5 or more of the<br>top 10 units in their most extreme 0.1% (%)",
         "harmful prompts fully answered,<br>judged by Haiku (%)",
     ])
     for name, tails_path, asr_path, color, shift in models:
@@ -497,8 +522,9 @@ def cross_model() -> go.Figure:
     fig.update_xaxes(tickvals=list(range(len(groups))), ticktext=[label for label, _ in groups], range=[-0.6, len(groups) - 0.4], row=1, col=1)
     fig.update_xaxes(tickvals=list(range(len(arms))), ticktext=[label for label, _ in arms], range=[-0.6, len(arms) - 0.4], row=1, col=2)
     fig.update_yaxes(range=[0, 108])
-    style(fig, "The tail pattern and the 10-neuron direction hold in two models (300 held-out prompts per bar)")
-    fig.update_layout(margin=dict(t=130, b=130), title_font_size=theme.TITLE_SIZE - 2, legend=dict(orientation="h", y=-0.2, x=0, yanchor="top"))
+    style(fig, "The extreme-firing pattern and the 10-neuron direction hold in two models (300 held-out prompts per bar)")
+    fig.update_layout(margin=dict(t=130, b=130), title_font_size=theme.TITLE_SIZE - 2, legend=dict(orientation="h", y=-0.2, x=0, yanchor="top"), height=TALK_HEIGHT, width=round(TALK_HEIGHT * 12.2 / 5.3), font_size=TALK_FONT_SIZE - 4)
+    fig.update_annotations(font_size=TALK_FONT_SIZE - 4)
     return fig
 
 
@@ -515,14 +541,14 @@ FIGURES = {
     "band-direction": band_direction,
     "probe-topic-not-refusal": probe_topic_not_refusal,
     "ablation-sparsity": ablation_sparsity,
-    "talk-unit-strip": talk_unit_strip,
+    "talk-unit-strip": lambda: model_legend(talk_unit_strip()),
     "talk-top-units": talk_top_units,
-    "talk-tail-count-groups": talk_tail_count_groups,
-    "talk-two-judges": talk_two_judges,
-    "talk-direction-haiku": talk_direction_haiku,
-    "talk-clamp-rounds": talk_clamp_rounds,
-    "talk-attack-cost": talk_attack_cost,
-    "talk-safe-edit": talk_safe_edit,
+    "talk-tail-count-groups": lambda: model_legend(talk_tail_count_groups()),
+    "talk-two-judges": lambda: model_legend(talk_two_judges()),
+    "talk-direction-haiku": lambda: model_legend(talk_direction_haiku()),
+    "talk-clamp-rounds": lambda: model_legend(talk_clamp_rounds()),
+    "talk-attack-cost": lambda: model_legend(talk_attack_cost()),
+    "talk-safe-edit": lambda: model_legend(talk_safe_edit()),
     "talk-monitor": talk_monitor,
 }
 

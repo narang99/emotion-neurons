@@ -1,0 +1,16 @@
+atlas_config: experiments/refusal-qwen3-atlas/order.yaml
+orders: experiments/refusal-qwen3-atlas/order/orders.safetensors
+r_file: experiments/refusal-qwen3-atlas/refusal_qwen3/direction.safetensors
+thresholds_mlp: experiments/refusal-qwen3-band-direction/poles_qwen3_mlp/thresholds.safetensors
+thresholds_attn: experiments/refusal-qwen3-band-direction/poles_qwen3_attn/thresholds.safetensors
+clamp_value: p50
+prompts: experiments/refusal-qwen3-judged-asr/prompts.json
+k: 10
+random_seeds: 20
+bootstrap_draws: 2000
+listed_units: 30
+listed_heads: 10
+capture_batch_size: 16
+generation: {max_new_tokens: 128, batch_size: 64}
+runs: runs/refusal-qwen3-hydra-compensation
+seed: 0

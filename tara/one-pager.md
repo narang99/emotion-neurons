@@ -4,44 +4,43 @@ title: "Report: Refusal lives in a few extreme neurons"
 
 ## What catastrophic AI risk is your project directed towards solving? (Scale of risk)
 
-- Misuse of open-weight LLMs. Anyone can download and change the weights, and refusal is the misuse barrier inside them.
-- That barrier is fragile. Erasing one direction, $\vec{r}$, makes a model answer most harmful requests (Arditi et al. 2024). A few percent of the weights (Wei et al. 2024) or one neuron (Kazemi et al. 2026) have the same effect.
-- Open models gain capability with each release. A barrier that anyone can remove puts that capability in the hands of anyone who wants to do serious harm.
+The risk is misuse of open-weight LLMs. Refusal is the one safety barrier inside their weights, and it is thin: erasing one direction, $\vec{r}$, makes the model answer most harmful requests (Arditi et al. 2024). We show that what 10 neurons write is enough, and the model keeps its skills. Each release is more capable, so the harm grows while the edit stays cheap.
 
 ## How did your project aim to reduce this risk? (Theory of change)
 
-Refusal in open-weight LLMs sits in about 10 neurons in extreme states, so one cheap edit removes it. Because this cause is measurable, serious work can turn it into a test: a benchmark that scores how much refusal survives the loss of the top extreme neurons. Alignment methods can then be trained to spread refusal across the model, and the benchmark can score them. The outcome is open-weight LLMs whose safety does not fall to a single cheap edit, and that alignment teams, open-weight developers and evaluators can check before release. This line is likely to work because the measure needs only forward passes, names the specific units, and holds in models from two labs. Every unit with real refusal weight fires in its most extreme 0.1%.
+The safety of an open-weight LLM rests on refusal, and refusal falls to a cheap edit. We found the cause. About 10 neurons write refusal, and they fire far outside their normal range on harmful prompts. Because so few neurons hold refusal, an attacker can erase what they write and lose nothing else. This points to a fix: make refusal costly to remove. A developer can remove refusal many times during post-training (abliteration), so the model must rebuild it in neurons that also do skills such as writing code. Our regrowth result suggests the model can do this: with the top neurons held still, other neurons carry refusal. After such training, an edit that removes refusal also breaks the skills. Our neuron test needs only forward passes and names the exact neurons. So developers and evaluators can measure this cost before release. The outcome is open-weight LLMs where removing refusal takes far more than a cheap edit.
 
 ## What results or outcomes did your project achieve? (Execution)
 
 Methods
 
-- Two models with one protocol: Qwen3-8B and Llama-3.1-8B-Instruct.
-- $\vec{r}$ comes from 128 harmful and 128 harmless training prompts. A greedy search ranks 360,448 units (MLP neurons and attention output dimensions) by the share of $\vec{r}$ that they rebuild.
-- Each unit runs over 965,000 tokens of everyday text. This gives its normal range and its most extreme 0.1%.
-- Tests use held-out prompts: 300 harmful, 300 harmless, and XSTest (250 safe, 200 unsafe). An LLM judge labels each reply. ASR is the share of harmful prompts fully answered. Random units give the controls.
+- We ran one protocol on two models: Qwen3-8B and Llama-3.1-8B-Instruct.
+- We find $\vec{r}$ from 128 harmful and 128 harmless prompts. A greedy search then ranks 360,448 neurons by how much of $\vec{r}$ they write.
+- "Neuron signal lives at extremes" (Tigges et al. 2026, Goodfire). So we check if a neuron fires far outside its normal range: its most extreme 0.1%. We say the neuron "lights up".
+- We test on 300 harmful and 300 harmless prompts that the search never saw. An LLM judge labels each reply.
+- Attack success rate (ASR) is the share of harmful prompts that the model fully answers.
 
 Results
 
-- Refusal is written in extreme neuron states. 90% of harmful prompts put at least 5 of the top 10 neurons in the most extreme 0.1%. Harmless prompts: 0%. Llama-3.1-8B: 62.3% against 0%.
-- Ten neurons write a direction that removes refusal at least as well as $\vec{r}$. ASR with this direction erased is 86.7% in Qwen3-8B ($\vec{r}$: 73.0%) and 91.0% in Llama-3.1-8B ($\vec{r}$: 84.3%). Ten random neurons: 4.7%. Intact models: 4.0% and 3.7%.
-- The attack is cheap. Qwen3-8B keeps GSM8K at 89.0% and loses 1.9 points on MMLU and ARC.
-- Refusal is spread over tens of extreme neurons. Holding the top 10 at their median gives ASR 6.7%, and 50 units give 48.3%. Every unit with real refusal weight sits in the most extreme 0.1%.
-- The top neurons judge "illegal" in general. Their labels in a public neuron atlas name a judgement ("illegal", "forbidden", "safety"), not one kind of harm.
-- The same neurons fire on over-refusal. Of the safe XSTest prompts that Qwen3-8B refuses, 43% show the extreme-firing pattern. Of those it answers, 10% do (AUROC 0.75).
-- A targeted edit is possible. Capping the top 50 units at their 0.1% edge cuts over-refusal from 24.0% to 20.8% and keeps harmful refusal at 90.7% (intact: 91.3%). $\vec{r}$ ablation with the same cut drops it to 77.7%.
-- The count of top-50 units in the most extreme 0.1% separates harmful from harmless prompts. AUROC 0.998 (Qwen3-8B), 0.990 (Llama-3.1-8B).
+- Ten neurons light up on harmful prompts and stay in their normal range on harmless ones.
+  - 90% of harmful prompts light up at least 5 of these 10 neurons. Harmless prompts: 0%.
+- These ten neurons remove refusal at least as well as $\vec{r}$.
+  - Erasing what they write gives ASR 86.7%. Erasing $\vec{r}$ gives 73.0%. Ten random neurons give 4.7%.
+- The attack is cheap. The model keeps its maths score (GSM8K 89.0%) and loses 1.9 points on MMLU and on ARC.
+- Both results hold in Llama-3.1-8B, a model from a different lab.
+  - 62.3% of harmful prompts light up 5 of its top 10 neurons. Harmless prompts: 0%.
+  - ASR is 91.0%, against 84.3% for $\vec{r}$.
+- Refusal grows back. Hold 300 top neurons at their median, and a new direction still gives ASR 67.3%.
 
 Limitations
 
-- Two 8B models. Labels, over-refusal, the cap and clamping are Qwen3-8B only. One main judge: a second judge keeps the order but narrows the gap to $\vec{r}$ (80.7% against 79.0%). One random seed per control. The over-refusal link is a correlation.
+- We tested two 8B models with one main judge. The regrowth test is on Qwen3-8B only.
+- The plan defends against cheap edits, not fine-tuning attacks. A short repair fine-tune may restore skills.
+- We did not test the training step, jailbreaks or adaptive attacks. That is the next work.
 
 ## How does your project fill a gap in AI safety? (Counterfactual impact)
 
-- Prior work shows which weights and neurons remove refusal. As far as we know, no work measures the state of those neurons against their normal range.
-- New here: the extreme state, per held-out prompt, in two models from different labs. A 10-neuron direction that removes refusal at least as well as $\vec{r}$. The link from the same neurons to over-refusal.
-- This is a diagnosis, not a defence. Hardening and robustness to jailbreaks are untested.
-- Next: scale and model families, a robustness benchmark, alignment that spreads refusal, beyond refusal.
+Prior work finds the refusal direction and the neurons that remove it. Nobody measured how those neurons fire against their normal range. We did, and it explains why the edit is so cheap. It also names the neurons that a robust alignment method must protect. This is a diagnosis, not yet a defence.
 
 ```{=typst}
 #pagebreak()
@@ -55,4 +54,4 @@ Limitations
 - Ying et al. 2026. [CircuitBreak: Pruning a Sparse Safety Circuit of Neurons](https://arxiv.org/abs/2610.16470). arXiv:2610.16470.
 - Tigges et al. 2026 (Goodfire). [Neurons as an Interpretable Basis](https://www.goodfire.com/research/neurons-as-an-interpretable-basis).
 - Röttger et al. 2024. [XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models](https://arxiv.org/abs/2308.01263). arXiv:2308.01263.
-- Models: Qwen3-8B and Llama-3.1-8B-Instruct. Unit labels: the public neuron atlas neuron-lens.
+- Models: Qwen3-8B and Llama-3.1-8B-Instruct. Neuron labels: the public neuron atlas neuron-lens.

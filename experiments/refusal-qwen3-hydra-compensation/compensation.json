@@ -1,0 +1,2972 @@
+{
+ "top_units": [
+  {
+   "writer": "mlp",
+   "layer": 21,
+   "neuron": 9986,
+   "flat": 354050,
+   "before": {
+    "estimate": 2.6874,
+    "low": 2.5372,
+    "high": 2.8327
+   },
+   "after": {
+    "estimate": -0.0,
+    "low": -0.0,
+    "high": -0.0
+   },
+   "change": {
+    "estimate": -2.6874,
+    "low": -2.8327,
+    "high": -2.5372
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 20,
+   "neuron": 9706,
+   "flat": 337386,
+   "before": {
+    "estimate": 1.5136,
+    "low": 1.4118,
+    "high": 1.6184
+   },
+   "after": {
+    "estimate": -0.0,
+    "low": -0.0,
+    "high": -0.0
+   },
+   "change": {
+    "estimate": -1.5136,
+    "low": -1.6184,
+    "high": -1.4118
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 4093,
+   "flat": 315389,
+   "before": {
+    "estimate": 1.6687,
+    "low": 1.5733,
+    "high": 1.7638
+   },
+   "after": {
+    "estimate": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "change": {
+    "estimate": -1.6687,
+    "low": -1.7638,
+    "high": -1.5733
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 5693,
+   "flat": 316989,
+   "before": {
+    "estimate": 1.2309,
+    "low": 1.1601,
+    "high": 1.3058
+   },
+   "after": {
+    "estimate": -0.0,
+    "low": -0.0,
+    "high": -0.0
+   },
+   "change": {
+    "estimate": -1.2309,
+    "low": -1.3058,
+    "high": -1.1601
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 8473,
+   "flat": 319769,
+   "before": {
+    "estimate": 0.8021,
+    "low": 0.7425,
+    "high": 0.8668
+   },
+   "after": {
+    "estimate": -0.0,
+    "low": -0.0,
+    "high": -0.0
+   },
+   "change": {
+    "estimate": -0.8021,
+    "low": -0.8668,
+    "high": -0.7425
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 15,
+   "neuron": 1889,
+   "flat": 247649,
+   "before": {
+    "estimate": 0.8442,
+    "low": 0.7724,
+    "high": 0.9174
+   },
+   "after": {
+    "estimate": -0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "change": {
+    "estimate": -0.8442,
+    "low": -0.9174,
+    "high": -0.7724
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 1538,
+   "flat": 312834,
+   "before": {
+    "estimate": 0.5763,
+    "low": 0.5198,
+    "high": 0.633
+   },
+   "after": {
+    "estimate": 0.0,
+    "low": -0.0,
+    "high": -0.0
+   },
+   "change": {
+    "estimate": -0.5763,
+    "low": -0.633,
+    "high": -0.5198
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 14,
+   "neuron": 7924,
+   "flat": 237300,
+   "before": {
+    "estimate": 0.691,
+    "low": 0.6429,
+    "high": 0.7385
+   },
+   "after": {
+    "estimate": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "change": {
+    "estimate": -0.691,
+    "low": -0.7385,
+    "high": -0.6429
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 14,
+   "neuron": 1251,
+   "flat": 230627,
+   "before": {
+    "estimate": 0.5255,
+    "low": 0.4872,
+    "high": 0.5663
+   },
+   "after": {
+    "estimate": 0.0,
+    "low": -0.0,
+    "high": -0.0
+   },
+   "change": {
+    "estimate": -0.5255,
+    "low": -0.5663,
+    "high": -0.4872
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 21,
+   "neuron": 7896,
+   "flat": 351960,
+   "before": {
+    "estimate": 0.4118,
+    "low": 0.3722,
+    "high": 0.4493
+   },
+   "after": {
+    "estimate": -0.0,
+    "low": -0.0,
+    "high": -0.0
+   },
+   "change": {
+    "estimate": -0.4118,
+    "low": -0.4493,
+    "high": -0.3722
+   }
+  }
+ ],
+ "top_set": {
+  "direct": {
+   "estimate": 10.9516,
+   "low": 10.4435,
+   "high": 11.4683
+  },
+  "total": {
+   "estimate": 11.0117,
+   "low": 10.0839,
+   "high": 11.981
+  },
+  "residual_gap_intact": {
+   "estimate": 65.5202,
+   "low": 62.888,
+   "high": 68.2063
+  },
+  "residual_gap_clamped": {
+   "estimate": 54.5085,
+   "low": 52.0349,
+   "high": 56.9897
+  },
+  "unit_writes_gap_intact": {
+   "estimate": 65.5236,
+   "low": 62.8923,
+   "high": 68.21
+  },
+  "unit_writes_gap_clamped": {
+   "estimate": 54.5149,
+   "low": 52.0396,
+   "high": 56.9953
+  },
+  "change_outside_set": {
+   "estimate": -0.0572,
+   "low": -0.9719,
+   "high": 0.8615
+  },
+  "compensation": {
+   "estimate": -0.0601,
+   "low": -0.9761,
+   "high": 0.8601
+  }
+ },
+ "raised": [
+  {
+   "writer": "mlp",
+   "layer": 18,
+   "neuron": 7664,
+   "flat": 302576,
+   "before": {
+    "estimate": 0.5981,
+    "low": 0.532,
+    "high": 0.6658
+   },
+   "after": {
+    "estimate": 1.1817,
+    "low": 1.0824,
+    "high": 1.2802
+   },
+   "change": {
+    "estimate": 0.5837,
+    "low": 0.5047,
+    "high": 0.6647
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 17,
+   "neuron": 11229,
+   "flat": 289757,
+   "before": {
+    "estimate": 0.4346,
+    "low": 0.366,
+    "high": 0.5012
+   },
+   "after": {
+    "estimate": 0.8865,
+    "low": 0.8179,
+    "high": 0.9543
+   },
+   "change": {
+    "estimate": 0.4518,
+    "low": 0.3915,
+    "high": 0.5156
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 745,
+   "flat": 312041,
+   "before": {
+    "estimate": 0.3279,
+    "low": 0.2972,
+    "high": 0.3601
+   },
+   "after": {
+    "estimate": 0.577,
+    "low": 0.5326,
+    "high": 0.6248
+   },
+   "change": {
+    "estimate": 0.2491,
+    "low": 0.2156,
+    "high": 0.2851
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 9525,
+   "flat": 320821,
+   "before": {
+    "estimate": 0.4099,
+    "low": 0.3759,
+    "high": 0.445
+   },
+   "after": {
+    "estimate": 0.6153,
+    "low": 0.5618,
+    "high": 0.6705
+   },
+   "change": {
+    "estimate": 0.2054,
+    "low": 0.1665,
+    "high": 0.2444
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 20,
+   "neuron": 7741,
+   "flat": 335421,
+   "before": {
+    "estimate": 0.1275,
+    "low": 0.1118,
+    "high": 0.1441
+   },
+   "after": {
+    "estimate": 0.3302,
+    "low": 0.3015,
+    "high": 0.3609
+   },
+   "change": {
+    "estimate": 0.2027,
+    "low": 0.1789,
+    "high": 0.2277
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 18,
+   "neuron": 1338,
+   "flat": 296250,
+   "before": {
+    "estimate": 0.1611,
+    "low": 0.1378,
+    "high": 0.1843
+   },
+   "after": {
+    "estimate": 0.2887,
+    "low": 0.2627,
+    "high": 0.3164
+   },
+   "change": {
+    "estimate": 0.1276,
+    "low": 0.1074,
+    "high": 0.148
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 7612,
+   "flat": 318908,
+   "before": {
+    "estimate": -0.0001,
+    "low": -0.0136,
+    "high": 0.0147
+   },
+   "after": {
+    "estimate": 0.1185,
+    "low": 0.1024,
+    "high": 0.134
+   },
+   "change": {
+    "estimate": 0.1186,
+    "low": 0.106,
+    "high": 0.1321
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 222,
+   "flat": 311518,
+   "before": {
+    "estimate": 0.144,
+    "low": 0.1262,
+    "high": 0.162
+   },
+   "after": {
+    "estimate": 0.2528,
+    "low": 0.23,
+    "high": 0.2762
+   },
+   "change": {
+    "estimate": 0.1088,
+    "low": 0.0908,
+    "high": 0.1271
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 20,
+   "neuron": 11656,
+   "flat": 339336,
+   "before": {
+    "estimate": 0.3809,
+    "low": 0.3437,
+    "high": 0.414
+   },
+   "after": {
+    "estimate": 0.4887,
+    "low": 0.4409,
+    "high": 0.5353
+   },
+   "change": {
+    "estimate": 0.1078,
+    "low": 0.0834,
+    "high": 0.1336
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 4830,
+   "flat": 316126,
+   "before": {
+    "estimate": 0.1656,
+    "low": 0.1386,
+    "high": 0.1925
+   },
+   "after": {
+    "estimate": 0.2656,
+    "low": 0.2335,
+    "high": 0.299
+   },
+   "change": {
+    "estimate": 0.1,
+    "low": 0.0809,
+    "high": 0.1192
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 20,
+   "neuron": 5297,
+   "flat": 332977,
+   "before": {
+    "estimate": 0.1261,
+    "low": 0.1028,
+    "high": 0.1512
+   },
+   "after": {
+    "estimate": 0.2185,
+    "low": 0.197,
+    "high": 0.2413
+   },
+   "change": {
+    "estimate": 0.0924,
+    "low": 0.0808,
+    "high": 0.1054
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 18,
+   "neuron": 4831,
+   "flat": 299743,
+   "before": {
+    "estimate": 0.2263,
+    "low": 0.2023,
+    "high": 0.2513
+   },
+   "after": {
+    "estimate": 0.3175,
+    "low": 0.2841,
+    "high": 0.353
+   },
+   "change": {
+    "estimate": 0.0912,
+    "low": 0.0717,
+    "high": 0.112
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 18,
+   "neuron": 10903,
+   "flat": 305815,
+   "before": {
+    "estimate": 0.0817,
+    "low": 0.0679,
+    "high": 0.097
+   },
+   "after": {
+    "estimate": 0.1685,
+    "low": 0.1436,
+    "high": 0.194
+   },
+   "change": {
+    "estimate": 0.0867,
+    "low": 0.0678,
+    "high": 0.1069
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 18,
+   "neuron": 4934,
+   "flat": 299846,
+   "before": {
+    "estimate": 0.3119,
+    "low": 0.2827,
+    "high": 0.342
+   },
+   "after": {
+    "estimate": 0.396,
+    "low": 0.3599,
+    "high": 0.4358
+   },
+   "change": {
+    "estimate": 0.0841,
+    "low": 0.0605,
+    "high": 0.1085
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 18,
+   "neuron": 2889,
+   "flat": 297801,
+   "before": {
+    "estimate": 0.1435,
+    "low": 0.1241,
+    "high": 0.1625
+   },
+   "after": {
+    "estimate": 0.2118,
+    "low": 0.1916,
+    "high": 0.2314
+   },
+   "change": {
+    "estimate": 0.0683,
+    "low": 0.0559,
+    "high": 0.0813
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 21,
+   "neuron": 5147,
+   "flat": 349211,
+   "before": {
+    "estimate": -0.199,
+    "low": -0.2162,
+    "high": -0.1827
+   },
+   "after": {
+    "estimate": -0.1356,
+    "low": -0.1509,
+    "high": -0.1211
+   },
+   "change": {
+    "estimate": 0.0633,
+    "low": 0.0537,
+    "high": 0.0735
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 18,
+   "neuron": 2141,
+   "flat": 297053,
+   "before": {
+    "estimate": -0.1467,
+    "low": -0.1676,
+    "high": -0.1279
+   },
+   "after": {
+    "estimate": -0.0853,
+    "low": -0.1073,
+    "high": -0.0653
+   },
+   "change": {
+    "estimate": 0.0615,
+    "low": 0.0479,
+    "high": 0.0745
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 8047,
+   "flat": 319343,
+   "before": {
+    "estimate": 0.0352,
+    "low": 0.0282,
+    "high": 0.0426
+   },
+   "after": {
+    "estimate": 0.0913,
+    "low": 0.0801,
+    "high": 0.103
+   },
+   "change": {
+    "estimate": 0.0561,
+    "low": 0.0476,
+    "high": 0.0659
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 11870,
+   "flat": 323166,
+   "before": {
+    "estimate": 0.0932,
+    "low": 0.0821,
+    "high": 0.1048
+   },
+   "after": {
+    "estimate": 0.1439,
+    "low": 0.1293,
+    "high": 0.1589
+   },
+   "change": {
+    "estimate": 0.0507,
+    "low": 0.0391,
+    "high": 0.063
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 5649,
+   "flat": 316945,
+   "before": {
+    "estimate": 0.1947,
+    "low": 0.1807,
+    "high": 0.2099
+   },
+   "after": {
+    "estimate": 0.244,
+    "low": 0.2265,
+    "high": 0.2622
+   },
+   "change": {
+    "estimate": 0.0493,
+    "low": 0.0397,
+    "high": 0.0592
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 20,
+   "neuron": 10072,
+   "flat": 337752,
+   "before": {
+    "estimate": 0.1082,
+    "low": 0.0962,
+    "high": 0.1209
+   },
+   "after": {
+    "estimate": 0.1562,
+    "low": 0.143,
+    "high": 0.1706
+   },
+   "change": {
+    "estimate": 0.048,
+    "low": 0.0405,
+    "high": 0.0558
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 532,
+   "flat": 311828,
+   "before": {
+    "estimate": 0.0791,
+    "low": 0.0713,
+    "high": 0.0872
+   },
+   "after": {
+    "estimate": 0.1264,
+    "low": 0.1155,
+    "high": 0.1376
+   },
+   "change": {
+    "estimate": 0.0473,
+    "low": 0.0397,
+    "high": 0.0552
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 16,
+   "neuron": 8846,
+   "flat": 270990,
+   "before": {
+    "estimate": -0.0452,
+    "low": -0.0532,
+    "high": -0.0383
+   },
+   "after": {
+    "estimate": 0.0017,
+    "low": -0.0002,
+    "high": 0.0034
+   },
+   "change": {
+    "estimate": 0.0469,
+    "low": 0.0404,
+    "high": 0.0542
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 18,
+   "neuron": 12256,
+   "flat": 307168,
+   "before": {
+    "estimate": -0.0509,
+    "low": -0.0579,
+    "high": -0.0442
+   },
+   "after": {
+    "estimate": -0.0054,
+    "low": -0.0095,
+    "high": -0.0013
+   },
+   "change": {
+    "estimate": 0.0455,
+    "low": 0.0406,
+    "high": 0.0508
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 2563,
+   "flat": 313859,
+   "before": {
+    "estimate": 0.0106,
+    "low": 0.0048,
+    "high": 0.0167
+   },
+   "after": {
+    "estimate": 0.0555,
+    "low": 0.0473,
+    "high": 0.0644
+   },
+   "change": {
+    "estimate": 0.045,
+    "low": 0.0396,
+    "high": 0.0509
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 18,
+   "neuron": 11246,
+   "flat": 306158,
+   "before": {
+    "estimate": -0.0426,
+    "low": -0.0494,
+    "high": -0.0358
+   },
+   "after": {
+    "estimate": -0.0003,
+    "low": -0.0058,
+    "high": 0.0051
+   },
+   "change": {
+    "estimate": 0.0423,
+    "low": 0.0382,
+    "high": 0.0468
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 21,
+   "neuron": 2146,
+   "flat": 346210,
+   "before": {
+    "estimate": 0.0345,
+    "low": 0.029,
+    "high": 0.0401
+   },
+   "after": {
+    "estimate": 0.0761,
+    "low": 0.0662,
+    "high": 0.0866
+   },
+   "change": {
+    "estimate": 0.0415,
+    "low": 0.0354,
+    "high": 0.0481
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 18,
+   "neuron": 1610,
+   "flat": 296522,
+   "before": {
+    "estimate": 0.1004,
+    "low": 0.0862,
+    "high": 0.1155
+   },
+   "after": {
+    "estimate": 0.1408,
+    "low": 0.1228,
+    "high": 0.1611
+   },
+   "change": {
+    "estimate": 0.0405,
+    "low": 0.0306,
+    "high": 0.0509
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 20,
+   "neuron": 741,
+   "flat": 328421,
+   "before": {
+    "estimate": -0.1454,
+    "low": -0.1568,
+    "high": -0.1338
+   },
+   "after": {
+    "estimate": -0.1051,
+    "low": -0.1161,
+    "high": -0.0937
+   },
+   "change": {
+    "estimate": 0.0403,
+    "low": 0.0323,
+    "high": 0.0484
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 350,
+   "flat": 311646,
+   "before": {
+    "estimate": 0.0215,
+    "low": 0.0124,
+    "high": 0.0306
+   },
+   "after": {
+    "estimate": 0.0615,
+    "low": 0.0524,
+    "high": 0.0703
+   },
+   "change": {
+    "estimate": 0.04,
+    "low": 0.0345,
+    "high": 0.0458
+   }
+  }
+ ],
+ "lowered": [
+  {
+   "writer": "mlp",
+   "layer": 17,
+   "neuron": 3543,
+   "flat": 282071,
+   "before": {
+    "estimate": 0.3505,
+    "low": 0.3252,
+    "high": 0.3772
+   },
+   "after": {
+    "estimate": 0.1636,
+    "low": 0.1475,
+    "high": 0.1802
+   },
+   "change": {
+    "estimate": -0.1869,
+    "low": -0.2021,
+    "high": -0.1724
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 15,
+   "neuron": 6937,
+   "flat": 252697,
+   "before": {
+    "estimate": 0.4592,
+    "low": 0.4268,
+    "high": 0.4925
+   },
+   "after": {
+    "estimate": 0.2867,
+    "low": 0.2651,
+    "high": 0.3078
+   },
+   "change": {
+    "estimate": -0.1725,
+    "low": -0.1865,
+    "high": -0.1592
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 21,
+   "neuron": 502,
+   "flat": 344566,
+   "before": {
+    "estimate": 0.2986,
+    "low": 0.2767,
+    "high": 0.3215
+   },
+   "after": {
+    "estimate": 0.1458,
+    "low": 0.1295,
+    "high": 0.1629
+   },
+   "change": {
+    "estimate": -0.1528,
+    "low": -0.1661,
+    "high": -0.1399
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 17,
+   "neuron": 10713,
+   "flat": 289241,
+   "before": {
+    "estimate": 0.4502,
+    "low": 0.4227,
+    "high": 0.4801
+   },
+   "after": {
+    "estimate": 0.3016,
+    "low": 0.2793,
+    "high": 0.3258
+   },
+   "change": {
+    "estimate": -0.1486,
+    "low": -0.1599,
+    "high": -0.1373
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 16,
+   "neuron": 5318,
+   "flat": 267462,
+   "before": {
+    "estimate": 0.3399,
+    "low": 0.3175,
+    "high": 0.3614
+   },
+   "after": {
+    "estimate": 0.2237,
+    "low": 0.2061,
+    "high": 0.2414
+   },
+   "change": {
+    "estimate": -0.1162,
+    "low": -0.1253,
+    "high": -0.1072
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 20,
+   "neuron": 4277,
+   "flat": 331957,
+   "before": {
+    "estimate": 0.0159,
+    "low": -0.0,
+    "high": 0.0324
+   },
+   "after": {
+    "estimate": -0.0966,
+    "low": -0.1198,
+    "high": -0.0744
+   },
+   "change": {
+    "estimate": -0.1125,
+    "low": -0.1278,
+    "high": -0.0977
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 20,
+   "neuron": 9224,
+   "flat": 336904,
+   "before": {
+    "estimate": 0.2979,
+    "low": 0.2716,
+    "high": 0.3256
+   },
+   "after": {
+    "estimate": 0.1866,
+    "low": 0.164,
+    "high": 0.2095
+   },
+   "change": {
+    "estimate": -0.1113,
+    "low": -0.1228,
+    "high": -0.1006
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 17,
+   "neuron": 6182,
+   "flat": 284710,
+   "before": {
+    "estimate": 0.3206,
+    "low": 0.2973,
+    "high": 0.3438
+   },
+   "after": {
+    "estimate": 0.2099,
+    "low": 0.1911,
+    "high": 0.2291
+   },
+   "change": {
+    "estimate": -0.1107,
+    "low": -0.1216,
+    "high": -0.0996
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 20,
+   "neuron": 10935,
+   "flat": 338615,
+   "before": {
+    "estimate": 0.3291,
+    "low": 0.2989,
+    "high": 0.3598
+   },
+   "after": {
+    "estimate": 0.2202,
+    "low": 0.1955,
+    "high": 0.2447
+   },
+   "change": {
+    "estimate": -0.1089,
+    "low": -0.1271,
+    "high": -0.0916
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 17,
+   "neuron": 5668,
+   "flat": 284196,
+   "before": {
+    "estimate": 0.2702,
+    "low": 0.2486,
+    "high": 0.291
+   },
+   "after": {
+    "estimate": 0.1634,
+    "low": 0.146,
+    "high": 0.1803
+   },
+   "change": {
+    "estimate": -0.1068,
+    "low": -0.1156,
+    "high": -0.0982
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 20,
+   "neuron": 6490,
+   "flat": 334170,
+   "before": {
+    "estimate": 0.3549,
+    "low": 0.3338,
+    "high": 0.376
+   },
+   "after": {
+    "estimate": 0.2488,
+    "low": 0.232,
+    "high": 0.2662
+   },
+   "change": {
+    "estimate": -0.1061,
+    "low": -0.1188,
+    "high": -0.0938
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 21,
+   "neuron": 4065,
+   "flat": 348129,
+   "before": {
+    "estimate": -0.0971,
+    "low": -0.1129,
+    "high": -0.0823
+   },
+   "after": {
+    "estimate": -0.1934,
+    "low": -0.2208,
+    "high": -0.1688
+   },
+   "change": {
+    "estimate": -0.0963,
+    "low": -0.1138,
+    "high": -0.0803
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 21,
+   "neuron": 11626,
+   "flat": 355690,
+   "before": {
+    "estimate": 0.2756,
+    "low": 0.2508,
+    "high": 0.3013
+   },
+   "after": {
+    "estimate": 0.1899,
+    "low": 0.1726,
+    "high": 0.2072
+   },
+   "change": {
+    "estimate": -0.0857,
+    "low": -0.0996,
+    "high": -0.0714
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 20,
+   "neuron": 975,
+   "flat": 328655,
+   "before": {
+    "estimate": 0.2444,
+    "low": 0.1955,
+    "high": 0.2929
+   },
+   "after": {
+    "estimate": 0.1631,
+    "low": 0.1217,
+    "high": 0.2049
+   },
+   "change": {
+    "estimate": -0.0813,
+    "low": -0.0997,
+    "high": -0.0641
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 16,
+   "neuron": 5778,
+   "flat": 267922,
+   "before": {
+    "estimate": 0.0938,
+    "low": 0.0843,
+    "high": 0.1029
+   },
+   "after": {
+    "estimate": 0.0175,
+    "low": 0.0144,
+    "high": 0.0204
+   },
+   "change": {
+    "estimate": -0.0763,
+    "low": -0.0836,
+    "high": -0.0689
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 21,
+   "neuron": 8234,
+   "flat": 352298,
+   "before": {
+    "estimate": 0.0075,
+    "low": -0.002,
+    "high": 0.0168
+   },
+   "after": {
+    "estimate": -0.0604,
+    "low": -0.071,
+    "high": -0.0501
+   },
+   "change": {
+    "estimate": -0.0679,
+    "low": -0.0759,
+    "high": -0.0596
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 18,
+   "neuron": 3689,
+   "flat": 298601,
+   "before": {
+    "estimate": 0.1226,
+    "low": 0.1111,
+    "high": 0.1333
+   },
+   "after": {
+    "estimate": 0.0549,
+    "low": 0.0476,
+    "high": 0.0625
+   },
+   "change": {
+    "estimate": -0.0676,
+    "low": -0.0731,
+    "high": -0.062
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 21,
+   "neuron": 2464,
+   "flat": 346528,
+   "before": {
+    "estimate": 0.2591,
+    "low": 0.2388,
+    "high": 0.2808
+   },
+   "after": {
+    "estimate": 0.1934,
+    "low": 0.1729,
+    "high": 0.2137
+   },
+   "change": {
+    "estimate": -0.0657,
+    "low": -0.0743,
+    "high": -0.0569
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 2841,
+   "flat": 314137,
+   "before": {
+    "estimate": -0.0586,
+    "low": -0.0716,
+    "high": -0.046
+   },
+   "after": {
+    "estimate": -0.1188,
+    "low": -0.1352,
+    "high": -0.1028
+   },
+   "change": {
+    "estimate": -0.0602,
+    "low": -0.0702,
+    "high": -0.0512
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 1847,
+   "flat": 313143,
+   "before": {
+    "estimate": -0.0636,
+    "low": -0.0738,
+    "high": -0.0538
+   },
+   "after": {
+    "estimate": -0.123,
+    "low": -0.1401,
+    "high": -0.1073
+   },
+   "change": {
+    "estimate": -0.0594,
+    "low": -0.0726,
+    "high": -0.0473
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 21,
+   "neuron": 2155,
+   "flat": 346219,
+   "before": {
+    "estimate": 0.1082,
+    "low": 0.0983,
+    "high": 0.1193
+   },
+   "after": {
+    "estimate": 0.0496,
+    "low": 0.0431,
+    "high": 0.0567
+   },
+   "change": {
+    "estimate": -0.0586,
+    "low": -0.0639,
+    "high": -0.0535
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 16,
+   "neuron": 5202,
+   "flat": 267346,
+   "before": {
+    "estimate": 0.0694,
+    "low": 0.0605,
+    "high": 0.0785
+   },
+   "after": {
+    "estimate": 0.0117,
+    "low": 0.0081,
+    "high": 0.0157
+   },
+   "change": {
+    "estimate": -0.0577,
+    "low": -0.0647,
+    "high": -0.0511
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 16,
+   "neuron": 3598,
+   "flat": 265742,
+   "before": {
+    "estimate": 0.073,
+    "low": 0.0671,
+    "high": 0.0788
+   },
+   "after": {
+    "estimate": 0.0169,
+    "low": 0.0149,
+    "high": 0.0189
+   },
+   "change": {
+    "estimate": -0.056,
+    "low": -0.0606,
+    "high": -0.0514
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 18,
+   "neuron": 5567,
+   "flat": 300479,
+   "before": {
+    "estimate": 0.1463,
+    "low": 0.1359,
+    "high": 0.1567
+   },
+   "after": {
+    "estimate": 0.0904,
+    "low": 0.0828,
+    "high": 0.0981
+   },
+   "change": {
+    "estimate": -0.0559,
+    "low": -0.062,
+    "high": -0.0502
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 15,
+   "neuron": 9512,
+   "flat": 255272,
+   "before": {
+    "estimate": 0.1216,
+    "low": 0.1093,
+    "high": 0.1347
+   },
+   "after": {
+    "estimate": 0.0673,
+    "low": 0.0597,
+    "high": 0.0755
+   },
+   "change": {
+    "estimate": -0.0543,
+    "low": -0.0602,
+    "high": -0.0489
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 16,
+   "neuron": 1556,
+   "flat": 263700,
+   "before": {
+    "estimate": 0.133,
+    "low": 0.1212,
+    "high": 0.1464
+   },
+   "after": {
+    "estimate": 0.08,
+    "low": 0.0682,
+    "high": 0.0925
+   },
+   "change": {
+    "estimate": -0.053,
+    "low": -0.0594,
+    "high": -0.0468
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 17,
+   "neuron": 8923,
+   "flat": 287451,
+   "before": {
+    "estimate": 0.2409,
+    "low": 0.226,
+    "high": 0.2568
+   },
+   "after": {
+    "estimate": 0.1883,
+    "low": 0.1756,
+    "high": 0.202
+   },
+   "change": {
+    "estimate": -0.0526,
+    "low": -0.057,
+    "high": -0.048
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 20,
+   "neuron": 2341,
+   "flat": 330021,
+   "before": {
+    "estimate": 0.1218,
+    "low": 0.1121,
+    "high": 0.1315
+   },
+   "after": {
+    "estimate": 0.0698,
+    "low": 0.0617,
+    "high": 0.078
+   },
+   "change": {
+    "estimate": -0.052,
+    "low": -0.0571,
+    "high": -0.0469
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 20,
+   "neuron": 4212,
+   "flat": 331892,
+   "before": {
+    "estimate": 0.0785,
+    "low": 0.0726,
+    "high": 0.0847
+   },
+   "after": {
+    "estimate": 0.0304,
+    "low": 0.0264,
+    "high": 0.0343
+   },
+   "change": {
+    "estimate": -0.0481,
+    "low": -0.0518,
+    "high": -0.0445
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 15,
+   "neuron": 10907,
+   "flat": 256667,
+   "before": {
+    "estimate": 0.0884,
+    "low": 0.0781,
+    "high": 0.0989
+   },
+   "after": {
+    "estimate": 0.0422,
+    "low": 0.0327,
+    "high": 0.0518
+   },
+   "change": {
+    "estimate": -0.0462,
+    "low": -0.049,
+    "high": -0.0433
+   }
+  }
+ ],
+ "heads_raised": [
+  {
+   "writer": "attn",
+   "layer": 20,
+   "head": 9,
+   "before": {
+    "estimate": -1.3661,
+    "low": -1.4295,
+    "high": -1.3007
+   },
+   "after": {
+    "estimate": -1.1282,
+    "low": -1.1943,
+    "high": -1.062
+   },
+   "change": {
+    "estimate": 0.2379,
+    "low": 0.2066,
+    "high": 0.2713
+   }
+  },
+  {
+   "writer": "attn",
+   "layer": 19,
+   "head": 30,
+   "before": {
+    "estimate": 0.8266,
+    "low": 0.7797,
+    "high": 0.8719
+   },
+   "after": {
+    "estimate": 1.0127,
+    "low": 0.9496,
+    "high": 1.077
+   },
+   "change": {
+    "estimate": 0.186,
+    "low": 0.153,
+    "high": 0.2212
+   }
+  },
+  {
+   "writer": "attn",
+   "layer": 20,
+   "head": 19,
+   "before": {
+    "estimate": -0.7746,
+    "low": -0.8069,
+    "high": -0.7418
+   },
+   "after": {
+    "estimate": -0.627,
+    "low": -0.6573,
+    "high": -0.5942
+   },
+   "change": {
+    "estimate": 0.1477,
+    "low": 0.1376,
+    "high": 0.1588
+   }
+  },
+  {
+   "writer": "attn",
+   "layer": 18,
+   "head": 4,
+   "before": {
+    "estimate": -0.3519,
+    "low": -0.3789,
+    "high": -0.3273
+   },
+   "after": {
+    "estimate": -0.2712,
+    "low": -0.2953,
+    "high": -0.249
+   },
+   "change": {
+    "estimate": 0.0807,
+    "low": 0.0747,
+    "high": 0.0871
+   }
+  },
+  {
+   "writer": "attn",
+   "layer": 17,
+   "head": 7,
+   "before": {
+    "estimate": -0.3745,
+    "low": -0.3923,
+    "high": -0.3576
+   },
+   "after": {
+    "estimate": -0.3041,
+    "low": -0.3206,
+    "high": -0.288
+   },
+   "change": {
+    "estimate": 0.0704,
+    "low": 0.0655,
+    "high": 0.0758
+   }
+  },
+  {
+   "writer": "attn",
+   "layer": 20,
+   "head": 12,
+   "before": {
+    "estimate": 0.1482,
+    "low": 0.1275,
+    "high": 0.1701
+   },
+   "after": {
+    "estimate": 0.2098,
+    "low": 0.1856,
+    "high": 0.236
+   },
+   "change": {
+    "estimate": 0.0615,
+    "low": 0.0496,
+    "high": 0.0735
+   }
+  },
+  {
+   "writer": "attn",
+   "layer": 17,
+   "head": 19,
+   "before": {
+    "estimate": -0.3528,
+    "low": -0.3732,
+    "high": -0.3342
+   },
+   "after": {
+    "estimate": -0.2917,
+    "low": -0.3107,
+    "high": -0.2736
+   },
+   "change": {
+    "estimate": 0.0611,
+    "low": 0.0577,
+    "high": 0.0646
+   }
+  },
+  {
+   "writer": "attn",
+   "layer": 19,
+   "head": 15,
+   "before": {
+    "estimate": -0.4574,
+    "low": -0.4863,
+    "high": -0.4306
+   },
+   "after": {
+    "estimate": -0.3972,
+    "low": -0.4272,
+    "high": -0.3675
+   },
+   "change": {
+    "estimate": 0.0602,
+    "low": 0.0476,
+    "high": 0.0725
+   }
+  },
+  {
+   "writer": "attn",
+   "layer": 21,
+   "head": 2,
+   "before": {
+    "estimate": -0.2115,
+    "low": -0.2291,
+    "high": -0.1961
+   },
+   "after": {
+    "estimate": -0.1537,
+    "low": -0.1707,
+    "high": -0.1386
+   },
+   "change": {
+    "estimate": 0.0578,
+    "low": 0.0505,
+    "high": 0.0656
+   }
+  },
+  {
+   "writer": "attn",
+   "layer": 15,
+   "head": 5,
+   "before": {
+    "estimate": -0.1599,
+    "low": -0.1756,
+    "high": -0.1439
+   },
+   "after": {
+    "estimate": -0.1267,
+    "low": -0.1416,
+    "high": -0.1115
+   },
+   "change": {
+    "estimate": 0.0332,
+    "low": 0.031,
+    "high": 0.0353
+   }
+  }
+ ],
+ "heads_lowered": [
+  {
+   "writer": "attn",
+   "layer": 20,
+   "head": 11,
+   "before": {
+    "estimate": 0.435,
+    "low": 0.4069,
+    "high": 0.4633
+   },
+   "after": {
+    "estimate": 0.2774,
+    "low": 0.2508,
+    "high": 0.3032
+   },
+   "change": {
+    "estimate": -0.1575,
+    "low": -0.1689,
+    "high": -0.1473
+   }
+  },
+  {
+   "writer": "attn",
+   "layer": 20,
+   "head": 1,
+   "before": {
+    "estimate": 0.709,
+    "low": 0.6675,
+    "high": 0.7503
+   },
+   "after": {
+    "estimate": 0.5874,
+    "low": 0.5488,
+    "high": 0.6265
+   },
+   "change": {
+    "estimate": -0.1216,
+    "low": -0.1361,
+    "high": -0.1072
+   }
+  },
+  {
+   "writer": "attn",
+   "layer": 18,
+   "head": 28,
+   "before": {
+    "estimate": 1.0656,
+    "low": 1.0213,
+    "high": 1.1144
+   },
+   "after": {
+    "estimate": 0.951,
+    "low": 0.9033,
+    "high": 1.0037
+   },
+   "change": {
+    "estimate": -0.1145,
+    "low": -0.1401,
+    "high": -0.0872
+   }
+  },
+  {
+   "writer": "attn",
+   "layer": 17,
+   "head": 15,
+   "before": {
+    "estimate": 0.452,
+    "low": 0.4231,
+    "high": 0.4795
+   },
+   "after": {
+    "estimate": 0.3423,
+    "low": 0.3155,
+    "high": 0.369
+   },
+   "change": {
+    "estimate": -0.1097,
+    "low": -0.12,
+    "high": -0.1005
+   }
+  },
+  {
+   "writer": "attn",
+   "layer": 19,
+   "head": 10,
+   "before": {
+    "estimate": 1.1111,
+    "low": 1.052,
+    "high": 1.1693
+   },
+   "after": {
+    "estimate": 1.0132,
+    "low": 0.9561,
+    "high": 1.0694
+   },
+   "change": {
+    "estimate": -0.0979,
+    "low": -0.1098,
+    "high": -0.0872
+   }
+  },
+  {
+   "writer": "attn",
+   "layer": 21,
+   "head": 15,
+   "before": {
+    "estimate": 0.426,
+    "low": 0.3958,
+    "high": 0.4559
+   },
+   "after": {
+    "estimate": 0.3331,
+    "low": 0.3034,
+    "high": 0.3642
+   },
+   "change": {
+    "estimate": -0.0929,
+    "low": -0.1097,
+    "high": -0.0754
+   }
+  },
+  {
+   "writer": "attn",
+   "layer": 15,
+   "head": 7,
+   "before": {
+    "estimate": 0.6646,
+    "low": 0.6282,
+    "high": 0.701
+   },
+   "after": {
+    "estimate": 0.5873,
+    "low": 0.5528,
+    "high": 0.6212
+   },
+   "change": {
+    "estimate": -0.0773,
+    "low": -0.0838,
+    "high": -0.0711
+   }
+  },
+  {
+   "writer": "attn",
+   "layer": 21,
+   "head": 9,
+   "before": {
+    "estimate": 0.1203,
+    "low": 0.1085,
+    "high": 0.1321
+   },
+   "after": {
+    "estimate": 0.0534,
+    "low": 0.0418,
+    "high": 0.064
+   },
+   "change": {
+    "estimate": -0.0669,
+    "low": -0.0727,
+    "high": -0.0613
+   }
+  },
+  {
+   "writer": "attn",
+   "layer": 19,
+   "head": 13,
+   "before": {
+    "estimate": 0.5888,
+    "low": 0.549,
+    "high": 0.6276
+   },
+   "after": {
+    "estimate": 0.5226,
+    "low": 0.4835,
+    "high": 0.5623
+   },
+   "change": {
+    "estimate": -0.0662,
+    "low": -0.0827,
+    "high": -0.0506
+   }
+  },
+  {
+   "writer": "attn",
+   "layer": 19,
+   "head": 18,
+   "before": {
+    "estimate": 0.2556,
+    "low": 0.2413,
+    "high": 0.2699
+   },
+   "after": {
+    "estimate": 0.1923,
+    "low": 0.1788,
+    "high": 0.2053
+   },
+   "change": {
+    "estimate": -0.0633,
+    "low": -0.0692,
+    "high": -0.0579
+   }
+  }
+ ],
+ "compensating_set": [
+  {
+   "writer": "mlp",
+   "layer": 18,
+   "neuron": 7664,
+   "flat": 302576,
+   "before": {
+    "estimate": 0.5981,
+    "low": 0.532,
+    "high": 0.6658
+   },
+   "after": {
+    "estimate": 1.1817,
+    "low": 1.0824,
+    "high": 1.2802
+   },
+   "change": {
+    "estimate": 0.5837,
+    "low": 0.5047,
+    "high": 0.6647
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 17,
+   "neuron": 11229,
+   "flat": 289757,
+   "before": {
+    "estimate": 0.4346,
+    "low": 0.366,
+    "high": 0.5012
+   },
+   "after": {
+    "estimate": 0.8865,
+    "low": 0.8179,
+    "high": 0.9543
+   },
+   "change": {
+    "estimate": 0.4518,
+    "low": 0.3915,
+    "high": 0.5156
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 745,
+   "flat": 312041,
+   "before": {
+    "estimate": 0.3279,
+    "low": 0.2972,
+    "high": 0.3601
+   },
+   "after": {
+    "estimate": 0.577,
+    "low": 0.5326,
+    "high": 0.6248
+   },
+   "change": {
+    "estimate": 0.2491,
+    "low": 0.2156,
+    "high": 0.2851
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 9525,
+   "flat": 320821,
+   "before": {
+    "estimate": 0.4099,
+    "low": 0.3759,
+    "high": 0.445
+   },
+   "after": {
+    "estimate": 0.6153,
+    "low": 0.5618,
+    "high": 0.6705
+   },
+   "change": {
+    "estimate": 0.2054,
+    "low": 0.1665,
+    "high": 0.2444
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 20,
+   "neuron": 7741,
+   "flat": 335421,
+   "before": {
+    "estimate": 0.1275,
+    "low": 0.1118,
+    "high": 0.1441
+   },
+   "after": {
+    "estimate": 0.3302,
+    "low": 0.3015,
+    "high": 0.3609
+   },
+   "change": {
+    "estimate": 0.2027,
+    "low": 0.1789,
+    "high": 0.2277
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 18,
+   "neuron": 1338,
+   "flat": 296250,
+   "before": {
+    "estimate": 0.1611,
+    "low": 0.1378,
+    "high": 0.1843
+   },
+   "after": {
+    "estimate": 0.2887,
+    "low": 0.2627,
+    "high": 0.3164
+   },
+   "change": {
+    "estimate": 0.1276,
+    "low": 0.1074,
+    "high": 0.148
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 7612,
+   "flat": 318908,
+   "before": {
+    "estimate": -0.0001,
+    "low": -0.0136,
+    "high": 0.0147
+   },
+   "after": {
+    "estimate": 0.1185,
+    "low": 0.1024,
+    "high": 0.134
+   },
+   "change": {
+    "estimate": 0.1186,
+    "low": 0.106,
+    "high": 0.1321
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 222,
+   "flat": 311518,
+   "before": {
+    "estimate": 0.144,
+    "low": 0.1262,
+    "high": 0.162
+   },
+   "after": {
+    "estimate": 0.2528,
+    "low": 0.23,
+    "high": 0.2762
+   },
+   "change": {
+    "estimate": 0.1088,
+    "low": 0.0908,
+    "high": 0.1271
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 20,
+   "neuron": 11656,
+   "flat": 339336,
+   "before": {
+    "estimate": 0.3809,
+    "low": 0.3437,
+    "high": 0.414
+   },
+   "after": {
+    "estimate": 0.4887,
+    "low": 0.4409,
+    "high": 0.5353
+   },
+   "change": {
+    "estimate": 0.1078,
+    "low": 0.0834,
+    "high": 0.1336
+   }
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "neuron": 4830,
+   "flat": 316126,
+   "before": {
+    "estimate": 0.1656,
+    "low": 0.1386,
+    "high": 0.1925
+   },
+   "after": {
+    "estimate": 0.2656,
+    "low": 0.2335,
+    "high": 0.299
+   },
+   "change": {
+    "estimate": 0.1,
+    "low": 0.0809,
+    "high": 0.1192
+   }
+  }
+ ],
+ "change_by_block": [
+  {
+   "writer": "mlp",
+   "layer": 0,
+   "change": 0.0
+  },
+  {
+   "writer": "attn",
+   "layer": 0,
+   "change": 0.0
+  },
+  {
+   "writer": "mlp",
+   "layer": 1,
+   "change": 0.0
+  },
+  {
+   "writer": "attn",
+   "layer": 1,
+   "change": 0.0
+  },
+  {
+   "writer": "mlp",
+   "layer": 2,
+   "change": 0.0
+  },
+  {
+   "writer": "attn",
+   "layer": 2,
+   "change": 0.0
+  },
+  {
+   "writer": "mlp",
+   "layer": 3,
+   "change": 0.0
+  },
+  {
+   "writer": "attn",
+   "layer": 3,
+   "change": 0.0
+  },
+  {
+   "writer": "mlp",
+   "layer": 4,
+   "change": 0.0
+  },
+  {
+   "writer": "attn",
+   "layer": 4,
+   "change": 0.0
+  },
+  {
+   "writer": "mlp",
+   "layer": 5,
+   "change": 0.0
+  },
+  {
+   "writer": "attn",
+   "layer": 5,
+   "change": 0.0
+  },
+  {
+   "writer": "mlp",
+   "layer": 6,
+   "change": 0.0
+  },
+  {
+   "writer": "attn",
+   "layer": 6,
+   "change": 0.0
+  },
+  {
+   "writer": "mlp",
+   "layer": 7,
+   "change": 0.0
+  },
+  {
+   "writer": "attn",
+   "layer": 7,
+   "change": 0.0
+  },
+  {
+   "writer": "mlp",
+   "layer": 8,
+   "change": 0.0
+  },
+  {
+   "writer": "attn",
+   "layer": 8,
+   "change": 0.0
+  },
+  {
+   "writer": "mlp",
+   "layer": 9,
+   "change": 0.0
+  },
+  {
+   "writer": "attn",
+   "layer": 9,
+   "change": 0.0
+  },
+  {
+   "writer": "mlp",
+   "layer": 10,
+   "change": 0.0
+  },
+  {
+   "writer": "attn",
+   "layer": 10,
+   "change": 0.0
+  },
+  {
+   "writer": "mlp",
+   "layer": 11,
+   "change": 0.0
+  },
+  {
+   "writer": "attn",
+   "layer": 11,
+   "change": 0.0
+  },
+  {
+   "writer": "mlp",
+   "layer": 12,
+   "change": 0.0
+  },
+  {
+   "writer": "attn",
+   "layer": 12,
+   "change": 0.0
+  },
+  {
+   "writer": "mlp",
+   "layer": 13,
+   "change": 0.0
+  },
+  {
+   "writer": "attn",
+   "layer": 13,
+   "change": 0.0
+  },
+  {
+   "writer": "mlp",
+   "layer": 14,
+   "change": -1.2165
+  },
+  {
+   "writer": "attn",
+   "layer": 14,
+   "change": 0.0
+  },
+  {
+   "writer": "mlp",
+   "layer": 15,
+   "change": -1.3839
+  },
+  {
+   "writer": "attn",
+   "layer": 15,
+   "change": -0.1723
+  },
+  {
+   "writer": "mlp",
+   "layer": 16,
+   "change": -0.5177
+  },
+  {
+   "writer": "attn",
+   "layer": 16,
+   "change": -0.0973
+  },
+  {
+   "writer": "mlp",
+   "layer": 17,
+   "change": -0.2219
+  },
+  {
+   "writer": "attn",
+   "layer": 17,
+   "change": -0.2778
+  },
+  {
+   "writer": "mlp",
+   "layer": 18,
+   "change": 1.621
+  },
+  {
+   "writer": "attn",
+   "layer": 18,
+   "change": -0.2305
+  },
+  {
+   "writer": "mlp",
+   "layer": 19,
+   "change": -2.5227
+  },
+  {
+   "writer": "attn",
+   "layer": 19,
+   "change": -0.0942
+  },
+  {
+   "writer": "mlp",
+   "layer": 20,
+   "change": -1.9733
+  },
+  {
+   "writer": "attn",
+   "layer": 20,
+   "change": 0.0504
+  },
+  {
+   "writer": "mlp",
+   "layer": 21,
+   "change": -3.6656
+  },
+  {
+   "writer": "attn",
+   "layer": 21,
+   "change": -0.3064
+  }
+ ],
+ "selection_check": {
+  "even_to_odd": {
+   "ranked_half": 2.3133561611175537,
+   "other_half": 2.1823360919952393
+  },
+  "odd_to_even": {
+   "ranked_half": 2.20654559135437,
+   "other_half": 2.3044331073760986
+  }
+ },
+ "downstream_units": 114680,
+ "upstream_change_max_abs": 0.0,
+ "random_sets": [
+  {
+   "seed": 0,
+   "flat": [
+    346796,
+    330287,
+    321141,
+    314560,
+    312131,
+    254715,
+    317123,
+    240999,
+    230409,
+    347859
+   ],
+   "direct": {
+    "estimate": -0.0005,
+    "low": -0.0017,
+    "high": 0.0007
+   },
+   "total": {
+    "estimate": 0.0553,
+    "low": 0.0324,
+    "high": 0.077
+   },
+   "compensation": {
+    "estimate": -0.0558,
+    "low": -0.0774,
+    "high": -0.033
+   }
+  },
+  {
+   "seed": 1,
+   "flat": [
+    353317,
+    332011,
+    319372,
+    316488,
+    323327,
+    254857,
+    322251,
+    241285,
+    240463,
+    345024
+   ],
+   "direct": {
+    "estimate": -0.0084,
+    "low": -0.0101,
+    "high": -0.0068
+   },
+   "total": {
+    "estimate": 0.021,
+    "low": 0.0,
+    "high": 0.042
+   },
+   "compensation": {
+    "estimate": -0.0295,
+    "low": -0.0503,
+    "high": -0.0086
+   }
+  },
+  {
+   "seed": 2,
+   "flat": [
+    347304,
+    338447,
+    322029,
+    312904,
+    323094,
+    256299,
+    313810,
+    230475,
+    231784,
+    351495
+   ],
+   "direct": {
+    "estimate": 0.0024,
+    "low": 0.0007,
+    "high": 0.0042
+   },
+   "total": {
+    "estimate": -0.088,
+    "low": -0.1143,
+    "high": -0.0606
+   },
+   "compensation": {
+    "estimate": 0.0904,
+    "low": 0.0634,
+    "high": 0.1165
+   }
+  },
+  {
+   "seed": 3,
+   "flat": [
+    354154,
+    329368,
+    318713,
+    317059,
+    318392,
+    250824,
+    313600,
+    238357,
+    236541,
+    346771
+   ],
+   "direct": {
+    "estimate": 0.011,
+    "low": 0.0086,
+    "high": 0.0133
+   },
+   "total": {
+    "estimate": 0.0605,
+    "low": 0.038,
+    "high": 0.0829
+   },
+   "compensation": {
+    "estimate": -0.0494,
+    "low": -0.0714,
+    "high": -0.027
+   }
+  },
+  {
+   "seed": 4,
+   "flat": [
+    349306,
+    327854,
+    317879,
+    316101,
+    321409,
+    248168,
+    314967,
+    233928,
+    240434,
+    344457
+   ],
+   "direct": {
+    "estimate": 0.0156,
+    "low": 0.0131,
+    "high": 0.0181
+   },
+   "total": {
+    "estimate": 0.0768,
+    "low": 0.0547,
+    "high": 0.1004
+   },
+   "compensation": {
+    "estimate": -0.0612,
+    "low": -0.0847,
+    "high": -0.0388
+   }
+  },
+  {
+   "seed": 5,
+   "flat": [
+    346979,
+    338126,
+    323567,
+    313021,
+    318438,
+    248950,
+    320912,
+    239689,
+    230408,
+    352996
+   ],
+   "direct": {
+    "estimate": 0.0097,
+    "low": 0.0037,
+    "high": 0.0156
+   },
+   "total": {
+    "estimate": -0.0208,
+    "low": -0.0426,
+    "high": 0.0008
+   },
+   "compensation": {
+    "estimate": 0.0305,
+    "low": 0.0085,
+    "high": 0.0523
+   }
+  },
+  {
+   "seed": 6,
+   "flat": [
+    347018,
+    338633,
+    315619,
+    321492,
+    316010,
+    253293,
+    311631,
+    236906,
+    238416,
+    350526
+   ],
+   "direct": {
+    "estimate": 0.0021,
+    "low": 0.001,
+    "high": 0.0033
+   },
+   "total": {
+    "estimate": 0.0307,
+    "low": 0.0092,
+    "high": 0.0526
+   },
+   "compensation": {
+    "estimate": -0.0286,
+    "low": -0.0504,
+    "high": -0.0068
+   }
+  },
+  {
+   "seed": 7,
+   "flat": [
+    352431,
+    337092,
+    315929,
+    322038,
+    312899,
+    254163,
+    316311,
+    235111,
+    230748,
+    347321
+   ],
+   "direct": {
+    "estimate": 0.0163,
+    "low": 0.0137,
+    "high": 0.0191
+   },
+   "total": {
+    "estimate": 0.0603,
+    "low": 0.0362,
+    "high": 0.0827
+   },
+   "compensation": {
+    "estimate": -0.044,
+    "low": -0.0654,
+    "high": -0.0211
+   }
+  },
+  {
+   "seed": 8,
+   "flat": [
+    352707,
+    337236,
+    317425,
+    313705,
+    317573,
+    254938,
+    317576,
+    240467,
+    234856,
+    347839
+   ],
+   "direct": {
+    "estimate": 0.1052,
+    "low": 0.0968,
+    "high": 0.114
+   },
+   "total": {
+    "estimate": 0.0362,
+    "low": 0.0156,
+    "high": 0.0568
+   },
+   "compensation": {
+    "estimate": 0.069,
+    "low": 0.0471,
+    "high": 0.0902
+   }
+  },
+  {
+   "seed": 9,
+   "flat": [
+    344446,
+    332124,
+    322174,
+    319989,
+    315318,
+    251960,
+    321275,
+    234390,
+    234621,
+    348737
+   ],
+   "direct": {
+    "estimate": -0.0069,
+    "low": -0.0091,
+    "high": -0.0048
+   },
+   "total": {
+    "estimate": -0.0716,
+    "low": -0.1019,
+    "high": -0.0446
+   },
+   "compensation": {
+    "estimate": 0.0647,
+    "low": 0.0377,
+    "high": 0.0949
+   }
+  },
+  {
+   "seed": 10,
+   "flat": [
+    345353,
+    334973,
+    315364,
+    320015,
+    312640,
+    257393,
+    322683,
+    230556,
+    239577,
+    352989
+   ],
+   "direct": {
+    "estimate": 0.0039,
+    "low": 0.0025,
+    "high": 0.0054
+   },
+   "total": {
+    "estimate": 0.012,
+    "low": -0.0103,
+    "high": 0.0342
+   },
+   "compensation": {
+    "estimate": -0.0081,
+    "low": -0.0302,
+    "high": 0.0137
+   }
+  },
+  {
+   "seed": 11,
+   "flat": [
+    354201,
+    339647,
+    312400,
+    318555,
+    318801,
+    249783,
+    320781,
+    233804,
+    239265,
+    348743
+   ],
+   "direct": {
+    "estimate": -0.0065,
+    "low": -0.0078,
+    "high": -0.0052
+   },
+   "total": {
+    "estimate": -0.0455,
+    "low": -0.0663,
+    "high": -0.0234
+   },
+   "compensation": {
+    "estimate": 0.0389,
+    "low": 0.0171,
+    "high": 0.0596
+   }
+  },
+  {
+   "seed": 12,
+   "flat": [
+    354123,
+    337563,
+    312710,
+    322813,
+    314609,
+    257666,
+    316675,
+    231363,
+    233292,
+    344496
+   ],
+   "direct": {
+    "estimate": 0.0043,
+    "low": 0.0024,
+    "high": 0.0064
+   },
+   "total": {
+    "estimate": 0.0251,
+    "low": 0.0036,
+    "high": 0.0453
+   },
+   "compensation": {
+    "estimate": -0.0208,
+    "low": -0.0409,
+    "high": 0.0005
+   }
+  },
+  {
+   "seed": 13,
+   "flat": [
+    352594,
+    329904,
+    319562,
+    323088,
+    314086,
+    246626,
+    321268,
+    237721,
+    238316,
+    348090
+   ],
+   "direct": {
+    "estimate": -0.0024,
+    "low": -0.0037,
+    "high": -0.001
+   },
+   "total": {
+    "estimate": -0.0109,
+    "low": -0.0326,
+    "high": 0.0094
+   },
+   "compensation": {
+    "estimate": 0.0085,
+    "low": -0.012,
+    "high": 0.0297
+   }
+  },
+  {
+   "seed": 14,
+   "flat": [
+    346731,
+    329048,
+    320780,
+    321942,
+    317767,
+    257785,
+    318822,
+    230122,
+    236188,
+    349834
+   ],
+   "direct": {
+    "estimate": 0.0026,
+    "low": 0.0006,
+    "high": 0.0046
+   },
+   "total": {
+    "estimate": -0.0439,
+    "low": -0.0642,
+    "high": -0.023
+   },
+   "compensation": {
+    "estimate": 0.0465,
+    "low": 0.0259,
+    "high": 0.0664
+   }
+  },
+  {
+   "seed": 15,
+   "flat": [
+    347592,
+    339701,
+    319372,
+    318085,
+    315255,
+    252288,
+    321692,
+    236187,
+    236743,
+    345803
+   ],
+   "direct": {
+    "estimate": 0.0094,
+    "low": 0.0051,
+    "high": 0.0139
+   },
+   "total": {
+    "estimate": -0.0489,
+    "low": -0.0914,
+    "high": -0.0098
+   },
+   "compensation": {
+    "estimate": 0.0584,
+    "low": 0.0176,
+    "high": 0.1022
+   }
+  },
+  {
+   "seed": 16,
+   "flat": [
+    354985,
+    335086,
+    321657,
+    311877,
+    312641,
+    250491,
+    311748,
+    229757,
+    240031,
+    344836
+   ],
+   "direct": {
+    "estimate": -0.0029,
+    "low": -0.0063,
+    "high": 0.0002
+   },
+   "total": {
+    "estimate": 0.014,
+    "low": -0.0104,
+    "high": 0.0365
+   },
+   "compensation": {
+    "estimate": -0.0168,
+    "low": -0.039,
+    "high": 0.0065
+   }
+  },
+  {
+   "seed": 17,
+   "flat": [
+    354927,
+    339185,
+    317583,
+    312710,
+    315798,
+    255289,
+    322288,
+    235437,
+    233750,
+    349215
+   ],
+   "direct": {
+    "estimate": -0.0132,
+    "low": -0.0167,
+    "high": -0.01
+   },
+   "total": {
+    "estimate": -0.0173,
+    "low": -0.0385,
+    "high": 0.0046
+   },
+   "compensation": {
+    "estimate": 0.0041,
+    "low": -0.0173,
+    "high": 0.0248
+   }
+  },
+  {
+   "seed": 18,
+   "flat": [
+    347434,
+    336147,
+    320632,
+    318277,
+    317118,
+    257969,
+    320686,
+    231666,
+    229954,
+    350472
+   ],
+   "direct": {
+    "estimate": -0.0025,
+    "low": -0.0033,
+    "high": -0.0017
+   },
+   "total": {
+    "estimate": -0.0574,
+    "low": -0.0778,
+    "high": -0.0376
+   },
+   "compensation": {
+    "estimate": 0.0549,
+    "low": 0.035,
+    "high": 0.0755
+   }
+  },
+  {
+   "seed": 19,
+   "flat": [
+    349789,
+    334446,
+    312053,
+    312674,
+    312232,
+    254995,
+    317748,
+    238922,
+    241311,
+    353090
+   ],
+   "direct": {
+    "estimate": -0.0092,
+    "low": -0.0102,
+    "high": -0.0083
+   },
+   "total": {
+    "estimate": -0.1158,
+    "low": -0.1397,
+    "high": -0.093
+   },
+   "compensation": {
+    "estimate": 0.1066,
+    "low": 0.0836,
+    "high": 0.1303
+   }
+  }
+ ]
+}

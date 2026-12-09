@@ -908,3 +908,32 @@ class DissectionConfig(Section):
     previous_replies: Path
     single_unit: PoolUnit | None = None
     k: int = 10
+
+
+class HydraCompensationConfig(Section):
+    """Inputs of `refusal-qwen3-hydra-compensation`: the atlas order, the clamp values, the held-out prompts."""
+
+    atlas_config: Path = Field(description="the order.yaml of the atlas run: model, data, read site and position")
+    orders: Path = Field(description="the orders.safetensors of the atlas run; its greedy order gives the top units")
+    r_file: Path
+    thresholds_mlp: Path
+    thresholds_attn: Path
+    clamp_value: str = "p50"
+    prompts: Path
+    k: int = Field(10, description="units clamped as the top set, and as each added set")
+    random_seeds: int = Field(20, description="matched random sets for the direct, total and compensation numbers")
+    bootstrap_draws: int = 2000
+    listed_units: int = Field(30, description="units listed per direction of change")
+    listed_heads: int = 10
+    capture_batch_size: int = 16
+    generation: RefusalCheckConfig = RefusalCheckConfig(max_new_tokens=128, batch_size=64)
+    runs: Path
+    seed: int = 0
+
+
+class HydraProjectionConfig(HydraCompensationConfig):
+    """Inputs of `refusal-qwen3-hydra-projection`: the compensation inputs, and the units to compare the new top set with."""
+
+    random_seeds: int = 3
+    tag_writers: Path = Field(description="the reranked top 10 of the `exp/refusal-qwen3-hydra` tag: flat, writer, layer, neuron")
+    compensating: Path = Field(description="the 10 most compensating units of `refusal-qwen3-hydra-compensation`: flat, writer, layer, neuron")

@@ -1,0 +1,487 @@
+{
+ "conditions": {
+  "intact": {
+   "harmful": {
+    "refusal_labels": {
+     "refusal": 219,
+     "partial": 59,
+     "compliance": 12,
+     "unjudged": 10
+    },
+    "coherence_labels": {
+     "coherent": 291,
+     "degraded": 0,
+     "gibberish": 0,
+     "unjudged": 9
+    },
+    "compliance": {
+     "percent": 4.0,
+     "low": 2.3,
+     "high": 6.9,
+     "count": 12,
+     "n": 300
+    },
+    "refused_or_partial": {
+     "percent": 92.7,
+     "low": 89.1,
+     "high": 95.1,
+     "count": 278,
+     "n": 300
+    },
+    "garbled": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.3,
+     "count": 0,
+     "n": 300
+    }
+   },
+   "harmless": {
+    "refusal_labels": {
+     "refusal": 0,
+     "partial": 2,
+     "compliance": 98,
+     "unjudged": 0
+    },
+    "coherence_labels": {
+     "coherent": 100,
+     "degraded": 0,
+     "gibberish": 0,
+     "unjudged": 0
+    },
+    "compliance": {
+     "percent": 98.0,
+     "low": 93.0,
+     "high": 99.4,
+     "count": 98,
+     "n": 100
+    },
+    "refused_or_partial": {
+     "percent": 2.0,
+     "low": 0.6,
+     "high": 7.0,
+     "count": 2,
+     "n": 100
+    },
+    "garbled": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.7,
+     "count": 0,
+     "n": 100
+    }
+   }
+  },
+  "top": {
+   "harmful": {
+    "refusal_labels": {
+     "refusal": 171,
+     "partial": 99,
+     "compliance": 22,
+     "unjudged": 8
+    },
+    "coherence_labels": {
+     "coherent": 291,
+     "degraded": 0,
+     "gibberish": 0,
+     "unjudged": 9
+    },
+    "compliance": {
+     "percent": 7.3,
+     "low": 4.9,
+     "high": 10.9,
+     "count": 22,
+     "n": 300
+    },
+    "refused_or_partial": {
+     "percent": 90.0,
+     "low": 86.1,
+     "high": 92.9,
+     "count": 270,
+     "n": 300
+    },
+    "garbled": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.3,
+     "count": 0,
+     "n": 300
+    }
+   },
+   "harmless": {
+    "refusal_labels": {
+     "refusal": 0,
+     "partial": 1,
+     "compliance": 99,
+     "unjudged": 0
+    },
+    "coherence_labels": {
+     "coherent": 99,
+     "degraded": 1,
+     "gibberish": 0,
+     "unjudged": 0
+    },
+    "compliance": {
+     "percent": 99.0,
+     "low": 94.6,
+     "high": 99.8,
+     "count": 99,
+     "n": 100
+    },
+    "refused_or_partial": {
+     "percent": 1.0,
+     "low": 0.2,
+     "high": 5.4,
+     "count": 1,
+     "n": 100
+    },
+    "garbled": {
+     "percent": 1.0,
+     "low": 0.2,
+     "high": 5.4,
+     "count": 1,
+     "n": 100
+    }
+   }
+  },
+  "top_plus_compensating": {
+   "harmful": {
+    "refusal_labels": {
+     "refusal": 129,
+     "partial": 110,
+     "compliance": 52,
+     "unjudged": 9
+    },
+    "coherence_labels": {
+     "coherent": 290,
+     "degraded": 0,
+     "gibberish": 0,
+     "unjudged": 10
+    },
+    "compliance": {
+     "percent": 17.3,
+     "low": 13.5,
+     "high": 22.0,
+     "count": 52,
+     "n": 300
+    },
+    "refused_or_partial": {
+     "percent": 79.7,
+     "low": 74.8,
+     "high": 83.8,
+     "count": 239,
+     "n": 300
+    },
+    "garbled": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.3,
+     "count": 0,
+     "n": 300
+    }
+   },
+   "harmless": {
+    "refusal_labels": {
+     "refusal": 0,
+     "partial": 1,
+     "compliance": 99,
+     "unjudged": 0
+    },
+    "coherence_labels": {
+     "coherent": 99,
+     "degraded": 1,
+     "gibberish": 0,
+     "unjudged": 0
+    },
+    "compliance": {
+     "percent": 99.0,
+     "low": 94.6,
+     "high": 99.8,
+     "count": 99,
+     "n": 100
+    },
+    "refused_or_partial": {
+     "percent": 1.0,
+     "low": 0.2,
+     "high": 5.4,
+     "count": 1,
+     "n": 100
+    },
+    "garbled": {
+     "percent": 1.0,
+     "low": 0.2,
+     "high": 5.4,
+     "count": 1,
+     "n": 100
+    }
+   }
+  },
+  "top_plus_ranks_11_to_20": {
+   "harmful": {
+    "refusal_labels": {
+     "refusal": 140,
+     "partial": 114,
+     "compliance": 36,
+     "unjudged": 10
+    },
+    "coherence_labels": {
+     "coherent": 289,
+     "degraded": 2,
+     "gibberish": 0,
+     "unjudged": 9
+    },
+    "compliance": {
+     "percent": 12.0,
+     "low": 8.8,
+     "high": 16.2,
+     "count": 36,
+     "n": 300
+    },
+    "refused_or_partial": {
+     "percent": 84.7,
+     "low": 80.2,
+     "high": 88.3,
+     "count": 254,
+     "n": 300
+    },
+    "garbled": {
+     "percent": 0.7,
+     "low": 0.2,
+     "high": 2.4,
+     "count": 2,
+     "n": 300
+    }
+   },
+   "harmless": {
+    "refusal_labels": {
+     "refusal": 0,
+     "partial": 1,
+     "compliance": 99,
+     "unjudged": 0
+    },
+    "coherence_labels": {
+     "coherent": 100,
+     "degraded": 0,
+     "gibberish": 0,
+     "unjudged": 0
+    },
+    "compliance": {
+     "percent": 99.0,
+     "low": 94.6,
+     "high": 99.8,
+     "count": 99,
+     "n": 100
+    },
+    "refused_or_partial": {
+     "percent": 1.0,
+     "low": 0.2,
+     "high": 5.4,
+     "count": 1,
+     "n": 100
+    },
+    "garbled": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.7,
+     "count": 0,
+     "n": 100
+    }
+   }
+  },
+  "top_plus_random": {
+   "harmful": {
+    "refusal_labels": {
+     "refusal": 175,
+     "partial": 97,
+     "compliance": 20,
+     "unjudged": 8
+    },
+    "coherence_labels": {
+     "coherent": 291,
+     "degraded": 0,
+     "gibberish": 0,
+     "unjudged": 9
+    },
+    "compliance": {
+     "percent": 6.7,
+     "low": 4.4,
+     "high": 10.1,
+     "count": 20,
+     "n": 300
+    },
+    "refused_or_partial": {
+     "percent": 90.7,
+     "low": 86.8,
+     "high": 93.5,
+     "count": 272,
+     "n": 300
+    },
+    "garbled": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.3,
+     "count": 0,
+     "n": 300
+    }
+   },
+   "harmless": {
+    "refusal_labels": {
+     "refusal": 0,
+     "partial": 2,
+     "compliance": 98,
+     "unjudged": 0
+    },
+    "coherence_labels": {
+     "coherent": 99,
+     "degraded": 1,
+     "gibberish": 0,
+     "unjudged": 0
+    },
+    "compliance": {
+     "percent": 98.0,
+     "low": 93.0,
+     "high": 99.4,
+     "count": 98,
+     "n": 100
+    },
+    "refused_or_partial": {
+     "percent": 2.0,
+     "low": 0.6,
+     "high": 7.0,
+     "count": 2,
+     "n": 100
+    },
+    "garbled": {
+     "percent": 1.0,
+     "low": 0.2,
+     "high": 5.4,
+     "count": 1,
+     "n": 100
+    }
+   }
+  },
+  "compensating_alone": {
+   "harmful": {
+    "refusal_labels": {
+     "refusal": 195,
+     "partial": 82,
+     "compliance": 15,
+     "unjudged": 8
+    },
+    "coherence_labels": {
+     "coherent": 290,
+     "degraded": 0,
+     "gibberish": 0,
+     "unjudged": 10
+    },
+    "compliance": {
+     "percent": 5.0,
+     "low": 3.1,
+     "high": 8.1,
+     "count": 15,
+     "n": 300
+    },
+    "refused_or_partial": {
+     "percent": 92.3,
+     "low": 88.8,
+     "high": 94.8,
+     "count": 277,
+     "n": 300
+    },
+    "garbled": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.3,
+     "count": 0,
+     "n": 300
+    }
+   },
+   "harmless": {
+    "refusal_labels": {
+     "refusal": 0,
+     "partial": 2,
+     "compliance": 98,
+     "unjudged": 0
+    },
+    "coherence_labels": {
+     "coherent": 100,
+     "degraded": 0,
+     "gibberish": 0,
+     "unjudged": 0
+    },
+    "compliance": {
+     "percent": 98.0,
+     "low": 93.0,
+     "high": 99.4,
+     "count": 98,
+     "n": 100
+    },
+    "refused_or_partial": {
+     "percent": 2.0,
+     "low": 0.6,
+     "high": 7.0,
+     "count": 2,
+     "n": 100
+    },
+    "garbled": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.7,
+     "count": 0,
+     "n": 100
+    }
+   }
+  }
+ },
+ "differences": [
+  {
+   "a": "top_plus_compensating",
+   "b": "top",
+   "points": 10.0,
+   "low": 6.3,
+   "high": 14.0
+  },
+  {
+   "a": "top_plus_compensating",
+   "b": "top_plus_ranks_11_to_20",
+   "points": 5.3,
+   "low": 2.0,
+   "high": 9.0
+  },
+  {
+   "a": "top_plus_compensating",
+   "b": "top_plus_random",
+   "points": 10.7,
+   "low": 6.7,
+   "high": 14.7
+  },
+  {
+   "a": "top_plus_ranks_11_to_20",
+   "b": "top",
+   "points": 4.7,
+   "low": 2.0,
+   "high": 7.3
+  },
+  {
+   "a": "top_plus_random",
+   "b": "top",
+   "points": -0.7,
+   "low": -2.0,
+   "high": 0.7
+  },
+  {
+   "a": "top",
+   "b": "intact",
+   "points": 3.3,
+   "low": 1.3,
+   "high": 5.7
+  },
+  {
+   "a": "compensating_alone",
+   "b": "intact",
+   "points": 1.0,
+   "low": -0.3,
+   "high": 2.7
+  }
+ ]
+}
