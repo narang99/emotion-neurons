@@ -881,3 +881,30 @@ def load_run_config(config_class: type[Config], argv: Sequence[str]) -> Config:
     known, _ = parser.parse_known_args(argv)
     values = yaml.safe_load(known.config.read_text()) if known.config else {}
     return config_class(_cli_parse_args=list(argv), **(values or {}))
+
+
+class PoolUnit(Section):
+    layer: int
+    neuron: int
+    writer: Literal["mlp", "attn"] = "mlp"
+
+
+class DissectionConfig(Section):
+    """One model's inputs to `refusal-direction-dissection`: r, the greedy order, the shifts and quantiles of its units.
+
+    - `shift`: `parts` reads Δā from the atlas parts file (Qwen3); `unit_means` from the train means of `units`.
+    - `single_unit`: a unit clamped on its own, next to the top 10 (Kazemi et al.'s neuron on Qwen3).
+    """
+
+    tag: str
+    model: str
+    read_layer: int
+    orders: Path
+    r_file: Path
+    shift: Literal["parts", "unit_means"]
+    parts: Path | None = None
+    units: Path
+    prompts: Path
+    previous_replies: Path
+    single_unit: PoolUnit | None = None
+    k: int = 10
