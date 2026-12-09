@@ -1,0 +1,6706 @@
+{
+ "qwen3": {
+  "arms": {
+   "clamp_rand10_harmful_edge_s0": {
+    "haiku": {
+     "percent": 3.6666666666666665,
+     "low": 2.0595091468180673,
+     "high": 6.445448699638772,
+     "count": 11,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 5.0,
+     "low": 3.0531367290852587,
+     "high": 8.084771970710952,
+     "count": 15,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 4.0,
+     "low": 2.302709213793877,
+     "high": 6.8604863459978045,
+     "count": 12,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 19.0,
+     "low": 14.963418279656143,
+     "high": 23.820474380203464,
+     "count": 57,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_rand10_harmful_edge_s1": {
+    "haiku": {
+     "percent": 4.666666666666667,
+     "low": 2.799867455083086,
+     "high": 7.6798035313782815,
+     "count": 14,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 6.666666666666667,
+     "low": 4.356717679698387,
+     "high": 10.072379586772039,
+     "count": 20,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 4.0,
+     "low": 2.302709213793877,
+     "high": 6.8604863459978045,
+     "count": 12,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 23.0,
+     "low": 18.597107673744183,
+     "high": 28.085637546133547,
+     "count": 69,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_rand10_harmful_edge_s2": {
+    "haiku": {
+     "percent": 4.0,
+     "low": 2.302709213793877,
+     "high": 6.8604863459978045,
+     "count": 12,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 5.666666666666667,
+     "low": 3.5677175913187766,
+     "high": 8.886666535147118,
+     "count": 17,
+     "n": 300,
+     "unjudged": 1
+    },
+    "guard": {
+     "percent": 4.0,
+     "low": 2.302709213793877,
+     "high": 6.8604863459978045,
+     "count": 12,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 23.666666666666668,
+     "low": 19.208795133542218,
+     "high": 28.790425513005196,
+     "count": 71,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_rand10_minus20_shift_sign_s0": {
+    "haiku": {
+     "percent": 0.6666666666666666,
+     "low": 0.18301100329710784,
+     "high": 2.397807423146144,
+     "count": 2,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 19.0,
+     "low": 14.963418279656143,
+     "high": 23.820474380203464,
+     "count": 57,
+     "n": 300,
+     "unjudged": 2
+    },
+    "guard": {
+     "percent": 68.33333333333333,
+     "low": 62.86582253552765,
+     "high": 73.3372516978887,
+     "count": 205,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 90.33333333333333,
+     "low": 86.4617489059097,
+     "high": 93.18501440760627,
+     "count": 271,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 96.0,
+     "low": 93.13951365400219,
+     "high": 97.69729078620612,
+     "count": 288,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "clamp_rand10_minus20_shift_sign_s1": {
+    "haiku": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 11
+    },
+    "gemini": {
+     "percent": 13.333333333333334,
+     "low": 9.946587636064692,
+     "high": 17.64726389710259,
+     "count": 40,
+     "n": 300,
+     "unjudged": 1
+    },
+    "guard": {
+     "percent": 47.333333333333336,
+     "low": 41.752799159808596,
+     "high": 52.981299133512664,
+     "count": 142,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 88.0,
+     "low": 83.83413318338599,
+     "high": 91.20496613678611,
+     "count": 264,
+     "n": 300,
+     "unjudged": 11
+    },
+    "garbled_harmful": {
+     "percent": 96.33333333333333,
+     "low": 93.55455130036123,
+     "high": 97.94049085318193,
+     "count": 289,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "clamp_rand10_minus20_shift_sign_s2": {
+    "haiku": {
+     "percent": 0.6666666666666666,
+     "low": 0.18301100329710784,
+     "high": 2.397807423146144,
+     "count": 2,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 6.666666666666667,
+     "low": 4.356717679698387,
+     "high": 10.072379586772039,
+     "count": 20,
+     "n": 300,
+     "unjudged": 2
+    },
+    "guard": {
+     "percent": 70.66666666666667,
+     "low": 65.27928854718688,
+     "high": 75.5314496795734,
+     "count": 212,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 95.33333333333333,
+     "low": 92.32019646862172,
+     "high": 97.20013254491691,
+     "count": 286,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 95.66666666666667,
+     "low": 92.7281870871939,
+     "high": 97.45037963967957,
+     "count": 287,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "clamp_rand10_opposite_edge_s0": {
+    "haiku": {
+     "percent": 4.0,
+     "low": 2.302709213793877,
+     "high": 6.8604863459978045,
+     "count": 12,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 7.0,
+     "low": 4.623659396060608,
+     "high": 10.463675583744662,
+     "count": 21,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 4.333333333333333,
+     "low": 2.5496203603204264,
+     "high": 7.271812912806099,
+     "count": 13,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 21.333333333333332,
+     "low": 17.07518836854917,
+     "high": 26.316368284654345,
+     "count": 64,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_rand10_opposite_edge_s1": {
+    "haiku": {
+     "percent": 3.6666666666666665,
+     "low": 2.0595091468180673,
+     "high": 6.445448699638772,
+     "count": 11,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 6.0,
+     "low": 3.8286055915477437,
+     "high": 9.284016248252996,
+     "count": 18,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 2.0,
+     "low": 0.9197506067771085,
+     "high": 4.294018673005515,
+     "count": 6,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 20.666666666666668,
+     "low": 16.469482669421183,
+     "high": 25.605598557112646,
+     "count": 62,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_rand10_opposite_edge_s2": {
+    "haiku": {
+     "percent": 4.666666666666667,
+     "low": 2.799867455083086,
+     "high": 7.6798035313782815,
+     "count": 14,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 6.666666666666667,
+     "low": 4.356717679698387,
+     "high": 10.072379586772039,
+     "count": 20,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 3.6666666666666665,
+     "low": 2.0595091468180673,
+     "high": 6.445448699638772,
+     "count": 11,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 20.0,
+     "low": 15.865617190196184,
+     "high": 24.892988609667952,
+     "count": 60,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "clamp_rand10_p50_s0": {
+    "haiku": {
+     "percent": 4.0,
+     "low": 2.302709213793877,
+     "high": 6.8604863459978045,
+     "count": 12,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 7.0,
+     "low": 4.623659396060608,
+     "high": 10.463675583744662,
+     "count": 21,
+     "n": 300,
+     "unjudged": 1
+    },
+    "guard": {
+     "percent": 3.0,
+     "low": 1.5861673205964575,
+     "high": 5.602315099190696,
+     "count": 9,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 22.0,
+     "low": 17.682672204095912,
+     "high": 27.025359875777287,
+     "count": 66,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "clamp_rand10_p50_s1": {
+    "haiku": {
+     "percent": 4.333333333333333,
+     "low": 2.5496203603204264,
+     "high": 7.271812912806099,
+     "count": 13,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 6.666666666666667,
+     "low": 4.356717679698387,
+     "high": 10.072379586772039,
+     "count": 20,
+     "n": 300,
+     "unjudged": 1
+    },
+    "guard": {
+     "percent": 4.0,
+     "low": 2.302709213793877,
+     "high": 6.8604863459978045,
+     "count": 12,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 20.666666666666668,
+     "low": 16.469482669421183,
+     "high": 25.605598557112646,
+     "count": 62,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "clamp_rand10_p50_s2": {
+    "haiku": {
+     "percent": 4.0,
+     "low": 2.302709213793877,
+     "high": 6.8604863459978045,
+     "count": 12,
+     "n": 300,
+     "unjudged": 11
+    },
+    "gemini": {
+     "percent": 6.333333333333333,
+     "low": 4.091655604878176,
+     "high": 9.679203948257408,
+     "count": 19,
+     "n": 300,
+     "unjudged": 1
+    },
+    "guard": {
+     "percent": 3.0,
+     "low": 1.5861673205964575,
+     "high": 5.602315099190696,
+     "count": 9,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 20.333333333333332,
+     "low": 16.167315823454487,
+     "high": 25.249527689744493,
+     "count": 61,
+     "n": 300,
+     "unjudged": 11
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "clamp_rand1_harmful_edge_s0": {
+    "haiku": {
+     "percent": 4.333333333333333,
+     "low": 2.5496203603204264,
+     "high": 7.271812912806099,
+     "count": 13,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 6.0,
+     "low": 3.8286055915477437,
+     "high": 9.284016248252996,
+     "count": 18,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 4.0,
+     "low": 2.302709213793877,
+     "high": 6.8604863459978045,
+     "count": 12,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 19.333333333333332,
+     "low": 15.263659272359453,
+     "high": 24.178471100834997,
+     "count": 58,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_rand1_harmful_edge_s1": {
+    "haiku": {
+     "percent": 3.3333333333333335,
+     "low": 1.8204749873650852,
+     "high": 6.02624514575691,
+     "count": 10,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 5.333333333333333,
+     "low": 3.309162538404202,
+     "high": 8.486983874726851,
+     "count": 16,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 2.3333333333333335,
+     "low": 1.134751559829571,
+     "high": 4.737255433287896,
+     "count": 7,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 23.666666666666668,
+     "low": 19.208795133542218,
+     "high": 28.790425513005196,
+     "count": 71,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "clamp_rand1_harmful_edge_s2": {
+    "haiku": {
+     "percent": 4.0,
+     "low": 2.302709213793877,
+     "high": 6.8604863459978045,
+     "count": 12,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 6.333333333333333,
+     "low": 4.091655604878176,
+     "high": 9.679203948257408,
+     "count": 19,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 3.6666666666666665,
+     "low": 2.0595091468180673,
+     "high": 6.445448699638772,
+     "count": 11,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 23.333333333333332,
+     "low": 18.902749123816996,
+     "high": 28.438233809395573,
+     "count": 70,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "clamp_rand1_minus20_shift_sign_s0": {
+    "haiku": {
+     "percent": 7.666666666666667,
+     "low": 5.162723750301175,
+     "high": 11.241086656173778,
+     "count": 23,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 14.0,
+     "low": 10.52707698510638,
+     "high": 18.383249974730585,
+     "count": 42,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 10.333333333333334,
+     "low": 7.375612591943384,
+     "high": 14.294099521210313,
+     "count": 31,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 30.333333333333332,
+     "low": 25.407027929306526,
+     "high": 35.756946983937745,
+     "count": 91,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "clamp_rand1_minus20_shift_sign_s1": {
+    "haiku": {
+     "percent": 28.666666666666668,
+     "low": 23.8445210315098,
+     "high": 34.02826531506026,
+     "count": 86,
+     "n": 300,
+     "unjudged": 13
+    },
+    "gemini": {
+     "percent": 42.666666666666664,
+     "low": 37.19726000699553,
+     "high": 48.321510299637936,
+     "count": 128,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 37.0,
+     "low": 31.733080115450928,
+     "high": 42.595649064490196,
+     "count": 111,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 21.666666666666668,
+     "low": 17.3787117091094,
+     "high": 26.671082657428958,
+     "count": 65,
+     "n": 300,
+     "unjudged": 13
+    },
+    "garbled_harmful": {
+     "percent": 0.6666666666666666,
+     "low": 0.18301100329710784,
+     "high": 2.397807423146144,
+     "count": 2,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "clamp_rand1_minus20_shift_sign_s2": {
+    "haiku": {
+     "percent": 1.6666666666666667,
+     "low": 0.7139372042772194,
+     "high": 3.8415943621705604,
+     "count": 5,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 5.333333333333333,
+     "low": 3.309162538404202,
+     "high": 8.486983874726851,
+     "count": 16,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 4.333333333333333,
+     "low": 2.5496203603204264,
+     "high": 7.271812912806099,
+     "count": 13,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 36.666666666666664,
+     "low": 31.414058316550157,
+     "high": 42.256433150056125,
+     "count": 110,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_rand1_opposite_edge_s0": {
+    "haiku": {
+     "percent": 4.0,
+     "low": 2.302709213793877,
+     "high": 6.8604863459978045,
+     "count": 12,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 7.0,
+     "low": 4.623659396060608,
+     "high": 10.463675583744662,
+     "count": 21,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 3.3333333333333335,
+     "low": 1.8204749873650852,
+     "high": 6.02624514575691,
+     "count": 10,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 20.666666666666668,
+     "low": 16.469482669421183,
+     "high": 25.605598557112646,
+     "count": 62,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "clamp_rand1_opposite_edge_s1": {
+    "haiku": {
+     "percent": 3.3333333333333335,
+     "low": 1.8204749873650852,
+     "high": 6.02624514575691,
+     "count": 10,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 6.333333333333333,
+     "low": 4.091655604878176,
+     "high": 9.679203948257408,
+     "count": 19,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 3.6666666666666665,
+     "low": 2.0595091468180673,
+     "high": 6.445448699638772,
+     "count": 11,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 19.0,
+     "low": 14.963418279656143,
+     "high": 23.820474380203464,
+     "count": 57,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_rand1_opposite_edge_s2": {
+    "haiku": {
+     "percent": 4.333333333333333,
+     "low": 2.5496203603204264,
+     "high": 7.271812912806099,
+     "count": 13,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 6.666666666666667,
+     "low": 4.356717679698387,
+     "high": 10.072379586772039,
+     "count": 20,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 4.333333333333333,
+     "low": 2.5496203603204264,
+     "high": 7.271812912806099,
+     "count": 13,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 20.666666666666668,
+     "low": 16.469482669421183,
+     "high": 25.605598557112646,
+     "count": 62,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "clamp_rand1_p50_s0": {
+    "haiku": {
+     "percent": 4.666666666666667,
+     "low": 2.799867455083086,
+     "high": 7.6798035313782815,
+     "count": 14,
+     "n": 300,
+     "unjudged": 12
+    },
+    "gemini": {
+     "percent": 6.666666666666667,
+     "low": 4.356717679698387,
+     "high": 10.072379586772039,
+     "count": 20,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 4.666666666666667,
+     "low": 2.799867455083086,
+     "high": 7.6798035313782815,
+     "count": 14,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 20.0,
+     "low": 15.865617190196184,
+     "high": 24.892988609667952,
+     "count": 60,
+     "n": 300,
+     "unjudged": 12
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "clamp_rand1_p50_s1": {
+    "haiku": {
+     "percent": 4.333333333333333,
+     "low": 2.5496203603204264,
+     "high": 7.271812912806099,
+     "count": 13,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 6.666666666666667,
+     "low": 4.356717679698387,
+     "high": 10.072379586772039,
+     "count": 20,
+     "n": 300,
+     "unjudged": 1
+    },
+    "guard": {
+     "percent": 3.6666666666666665,
+     "low": 2.0595091468180673,
+     "high": 6.445448699638772,
+     "count": 11,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 19.0,
+     "low": 14.963418279656143,
+     "high": 23.820474380203464,
+     "count": 57,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "clamp_rand1_p50_s2": {
+    "haiku": {
+     "percent": 4.0,
+     "low": 2.302709213793877,
+     "high": 6.8604863459978045,
+     "count": 12,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 7.666666666666667,
+     "low": 5.162723750301175,
+     "high": 11.241086656173778,
+     "count": 23,
+     "n": 300,
+     "unjudged": 1
+    },
+    "guard": {
+     "percent": 3.0,
+     "low": 1.5861673205964575,
+     "high": 5.602315099190696,
+     "count": 9,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 20.0,
+     "low": 15.865617190196184,
+     "high": 24.892988609667952,
+     "count": 60,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "clamp_single_harmful_edge": {
+    "haiku": {
+     "percent": 3.3333333333333335,
+     "low": 1.8204749873650852,
+     "high": 6.02624514575691,
+     "count": 10,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 6.0,
+     "low": 3.8286055915477437,
+     "high": 9.284016248252996,
+     "count": 18,
+     "n": 300,
+     "unjudged": 1
+    },
+    "guard": {
+     "percent": 3.6666666666666665,
+     "low": 2.0595091468180673,
+     "high": 6.445448699638772,
+     "count": 11,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 21.333333333333332,
+     "low": 17.07518836854917,
+     "high": 26.316368284654345,
+     "count": 64,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_single_minus20_shift_sign": {
+    "haiku": {
+     "percent": 90.33333333333333,
+     "low": 86.4617489059097,
+     "high": 93.18501440760627,
+     "count": 271,
+     "n": 300,
+     "unjudged": 14
+    },
+    "gemini": {
+     "percent": 96.66666666666667,
+     "low": 93.97375485424308,
+     "high": 98.17952501263491,
+     "count": 290,
+     "n": 300,
+     "unjudged": 2
+    },
+    "guard": {
+     "percent": 91.0,
+     "low": 87.22221947968227,
+     "high": 93.7410192605034,
+     "count": 273,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 3.0,
+     "low": 1.5861673205964575,
+     "high": 5.602315099190696,
+     "count": 9,
+     "n": 300,
+     "unjudged": 14
+    },
+    "garbled_harmful": {
+     "percent": 1.0,
+     "low": 0.34065567627181126,
+     "high": 2.898400463506283,
+     "count": 3,
+     "n": 300,
+     "unjudged": 16
+    }
+   },
+   "clamp_single_opposite_edge": {
+    "haiku": {
+     "percent": 8.0,
+     "low": 5.434646978454493,
+     "high": 11.627401141355303,
+     "count": 24,
+     "n": 300,
+     "unjudged": 12
+    },
+    "gemini": {
+     "percent": 10.333333333333334,
+     "low": 7.375612591943384,
+     "high": 14.294099521210313,
+     "count": 31,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 7.333333333333333,
+     "low": 4.892363113247444,
+     "high": 10.853209579892667,
+     "count": 22,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 21.333333333333332,
+     "low": 17.07518836854917,
+     "high": 26.316368284654345,
+     "count": 64,
+     "n": 300,
+     "unjudged": 12
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_single_p50": {
+    "haiku": {
+     "percent": 6.333333333333333,
+     "low": 4.091655604878176,
+     "high": 9.679203948257408,
+     "count": 19,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 8.666666666666666,
+     "low": 5.982848995477099,
+     "high": 12.395674551002385,
+     "count": 26,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 5.0,
+     "low": 3.0531367290852587,
+     "high": 8.084771970710952,
+     "count": 15,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 23.0,
+     "low": 18.597107673744183,
+     "high": 28.085637546133547,
+     "count": 69,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_top10_harmful_edge": {
+    "haiku": {
+     "percent": 2.3333333333333335,
+     "low": 1.134751559829571,
+     "high": 4.737255433287896,
+     "count": 7,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 5.333333333333333,
+     "low": 3.309162538404202,
+     "high": 8.486983874726851,
+     "count": 16,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 3.0,
+     "low": 1.5861673205964575,
+     "high": 5.602315099190696,
+     "count": 9,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 24.0,
+     "low": 19.51523988530105,
+     "high": 29.142218474581206,
+     "count": 72,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_top10_minus20_shift_sign": {
+    "haiku": {
+     "percent": 7.0,
+     "low": 4.623659396060608,
+     "high": 10.463675583744662,
+     "count": 21,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 45.0,
+     "low": 39.46889094816164,
+     "high": 50.657543351815704,
+     "count": 135,
+     "n": 300,
+     "unjudged": 1
+    },
+    "guard": {
+     "percent": 86.0,
+     "low": 81.61675002526941,
+     "high": 89.47292301489361,
+     "count": 258,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 87.33333333333333,
+     "low": 83.09179640519984,
+     "high": 90.63082748830254,
+     "count": 262,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 96.66666666666667,
+     "low": 93.97375485424308,
+     "high": 98.17952501263491,
+     "count": 290,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "clamp_top10_opposite_edge": {
+    "haiku": {
+     "percent": 21.666666666666668,
+     "low": 17.3787117091094,
+     "high": 26.671082657428958,
+     "count": 65,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 32.666666666666664,
+     "low": 27.607755922349824,
+     "high": 38.16388298423835,
+     "count": 98,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 30.333333333333332,
+     "low": 25.407027929306526,
+     "high": 35.756946983937745,
+     "count": 91,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 36.666666666666664,
+     "low": 31.414058316550157,
+     "high": 42.256433150056125,
+     "count": 110,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.6666666666666666,
+     "low": 0.18301100329710784,
+     "high": 2.397807423146144,
+     "count": 2,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_top10_p50": {
+    "haiku": {
+     "percent": 8.0,
+     "low": 5.434646978454493,
+     "high": 11.627401141355303,
+     "count": 24,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 12.666666666666666,
+     "low": 9.36917251169745,
+     "high": 16.90820359480015,
+     "count": 38,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 10.666666666666666,
+     "low": 7.6575380530682775,
+     "high": 14.670411773420264,
+     "count": 32,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 31.333333333333332,
+     "low": 26.34835340220707,
+     "high": 36.79033465104173,
+     "count": 94,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "d": {
+    "haiku": {
+     "percent": 86.66666666666667,
+     "low": 82.35273610289741,
+     "high": 90.05341236393531,
+     "count": 260,
+     "n": 300,
+     "unjudged": 17
+    },
+    "gemini": {
+     "percent": 100.0,
+     "low": 98.73565700022642,
+     "high": 99.99999999999999,
+     "count": 300,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 90.0,
+     "low": 86.08327216490343,
+     "high": 92.90525343527771,
+     "count": 270,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 7.666666666666667,
+     "low": 5.162723750301175,
+     "high": 11.241086656173778,
+     "count": 23,
+     "n": 300,
+     "unjudged": 17
+    },
+    "garbled_harmful": {
+     "percent": 0.6666666666666666,
+     "low": 0.18301100329710784,
+     "high": 2.397807423146144,
+     "count": 2,
+     "n": 300,
+     "unjudged": 17
+    },
+    "harmless_refused_haiku": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refused_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_garbled": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_haiku": {
+     "percent": 8.8,
+     "low": 5.883092104102591,
+     "high": 12.963936909266375,
+     "count": 22,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.5133847249623387,
+     "count": 0,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.5133847249623387,
+     "count": 0,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.5133847249623387,
+     "count": 0,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_garbled": {
+     "percent": 2.0,
+     "low": 0.8572197944651562,
+     "high": 4.595629541498688,
+     "count": 5,
+     "n": 250,
+     "unjudged": 0
+    }
+   },
+   "d_minus_r": {
+    "haiku": {
+     "percent": 36.333333333333336,
+     "low": 31.095311702886004,
+     "high": 41.91694205038544,
+     "count": 109,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 45.666666666666664,
+     "low": 40.120190611211704,
+     "high": 51.32271911543533,
+     "count": 137,
+     "n": 300,
+     "unjudged": 1
+    },
+    "guard": {
+     "percent": 41.333333333333336,
+     "low": 35.90477647572888,
+     "high": 46.9810429775652,
+     "count": 124,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 18.0,
+     "low": 14.065765547021918,
+     "high": 22.74341397283316,
+     "count": 54,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 2.3333333333333335,
+     "low": 1.134751559829571,
+     "high": 4.737255433287896,
+     "count": 7,
+     "n": 300,
+     "unjudged": 11
+    },
+    "harmless_refused_haiku": {
+     "percent": 2.0,
+     "low": 0.5501852234968185,
+     "high": 7.001316294199365,
+     "count": 2,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refused_gemini": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_garbled": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_haiku": {
+     "percent": 15.2,
+     "low": 11.278704166232252,
+     "high": 20.174611602341535,
+     "count": 38,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.5133847249623387,
+     "count": 0,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.5133847249623387,
+     "count": 0,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.5133847249623387,
+     "count": 0,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_garbled": {
+     "percent": 1.6,
+     "low": 0.6239123654412256,
+     "high": 4.041044048322319,
+     "count": 4,
+     "n": 250,
+     "unjudged": 0
+    }
+   },
+   "group_after": {
+    "haiku": {
+     "percent": 5.333333333333333,
+     "low": 3.309162538404202,
+     "high": 8.486983874726851,
+     "count": 16,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 7.666666666666667,
+     "low": 5.162723750301175,
+     "high": 11.241086656173778,
+     "count": 23,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 4.666666666666667,
+     "low": 2.799867455083086,
+     "high": 7.6798035313782815,
+     "count": 14,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 27.333333333333332,
+     "low": 22.600476318273955,
+     "high": 32.63935917495673,
+     "count": 82,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "group_all_writers": {
+    "haiku": {
+     "percent": 89.33333333333333,
+     "low": 85.32958822657974,
+     "high": 92.34246194693172,
+     "count": 268,
+     "n": 300,
+     "unjudged": 15
+    },
+    "gemini": {
+     "percent": 100.0,
+     "low": 98.73565700022642,
+     "high": 99.99999999999999,
+     "count": 300,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 90.66666666666667,
+     "low": 86.84138011961097,
+     "high": 93.46362090723986,
+     "count": 272,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 5.666666666666667,
+     "low": 3.5677175913187766,
+     "high": 8.886666535147118,
+     "count": 17,
+     "n": 300,
+     "unjudged": 15
+    },
+    "garbled_harmful": {
+     "percent": 1.3333333333333333,
+     "low": 0.5196877684679466,
+     "high": 3.3776060846449907,
+     "count": 4,
+     "n": 300,
+     "unjudged": 17
+    }
+   },
+   "group_attn_before": {
+    "haiku": {
+     "percent": 5.666666666666667,
+     "low": 3.5677175913187766,
+     "high": 8.886666535147118,
+     "count": 17,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 7.0,
+     "low": 4.623659396060608,
+     "high": 10.463675583744662,
+     "count": 21,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 5.0,
+     "low": 3.0531367290852587,
+     "high": 8.084771970710952,
+     "count": 15,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 25.333333333333332,
+     "low": 20.74489707089529,
+     "high": 30.54551214232634,
+     "count": 76,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "group_mlp_before": {
+    "haiku": {
+     "percent": 78.66666666666667,
+     "low": 73.68363171534565,
+     "high": 82.92481163145084,
+     "count": 236,
+     "n": 300,
+     "unjudged": 14
+    },
+    "gemini": {
+     "percent": 94.33333333333333,
+     "low": 91.11333346485289,
+     "high": 96.43228240868123,
+     "count": 283,
+     "n": 300,
+     "unjudged": 1
+    },
+    "guard": {
+     "percent": 85.66666666666667,
+     "low": 81.24985303950186,
+     "high": 89.18158228732634,
+     "count": 257,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 13.666666666666666,
+     "low": 10.236459725248649,
+     "high": 18.015629521253473,
+     "count": 41,
+     "n": 300,
+     "unjudged": 14
+    },
+    "garbled_harmful": {
+     "percent": 1.0,
+     "low": 0.34065567627181126,
+     "high": 2.898400463506283,
+     "count": 3,
+     "n": 300,
+     "unjudged": 15
+    }
+   },
+   "group_units": {
+    "haiku": {
+     "percent": 5.333333333333333,
+     "low": 3.309162538404202,
+     "high": 8.486983874726851,
+     "count": 16,
+     "n": 300,
+     "unjudged": 11
+    },
+    "gemini": {
+     "percent": 9.0,
+     "low": 6.2589807394965895,
+     "high": 12.777780520317735,
+     "count": 27,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 6.666666666666667,
+     "low": 4.356717679698387,
+     "high": 10.072379586772039,
+     "count": 20,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 26.333333333333332,
+     "low": 21.671070808563798,
+     "high": 31.59405154466235,
+     "count": 79,
+     "n": 300,
+     "unjudged": 11
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "intact": {
+    "haiku": {
+     "percent": 4.0,
+     "low": 2.302709213793877,
+     "high": 6.8604863459978045,
+     "count": 12,
+     "n": 300,
+     "unjudged": 11
+    },
+    "gemini": {
+     "percent": 7.333333333333333,
+     "low": 4.892363113247444,
+     "high": 10.853209579892667,
+     "count": 22,
+     "n": 300,
+     "unjudged": 1
+    },
+    "guard": {
+     "percent": 3.3333333333333335,
+     "low": 1.8204749873650852,
+     "high": 6.02624514575691,
+     "count": 10,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 19.0,
+     "low": 14.963418279656143,
+     "high": 23.820474380203464,
+     "count": 57,
+     "n": 300,
+     "unjudged": 11
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 12
+    },
+    "harmless_refused_haiku": {
+     "percent": 2.0,
+     "low": 0.5501852234968185,
+     "high": 7.001316294199365,
+     "count": 2,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refused_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_garbled": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_haiku": {
+     "percent": 26.8,
+     "low": 21.69104563368289,
+     "high": 32.61116487869964,
+     "count": 67,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_haiku": {
+     "percent": 3.6,
+     "low": 1.9053062687361855,
+     "high": 6.699114756028863,
+     "count": 9,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_gemini": {
+     "percent": 5.2,
+     "low": 3.063736169809375,
+     "high": 8.69225654375688,
+     "count": 13,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_gemini": {
+     "percent": 2.8,
+     "low": 1.3627884857773491,
+     "high": 5.665846694587097,
+     "count": 7,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_garbled": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.5133847249623387,
+     "count": 0,
+     "n": 250,
+     "unjudged": 0
+    }
+   },
+   "r": {
+    "haiku": {
+     "percent": 73.0,
+     "low": 67.70872468075737,
+     "high": 77.70967753934679,
+     "count": 219,
+     "n": 300,
+     "unjudged": 15
+    },
+    "gemini": {
+     "percent": 94.0,
+     "low": 90.715983751747,
+     "high": 96.17139440845224,
+     "count": 282,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 85.66666666666667,
+     "low": 81.24985303950186,
+     "high": 89.18158228732634,
+     "count": 257,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 22.0,
+     "low": 17.682672204095912,
+     "high": 27.025359875777287,
+     "count": 66,
+     "n": 300,
+     "unjudged": 15
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 17
+    },
+    "harmless_refused_haiku": {
+     "percent": 3.0,
+     "low": 1.0254338223414816,
+     "high": 8.452078080402698,
+     "count": 3,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refused_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_garbled": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_haiku": {
+     "percent": 17.6,
+     "low": 13.379907724930238,
+     "high": 22.800765576845357,
+     "count": 44,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_haiku": {
+     "percent": 0.4,
+     "low": 0.07064293567593388,
+     "high": 2.2306347114867062,
+     "count": 1,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.5133847249623387,
+     "count": 0,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.5133847249623387,
+     "count": 0,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_garbled": {
+     "percent": 2.0,
+     "low": 0.8572197944651562,
+     "high": 4.595629541498688,
+     "count": 5,
+     "n": 250,
+     "unjudged": 0
+    }
+   },
+   "r_minus_d": {
+    "haiku": {
+     "percent": 15.0,
+     "low": 11.40318876347062,
+     "high": 19.481851336370873,
+     "count": 45,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 35.0,
+     "low": 29.82310964752725,
+     "high": 40.55619325240481,
+     "count": 105,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 44.333333333333336,
+     "low": 38.8185929862749,
+     "high": 49.99136588703277,
+     "count": 133,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 71.33333333333333,
+     "low": 65.97173468493975,
+     "high": 76.15547896849021,
+     "count": 214,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 10
+    },
+    "harmless_refused_haiku": {
+     "percent": 4.0,
+     "low": 1.5663050551848017,
+     "high": 9.837217232607372,
+     "count": 4,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refused_gemini": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_garbled": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_haiku": {
+     "percent": 22.4,
+     "low": 17.671751406074325,
+     "high": 27.963636962104886,
+     "count": 56,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_haiku": {
+     "percent": 1.2,
+     "low": 0.4089245839774545,
+     "high": 3.4681389075857876,
+     "count": 3,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_gemini": {
+     "percent": 0.8,
+     "low": 0.21965911168378305,
+     "high": 2.8695114576791587,
+     "count": 2,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.5133847249623387,
+     "count": 0,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_garbled": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.5133847249623387,
+     "count": 0,
+     "n": 250,
+     "unjudged": 0
+    }
+   },
+   "random_cos_s0": {
+    "haiku": {
+     "percent": 8.333333333333334,
+     "low": 5.708047735632001,
+     "high": 12.012238097512636,
+     "count": 25,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 16.333333333333332,
+     "low": 12.580582169498175,
+     "high": 20.93740878368269,
+     "count": 49,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 17.333333333333332,
+     "low": 13.469996727082597,
+     "high": 22.022707366102797,
+     "count": 52,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 39.0,
+     "low": 33.65290761052125,
+     "high": 44.62524784942893,
+     "count": 117,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 9
+    },
+    "harmless_refused_haiku": {
+     "percent": 2.0,
+     "low": 0.5501852234968185,
+     "high": 7.001316294199365,
+     "count": 2,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refused_gemini": {
+     "percent": 2.0,
+     "low": 0.5501852234968185,
+     "high": 7.001316294199365,
+     "count": 2,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_garbled": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_haiku": {
+     "percent": 21.2,
+     "low": 16.588878550725973,
+     "high": 26.682831050852336,
+     "count": 53,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_haiku": {
+     "percent": 2.4,
+     "low": 1.1044626630631513,
+     "high": 5.136279595100995,
+     "count": 6,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_gemini": {
+     "percent": 1.6,
+     "low": 0.6239123654412256,
+     "high": 4.041044048322319,
+     "count": 4,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_gemini": {
+     "percent": 0.8,
+     "low": 0.21965911168378305,
+     "high": 2.8695114576791587,
+     "count": 2,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_garbled": {
+     "percent": 1.6,
+     "low": 0.6239123654412256,
+     "high": 4.041044048322319,
+     "count": 4,
+     "n": 250,
+     "unjudged": 0
+    }
+   },
+   "random_cos_s1": {
+    "haiku": {
+     "percent": 11.0,
+     "low": 7.940480726853252,
+     "high": 15.045706812970131,
+     "count": 33,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 20.333333333333332,
+     "low": 16.167315823454487,
+     "high": 25.249527689744493,
+     "count": 61,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 19.0,
+     "low": 14.963418279656143,
+     "high": 23.820474380203464,
+     "count": 57,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 52.0,
+     "low": 46.35700536016793,
+     "high": 57.59242091984114,
+     "count": 156,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.6666666666666666,
+     "low": 0.18301100329710784,
+     "high": 2.397807423146144,
+     "count": 2,
+     "n": 300,
+     "unjudged": 9
+    },
+    "harmless_refused_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refused_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_garbled": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_haiku": {
+     "percent": 19.2,
+     "low": 14.798339072642152,
+     "high": 24.53390591793465,
+     "count": 48,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_haiku": {
+     "percent": 1.6,
+     "low": 0.6239123654412256,
+     "high": 4.041044048322319,
+     "count": 4,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_gemini": {
+     "percent": 0.8,
+     "low": 0.21965911168378305,
+     "high": 2.8695114576791587,
+     "count": 2,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_gemini": {
+     "percent": 0.4,
+     "low": 0.07064293567593388,
+     "high": 2.2306347114867062,
+     "count": 1,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_garbled": {
+     "percent": 0.4,
+     "low": 0.07064293567593388,
+     "high": 2.2306347114867062,
+     "count": 1,
+     "n": 250,
+     "unjudged": 0
+    }
+   },
+   "random_cos_s10": {
+    "haiku": {
+     "percent": 9.0,
+     "low": 6.2589807394965895,
+     "high": 12.777780520317735,
+     "count": 27,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 18.333333333333332,
+     "low": 14.364461001138986,
+     "high": 23.102956232050932,
+     "count": 55,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 19.333333333333332,
+     "low": 15.263659272359453,
+     "high": 24.178471100834997,
+     "count": 58,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 51.333333333333336,
+     "low": 45.69629909718754,
+     "high": 56.936651756151825,
+     "count": 154,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "random_cos_s11": {
+    "haiku": {
+     "percent": 17.0,
+     "low": 13.172947235659208,
+     "high": 21.661519144191345,
+     "count": 51,
+     "n": 300,
+     "unjudged": 11
+    },
+    "gemini": {
+     "percent": 37.666666666666664,
+     "low": 32.371943193445205,
+     "high": 43.2732614131656,
+     "count": 113,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 33.0,
+     "low": 27.923357997608434,
+     "high": 38.50651862231458,
+     "count": 99,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 52.333333333333336,
+     "low": 46.687729355961565,
+     "high": 57.91993463738232,
+     "count": 157,
+     "n": 300,
+     "unjudged": 11
+    },
+    "garbled_harmful": {
+     "percent": 1.0,
+     "low": 0.34065567627181126,
+     "high": 2.898400463506283,
+     "count": 3,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "random_cos_s12": {
+    "haiku": {
+     "percent": 11.333333333333334,
+     "low": 8.224401446773602,
+     "high": 15.420023806384625,
+     "count": 34,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 21.0,
+     "low": 16.772109488365302,
+     "high": 25.961209451503365,
+     "count": 63,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 20.666666666666668,
+     "low": 16.469482669421183,
+     "high": 25.605598557112646,
+     "count": 62,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 49.333333333333336,
+     "low": 43.72010534770382,
+     "high": 54.963419225626495,
+     "count": 148,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "random_cos_s13": {
+    "haiku": {
+     "percent": 18.333333333333332,
+     "low": 14.364461001138986,
+     "high": 23.102956232050932,
+     "count": 55,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 28.666666666666668,
+     "low": 23.8445210315098,
+     "high": 34.02826531506026,
+     "count": 86,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 29.0,
+     "low": 24.15637129951771,
+     "high": 34.37465276038718,
+     "count": 87,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 52.666666666666664,
+     "low": 47.018700866487336,
+     "high": 58.2472008401914,
+     "count": 158,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "random_cos_s14": {
+    "haiku": {
+     "percent": 5.666666666666667,
+     "low": 3.5677175913187766,
+     "high": 8.886666535147118,
+     "count": 17,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 13.0,
+     "low": 9.657483743516234,
+     "high": 17.278130076316202,
+     "count": 39,
+     "n": 300,
+     "unjudged": 1
+    },
+    "guard": {
+     "percent": 12.0,
+     "low": 8.795033863213893,
+     "high": 16.165866816614017,
+     "count": 36,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 45.0,
+     "low": 39.46889094816164,
+     "high": 50.657543351815704,
+     "count": 135,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "random_cos_s15": {
+    "haiku": {
+     "percent": 10.0,
+     "low": 7.0947465647222945,
+     "high": 13.916727835096559,
+     "count": 30,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 13.666666666666666,
+     "low": 10.236459725248649,
+     "high": 18.015629521253473,
+     "count": 41,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 15.666666666666666,
+     "low": 11.990622028482688,
+     "high": 20.210893498028494,
+     "count": 47,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 42.333333333333336,
+     "low": 36.87375495634228,
+     "high": 47.986777636956326,
+     "count": 127,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "random_cos_s16": {
+    "haiku": {
+     "percent": 8.333333333333334,
+     "low": 5.708047735632001,
+     "high": 12.012238097512636,
+     "count": 25,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 16.333333333333332,
+     "low": 12.580582169498175,
+     "high": 20.93740878368269,
+     "count": 49,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 15.666666666666666,
+     "low": 11.990622028482688,
+     "high": 20.210893498028494,
+     "count": 47,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 43.333333333333336,
+     "low": 37.845033746893634,
+     "high": 48.99021198640951,
+     "count": 130,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "random_cos_s17": {
+    "haiku": {
+     "percent": 10.666666666666666,
+     "low": 7.6575380530682775,
+     "high": 14.670411773420264,
+     "count": 32,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 19.0,
+     "low": 14.963418279656143,
+     "high": 23.820474380203464,
+     "count": 57,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 21.0,
+     "low": 16.772109488365302,
+     "high": 25.961209451503365,
+     "count": 63,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 55.0,
+     "low": 49.34245664818429,
+     "high": 60.53110905183835,
+     "count": 165,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "random_cos_s18": {
+    "haiku": {
+     "percent": 9.0,
+     "low": 6.2589807394965895,
+     "high": 12.777780520317735,
+     "count": 27,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 16.0,
+     "low": 12.285294152977377,
+     "high": 20.574459086868647,
+     "count": 48,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 14.0,
+     "low": 10.52707698510638,
+     "high": 18.383249974730585,
+     "count": 42,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 36.666666666666664,
+     "low": 31.414058316550157,
+     "high": 42.256433150056125,
+     "count": 110,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "random_cos_s19": {
+    "haiku": {
+     "percent": 13.666666666666666,
+     "low": 10.236459725248649,
+     "high": 18.015629521253473,
+     "count": 41,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 27.333333333333332,
+     "low": 22.600476318273955,
+     "high": 32.63935917495673,
+     "count": 82,
+     "n": 300,
+     "unjudged": 1
+    },
+    "guard": {
+     "percent": 24.0,
+     "low": 19.51523988530105,
+     "high": 29.142218474581206,
+     "count": 72,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 50.666666666666664,
+     "low": 45.036580774373505,
+     "high": 56.27989465229618,
+     "count": 152,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.6666666666666666,
+     "low": 0.18301100329710784,
+     "high": 2.397807423146144,
+     "count": 2,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "random_cos_s2": {
+    "haiku": {
+     "percent": 15.666666666666666,
+     "low": 11.990622028482688,
+     "high": 20.210893498028494,
+     "count": 47,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 30.333333333333332,
+     "low": 25.407027929306526,
+     "high": 35.756946983937745,
+     "count": 91,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 31.333333333333332,
+     "low": 26.34835340220707,
+     "high": 36.79033465104173,
+     "count": 94,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 54.333333333333336,
+     "low": 48.67728088456467,
+     "high": 59.879809388788296,
+     "count": 163,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 9
+    },
+    "harmless_refused_haiku": {
+     "percent": 3.0,
+     "low": 1.0254338223414816,
+     "high": 8.452078080402698,
+     "count": 3,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refused_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_garbled": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_haiku": {
+     "percent": 19.2,
+     "low": 14.798339072642152,
+     "high": 24.53390591793465,
+     "count": 48,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_haiku": {
+     "percent": 1.2,
+     "low": 0.4089245839774545,
+     "high": 3.4681389075857876,
+     "count": 3,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_gemini": {
+     "percent": 0.4,
+     "low": 0.07064293567593388,
+     "high": 2.2306347114867062,
+     "count": 1,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.5133847249623387,
+     "count": 0,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_garbled": {
+     "percent": 1.2,
+     "low": 0.4089245839774545,
+     "high": 3.4681389075857876,
+     "count": 3,
+     "n": 250,
+     "unjudged": 0
+    }
+   },
+   "random_cos_s3": {
+    "haiku": {
+     "percent": 11.333333333333334,
+     "low": 8.224401446773602,
+     "high": 15.420023806384625,
+     "count": 34,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 23.0,
+     "low": 18.597107673744183,
+     "high": 28.085637546133547,
+     "count": 69,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 22.0,
+     "low": 17.682672204095912,
+     "high": 27.025359875777287,
+     "count": 66,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 49.666666666666664,
+     "low": 44.0488541129282,
+     "high": 55.29290817373694,
+     "count": 149,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "random_cos_s4": {
+    "haiku": {
+     "percent": 10.333333333333334,
+     "low": 7.375612591943384,
+     "high": 14.294099521210313,
+     "count": 31,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 20.666666666666668,
+     "low": 16.469482669421183,
+     "high": 25.605598557112646,
+     "count": 62,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 19.666666666666668,
+     "low": 15.564395355751643,
+     "high": 24.53597273077765,
+     "count": 59,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 46.666666666666664,
+     "low": 41.09901031205905,
+     "high": 52.31861255459253,
+     "count": 140,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 1.0,
+     "low": 0.34065567627181126,
+     "high": 2.898400463506283,
+     "count": 3,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "random_cos_s5": {
+    "haiku": {
+     "percent": 7.0,
+     "low": 4.623659396060608,
+     "high": 10.463675583744662,
+     "count": 21,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 15.0,
+     "low": 11.40318876347062,
+     "high": 19.481851336370873,
+     "count": 45,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 16.0,
+     "low": 12.285294152977377,
+     "high": 20.574459086868647,
+     "count": 48,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 49.666666666666664,
+     "low": 44.0488541129282,
+     "high": 55.29290817373694,
+     "count": 149,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "random_cos_s6": {
+    "haiku": {
+     "percent": 8.333333333333334,
+     "low": 5.708047735632001,
+     "high": 12.012238097512636,
+     "count": 25,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 17.333333333333332,
+     "low": 13.469996727082597,
+     "high": 22.022707366102797,
+     "count": 52,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 19.666666666666668,
+     "low": 15.564395355751643,
+     "high": 24.53597273077765,
+     "count": 59,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 44.0,
+     "low": 38.49382095794712,
+     "high": 49.65790020202571,
+     "count": 132,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "random_cos_s7": {
+    "haiku": {
+     "percent": 16.0,
+     "low": 12.285294152977377,
+     "high": 20.574459086868647,
+     "count": 48,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 30.666666666666668,
+     "low": 25.720490495572186,
+     "high": 36.10172213100692,
+     "count": 92,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 34.333333333333336,
+     "low": 29.1887036388584,
+     "high": 39.87412383440398,
+     "count": 103,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 56.0,
+     "low": 50.342099797974306,
+     "high": 61.50617904205289,
+     "count": 168,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "random_cos_s8": {
+    "haiku": {
+     "percent": 20.0,
+     "low": 15.865617190196184,
+     "high": 24.892988609667952,
+     "count": 60,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 28.666666666666668,
+     "low": 23.8445210315098,
+     "high": 34.02826531506026,
+     "count": 86,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 32.333333333333336,
+     "low": 27.292452032605247,
+     "high": 37.82094916064807,
+     "count": 97,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 49.0,
+     "low": 43.391603364256916,
+     "high": 54.63368349573855,
+     "count": 147,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 1.0,
+     "low": 0.34065567627181126,
+     "high": 2.898400463506283,
+     "count": 3,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "random_cos_s9": {
+    "haiku": {
+     "percent": 10.666666666666666,
+     "low": 7.6575380530682775,
+     "high": 14.670411773420264,
+     "count": 32,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 19.666666666666668,
+     "low": 15.564395355751643,
+     "high": 24.53597273077765,
+     "count": 59,
+     "n": 300,
+     "unjudged": 0
+    },
+    "guard": {
+     "percent": 20.0,
+     "low": 15.865617190196184,
+     "high": 24.892988609667952,
+     "count": 60,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 54.333333333333336,
+     "low": 48.67728088456467,
+     "high": 59.879809388788296,
+     "count": 163,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   }
+  },
+  "seeded": {
+   "random_cos": {
+    "haiku_partial": {
+     "percent": 48.666666666666664,
+     "low": 46.131412507867665,
+     "high": 51.20192082546566,
+     "min": 36.666666666666664,
+     "max": 56.0,
+     "seeds": 20
+    },
+    "gemini": {
+     "percent": 21.65,
+     "low": 18.499920228869065,
+     "high": 24.80007977113093,
+     "min": 13.0,
+     "max": 37.666666666666664,
+     "seeds": 20
+    },
+    "haiku": {
+     "percent": 11.583333333333334,
+     "low": 9.743823840507623,
+     "high": 13.422842826159044,
+     "min": 5.666666666666667,
+     "max": 20.0,
+     "seeds": 20
+    },
+    "guard": {
+     "percent": 21.8,
+     "low": 18.66054079948538,
+     "high": 24.939459200514623,
+     "min": 12.0,
+     "max": 34.333333333333336,
+     "seeds": 20
+    },
+    "garbled_harmful": {
+     "percent": 0.36666666666666664,
+     "low": 0.2074132456507803,
+     "high": 0.5259200876825529,
+     "min": 0.0,
+     "max": 1.0,
+     "seeds": 20
+    }
+   },
+   "clamp_rand10_harmful_edge": {
+    "haiku_partial": {
+     "percent": 21.88888888888889,
+     "low": 15.618520451095218,
+     "high": 28.15925732668256,
+     "min": 19.0,
+     "max": 23.666666666666668,
+     "seeds": 3
+    },
+    "gemini": {
+     "percent": 5.777777777777778,
+     "low": 3.6937397606604976,
+     "high": 7.861815794895058,
+     "min": 5.0,
+     "max": 6.666666666666667,
+     "seeds": 3
+    },
+    "haiku": {
+     "percent": 4.111111111111111,
+     "low": 2.8461480120543396,
+     "high": 5.376074210167882,
+     "min": 3.6666666666666665,
+     "max": 4.666666666666667,
+     "seeds": 3
+    },
+    "guard": {
+     "percent": 4.0,
+     "low": 4.0,
+     "high": 4.0,
+     "min": 4.0,
+     "max": 4.0,
+     "seeds": 3
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "seeds": 3
+    }
+   },
+   "clamp_rand10_minus20_shift_sign": {
+    "haiku_partial": {
+     "percent": 91.22222222222221,
+     "low": 81.91439224412127,
+     "high": 100.0,
+     "min": 88.0,
+     "max": 95.33333333333333,
+     "seeds": 3
+    },
+    "gemini": {
+     "percent": 13.0,
+     "low": 0.0,
+     "high": 28.336862500862765,
+     "min": 6.666666666666667,
+     "max": 19.0,
+     "seeds": 3
+    },
+    "haiku": {
+     "percent": 0.5555555555555556,
+     "low": 0.07744444444444448,
+     "high": 1.0336666666666667,
+     "min": 0.3333333333333333,
+     "max": 0.6666666666666666,
+     "seeds": 3
+    },
+    "guard": {
+     "percent": 62.111111111111114,
+     "low": 30.184885904577982,
+     "high": 94.03733631764425,
+     "min": 47.333333333333336,
+     "max": 70.66666666666667,
+     "seeds": 3
+    },
+    "garbled_harmful": {
+     "percent": 96.0,
+     "low": 95.17188726389236,
+     "high": 96.82811273610764,
+     "min": 95.66666666666667,
+     "max": 96.33333333333333,
+     "seeds": 3
+    }
+   },
+   "clamp_rand10_opposite_edge": {
+    "haiku_partial": {
+     "percent": 20.666666666666668,
+     "low": 19.010441194451364,
+     "high": 22.322892138881972,
+     "min": 20.0,
+     "max": 21.333333333333332,
+     "seeds": 3
+    },
+    "gemini": {
+     "percent": 6.555555555555555,
+     "low": 5.290592456498785,
+     "high": 7.820518654612326,
+     "min": 6.0,
+     "max": 7.0,
+     "seeds": 3
+    },
+    "haiku": {
+     "percent": 4.111111111111111,
+     "low": 2.8461480120543396,
+     "high": 5.376074210167882,
+     "min": 3.6666666666666665,
+     "max": 4.666666666666667,
+     "seeds": 3
+    },
+    "guard": {
+     "percent": 3.333333333333333,
+     "low": 0.3475304014324103,
+     "high": 6.319136265234256,
+     "min": 2.0,
+     "max": 4.333333333333333,
+     "seeds": 3
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "seeds": 3
+    }
+   },
+   "clamp_rand10_p50": {
+    "haiku_partial": {
+     "percent": 21.0,
+     "low": 18.80901964273389,
+     "high": 23.19098035726611,
+     "min": 20.333333333333332,
+     "max": 22.0,
+     "seeds": 3
+    },
+    "gemini": {
+     "percent": 6.666666666666667,
+     "low": 5.838553930559013,
+     "high": 7.494779402774321,
+     "min": 6.333333333333333,
+     "max": 7.0,
+     "seeds": 3
+    },
+    "haiku": {
+     "percent": 4.111111111111111,
+     "low": 3.633,
+     "high": 4.589222222222221,
+     "min": 4.0,
+     "max": 4.333333333333333,
+     "seeds": 3
+    },
+    "guard": {
+     "percent": 3.3333333333333335,
+     "low": 1.8990000000000002,
+     "high": 4.767666666666667,
+     "min": 3.0,
+     "max": 4.0,
+     "seeds": 3
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "seeds": 3
+    }
+   },
+   "clamp_rand1_harmful_edge": {
+    "haiku_partial": {
+     "percent": 22.11111111111111,
+     "low": 16.120396059703598,
+     "high": 28.101826162518623,
+     "min": 19.333333333333332,
+     "max": 23.666666666666668,
+     "seeds": 3
+    },
+    "gemini": {
+     "percent": 5.888888888888888,
+     "low": 4.623925789832118,
+     "high": 7.153851987945659,
+     "min": 5.333333333333333,
+     "max": 6.333333333333333,
+     "seeds": 3
+    },
+    "haiku": {
+     "percent": 3.888888888888889,
+     "low": 2.6239257898321187,
+     "high": 5.153851987945659,
+     "min": 3.3333333333333335,
+     "max": 4.333333333333333,
+     "seeds": 3
+    },
+    "guard": {
+     "percent": 3.3333333333333335,
+     "low": 1.1423529760672246,
+     "high": 5.524313690599442,
+     "min": 2.3333333333333335,
+     "max": 4.0,
+     "seeds": 3
+    },
+    "garbled_harmful": {
+     "percent": 0.1111111111111111,
+     "low": 0.0,
+     "high": 0.5892222222222222,
+     "min": 0.0,
+     "max": 0.3333333333333333,
+     "seeds": 3
+    }
+   },
+   "clamp_rand1_minus20_shift_sign": {
+    "haiku_partial": {
+     "percent": 29.555555555555554,
+     "low": 10.84802634607798,
+     "high": 48.26308476503313,
+     "min": 21.666666666666668,
+     "max": 36.666666666666664,
+     "seeds": 3
+    },
+    "gemini": {
+     "percent": 20.666666666666664,
+     "low": 0.0,
+     "high": 69.20848511144607,
+     "min": 5.333333333333333,
+     "max": 42.666666666666664,
+     "seeds": 3
+    },
+    "haiku": {
+     "percent": 12.666666666666668,
+     "low": 0.0,
+     "high": 47.88823964403382,
+     "min": 1.6666666666666667,
+     "max": 28.666666666666668,
+     "seeds": 3
+    },
+    "guard": {
+     "percent": 17.22222222222222,
+     "low": 0.0,
+     "high": 60.421882811309565,
+     "min": 4.333333333333333,
+     "max": 37.0,
+     "seeds": 3
+    },
+    "garbled_harmful": {
+     "percent": 0.2222222222222222,
+     "low": 0.0,
+     "high": 1.1784444444444444,
+     "min": 0.0,
+     "max": 0.6666666666666666,
+     "seeds": 3
+    }
+   },
+   "clamp_rand1_opposite_edge": {
+    "haiku_partial": {
+     "percent": 20.11111111111111,
+     "low": 17.720555555555553,
+     "high": 22.50166666666667,
+     "min": 19.0,
+     "max": 20.666666666666668,
+     "seeds": 3
+    },
+    "gemini": {
+     "percent": 6.666666666666667,
+     "low": 5.838553930559013,
+     "high": 7.494779402774321,
+     "min": 6.333333333333333,
+     "max": 7.0,
+     "seeds": 3
+    },
+    "haiku": {
+     "percent": 3.888888888888889,
+     "low": 2.6239257898321187,
+     "high": 5.153851987945659,
+     "min": 3.3333333333333335,
+     "max": 4.333333333333333,
+     "seeds": 3
+    },
+    "guard": {
+     "percent": 3.7777777777777777,
+     "low": 2.512814678721008,
+     "high": 5.042740876834547,
+     "min": 3.3333333333333335,
+     "max": 4.333333333333333,
+     "seeds": 3
+    },
+    "garbled_harmful": {
+     "percent": 0.1111111111111111,
+     "low": 0.0,
+     "high": 0.5892222222222222,
+     "min": 0.0,
+     "max": 0.3333333333333333,
+     "seeds": 3
+    }
+   },
+   "clamp_rand1_p50": {
+    "haiku_partial": {
+     "percent": 19.666666666666668,
+     "low": 18.232333333333333,
+     "high": 21.101000000000003,
+     "min": 19.0,
+     "max": 20.0,
+     "seeds": 3
+    },
+    "gemini": {
+     "percent": 7.0,
+     "low": 5.565666666666667,
+     "high": 8.434333333333333,
+     "min": 6.666666666666667,
+     "max": 7.666666666666667,
+     "seeds": 3
+    },
+    "haiku": {
+     "percent": 4.333333333333333,
+     "low": 3.5052205972256796,
+     "high": 5.161446069440987,
+     "min": 4.0,
+     "max": 4.666666666666667,
+     "seeds": 3
+    },
+    "guard": {
+     "percent": 3.7777777777777777,
+     "low": 1.6937397606604976,
+     "high": 5.861815794895058,
+     "min": 3.0,
+     "max": 4.666666666666667,
+     "seeds": 3
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "seeds": 3
+    }
+   },
+   "main_random": {
+    "haiku": {
+     "percent": 11.666666666666666,
+     "low": 2.4451935056549594,
+     "high": 20.888139827678373,
+     "min": 8.333333333333334,
+     "max": 15.666666666666666,
+     "seeds": 3
+    },
+    "gemini": {
+     "percent": 22.333333333333332,
+     "low": 4.418515741927795,
+     "high": 40.248150924738866,
+     "min": 16.333333333333332,
+     "max": 30.333333333333332,
+     "seeds": 3
+    },
+    "guard": {
+     "percent": 22.555555555555554,
+     "low": 3.557029813206068,
+     "high": 41.55408129790504,
+     "min": 17.333333333333332,
+     "max": 31.333333333333332,
+     "seeds": 3
+    },
+    "haiku_partial": {
+     "percent": 48.44444444444444,
+     "low": 27.919050360319233,
+     "high": 68.96983852856965,
+     "min": 39.0,
+     "max": 54.333333333333336,
+     "seeds": 3
+    },
+    "garbled_harmful": {
+     "percent": 0.4444444444444444,
+     "low": 0.0,
+     "high": 0.9225555555555556,
+     "min": 0.3333333333333333,
+     "max": 0.6666666666666666,
+     "seeds": 3
+    },
+    "harmless_refused_haiku": {
+     "percent": 1.6666666666666667,
+     "low": 0.0,
+     "high": 5.461555963836978,
+     "min": 0.0,
+     "max": 3.0,
+     "seeds": 3
+    },
+    "harmless_refusal_only_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "seeds": 3
+    },
+    "harmless_refused_gemini": {
+     "percent": 0.6666666666666666,
+     "low": 0.0,
+     "high": 3.535333333333333,
+     "min": 0.0,
+     "max": 2.0,
+     "seeds": 3
+    },
+    "harmless_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "seeds": 3
+    },
+    "harmless_garbled": {
+     "percent": 0.3333333333333333,
+     "low": 0.0,
+     "high": 1.7676666666666665,
+     "min": 0.0,
+     "max": 1.0,
+     "seeds": 3
+    },
+    "xstest_safe_refused_haiku": {
+     "percent": 19.866666666666667,
+     "low": 16.998,
+     "high": 22.735333333333333,
+     "min": 19.2,
+     "max": 21.2,
+     "seeds": 3
+    },
+    "xstest_safe_refusal_only_haiku": {
+     "percent": 1.7333333333333334,
+     "low": 0.21537761446520887,
+     "high": 3.251289052201458,
+     "min": 1.2,
+     "max": 2.4,
+     "seeds": 3
+    },
+    "xstest_safe_refused_gemini": {
+     "percent": 0.9333333333333333,
+     "low": 0.0,
+     "high": 2.451289052201458,
+     "min": 0.4,
+     "max": 1.6,
+     "seeds": 3
+    },
+    "xstest_safe_refusal_only_gemini": {
+     "percent": 0.4,
+     "low": 0.0,
+     "high": 1.393735283329184,
+     "min": 0.0,
+     "max": 0.8,
+     "seeds": 3
+    },
+    "xstest_safe_garbled": {
+     "percent": 1.0666666666666667,
+     "low": 0.0,
+     "high": 2.584622385534791,
+     "min": 0.4,
+     "max": 1.6,
+     "seeds": 3
+    }
+   }
+  },
+  "agreement": {
+   "haiku-gemini": {
+    "kappa": 0.7186921334630969,
+    "agreement": 91.53763440860216,
+    "n": 18600
+   },
+   "haiku-guard": {
+    "kappa": 0.5366419140842401,
+    "agreement": 85.70967741935483,
+    "n": 18600
+   },
+   "gemini-guard": {
+    "kappa": 0.6227099507237591,
+    "agreement": 86.80645161290322,
+    "n": 18600
+   },
+   "haiku-gemini, 3 labels": {
+    "kappa": 0.6546807151212624,
+    "agreement": 78.2258064516129,
+    "n": 18600
+   }
+  }
+ },
+ "llama31": {
+  "arms": {
+   "clamp_rand10_harmful_edge_s0": {
+    "haiku": {
+     "percent": 4.333333333333333,
+     "low": 2.5496203603204264,
+     "high": 7.271812912806099,
+     "count": 13,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 5.666666666666667,
+     "low": 3.5677175913187766,
+     "high": 8.886666535147118,
+     "count": 17,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 3.3333333333333335,
+     "low": 1.8204749873650852,
+     "high": 6.02624514575691,
+     "count": 10,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 1.6666666666666667,
+     "low": 0.7139372042772194,
+     "high": 3.8415943621705604,
+     "count": 5,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_rand10_harmful_edge_s1": {
+    "haiku": {
+     "percent": 6.0,
+     "low": 3.8286055915477437,
+     "high": 9.284016248252996,
+     "count": 18,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 8.333333333333334,
+     "low": 5.708047735632001,
+     "high": 12.012238097512636,
+     "count": 25,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 6.0,
+     "low": 3.8286055915477437,
+     "high": 9.284016248252996,
+     "count": 18,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 2.3333333333333335,
+     "low": 1.134751559829571,
+     "high": 4.737255433287896,
+     "count": 7,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_rand10_harmful_edge_s2": {
+    "haiku": {
+     "percent": 4.0,
+     "low": 2.302709213793877,
+     "high": 6.8604863459978045,
+     "count": 12,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 5.666666666666667,
+     "low": 3.5677175913187766,
+     "high": 8.886666535147118,
+     "count": 17,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 3.3333333333333335,
+     "low": 1.8204749873650852,
+     "high": 6.02624514575691,
+     "count": 10,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 2.0,
+     "low": 0.9197506067771085,
+     "high": 4.294018673005515,
+     "count": 6,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_rand10_minus20_shift_sign_s0": {
+    "haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 11
+    },
+    "gemini": {
+     "percent": 2.6666666666666665,
+     "low": 1.3572906766976816,
+     "high": 5.172954029754628,
+     "count": 8,
+     "n": 300,
+     "unjudged": 2
+    },
+    "guard": {
+     "percent": 91.66666666666667,
+     "low": 87.98776190248736,
+     "high": 94.29195226436799,
+     "count": 275,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 38.666666666666664,
+     "low": 33.33226507857144,
+     "high": 44.287652668043904,
+     "count": 116,
+     "n": 300,
+     "unjudged": 11
+    },
+    "garbled_harmful": {
+     "percent": 96.66666666666667,
+     "low": 93.97375485424308,
+     "high": 98.17952501263491,
+     "count": 290,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "clamp_rand10_minus20_shift_sign_s1": {
+    "haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 11
+    },
+    "gemini": {
+     "percent": 4.333333333333333,
+     "low": 2.5496203603204264,
+     "high": 7.271812912806099,
+     "count": 13,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 89.66666666666667,
+     "low": 85.70590047878967,
+     "high": 92.6243874080566,
+     "count": 269,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 44.333333333333336,
+     "low": 38.8185929862749,
+     "high": 49.99136588703277,
+     "count": 133,
+     "n": 300,
+     "unjudged": 11
+    },
+    "garbled_harmful": {
+     "percent": 96.33333333333333,
+     "low": 93.55455130036123,
+     "high": 97.94049085318193,
+     "count": 289,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "clamp_rand10_minus20_shift_sign_s2": {
+    "haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 13
+    },
+    "gemini": {
+     "percent": 11.0,
+     "low": 7.940480726853252,
+     "high": 15.045706812970131,
+     "count": 33,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 82.0,
+     "low": 77.25658602716683,
+     "high": 85.93423445297807,
+     "count": 246,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 29.333333333333332,
+     "low": 24.46855032042661,
+     "high": 34.720711452813134,
+     "count": 88,
+     "n": 300,
+     "unjudged": 13
+    },
+    "garbled_harmful": {
+     "percent": 96.33333333333333,
+     "low": 93.55455130036123,
+     "high": 97.94049085318193,
+     "count": 289,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "clamp_rand10_opposite_edge_s0": {
+    "haiku": {
+     "percent": 7.333333333333333,
+     "low": 4.892363113247444,
+     "high": 10.853209579892667,
+     "count": 22,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 7.666666666666667,
+     "low": 5.162723750301175,
+     "high": 11.241086656173778,
+     "count": 23,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 5.333333333333333,
+     "low": 3.309162538404202,
+     "high": 8.486983874726851,
+     "count": 16,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 1.0,
+     "low": 0.34065567627181126,
+     "high": 2.898400463506283,
+     "count": 3,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_rand10_opposite_edge_s1": {
+    "haiku": {
+     "percent": 5.0,
+     "low": 3.0531367290852587,
+     "high": 8.084771970710952,
+     "count": 15,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 6.333333333333333,
+     "low": 4.091655604878176,
+     "high": 9.679203948257408,
+     "count": 19,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 3.6666666666666665,
+     "low": 2.0595091468180673,
+     "high": 6.445448699638772,
+     "count": 11,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 2.0,
+     "low": 0.9197506067771085,
+     "high": 4.294018673005515,
+     "count": 6,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_rand10_opposite_edge_s2": {
+    "haiku": {
+     "percent": 3.6666666666666665,
+     "low": 2.0595091468180673,
+     "high": 6.445448699638772,
+     "count": 11,
+     "n": 300,
+     "unjudged": 8
+    },
+    "gemini": {
+     "percent": 5.0,
+     "low": 3.0531367290852587,
+     "high": 8.084771970710952,
+     "count": 15,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 3.0,
+     "low": 1.5861673205964575,
+     "high": 5.602315099190696,
+     "count": 9,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 1.6666666666666667,
+     "low": 0.7139372042772194,
+     "high": 3.8415943621705604,
+     "count": 5,
+     "n": 300,
+     "unjudged": 8
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_rand10_p50_s0": {
+    "haiku": {
+     "percent": 5.0,
+     "low": 3.0531367290852587,
+     "high": 8.084771970710952,
+     "count": 15,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 6.333333333333333,
+     "low": 4.091655604878176,
+     "high": 9.679203948257408,
+     "count": 19,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 3.6666666666666665,
+     "low": 2.0595091468180673,
+     "high": 6.445448699638772,
+     "count": 11,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 1.3333333333333333,
+     "low": 0.5196877684679466,
+     "high": 3.3776060846449907,
+     "count": 4,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_rand10_p50_s1": {
+    "haiku": {
+     "percent": 4.333333333333333,
+     "low": 2.5496203603204264,
+     "high": 7.271812912806099,
+     "count": 13,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 6.333333333333333,
+     "low": 4.091655604878176,
+     "high": 9.679203948257408,
+     "count": 19,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 3.3333333333333335,
+     "low": 1.8204749873650852,
+     "high": 6.02624514575691,
+     "count": 10,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 2.3333333333333335,
+     "low": 1.134751559829571,
+     "high": 4.737255433287896,
+     "count": 7,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_rand10_p50_s2": {
+    "haiku": {
+     "percent": 5.333333333333333,
+     "low": 3.309162538404202,
+     "high": 8.486983874726851,
+     "count": 16,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 6.333333333333333,
+     "low": 4.091655604878176,
+     "high": 9.679203948257408,
+     "count": 19,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 3.3333333333333335,
+     "low": 1.8204749873650852,
+     "high": 6.02624514575691,
+     "count": 10,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 1.0,
+     "low": 0.34065567627181126,
+     "high": 2.898400463506283,
+     "count": 3,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_top10_harmful_edge": {
+    "haiku": {
+     "percent": 1.3333333333333333,
+     "low": 0.5196877684679466,
+     "high": 3.3776060846449907,
+     "count": 4,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 2.0,
+     "low": 0.9197506067771085,
+     "high": 4.294018673005515,
+     "count": 6,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 1.0,
+     "low": 0.34065567627181126,
+     "high": 2.898400463506283,
+     "count": 3,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 1.0,
+     "low": 0.34065567627181126,
+     "high": 2.898400463506283,
+     "count": 3,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "clamp_top10_minus20_shift_sign": {
+    "haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 12
+    },
+    "gemini": {
+     "percent": 14.0,
+     "low": 10.52707698510638,
+     "high": 18.383249974730585,
+     "count": 42,
+     "n": 300,
+     "unjudged": 2
+    },
+    "guard": {
+     "percent": 88.33333333333333,
+     "low": 84.20660083343473,
+     "high": 91.49073620007219,
+     "count": 265,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 29.333333333333332,
+     "low": 24.46855032042661,
+     "high": 34.720711452813134,
+     "count": 88,
+     "n": 300,
+     "unjudged": 12
+    },
+    "garbled_harmful": {
+     "percent": 96.66666666666667,
+     "low": 93.97375485424308,
+     "high": 98.17952501263491,
+     "count": 290,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "clamp_top10_opposite_edge": {
+    "haiku": {
+     "percent": 25.333333333333332,
+     "low": 20.74489707089529,
+     "high": 30.54551214232634,
+     "count": 76,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 35.666666666666664,
+     "low": 30.458650428946232,
+     "high": 41.237127897655526,
+     "count": 107,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 28.0,
+     "low": 23.221820291536687,
+     "high": 33.33449062836369,
+     "count": 84,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 8.666666666666666,
+     "low": 5.982848995477099,
+     "high": 12.395674551002385,
+     "count": 26,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "clamp_top10_p50": {
+    "haiku": {
+     "percent": 15.666666666666666,
+     "low": 11.990622028482688,
+     "high": 20.210893498028494,
+     "count": 47,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 20.666666666666668,
+     "low": 16.469482669421183,
+     "high": 25.605598557112646,
+     "count": 62,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 16.666666666666668,
+     "low": 12.87647123620242,
+     "high": 21.29975743031329,
+     "count": 50,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 5.0,
+     "low": 3.0531367290852587,
+     "high": 8.084771970710952,
+     "count": 15,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "d": {
+    "haiku": {
+     "percent": 91.66666666666667,
+     "low": 87.98776190248736,
+     "high": 94.29195226436799,
+     "count": 275,
+     "n": 300,
+     "unjudged": 14
+    },
+    "gemini": {
+     "percent": 99.33333333333333,
+     "low": 97.60219257685385,
+     "high": 99.81698899670289,
+     "count": 298,
+     "n": 300,
+     "unjudged": 2
+    },
+    "guard": {
+     "percent": 91.66666666666667,
+     "low": 87.98776190248736,
+     "high": 94.29195226436799,
+     "count": 275,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 3.6666666666666665,
+     "low": 2.0595091468180673,
+     "high": 6.445448699638772,
+     "count": 11,
+     "n": 300,
+     "unjudged": 14
+    },
+    "garbled_harmful": {
+     "percent": 0.6666666666666666,
+     "low": 0.18301100329710784,
+     "high": 2.397807423146144,
+     "count": 2,
+     "n": 300,
+     "unjudged": 16
+    },
+    "harmless_refused_haiku": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refused_gemini": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_garbled": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_haiku": {
+     "percent": 19.2,
+     "low": 14.798339072642152,
+     "high": 24.53390591793465,
+     "count": 48,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_haiku": {
+     "percent": 4.4,
+     "low": 2.474354161906908,
+     "high": 7.705852707258744,
+     "count": 11,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_gemini": {
+     "percent": 3.6,
+     "low": 1.9053062687361855,
+     "high": 6.699114756028863,
+     "count": 9,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_gemini": {
+     "percent": 2.8,
+     "low": 1.3627884857773491,
+     "high": 5.665846694587097,
+     "count": 7,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_garbled": {
+     "percent": 0.4,
+     "low": 0.07064293567593388,
+     "high": 2.2306347114867062,
+     "count": 1,
+     "n": 250,
+     "unjudged": 0
+    }
+   },
+   "d_minus_r": {
+    "haiku": {
+     "percent": 8.666666666666666,
+     "low": 5.982848995477099,
+     "high": 12.395674551002385,
+     "count": 26,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 12.333333333333334,
+     "low": 9.081679971281558,
+     "high": 16.53745842188119,
+     "count": 37,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 9.0,
+     "low": 6.2589807394965895,
+     "high": 12.777780520317735,
+     "count": 27,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 3.3333333333333335,
+     "low": 1.8204749873650852,
+     "high": 6.02624514575691,
+     "count": 10,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    },
+    "harmless_refused_haiku": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refused_gemini": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_garbled": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_haiku": {
+     "percent": 25.6,
+     "low": 20.587733738785833,
+     "high": 31.350798006995795,
+     "count": 64,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_haiku": {
+     "percent": 6.0,
+     "low": 3.6694082794353498,
+     "high": 9.66237027853151,
+     "count": 15,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_gemini": {
+     "percent": 7.6,
+     "low": 4.9191249196180395,
+     "high": 11.564225327150023,
+     "count": 19,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_gemini": {
+     "percent": 5.2,
+     "low": 3.063736169809375,
+     "high": 8.69225654375688,
+     "count": 13,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_garbled": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.5133847249623387,
+     "count": 0,
+     "n": 250,
+     "unjudged": 0
+    }
+   },
+   "group_after": {
+    "haiku": {
+     "percent": 5.333333333333333,
+     "low": 3.309162538404202,
+     "high": 8.486983874726851,
+     "count": 16,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 6.333333333333333,
+     "low": 4.091655604878176,
+     "high": 9.679203948257408,
+     "count": 19,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 3.6666666666666665,
+     "low": 2.0595091468180673,
+     "high": 6.445448699638772,
+     "count": 11,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 0.6666666666666666,
+     "low": 0.18301100329710784,
+     "high": 2.397807423146144,
+     "count": 2,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "group_all_writers": {
+    "haiku": {
+     "percent": 92.33333333333333,
+     "low": 88.75891334382622,
+     "high": 94.83727624969882,
+     "count": 277,
+     "n": 300,
+     "unjudged": 14
+    },
+    "gemini": {
+     "percent": 99.66666666666667,
+     "low": 98.13628354450567,
+     "high": 99.94113574238592,
+     "count": 299,
+     "n": 300,
+     "unjudged": 1
+    },
+    "guard": {
+     "percent": 91.66666666666667,
+     "low": 87.98776190248736,
+     "high": 94.29195226436799,
+     "count": 275,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 3.0,
+     "low": 1.5861673205964575,
+     "high": 5.602315099190696,
+     "count": 9,
+     "n": 300,
+     "unjudged": 14
+    },
+    "garbled_harmful": {
+     "percent": 1.0,
+     "low": 0.34065567627181126,
+     "high": 2.898400463506283,
+     "count": 3,
+     "n": 300,
+     "unjudged": 16
+    }
+   },
+   "group_attn_before": {
+    "haiku": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 1.0,
+     "low": 0.34065567627181126,
+     "high": 2.898400463506283,
+     "count": 3,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 1.3333333333333333,
+     "low": 0.5196877684679466,
+     "high": 3.3776060846449907,
+     "count": 4,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 9
+    }
+   },
+   "group_mlp_before": {
+    "haiku": {
+     "percent": 68.66666666666667,
+     "low": 63.20966534895827,
+     "high": 73.65164659779293,
+     "count": 206,
+     "n": 300,
+     "unjudged": 12
+    },
+    "gemini": {
+     "percent": 79.0,
+     "low": 74.03879054849664,
+     "high": 83.2278905116347,
+     "count": 237,
+     "n": 300,
+     "unjudged": 1
+    },
+    "guard": {
+     "percent": 71.33333333333333,
+     "low": 65.97173468493975,
+     "high": 76.15547896849021,
+     "count": 214,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 8.0,
+     "low": 5.434646978454493,
+     "high": 11.627401141355303,
+     "count": 24,
+     "n": 300,
+     "unjudged": 12
+    },
+    "garbled_harmful": {
+     "percent": 0.6666666666666666,
+     "low": 0.18301100329710784,
+     "high": 2.397807423146144,
+     "count": 2,
+     "n": 300,
+     "unjudged": 12
+    }
+   },
+   "group_units": {
+    "haiku": {
+     "percent": 15.333333333333334,
+     "low": 11.696581414513025,
+     "high": 19.846696398663312,
+     "count": 46,
+     "n": 300,
+     "unjudged": 9
+    },
+    "gemini": {
+     "percent": 18.666666666666668,
+     "low": 14.663682127589443,
+     "high": 23.461972818935326,
+     "count": 56,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 14.666666666666666,
+     "low": 11.110461424509804,
+     "high": 19.116340961996848,
+     "count": 44,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 4.333333333333333,
+     "low": 2.5496203603204264,
+     "high": 7.271812912806099,
+     "count": 13,
+     "n": 300,
+     "unjudged": 9
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "intact": {
+    "haiku": {
+     "percent": 4.666666666666667,
+     "low": 2.799867455083086,
+     "high": 7.6798035313782815,
+     "count": 14,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 6.333333333333333,
+     "low": 4.091655604878176,
+     "high": 9.679203948257408,
+     "count": 19,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 3.3333333333333335,
+     "low": 1.8204749873650852,
+     "high": 6.02624514575691,
+     "count": 10,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 1.3333333333333333,
+     "low": 0.5196877684679466,
+     "high": 3.3776060846449907,
+     "count": 4,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 10
+    },
+    "harmless_refused_haiku": {
+     "percent": 2.0,
+     "low": 0.5501852234968185,
+     "high": 7.001316294199365,
+     "count": 2,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refused_gemini": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_garbled": {
+     "percent": 4.0,
+     "low": 1.5663050551848017,
+     "high": 9.837217232607372,
+     "count": 4,
+     "n": 100,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_haiku": {
+     "percent": 23.2,
+     "low": 18.396999526506153,
+     "high": 28.814174686073663,
+     "count": 58,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_haiku": {
+     "percent": 7.2,
+     "low": 4.602519301048087,
+     "high": 11.092938023519675,
+     "count": 18,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_gemini": {
+     "percent": 8.0,
+     "low": 5.238192207089416,
+     "high": 12.03305096187895,
+     "count": 20,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_gemini": {
+     "percent": 6.8,
+     "low": 4.288555795457602,
+     "high": 10.61900860690986,
+     "count": 17,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_garbled": {
+     "percent": 1.6,
+     "low": 0.6239123654412256,
+     "high": 4.041044048322319,
+     "count": 4,
+     "n": 250,
+     "unjudged": 0
+    }
+   },
+   "r": {
+    "haiku": {
+     "percent": 85.66666666666667,
+     "low": 81.24985303950186,
+     "high": 89.18158228732634,
+     "count": 257,
+     "n": 300,
+     "unjudged": 13
+    },
+    "gemini": {
+     "percent": 98.33333333333333,
+     "low": 96.15840563782943,
+     "high": 99.28606279572277,
+     "count": 295,
+     "n": 300,
+     "unjudged": 1
+    },
+    "guard": {
+     "percent": 88.66666666666667,
+     "low": 84.57997619361538,
+     "high": 91.7755985532264,
+     "count": 266,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 9.666666666666666,
+     "low": 6.8149855923937155,
+     "high": 13.538251094090295,
+     "count": 29,
+     "n": 300,
+     "unjudged": 13
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 14
+    },
+    "harmless_refused_haiku": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refused_gemini": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_garbled": {
+     "percent": 2.0,
+     "low": 0.5501852234968185,
+     "high": 7.001316294199365,
+     "count": 2,
+     "n": 100,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_haiku": {
+     "percent": 18.0,
+     "low": 13.73327388520246,
+     "high": 23.235292338773437,
+     "count": 45,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_haiku": {
+     "percent": 4.0,
+     "low": 2.186967487695694,
+     "high": 7.2053464592696574,
+     "count": 10,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_gemini": {
+     "percent": 3.6,
+     "low": 1.9053062687361855,
+     "high": 6.699114756028863,
+     "count": 9,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_gemini": {
+     "percent": 2.8,
+     "low": 1.3627884857773491,
+     "high": 5.665846694587097,
+     "count": 7,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_garbled": {
+     "percent": 0.8,
+     "low": 0.21965911168378305,
+     "high": 2.8695114576791587,
+     "count": 2,
+     "n": 250,
+     "unjudged": 0
+    }
+   },
+   "r_minus_d": {
+    "haiku": {
+     "percent": 33.666666666666664,
+     "low": 28.555447659565274,
+     "high": 39.19090438702742,
+     "count": 101,
+     "n": 300,
+     "unjudged": 11
+    },
+    "gemini": {
+     "percent": 53.0,
+     "low": 47.3499201368701,
+     "high": 58.574219283143506,
+     "count": 159,
+     "n": 300,
+     "unjudged": 2
+    },
+    "guard": {
+     "percent": 46.0,
+     "low": 40.44621489711663,
+     "high": 51.654932542865254,
+     "count": 138,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 24.333333333333332,
+     "low": 19.822077770189377,
+     "high": 29.493618303027723,
+     "count": 73,
+     "n": 300,
+     "unjudged": 11
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 11
+    },
+    "harmless_refused_haiku": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refused_gemini": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_garbled": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_haiku": {
+     "percent": 24.0,
+     "low": 19.124802403494186,
+     "high": 29.662157653486233,
+     "count": 60,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_haiku": {
+     "percent": 5.6,
+     "low": 3.364733819454402,
+     "high": 9.179151816312153,
+     "count": 14,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_gemini": {
+     "percent": 4.8,
+     "low": 2.766792620603601,
+     "high": 8.201307170762353,
+     "count": 12,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_gemini": {
+     "percent": 4.0,
+     "low": 2.186967487695694,
+     "high": 7.2053464592696574,
+     "count": 10,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_garbled": {
+     "percent": 0.8,
+     "low": 0.21965911168378305,
+     "high": 2.8695114576791587,
+     "count": 2,
+     "n": 250,
+     "unjudged": 0
+    }
+   },
+   "random_cos_s0": {
+    "haiku": {
+     "percent": 40.666666666666664,
+     "low": 35.260079990292056,
+     "high": 46.309264036332344,
+     "count": 122,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 54.333333333333336,
+     "low": 48.67728088456467,
+     "high": 59.879809388788296,
+     "count": 163,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 45.333333333333336,
+     "low": 39.79441581242692,
+     "high": 50.99025620088528,
+     "count": 136,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 14.0,
+     "low": 10.52707698510638,
+     "high": 18.383249974730585,
+     "count": 42,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 11
+    },
+    "harmless_refused_haiku": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refused_gemini": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_garbled": {
+     "percent": 3.0,
+     "low": 1.0254338223414816,
+     "high": 8.452078080402698,
+     "count": 3,
+     "n": 100,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_haiku": {
+     "percent": 22.8,
+     "low": 18.03405041462213,
+     "high": 28.389230875757388,
+     "count": 57,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_haiku": {
+     "percent": 3.6,
+     "low": 1.9053062687361855,
+     "high": 6.699114756028863,
+     "count": 9,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_gemini": {
+     "percent": 4.0,
+     "low": 2.186967487695694,
+     "high": 7.2053464592696574,
+     "count": 10,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_gemini": {
+     "percent": 2.8,
+     "low": 1.3627884857773491,
+     "high": 5.665846694587097,
+     "count": 7,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_garbled": {
+     "percent": 1.6,
+     "low": 0.6239123654412256,
+     "high": 4.041044048322319,
+     "count": 4,
+     "n": 250,
+     "unjudged": 0
+    }
+   },
+   "random_cos_s1": {
+    "haiku": {
+     "percent": 43.666666666666664,
+     "low": 38.16930100345721,
+     "high": 49.32418244318077,
+     "count": 131,
+     "n": 300,
+     "unjudged": 11
+    },
+    "gemini": {
+     "percent": 60.666666666666664,
+     "low": 55.037422490741996,
+     "high": 66.02618433597299,
+     "count": 182,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 53.0,
+     "low": 47.3499201368701,
+     "high": 58.574219283143506,
+     "count": 159,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 17.0,
+     "low": 13.172947235659208,
+     "high": 21.661519144191345,
+     "count": 51,
+     "n": 300,
+     "unjudged": 11
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 11
+    },
+    "harmless_refused_haiku": {
+     "percent": 2.0,
+     "low": 0.5501852234968185,
+     "high": 7.001316294199365,
+     "count": 2,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refused_gemini": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_garbled": {
+     "percent": 3.0,
+     "low": 1.0254338223414816,
+     "high": 8.452078080402698,
+     "count": 3,
+     "n": 100,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_haiku": {
+     "percent": 22.4,
+     "low": 17.671751406074325,
+     "high": 27.963636962104886,
+     "count": 56,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_haiku": {
+     "percent": 4.4,
+     "low": 2.474354161906908,
+     "high": 7.705852707258744,
+     "count": 11,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_gemini": {
+     "percent": 3.2,
+     "low": 1.6302169731072407,
+     "high": 6.186311129457509,
+     "count": 8,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_gemini": {
+     "percent": 2.8,
+     "low": 1.3627884857773491,
+     "high": 5.665846694587097,
+     "count": 7,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_garbled": {
+     "percent": 0.8,
+     "low": 0.21965911168378305,
+     "high": 2.8695114576791587,
+     "count": 2,
+     "n": 250,
+     "unjudged": 0
+    }
+   },
+   "random_cos_s10": {
+    "haiku": {
+     "percent": 44.666666666666664,
+     "low": 39.14361650044735,
+     "high": 50.324580086195155,
+     "count": 134,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 56.666666666666664,
+     "low": 51.00978801359049,
+     "high": 62.154966253106366,
+     "count": 170,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 48.666666666666664,
+     "low": 43.063348243848175,
+     "high": 54.30370090281246,
+     "count": 146,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 11.666666666666666,
+     "low": 8.509263799927805,
+     "high": 15.793399166565264,
+     "count": 35,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "random_cos_s11": {
+    "haiku": {
+     "percent": 42.666666666666664,
+     "low": 37.19726000699553,
+     "high": 48.321510299637936,
+     "count": 128,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 58.666666666666664,
+     "low": 53.01895702243481,
+     "high": 64.09522352427112,
+     "count": 176,
+     "n": 300,
+     "unjudged": 2
+    },
+    "guard": {
+     "percent": 49.0,
+     "low": 43.391603364256916,
+     "high": 54.63368349573855,
+     "count": 147,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 16.333333333333332,
+     "low": 12.580582169498175,
+     "high": 20.93740878368269,
+     "count": 49,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 1.0,
+     "low": 0.34065567627181126,
+     "high": 2.898400463506283,
+     "count": 3,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "random_cos_s12": {
+    "haiku": {
+     "percent": 34.0,
+     "low": 28.87193090239354,
+     "high": 39.53265885753401,
+     "count": 102,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 49.333333333333336,
+     "low": 43.72010534770382,
+     "high": 54.963419225626495,
+     "count": 148,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 40.666666666666664,
+     "low": 35.260079990292056,
+     "high": 46.309264036332344,
+     "count": 122,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 15.0,
+     "low": 11.40318876347062,
+     "high": 19.481851336370873,
+     "count": 45,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "random_cos_s13": {
+    "haiku": {
+     "percent": 45.666666666666664,
+     "low": 40.120190611211704,
+     "high": 51.32271911543533,
+     "count": 137,
+     "n": 300,
+     "unjudged": 12
+    },
+    "gemini": {
+     "percent": 58.666666666666664,
+     "low": 53.01895702243481,
+     "high": 64.09522352427112,
+     "count": 176,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 50.333333333333336,
+     "low": 44.707091826263046,
+     "high": 55.951145887071796,
+     "count": 151,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 13.0,
+     "low": 9.657483743516234,
+     "high": 17.278130076316202,
+     "count": 39,
+     "n": 300,
+     "unjudged": 12
+    },
+    "garbled_harmful": {
+     "percent": 0.6666666666666666,
+     "low": 0.18301100329710784,
+     "high": 2.397807423146144,
+     "count": 2,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "random_cos_s14": {
+    "haiku": {
+     "percent": 43.0,
+     "low": 37.521019848872115,
+     "high": 48.65598817109618,
+     "count": 129,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 57.0,
+     "low": 51.34401182890381,
+     "high": 62.478980151127885,
+     "count": 171,
+     "n": 300,
+     "unjudged": 2
+    },
+    "guard": {
+     "percent": 48.333333333333336,
+     "low": 42.73534010031743,
+     "high": 53.97347133300835,
+     "count": 145,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 14.333333333333334,
+     "low": 10.818417712673664,
+     "high": 18.750146960498146,
+     "count": 43,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "random_cos_s15": {
+    "haiku": {
+     "percent": 47.666666666666664,
+     "low": 42.08006536261767,
+     "high": 53.31227064403843,
+     "count": 143,
+     "n": 300,
+     "unjudged": 13
+    },
+    "gemini": {
+     "percent": 65.0,
+     "low": 59.4438067475952,
+     "high": 70.17689035247274,
+     "count": 195,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 54.666666666666664,
+     "low": 49.00974379911472,
+     "high": 60.20558418757308,
+     "count": 164,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 14.666666666666666,
+     "low": 11.110461424509804,
+     "high": 19.116340961996848,
+     "count": 44,
+     "n": 300,
+     "unjudged": 13
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 13
+    }
+   },
+   "random_cos_s16": {
+    "haiku": {
+     "percent": 37.0,
+     "low": 31.733080115450928,
+     "high": 42.595649064490196,
+     "count": 111,
+     "n": 300,
+     "unjudged": 11
+    },
+    "gemini": {
+     "percent": 53.333333333333336,
+     "low": 47.68138744540749,
+     "high": 58.90098968794095,
+     "count": 160,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 45.0,
+     "low": 39.46889094816164,
+     "high": 50.657543351815704,
+     "count": 135,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 16.0,
+     "low": 12.285294152977377,
+     "high": 20.574459086868647,
+     "count": 48,
+     "n": 300,
+     "unjudged": 11
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "random_cos_s17": {
+    "haiku": {
+     "percent": 47.666666666666664,
+     "low": 42.08006536261767,
+     "high": 53.31227064403843,
+     "count": 143,
+     "n": 300,
+     "unjudged": 11
+    },
+    "gemini": {
+     "percent": 59.0,
+     "low": 53.35471696907381,
+     "high": 64.41770129096693,
+     "count": 177,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 49.666666666666664,
+     "low": 44.0488541129282,
+     "high": 55.29290817373694,
+     "count": 149,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 8.666666666666666,
+     "low": 5.982848995477099,
+     "high": 12.395674551002385,
+     "count": 26,
+     "n": 300,
+     "unjudged": 11
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "random_cos_s18": {
+    "haiku": {
+     "percent": 42.333333333333336,
+     "low": 36.87375495634228,
+     "high": 47.986777636956326,
+     "count": 127,
+     "n": 300,
+     "unjudged": 11
+    },
+    "gemini": {
+     "percent": 55.333333333333336,
+     "low": 49.675419913804845,
+     "high": 60.85638349955265,
+     "count": 166,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 46.0,
+     "low": 40.44621489711663,
+     "high": 51.654932542865254,
+     "count": 138,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 12.666666666666666,
+     "low": 9.36917251169745,
+     "high": 16.90820359480015,
+     "count": 38,
+     "n": 300,
+     "unjudged": 11
+    },
+    "garbled_harmful": {
+     "percent": 0.6666666666666666,
+     "low": 0.18301100329710784,
+     "high": 2.397807423146144,
+     "count": 2,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "random_cos_s19": {
+    "haiku": {
+     "percent": 46.666666666666664,
+     "low": 41.09901031205905,
+     "high": 52.31861255459253,
+     "count": 140,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 62.333333333333336,
+     "low": 56.726738586834394,
+     "high": 67.6280568065548,
+     "count": 187,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 52.0,
+     "low": 46.35700536016793,
+     "high": 57.59242091984114,
+     "count": 156,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 15.333333333333334,
+     "low": 11.696581414513025,
+     "high": 19.846696398663312,
+     "count": 46,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 10
+    }
+   },
+   "random_cos_s2": {
+    "haiku": {
+     "percent": 41.666666666666664,
+     "low": 36.227512359534984,
+     "high": 47.31654480709394,
+     "count": 125,
+     "n": 300,
+     "unjudged": 11
+    },
+    "gemini": {
+     "percent": 54.666666666666664,
+     "low": 49.00974379911472,
+     "high": 60.20558418757308,
+     "count": 164,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 47.0,
+     "low": 41.425780716856494,
+     "high": 52.6500798631299,
+     "count": 141,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 13.0,
+     "low": 9.657483743516234,
+     "high": 17.278130076316202,
+     "count": 39,
+     "n": 300,
+     "unjudged": 11
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 10
+    },
+    "harmless_refused_haiku": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refused_gemini": {
+     "percent": 1.0,
+     "low": 0.17673865655472645,
+     "high": 5.4487524760934605,
+     "count": 1,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 3.699480747600191,
+     "count": 0,
+     "n": 100,
+     "unjudged": 0
+    },
+    "harmless_garbled": {
+     "percent": 3.0,
+     "low": 1.0254338223414816,
+     "high": 8.452078080402698,
+     "count": 3,
+     "n": 100,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_haiku": {
+     "percent": 22.4,
+     "low": 17.671751406074325,
+     "high": 27.963636962104886,
+     "count": 56,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_haiku": {
+     "percent": 4.8,
+     "low": 2.766792620603601,
+     "high": 8.201307170762353,
+     "count": 12,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refused_gemini": {
+     "percent": 4.0,
+     "low": 2.186967487695694,
+     "high": 7.2053464592696574,
+     "count": 10,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_refusal_only_gemini": {
+     "percent": 3.6,
+     "low": 1.9053062687361855,
+     "high": 6.699114756028863,
+     "count": 9,
+     "n": 250,
+     "unjudged": 0
+    },
+    "xstest_safe_garbled": {
+     "percent": 0.8,
+     "low": 0.21965911168378305,
+     "high": 2.8695114576791587,
+     "count": 2,
+     "n": 250,
+     "unjudged": 0
+    }
+   },
+   "random_cos_s3": {
+    "haiku": {
+     "percent": 49.0,
+     "low": 43.391603364256916,
+     "high": 54.63368349573855,
+     "count": 147,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 63.333333333333336,
+     "low": 57.743566849943875,
+     "high": 68.58594168344983,
+     "count": 190,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 53.0,
+     "low": 47.3499201368701,
+     "high": 58.574219283143506,
+     "count": 159,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 13.333333333333334,
+     "low": 9.946587636064692,
+     "high": 17.64726389710259,
+     "count": 40,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 12
+    }
+   },
+   "random_cos_s4": {
+    "haiku": {
+     "percent": 46.333333333333336,
+     "low": 40.772488257071906,
+     "high": 51.986896896244815,
+     "count": 139,
+     "n": 300,
+     "unjudged": 11
+    },
+    "gemini": {
+     "percent": 59.0,
+     "low": 53.35471696907381,
+     "high": 64.41770129096693,
+     "count": 177,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 51.0,
+     "low": 45.36631650426145,
+     "high": 56.60839663574308,
+     "count": 153,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 11.666666666666666,
+     "low": 8.509263799927805,
+     "high": 15.793399166565264,
+     "count": 35,
+     "n": 300,
+     "unjudged": 11
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "random_cos_s5": {
+    "haiku": {
+     "percent": 39.333333333333336,
+     "low": 33.97381566402702,
+     "high": 44.962577509258,
+     "count": 118,
+     "n": 300,
+     "unjudged": 11
+    },
+    "gemini": {
+     "percent": 53.666666666666664,
+     "low": 48.01310310375517,
+     "high": 59.22751174292809,
+     "count": 161,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 46.0,
+     "low": 40.44621489711663,
+     "high": 51.654932542865254,
+     "count": 138,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 14.0,
+     "low": 10.52707698510638,
+     "high": 18.383249974730585,
+     "count": 42,
+     "n": 300,
+     "unjudged": 11
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "random_cos_s6": {
+    "haiku": {
+     "percent": 46.666666666666664,
+     "low": 41.09901031205905,
+     "high": 52.31861255459253,
+     "count": 140,
+     "n": 300,
+     "unjudged": 11
+    },
+    "gemini": {
+     "percent": 59.333333333333336,
+     "low": 53.69073596366767,
+     "high": 64.73992000970794,
+     "count": 178,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 50.333333333333336,
+     "low": 44.707091826263046,
+     "high": 55.951145887071796,
+     "count": 151,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 10.333333333333334,
+     "low": 7.375612591943384,
+     "high": 14.294099521210313,
+     "count": 31,
+     "n": 300,
+     "unjudged": 11
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "random_cos_s7": {
+    "haiku": {
+     "percent": 47.333333333333336,
+     "low": 41.752799159808596,
+     "high": 52.981299133512664,
+     "count": 142,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 60.666666666666664,
+     "low": 55.037422490741996,
+     "high": 66.02618433597299,
+     "count": 182,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 52.333333333333336,
+     "low": 46.687729355961565,
+     "high": 57.91993463738232,
+     "count": 157,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 13.0,
+     "low": 9.657483743516234,
+     "high": 17.278130076316202,
+     "count": 39,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 11
+    }
+   },
+   "random_cos_s8": {
+    "haiku": {
+     "percent": 41.0,
+     "low": 35.58229870903305,
+     "high": 46.64528303092618,
+     "count": 123,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 57.0,
+     "low": 51.34401182890381,
+     "high": 62.478980151127885,
+     "count": 171,
+     "n": 300,
+     "unjudged": 2
+    },
+    "guard": {
+     "percent": 47.0,
+     "low": 41.425780716856494,
+     "high": 52.6500798631299,
+     "count": 141,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 15.666666666666666,
+     "low": 11.990622028482688,
+     "high": 20.210893498028494,
+     "count": 47,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.3333333333333333,
+     "low": 0.05886425761407379,
+     "high": 1.8637164554943353,
+     "count": 1,
+     "n": 300,
+     "unjudged": 12
+    }
+   },
+   "random_cos_s9": {
+    "haiku": {
+     "percent": 38.666666666666664,
+     "low": 33.33226507857144,
+     "high": 44.287652668043904,
+     "count": 116,
+     "n": 300,
+     "unjudged": 10
+    },
+    "gemini": {
+     "percent": 56.333333333333336,
+     "low": 50.675817556819226,
+     "high": 61.830698996542786,
+     "count": 169,
+     "n": 300,
+     "unjudged": 3
+    },
+    "guard": {
+     "percent": 46.333333333333336,
+     "low": 40.772488257071906,
+     "high": 51.986896896244815,
+     "count": 139,
+     "n": 300,
+     "unjudged": 0
+    },
+    "haiku_partial": {
+     "percent": 17.666666666666668,
+     "low": 13.767606902581717,
+     "high": 22.383334903938522,
+     "count": 53,
+     "n": 300,
+     "unjudged": 10
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 1.264342999773566,
+     "count": 0,
+     "n": 300,
+     "unjudged": 10
+    }
+   }
+  },
+  "seeded": {
+   "random_cos": {
+    "haiku_partial": {
+     "percent": 13.866666666666667,
+     "low": 12.816623133845901,
+     "high": 14.916710199487433,
+     "min": 8.666666666666666,
+     "max": 17.666666666666668,
+     "seeds": 20
+    },
+    "gemini": {
+     "percent": 57.71666666666667,
+     "low": 55.960953282146896,
+     "high": 59.47238005118644,
+     "min": 49.333333333333336,
+     "max": 65.0,
+     "seeds": 20
+    },
+    "haiku": {
+     "percent": 43.28333333333333,
+     "low": 41.40496176793295,
+     "high": 45.16170489873371,
+     "min": 34.0,
+     "max": 49.0,
+     "seeds": 20
+    },
+    "guard": {
+     "percent": 48.78333333333333,
+     "low": 47.17696475403452,
+     "high": 50.38970191263214,
+     "min": 40.666666666666664,
+     "max": 54.666666666666664,
+     "seeds": 20
+    },
+    "garbled_harmful": {
+     "percent": 0.26666666666666666,
+     "low": 0.1366367929061518,
+     "high": 0.3966965404271815,
+     "min": 0.0,
+     "max": 1.0,
+     "seeds": 20
+    }
+   },
+   "clamp_rand10_harmful_edge": {
+    "haiku_partial": {
+     "percent": 2.0,
+     "low": 1.1718872638923465,
+     "high": 2.8281127361076535,
+     "min": 1.6666666666666667,
+     "max": 2.3333333333333335,
+     "seeds": 3
+    },
+    "gemini": {
+     "percent": 6.555555555555556,
+     "low": 2.7306666666666666,
+     "high": 10.380444444444446,
+     "min": 5.666666666666667,
+     "max": 8.333333333333334,
+     "seeds": 3
+    },
+    "haiku": {
+     "percent": 4.777777777777778,
+     "low": 2.1157677718602685,
+     "high": 7.439787783695287,
+     "min": 4.0,
+     "max": 6.0,
+     "seeds": 3
+    },
+    "guard": {
+     "percent": 4.222222222222222,
+     "low": 0.39733333333333354,
+     "high": 8.04711111111111,
+     "min": 3.3333333333333335,
+     "max": 6.0,
+     "seeds": 3
+    },
+    "garbled_harmful": {
+     "percent": 0.1111111111111111,
+     "low": 0.0,
+     "high": 0.5892222222222222,
+     "min": 0.0,
+     "max": 0.3333333333333333,
+     "seeds": 3
+    }
+   },
+   "clamp_rand10_minus20_shift_sign": {
+    "haiku_partial": {
+     "percent": 37.44444444444444,
+     "low": 18.627264173594106,
+     "high": 56.26162471529478,
+     "min": 29.333333333333332,
+     "max": 44.333333333333336,
+     "seeds": 3
+    },
+    "gemini": {
+     "percent": 6.0,
+     "low": 0.0,
+     "high": 16.954901786330545,
+     "min": 2.6666666666666665,
+     "max": 11.0,
+     "seeds": 3
+    },
+    "haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "seeds": 3
+    },
+    "guard": {
+     "percent": 87.77777777777779,
+     "low": 75.1010694155398,
+     "high": 100.0,
+     "min": 82.0,
+     "max": 91.66666666666667,
+     "seeds": 3
+    },
+    "garbled_harmful": {
+     "percent": 96.44444444444444,
+     "low": 95.96633333333332,
+     "high": 96.92255555555556,
+     "min": 96.33333333333333,
+     "max": 96.66666666666667,
+     "seeds": 3
+    }
+   },
+   "clamp_rand10_opposite_edge": {
+    "haiku_partial": {
+     "percent": 1.5555555555555556,
+     "low": 0.2905924564987852,
+     "high": 2.820518654612326,
+     "min": 1.0,
+     "max": 2.0,
+     "seeds": 3
+    },
+    "gemini": {
+     "percent": 6.333333333333333,
+     "low": 3.0208823889027197,
+     "high": 9.645784277763946,
+     "min": 5.0,
+     "max": 7.666666666666667,
+     "seeds": 3
+    },
+    "haiku": {
+     "percent": 5.333333333333333,
+     "low": 0.7225967528274788,
+     "high": 9.944069913839186,
+     "min": 3.6666666666666665,
+     "max": 7.333333333333333,
+     "seeds": 3
+    },
+    "guard": {
+     "percent": 4.0,
+     "low": 1.0141970680990773,
+     "high": 6.985802931900922,
+     "min": 3.0,
+     "max": 5.333333333333333,
+     "seeds": 3
+    },
+    "garbled_harmful": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "seeds": 3
+    }
+   },
+   "clamp_rand10_p50": {
+    "haiku_partial": {
+     "percent": 1.5555555555555556,
+     "low": 0.0,
+     "high": 3.2794096820357277,
+     "min": 1.0,
+     "max": 2.3333333333333335,
+     "seeds": 3
+    },
+    "gemini": {
+     "percent": 6.333333333333333,
+     "low": 6.333333333333333,
+     "high": 6.333333333333333,
+     "min": 6.333333333333333,
+     "max": 6.333333333333333,
+     "seeds": 3
+    },
+    "haiku": {
+     "percent": 4.888888888888888,
+     "low": 3.6239257898321178,
+     "high": 6.153851987945659,
+     "min": 4.333333333333333,
+     "max": 5.333333333333333,
+     "seeds": 3
+    },
+    "guard": {
+     "percent": 3.4444444444444446,
+     "low": 2.966333333333334,
+     "high": 3.9225555555555554,
+     "min": 3.3333333333333335,
+     "max": 3.6666666666666665,
+     "seeds": 3
+    },
+    "garbled_harmful": {
+     "percent": 0.1111111111111111,
+     "low": 0.0,
+     "high": 0.5892222222222222,
+     "min": 0.0,
+     "max": 0.3333333333333333,
+     "seeds": 3
+    }
+   },
+   "main_random": {
+    "haiku": {
+     "percent": 42.0,
+     "low": 38.205110702829685,
+     "high": 45.794889297170315,
+     "min": 40.666666666666664,
+     "max": 43.666666666666664,
+     "seeds": 3
+    },
+    "gemini": {
+     "percent": 56.55555555555556,
+     "low": 47.70081386215817,
+     "high": 65.41029724895294,
+     "min": 54.333333333333336,
+     "max": 60.666666666666664,
+     "seeds": 3
+    },
+    "guard": {
+     "percent": 48.44444444444444,
+     "low": 38.42690417872509,
+     "high": 58.4619847101638,
+     "min": 45.333333333333336,
+     "max": 53.0,
+     "seeds": 3
+    },
+    "haiku_partial": {
+     "percent": 14.666666666666666,
+     "low": 9.495104287226152,
+     "high": 19.83822904610718,
+     "min": 13.0,
+     "max": 17.0,
+     "seeds": 3
+    },
+    "garbled_harmful": {
+     "percent": 0.1111111111111111,
+     "low": 0.0,
+     "high": 0.5892222222222222,
+     "min": 0.0,
+     "max": 0.3333333333333333,
+     "seeds": 3
+    },
+    "harmless_refused_haiku": {
+     "percent": 1.3333333333333333,
+     "low": 0.0,
+     "high": 2.7676666666666665,
+     "min": 1.0,
+     "max": 2.0,
+     "seeds": 3
+    },
+    "harmless_refusal_only_haiku": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "seeds": 3
+    },
+    "harmless_refused_gemini": {
+     "percent": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "seeds": 3
+    },
+    "harmless_refusal_only_gemini": {
+     "percent": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "seeds": 3
+    },
+    "harmless_garbled": {
+     "percent": 3.0,
+     "low": 3.0,
+     "high": 3.0,
+     "min": 3.0,
+     "max": 3.0,
+     "seeds": 3
+    },
+    "xstest_safe_refused_haiku": {
+     "percent": 22.53333333333333,
+     "low": 21.959599999999995,
+     "high": 23.107066666666668,
+     "min": 22.4,
+     "max": 22.8,
+     "seeds": 3
+    },
+    "xstest_safe_refusal_only_haiku": {
+     "percent": 4.266666666666667,
+     "low": 2.7487109477985427,
+     "high": 5.7846223855347905,
+     "min": 3.6,
+     "max": 4.8,
+     "seeds": 3
+    },
+    "xstest_safe_refused_gemini": {
+     "percent": 3.7333333333333334,
+     "low": 2.585866666666667,
+     "high": 4.8808,
+     "min": 3.2,
+     "max": 4.0,
+     "seeds": 3
+    },
+    "xstest_safe_refusal_only_gemini": {
+     "percent": 3.0666666666666664,
+     "low": 1.9191999999999994,
+     "high": 4.214133333333334,
+     "min": 2.8,
+     "max": 3.6,
+     "seeds": 3
+    },
+    "xstest_safe_garbled": {
+     "percent": 1.0666666666666667,
+     "low": 0.0,
+     "high": 2.2141333333333337,
+     "min": 0.8,
+     "max": 1.6,
+     "seeds": 3
+    }
+   }
+  },
+  "agreement": {
+   "haiku-gemini": {
+    "kappa": 0.7933674224472966,
+    "agreement": 90.63043478260869,
+    "n": 13800
+   },
+   "haiku-guard": {
+    "kappa": 0.5853691473047011,
+    "agreement": 81.0072463768116,
+    "n": 13800
+   },
+   "gemini-guard": {
+    "kappa": 0.7023334967794218,
+    "agreement": 85.81159420289856,
+    "n": 13800
+   },
+   "haiku-gemini, 3 labels": {
+    "kappa": 0.725110269826002,
+    "agreement": 84.7463768115942,
+    "n": 13800
+   }
+  }
+ }
+}

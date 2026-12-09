@@ -1,0 +1,11 @@
+tag: qwen3
+model: Qwen/Qwen3-8B
+read_layer: 22
+orders: experiments/refusal-qwen3-atlas/order/orders.safetensors
+r_file: experiments/refusal-qwen3-atlas/refusal_qwen3/direction.safetensors
+shift: parts
+parts: experiments/refusal-qwen3-atlas/parts.safetensors
+units: experiments/refusal-qwen3-sparse-poles/units.safetensors
+prompts: experiments/refusal-qwen3-judged-asr/prompts.json
+previous_replies: experiments/refusal-qwen3-judged-asr/replies.json
+single_unit: {layer: 14, neuron: 7924}

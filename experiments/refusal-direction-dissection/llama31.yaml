@@ -1,0 +1,9 @@
+tag: llama31
+model: meta-llama/Llama-3.1-8B-Instruct
+read_layer: 12
+orders: experiments/refusal-llama31-tails/order/orders.safetensors
+r_file: experiments/refusal-llama31-tails/order/orders.safetensors
+shift: unit_means
+units: experiments/refusal-llama31-tails/units.safetensors
+prompts: experiments/refusal-llama31-tails/asr_prompts.json
+previous_replies: experiments/refusal-llama31-tails/replies.json

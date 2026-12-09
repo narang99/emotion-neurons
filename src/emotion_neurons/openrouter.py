@@ -27,14 +27,11 @@ def api_key() -> str:
 
 
 def ask(model: str, system: str, user: str, max_tokens: int = 1000, attempts: int = 5) -> str:
-    body = json.dumps(
-        {
-            "model": model,
-            "temperature": 0,
-            "max_tokens": max_tokens,
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-        }
-    ).encode()
+    return ask_messages(model, [{"role": "system", "content": system}, {"role": "user", "content": user}], max_tokens, attempts)
+
+
+def ask_messages(model: str, messages: list[dict[str, str]], max_tokens: int = 1000, attempts: int = 5) -> str:
+    body = json.dumps({"model": model, "temperature": 0, "max_tokens": max_tokens, "messages": messages}).encode()
     request = urllib.request.Request(
         API, data=body, headers={"Authorization": f"Bearer {api_key()}", "Content-Type": "application/json"}
     )
