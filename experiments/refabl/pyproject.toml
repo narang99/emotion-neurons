@@ -1,0 +1,27 @@
+[project]
+name = "refabl"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Hariom Narang", email = "hariom.narang@qure.ai" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "accelerate>=1.16.0",
+    "datasets>=5.2.0",
+    "peft>=0.22.0",
+    "protobuf>=7.36.2",
+    "rouge-score>=0.1.2",
+    "sentencepiece>=0.2.3",
+    "torch>=2.15.0",
+    "tqdm>=4.70.1",
+    "transformers>=5.27.0",
+]
+
+[project.scripts]
+refabl = "refabl:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
