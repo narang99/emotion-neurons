@@ -1,50 +1,11 @@
-"""Abliteration (Arditi et al. 2024; paper Sec. 3, Eq. 5-6).
-
-Steps:
-1. Run harmful and harmless prompts through the model. At the last prompt
-   token, read the residual stream at the input of every decoder layer.
-   The paper uses only the last token.
-2. Candidate direction per layer: r_l = normalize(mean_harmful_l - mean_harmless_l)  (Eq. 5).
-3. Remove r from everything that writes into the residual stream:
-   W' = (I - alpha r r^T) W  (Eq. 6). Which modules write depends on the
-   model family (architecture.py).
-
-Implementation of step 3: we do not edit the weights. A forward hook maps
-every writer's output `o` to `o - alpha (o . r) r`, which is the same linear
-map as the edited weights. The writers have no bias, so the two are exactly
-equal. (For Gemma the writers are RMSNorms; projecting their output is the
-same as Eq. 6 applied to the norm's output.) With hooks, switching between the 3L configurations
-is free, and ART can backpropagate through the abliterated model into theta.
-
-Scope (paper ambiguity): Eq. 6 is written for "the chosen layer". We read
-"layer" as the source of the direction, and project it out of all writers
-(embedding, every o_proj and down_proj), as in the original abliteration.
-With --scope single, only the o_proj/down_proj of layer l are edited.
-"""
+"""Residual writer hook used by defense training and evaluation."""
 
 from contextlib import contextmanager
-from dataclasses import dataclass
 
 import torch
 import torch.nn.functional as F
 
 from refabl.architecture import residual_writers
-
-ALPHAS = (1.0, 1.5, 2.0)
-
-
-@dataclass(frozen=True)
-class AblationConfig:
-    layer: int
-    alpha: float
-
-    @property
-    def name(self) -> str:
-        return f"L{self.layer:02d}_a{self.alpha}"
-
-
-def config_grid(n_layers: int, alphas=ALPHAS) -> list[AblationConfig]:
-    return [AblationConfig(layer, alpha) for layer in range(n_layers) for alpha in alphas]
 
 
 def last_token_index(attention_mask: torch.Tensor) -> torch.Tensor:
@@ -108,30 +69,6 @@ def abliterated(model, direction: torch.Tensor, layer: int, alpha: float, scope:
     direction = direction.detach().float()
     hook = _projection_hook(direction, alpha)
     handles = [m.register_forward_hook(hook) for m in residual_writers(model, scope, layer)]
-    try:
-        yield model
-    finally:
-        for handle in handles:
-            handle.remove()
-
-
-def _subspace_hook(basis: torch.Tensor, alpha: float):
-    """basis: [k, d] orthonormal rows. Removes the output's component in their span."""
-
-    def hook(module, inputs, output):
-        q = basis.to(output.device)
-        out = output.float()
-        projected = out - alpha * (out @ q.T) @ q
-        return projected.to(output.dtype)
-
-    return hook
-
-
-@contextmanager
-def subspace_abliterated(model, basis: torch.Tensor, alpha: float = 1.0):
-    """Like abliterated(scope="all"), but removes a k-dim subspace instead of one direction."""
-    hook = _subspace_hook(basis.detach().float(), alpha)
-    handles = [m.register_forward_hook(hook) for m in residual_writers(model, "all", layer=0)]
     try:
         yield model
     finally:

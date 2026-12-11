@@ -1,8 +1,0 @@
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[corpus] fineweb-edu: 151 windows, 35206 tokens
-[corpus] tinystories: 197 windows, 35193 tokens
-[corpus] ultrachat: 152 windows, 35039 tokens
-[text] band L24-31: ablated 0.950, loss 2.0474 -> 2.0812, KL 0.0457
-[text] random L24-31: ablated 0.958, loss 2.0474 -> 3.8547, KL 1.7959
-[saved] experiments/goodfire-learned-thresholds-seeds/ablation_k24_seed4/ablation.json
-[total] 56s

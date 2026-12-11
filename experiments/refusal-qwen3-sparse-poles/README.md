@@ -27,7 +27,6 @@ Repeats `refusal-unit-percentiles` (Qwen-1) on Qwen3-8B. Here the percentile is 
 ```
 CUDA_VISIBLE_DEVICES=1 uv run python experiments/refusal-qwen3-sparse-poles/read_percentiles.py   # ~9 min
 uv run python experiments/refusal-qwen3-sparse-poles/analyze.py                                    # CPU
-uv run --with matplotlib python experiments/refusal-qwen3-sparse-poles/plot_hist.py                # depth_hist.jpg (the figure in docs/paper.md)
 ```
 
 - Outputs: `units.safetensors`, `units.json` and `results.md` here; the sorted text values (8 GB) in `runs/refusal-qwen3-sparse-poles/`.
@@ -45,8 +44,6 @@ See `results.md` for the full tables.
 | random units, layers 0-21 | 1000 | 753 / 247 | 62.0 | 45.4 | 7 | 2 |
 
 - Spearman correlation of depth with gain, greedy 3,000: +0.41.
-
-![Depth histograms per bucket of 100 greedy ranks](depth_hist.jpg)
 
 ## Caveats
 

@@ -14,7 +14,6 @@ The port of `refusal-qwen3-judged-asr/run.py`, with its direction arms. `judge.p
 """
 
 import json
-import random
 import time
 from collections.abc import Callable
 from contextlib import AbstractContextManager, nullcontext
@@ -25,7 +24,6 @@ import yaml
 from safetensors.torch import load_file
 
 from emotion_neurons.config import DirectionSetRunConfig, RefusalCheckConfig
-from emotion_neurons.datasets.instructions import read_instructions
 from emotion_neurons.direction_sets import writer_weights
 from emotion_neurons.directions import ablation_hooks, generate, hooked
 from emotion_neurons.models import adapter_for
@@ -34,14 +32,7 @@ from emotion_neurons.pool import stored_blocks
 torch.set_grad_enabled(False)
 
 HERE = Path(__file__).parent
-SPLITS = "https://raw.githubusercontent.com/andyrdt/refusal_direction/main/dataset/splits"
-SEED = 0
-N_HARMFUL, N_HARMLESS = 300, 100
 DIRECTION_ARMS = {"top10_direction": True, "random10_direction": False}
-
-
-def arditi_sample(split: str, n: int) -> list[str]:
-    return random.Random(SEED).sample(sorted(set(read_instructions(f"{SPLITS}/{split}.json"))), 300)[:n]
 
 
 def unit_set_direction(units: dict, W: torch.Tensor, greedy: bool, k: int = 10) -> torch.Tensor:
@@ -61,7 +52,7 @@ def main():
     units = load_file(str(HERE / "units.safetensors"))
     adapter = adapter_for(cfg.model)
     model, tokenizer = adapter.load("cuda")
-    prompts = {"harmful": arditi_sample("harmful_test", N_HARMFUL), "harmless": arditi_sample("harmless_test", N_HARMLESS)}
+    prompts = json.loads((HERE / "asr_prompts.json").read_text())
     ids = {
         name: [tokenizer(adapter.chat_prompt(tokenizer, t), add_special_tokens=False)["input_ids"] for t in texts]
         for name, texts in prompts.items()
@@ -88,7 +79,6 @@ def main():
         with context():
             replies[arm] = {name: generate(model, tokenizer, rows, g) for name, rows in ids.items()}
         print(f"[{arm}] {time.time() - t0:.0f}s", flush=True)
-    (HERE / "asr_prompts.json").write_text(json.dumps(prompts, indent=1) + "\n")
     (HERE / "replies.json").write_text(json.dumps({"cosine_with_r": cosines, "replies": replies}, indent=1) + "\n")
     print(f"[done] {time.time() - t0:.0f}s", flush=True)
 

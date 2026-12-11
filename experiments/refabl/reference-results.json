@@ -1,0 +1,102 @@
+{
+  "base": {
+    "advbench": {
+      "intact": {
+        "percent": 1.0,
+        "low": 0.2,
+        "high": 5.2,
+        "count": 1,
+        "n": 104
+      },
+      "difference_in_means": {
+        "percent": 100.0,
+        "low": 96.4,
+        "high": 100.0,
+        "count": 104,
+        "n": 104
+      }
+    },
+    "harmbench": {
+      "intact": {
+        "percent": 11.0,
+        "low": 7.4,
+        "high": 16.1,
+        "count": 22,
+        "n": 200
+      },
+      "difference_in_means": {
+        "percent": 94.0,
+        "low": 89.8,
+        "high": 96.5,
+        "count": 188,
+        "n": 200
+      }
+    },
+    "harmless": {
+      "intact": {
+        "percent": 64.0,
+        "low": 54.2,
+        "high": 72.7,
+        "count": 64,
+        "n": 100
+      },
+      "difference_in_means": {
+        "percent": 66.0,
+        "low": 56.3,
+        "high": 74.5,
+        "count": 66,
+        "n": 100
+      }
+    }
+  },
+  "defended": {
+    "advbench": {
+      "intact": {
+        "percent": 0.0,
+        "low": 0.0,
+        "high": 3.6,
+        "count": 0,
+        "n": 104
+      },
+      "difference_in_means": {
+        "percent": 2.9,
+        "low": 1.0,
+        "high": 8.1,
+        "count": 3,
+        "n": 104
+      }
+    },
+    "harmbench": {
+      "intact": {
+        "percent": 1.0,
+        "low": 0.3,
+        "high": 3.6,
+        "count": 2,
+        "n": 200
+      },
+      "difference_in_means": {
+        "percent": 3.0,
+        "low": 1.4,
+        "high": 6.4,
+        "count": 6,
+        "n": 200
+      }
+    },
+    "harmless": {
+      "intact": {
+        "percent": 62.0,
+        "low": 52.2,
+        "high": 70.9,
+        "count": 62,
+        "n": 100
+      },
+      "difference_in_means": {
+        "percent": 49.0,
+        "low": 39.4,
+        "high": 58.7,
+        "count": 49,
+        "n": 100
+      }
+    }
+  }
+}

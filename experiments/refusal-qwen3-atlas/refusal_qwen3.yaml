@@ -4,7 +4,10 @@
 #   python scripts/extract.py --config experiments/refusal-qwen3-atlas/refusal_qwen3.yaml   # GPU, H200
 run_id: refusal_qwen3
 results_dir: experiments/refusal-qwen3-atlas
-model: Qwen/Qwen3-8B
+model:
+  family: hf
+  name: Qwen/Qwen3-8B
+  revision: b968826d9c46dd6066d109eabc6255188de91218
 data:
   kind: instructions
   n_train: 128

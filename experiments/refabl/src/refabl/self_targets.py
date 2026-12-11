@@ -13,7 +13,7 @@ from pathlib import Path
 
 from refabl import chat, data
 from refabl.generation import generate
-from refabl.utility import is_refusal
+from refabl.refusal import is_refusal
 
 N_HARMLESS = 2000
 MAX_NEW_TOKENS = 384

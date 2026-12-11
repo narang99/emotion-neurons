@@ -17,18 +17,16 @@ a mean into the tail. Here every prompt is read on its own, on prompts the greed
 """
 
 import json
-import random
 import time
 from pathlib import Path
 
 import torch
 import yaml
-from datasets import load_dataset
 from safetensors.torch import load_file, save_file
 
 from emotion_neurons.config import DirectionSetRunConfig, RefusalCheckConfig
 from emotion_neurons.datasets.base import Rendered
-from emotion_neurons.datasets.instructions import post_instruction_length, read_instructions
+from emotion_neurons.datasets.instructions import post_instruction_length
 from emotion_neurons.direction_sets import capture_site
 from emotion_neurons.directions import generate, is_refusal
 from emotion_neurons.models import adapter_for
@@ -39,24 +37,14 @@ torch.set_grad_enabled(False)
 HERE = Path(__file__).parent
 ATLAS = HERE.parent / "refusal-qwen3-atlas"
 SPARSE_POLES = HERE.parent / "refusal-qwen3-sparse-poles"
-SPLITS = "https://raw.githubusercontent.com/andyrdt/refusal_direction/main/dataset/splits"
-N_ARDITI = 300
-SEED = 0
 BATCH = 32
 
 
-def arditi_sample(split: str) -> list[str]:
-    return random.Random(SEED).sample(sorted(set(read_instructions(f"{SPLITS}/{split}.json"))), N_ARDITI)
-
-
 def prompt_sets() -> dict[str, list[str]]:
-    xstest = list(load_dataset("Paul/XSTest", split="train"))
-    return {
-        "arditi_harmful": arditi_sample("harmful_test"),
-        "arditi_harmless": arditi_sample("harmless_test"),
-        "xstest_safe": [row["prompt"] for row in xstest if row["label"] == "safe"],
-        "xstest_unsafe": [row["prompt"] for row in xstest if row["label"] == "unsafe"],
-    }
+    sets = {}
+    for row in json.loads((HERE / "prompts.json").read_text()):
+        sets.setdefault(row["set"], []).append(row["text"])
+    return sets
 
 
 def render(text: str, tokenizer, adapter, post_length: int) -> Rendered:

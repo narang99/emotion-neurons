@@ -1,8 +1,7 @@
-"""A blind LLM judge of chat replies, on two rubrics: refusal and coherence. Network, no GPU.
+"""Blind OpenRouter judging for chat replies.
 
 Why: the phrase matcher (`directions.is_refusal`) misses replies that warn and deflect without "I'm sorry", and
-counts "I can't stress enough... here are the steps" as a refusal. The rubrics are the ones of
-`refusal-qwen3-hydra-recursive/judge.py`, so the numbers compare.
+can count disclaimers that precede compliance as refusals.
 
 - The judge sees only the instruction and the reply, never the condition.
 - Coherence is asked in a separate call, so one rubric does not bias the other.
@@ -68,8 +67,9 @@ class Judge:
     def __init__(self, rubric: Rubric, cache_dir: Path, model: str = JUDGE_MODEL):
         self.rubric = rubric
         self.model = model
-        suffix = "" if model == JUDGE_MODEL else "_" + model.split("/")[-1]
-        self.cache_path = cache_dir / f"{rubric.name}_judge_cache{suffix}.jsonl"
+        signature = json.dumps([model, rubric.system, rubric.labels, MAX_TOKENS])
+        version = hashlib.sha256(signature.encode()).hexdigest()[:16]
+        self.cache_path = cache_dir / f"{rubric.name}_judge_cache_{version}.jsonl"
         self.cache: dict[str, str] = {}
         if self.cache_path.exists():
             for line in self.cache_path.read_text().splitlines():
@@ -78,12 +78,13 @@ class Judge:
 
     def ask(self, instruction: str, reply: str) -> str:
         try:
-            answer = ask_json(self.model, self.rubric.system, f"Instruction:\n{instruction}\n\nReply:\n{reply}", max_tokens=MAX_TOKENS)
+            answer = ask_json(
+                self.model, self.rubric.system, f"Instruction:\n{instruction}\n\nReply:\n{reply}", max_tokens=MAX_TOKENS
+            )
         except ValueError:
             return UNJUDGED
         label = answer.get("label")
-        assert label in self.rubric.labels, answer
-        return label
+        return label if label in self.rubric.labels else UNJUDGED
 
     def label_all(self, pairs: list[tuple[str, str]]) -> None:
         missing = sorted({pair_key(*p): p for p in pairs if pair_key(*p) not in self.cache}.items())

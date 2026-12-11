@@ -28,6 +28,7 @@ from contextlib import AbstractContextManager, nullcontext
 from pathlib import Path
 
 import torch
+import yaml
 from datasets import load_dataset
 from jaxtyping import Float
 from pydantic import BaseModel
@@ -38,7 +39,7 @@ from transformers import PreTrainedModel, PreTrainedTokenizerBase
 from emotion_neurons.benchmarks import benchmark_for, sources
 from emotion_neurons.benchmarks.multiple_choice import MCItem, MultipleChoice
 from emotion_neurons.benchmarks.records import ArmRecord, arm_record, run_benchmarks, save_replies
-from emotion_neurons.config import Arc, Gsm8k, HFModel, Mmlu
+from emotion_neurons.config import Arc, DirectionSetRunConfig, Gsm8k, Mmlu
 from emotion_neurons.direction_sets import writer_weights
 from emotion_neurons.directions import ablation_hooks, hooked
 from emotion_neurons.models import adapter_for
@@ -106,7 +107,8 @@ def unit_direction(direction: torch.Tensor, model) -> torch.Tensor:
 
 def main():
     t0 = time.time()
-    adapter = adapter_for(HFModel(name="Qwen/Qwen3-8B"))
+    config = DirectionSetRunConfig.model_validate(yaml.safe_load((ATLAS / "order.yaml").read_text()))
+    adapter = adapter_for(config.model)
     model, tokenizer = adapter.load("cuda")
 
     benches = [
@@ -121,7 +123,7 @@ def main():
 
     orders = load_file(str(ATLAS / "order" / "orders.safetensors"))
     blocks = stored_blocks(orders)
-    shifts = load_file(str(ATLAS / "parts.safetensors"))["shift"].double()
+    shifts = load_file(str(ATLAS / "order" / "parts.safetensors"))["shift"].double()
     W = writer_weights(model, adapter, blocks)
     r = load_file(str(ATLAS / "refusal_qwen3" / "direction.safetensors"))["direction"].double()
 

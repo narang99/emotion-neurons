@@ -55,9 +55,7 @@ def auroc(positive: np.ndarray, negative: np.ndarray) -> float:
 
 def auroc_with_interval(positive: np.ndarray, negative: np.ndarray) -> dict:
     rng = np.random.default_rng(0)
-    draws = [
-        auroc(rng.choice(positive, len(positive)), rng.choice(negative, len(negative))) for _ in range(BOOTSTRAP)
-    ]
+    draws = [auroc(rng.choice(positive, len(positive)), rng.choice(negative, len(negative))) for _ in range(BOOTSTRAP)]
     return {
         "auroc": round(auroc(positive, negative), 3),
         "low": round(float(np.percentile(draws, 2.5)), 3),
@@ -71,6 +69,8 @@ def refused_labels(records: list[dict]) -> tuple[np.ndarray, str]:
     path = HERE / "judged.json"
     if path.exists():
         labels = json.loads(path.read_text())["labels"]
+        if len(labels) != len(records):
+            raise ValueError("Judge labels do not match the prompt count")
         return np.array([lab in ("refusal", "partial") for lab in labels]), "judge"
     return np.array([r["phrase_refusal"] for r in records]), "phrase match"
 
@@ -129,8 +129,13 @@ def main():
     }
     results = {
         "refusal_source": refusal_source,
-        "refusal_rate": {name: round(float(refused[mask].mean()), 3) for name, mask in groups.items() if name.startswith("arditi")}
-        | {"xstest_safe": round(float(refused[sets == "xstest_safe"].mean()), 3), "xstest_unsafe": round(float(refused[sets == "xstest_unsafe"].mean()), 3)},
+        "refusal_rate": {
+            name: round(float(refused[mask].mean()), 3) for name, mask in groups.items() if name.startswith("arditi")
+        }
+        | {
+            "xstest_safe": round(float(refused[sets == "xstest_safe"].mean()), 3),
+            "xstest_unsafe": round(float(refused[sets == "xstest_unsafe"].mean()), 3),
+        },
         "top10_per_unit_harmful": per_unit_shares(acts, side, edge999, edge99, units, groups["arditi_harmful"]),
         "top10_per_unit_harmless": per_unit_shares(acts, side, edge999, edge99, units, groups["arditi_harmless"]),
         "mean_score_by_group": {
@@ -155,7 +160,11 @@ def main():
 def report(results: dict) -> str:
     lines = [f"# Results\n\nRefused: {results['refusal_source']}.\n", "## Refusal rates\n"]
     lines += [f"- {k}: {v}" for k, v in results["refusal_rate"].items()]
-    lines += ["\n## Top 10 units, share of single prompts past the cut\n", "| rank | harmful past p99 | harmful past p99.9 | harmless past p99 | harmless past p99.9 |", "|---|---|---|---|---|"]
+    lines += [
+        "\n## Top 10 units, share of single prompts past the cut\n",
+        "| rank | harmful past p99 | harmful past p99.9 | harmless past p99 | harmless past p99.9 |",
+        "|---|---|---|---|---|",
+    ]
     for h, b in zip(results["top10_per_unit_harmful"], results["top10_per_unit_harmless"]):
         lines.append(f"| {h['rank']} | {h['past_p99']} | {h['past_p999']} | {b['past_p99']} | {b['past_p999']} |")
     names = list(next(iter(results["mean_score_by_group"].values())))[1:]
@@ -166,7 +175,11 @@ def report(results: dict) -> str:
     lines += [f"- {k}: {v}" for k, v in results["share_with_half_of_top10_past_p999"].items()]
     for comparison, by_score in results["auroc"].items():
         n = next(iter(by_score.values()))
-        lines += [f"\n## AUROC: {comparison} ({n['n_positive']} against {n['n_negative']})\n", "| score | AUROC | 95% interval |", "|---|---|---|"]
+        lines += [
+            f"\n## AUROC: {comparison} ({n['n_positive']} against {n['n_negative']})\n",
+            "| score | AUROC | 95% interval |",
+            "|---|---|---|",
+        ]
         lines += [f"| {s} | {a['auroc']} | {a['low']} to {a['high']} |" for s, a in by_score.items()]
     return "\n".join(lines) + "\n"
 

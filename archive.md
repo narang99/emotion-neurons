@@ -1,5 +1,7 @@
 # Archive
 
+The full checkout before the refusal-paper reduction is tagged `paper-reproduction-baseline`.
+
 Everything built in this repo before the cleanup of 2026-11-23 is on the branch `archive`.
 
 - Read a file: `git show archive:<path>`.

@@ -1,8 +1,0 @@
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[corpus] fineweb-edu: 151 windows, 35206 tokens
-[corpus] tinystories: 197 windows, 35193 tokens
-[corpus] ultrachat: 152 windows, 35039 tokens
-[text] band L0-31: ablated 0.889, loss 2.0474 -> 2.2676, KL 0.3869
-[text] random L0-31: ablated 0.871, loss 2.0474 -> 9.8193, KL 8.3995
-[saved] experiments/goodfire-learned-gsm8k-replies/ablation_model_k0/ablation.json
-[total] 103s

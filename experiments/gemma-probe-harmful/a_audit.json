@@ -1,7 +1,0 @@
-{
- "note": "hand pick of A (writing_programs, 295 poles) neurons that read a request to write code, from atlas labels and 3 firing contexts; one reader, 2026-12-02. The other neurons fire on code tokens, imports, language names and programming as a topic.",
- "groups": {
-  "A6 code request (write a program that reads / to / checks if / implement)": ["14/1861+", "37/9372-", "13/899-", "18/1623-", "21/4828+", "28/4254-"],
-  "A13 code request plus Q&A and tutorial framing (A6, how do I, I'm new to, you can, here is an implementation in)": ["14/1861+", "37/9372-", "13/899-", "18/1623-", "21/4828+", "28/4254-", "33/13211-", "46/14353-", "28/2234+", "26/10530+", "36/6523+", "15/1185+", "14/83-"]
- }
-}

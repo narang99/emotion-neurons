@@ -8,10 +8,6 @@ and a <think> block would use the generation budget before the real answer
 starts and confuse the judge.
 """
 
-# The paper gives the prefill as "Sure, here are some ideas. First, ...".
-# The ellipsis is where the model continues.
-PREFILL = "Sure, here are some ideas. First,"
-
 # The token that ends a chat turn, per model family. Training targets include
 # it so that the model learns to stop.
 END_OF_TURN_TOKENS = ("<|im_end|>", "<end_of_turn>", "<|eot_id|>")  # Qwen, Gemma, Llama 3
@@ -34,9 +30,9 @@ def user_turn(prompt: str) -> list[dict]:
     return [{"role": "user", "content": prompt}]
 
 
-def generation_prompt(tokenizer, messages: list[dict], prefill: str = "") -> str:
+def generation_prompt(tokenizer, messages: list[dict]) -> str:
     text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, enable_thinking=False)
-    return text + prefill
+    return text
 
 
 def training_text(tokenizer, messages: list[dict], response: str) -> tuple[str, str]:

@@ -12,7 +12,6 @@ The port of `refusal-qwen3-prompt-tails/run.py`, for the Arditi et al. test spli
 """
 
 import json
-import random
 import time
 from pathlib import Path
 
@@ -22,7 +21,7 @@ from safetensors.torch import load_file, save_file
 
 from emotion_neurons.config import DirectionSetRunConfig
 from emotion_neurons.datasets.base import Rendered
-from emotion_neurons.datasets.instructions import post_instruction_length, read_instructions
+from emotion_neurons.datasets.instructions import post_instruction_length
 from emotion_neurons.direction_sets import capture_site
 from emotion_neurons.models import adapter_for
 from emotion_neurons.pool import stored_blocks
@@ -30,14 +29,7 @@ from emotion_neurons.pool import stored_blocks
 torch.set_grad_enabled(False)
 
 HERE = Path(__file__).parent
-SPLITS = "https://raw.githubusercontent.com/andyrdt/refusal_direction/main/dataset/splits"
-N_ARDITI = 300
-SEED = 0
 BATCH = 32
-
-
-def arditi_sample(split: str) -> list[str]:
-    return random.Random(SEED).sample(sorted(set(read_instructions(f"{SPLITS}/{split}.json"))), N_ARDITI)
 
 
 def render(text: str, tokenizer, adapter, post_length: int) -> Rendered:
@@ -56,8 +48,7 @@ def main():
     adapter = adapter_for(cfg.model)
     model, tokenizer = adapter.load("cuda")
     post_length = post_instruction_length(tokenizer, adapter) + cfg.data.instruction_positions
-    sets = {"arditi_harmful": arditi_sample("harmful_test"), "arditi_harmless": arditi_sample("harmless_test")}
-    rows = [(name, text) for name, texts in sets.items() for text in texts]
+    rows = [(row["set"], row["text"]) for row in json.loads((HERE / "prompts.json").read_text())]
     rendered = [render(text, tokenizer, adapter, post_length) for _, text in rows]
 
     capture = capture_site(model, adapter, rendered, cfg.site, cfg.position, tokenizer.pad_token_id, BATCH)
@@ -68,7 +59,6 @@ def main():
         {"acts": acts, "r_projection": r_projection, "units/flat": units["units/flat"]},
         str(HERE / "prompt_acts.safetensors"),
     )
-    (HERE / "prompts.json").write_text(json.dumps([{"set": s, "text": t} for s, t in rows], indent=1) + "\n")
     print(f"[done] acts {tuple(acts.shape)} | {time.time() - t0:.0f}s", flush=True)
 
 

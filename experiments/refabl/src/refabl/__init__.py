@@ -1,5 +1,4 @@
-"""Reproduction of "Open-Weight LLM Fine-Tuning Defenses are Susceptible to
-Simple Attacks" (Kuo, Smith, Yadav; arXiv 2605.26526) on Qwen3-8B."""
+"""Qwen refusal defense training and evaluation."""
 
 from refabl import storage
 

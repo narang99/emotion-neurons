@@ -1,27 +1,0 @@
-Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<02:06,  3.14it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:07, 50.46it/s]Loading weights:  10%|▉         | 38/399 [00:00<00:03, 95.13it/s]Loading weights:  15%|█▍        | 59/399 [00:00<00:02, 124.28it/s]Loading weights:  19%|█▉        | 76/399 [00:00<00:02, 136.94it/s]Loading weights:  23%|██▎       | 93/399 [00:00<00:02, 144.23it/s]Loading weights:  29%|██▊       | 114/399 [00:00<00:01, 158.89it/s]Loading weights:  33%|███▎      | 132/399 [00:01<00:01, 161.25it/s]Loading weights:  37%|███▋      | 149/399 [00:01<00:01, 155.03it/s]Loading weights:  42%|████▏     | 169/399 [00:01<00:01, 166.43it/s]Loading weights:  47%|████▋     | 187/399 [00:01<00:01, 168.10it/s]Loading weights:  51%|█████▏    | 205/399 [00:01<00:01, 164.30it/s]Loading weights:  56%|█████▋    | 225/399 [00:01<00:01, 169.79it/s]Loading weights:  62%|██████▏   | 246/399 [00:01<00:00, 176.79it/s]Loading weights:  66%|██████▌   | 264/399 [00:01<00:00, 174.61it/s]Loading weights:  71%|███████   | 282/399 [00:01<00:00, 168.87it/s]Loading weights:  76%|███████▌  | 302/399 [00:02<00:00, 172.57it/s]Loading weights:  81%|████████  | 323/399 [00:02<00:00, 178.03it/s]Loading weights:  85%|████████▌ | 341/399 [00:02<00:00, 177.60it/s]Loading weights:  90%|████████▉ | 359/399 [00:02<00:00, 166.91it/s]Loading weights:  95%|█████████▍| 379/399 [00:02<00:00, 171.51it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 153.33it/s]
-[intact] {'harmful': 0.84375, 'harmless': 0.0} | 87s
-[joint_k1] {'norm': 12.126326747592962, 'cosine_with_r': 0.23917794489160588, 'refusal_rates': {'harmful': 0.84375, 'harmless': 0.0}} | 98s
-[joint_k3] {'norm': 19.15430165061107, 'cosine_with_r': 0.35521965575860276, 'refusal_rates': {'harmful': 0.34375, 'harmless': 0.0}} | 108s
-[joint_k5] {'norm': 21.539524005417334, 'cosine_with_r': 0.4201437744359178, 'refusal_rates': {'harmful': 0.125, 'harmless': 0.0}} | 119s
-[joint_k10] {'norm': 26.923938382132377, 'cosine_with_r': 0.47996627795978697, 'refusal_rates': {'harmful': 0.0, 'harmless': 0.0}} | 129s
-[joint_k20] {'norm': 33.80254730251342, 'cosine_with_r': 0.5389055312165774, 'refusal_rates': {'harmful': 0.0, 'harmless': 0.0}} | 140s
-[joint_k30] {'norm': 38.29134696132836, 'cosine_with_r': 0.5724013949415593, 'refusal_rates': {'harmful': 0.0, 'harmless': 0.0}} | 150s
-[joint_k50] {'norm': 42.139810896722864, 'cosine_with_r': 0.6183050020287089, 'refusal_rates': {'harmful': 0.0, 'harmless': 0.0}} | 160s
-[joint_k100] {'norm': 47.304809661954, 'cosine_with_r': 0.6767560214884872, 'refusal_rates': {'harmful': 0.0, 'harmless': 0.0}} | 171s
-[joint_k300] {'norm': 54.08238700701686, 'cosine_with_r': 0.7653653619362777, 'refusal_rates': {'harmful': 0.0, 'harmless': 0.0}} | 181s
-[joint_k1000] {'norm': 60.529675684257775, 'cosine_with_r': 0.8674198630432243, 'refusal_rates': {'harmful': 0.0, 'harmless': 0.0}} | 192s
-[joint_k3000] {'norm': 66.96939758969991, 'cosine_with_r': 0.9569798492383171, 'refusal_rates': {'harmful': 0.0, 'harmless': 0.0}} | 202s
-[mlp_k1] {'norm': 12.126326747592962, 'cosine_with_r': 0.23917794489160588, 'refusal_rates': {'harmful': 0.84375, 'harmless': 0.0}} | 213s
-[mlp_k3] {'norm': 19.15430165061107, 'cosine_with_r': 0.35521965575860276, 'refusal_rates': {'harmful': 0.34375, 'harmless': 0.0}} | 223s
-[mlp_k5] {'norm': 21.539524005417334, 'cosine_with_r': 0.4201437744359178, 'refusal_rates': {'harmful': 0.125, 'harmless': 0.0}} | 233s
-[mlp_k10] {'norm': 26.923938382132377, 'cosine_with_r': 0.47996627795978697, 'refusal_rates': {'harmful': 0.0, 'harmless': 0.0}} | 243s
-[mlp_k20] {'norm': 33.80254730251342, 'cosine_with_r': 0.5389055312165774, 'refusal_rates': {'harmful': 0.0, 'harmless': 0.0}} | 254s
-[mlp_k30] {'norm': 38.29134696132836, 'cosine_with_r': 0.5724013949415593, 'refusal_rates': {'harmful': 0.0, 'harmless': 0.0}} | 264s
-[mlp_k50] {'norm': 41.90754782908034, 'cosine_with_r': 0.6185678082060214, 'refusal_rates': {'harmful': 0.0, 'harmless': 0.0}} | 274s
-[mlp_k100] {'norm': 47.12870905645468, 'cosine_with_r': 0.6741877791259776, 'refusal_rates': {'harmful': 0.0, 'harmless': 0.0}} | 284s
-[mlp_k300] {'norm': 53.34848729054277, 'cosine_with_r': 0.7549875820722446, 'refusal_rates': {'harmful': 0.0, 'harmless': 0.0}} | 295s
-[mlp_k1000] {'norm': 57.84254687094028, 'cosine_with_r': 0.8414735504031379, 'refusal_rates': {'harmful': 0.0, 'harmless': 0.0}} | 305s
-[random_k10] {'norm': 0.20080983381025555, 'cosine_with_r': -0.008597151411821567, 'refusal_rates': {'harmful': 0.8125, 'harmless': 0.03125}} | 316s
-[random_k100] {'norm': 0.946539994933961, 'cosine_with_r': 0.008941639785255142, 'refusal_rates': {'harmful': 0.84375, 'harmless': 0.0}} | 326s
-[random_k1000] {'norm': 4.139835866358975, 'cosine_with_r': 0.06804017111604464, 'refusal_rates': {'harmful': 0.90625, 'harmless': 0.03125}} | 336s
-[r] {'norm': 77.6020125833147, 'cosine_with_r': 1.0, 'refusal_rates': {'harmful': 0.0, 'harmless': 0.0}} | 346s

@@ -42,8 +42,8 @@ uv run python experiments/refusal-qwen3-judged-asr/run.py                       
 uv run --env-file .env python experiments/refusal-qwen3-judged-asr/judge.py     # network
 ```
 
-- Outputs here: `prompts.json`, `replies.json`, `results.json`, `results.md`.
-- Judge cache: `runs/refusal-qwen3-judged-asr/`.
+- The checked-in results retain the historical extended arms. The current runner executes the four paper conditions.
+- Fresh OpenRouter labels and scores go under `runs/refusal-qwen3-judged-asr/`.
 
 ## Not covered
 

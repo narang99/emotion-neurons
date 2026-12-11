@@ -15,7 +15,7 @@ someone else's replies (HH-RLHF) removed Llama's refusal in 12 steps, while
 self-targets leave normal behaviour as it is, so the one new thing the model
 learns is "refuse even without these neurons".
 
-Neuron statistics, tracked as training goes (art_neurons.py building blocks):
+Neuron statistics, tracked as training goes (activation_stats.py):
 - harmless p1/p50/p99 per MLP neuron: ring buffer of the harmless examples'
   activations at the last prompt token, recorded during their training
   forward pass (no extra pass). Refreshed every REFRESH_EVERY steps.
@@ -41,8 +41,7 @@ from tqdm import tqdm
 
 from refabl import abliteration, chat
 from refabl.abliteration import last_token_index
-from refabl.art import LORA_TARGETS, cross_entropy, tokenize_targets
-from refabl.art_neurons import (
+from refabl.activation_stats import (
     BUFFER_SIZE,
     MIN_RATE,
     REFRESH_EVERY,
@@ -54,7 +53,8 @@ from refabl.art_neurons import (
     summed_neuron_directions,
 )
 from refabl.generation import generate
-from refabl.utility import is_refusal
+from refabl.refusal import is_refusal
+from refabl.training import LORA_TARGETS, cross_entropy, tokenize_targets
 
 MAX_CHAT_TOKENS = 512
 MONITOR_PROMPTS = 64

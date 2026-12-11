@@ -163,7 +163,9 @@ def main():
     }
     (cfg.result_dir / "results.json").write_text(json.dumps(out, indent=1))
     save_file(tensors, str(cfg.result_dir / "orders.safetensors"))
-    print(f"[saved] {cfg.result_dir}/results.json, orders.safetensors | {time.time() - t0:.0f}s")
+    shifts = train.acts[train_labels].double().mean(0) - train.acts[~train_labels].double().mean(0)
+    save_file({"shift": shifts.float().contiguous()}, str(cfg.result_dir / "parts.safetensors"))
+    print(f"[saved] {cfg.result_dir}/results.json, orders.safetensors, parts.safetensors | {time.time() - t0:.0f}s")
 
 
 if __name__ == "__main__":

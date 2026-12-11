@@ -172,7 +172,7 @@ def main():
     assert capture.blocks == blocks, "the capture's pool layout must match the order's"
     acts = capture.acts[:, flat]
     harmful_mean, harmless_mean = acts[is_harmful].double().mean(0), acts[~is_harmful].double().mean(0)
-    saved_shift = load_file(str(SOURCE / "parts.safetensors"))["shift"][flat].double()
+    saved_shift = load_file(str(SOURCE / "order" / "parts.safetensors"))["shift"][flat].double()
     max_gap = float((harmful_mean - harmless_mean - saved_shift).abs().max())
     print(f"[prompts] {acts.shape}, max |Δā - saved Δā| = {max_gap:.2e} | {time.time() - t0:.0f}s", flush=True)
     assert max_gap < 1e-2 * float(saved_shift.abs().max()), "Δā does not match the order's run"

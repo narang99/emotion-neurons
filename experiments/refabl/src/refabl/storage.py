@@ -1,14 +1,9 @@
-"""Storage locations.
-
-Large artifacts (HF cache, generations, judgements, adapters) go under
-REFABL_ROOT, by default /realdata/hariom.narang/refabl, because the home
-volume is nearly full.
-"""
+"""Directories for model caches, evaluation files, and adapters."""
 
 import os
 from pathlib import Path
 
-ROOT = Path(os.environ.get("REFABL_ROOT", "/realdata/hariom.narang/refabl"))
+ROOT = Path(os.environ.get("REFABL_ROOT", "runs/refabl"))
 RUNS = ROOT / "runs"
 DATA = ROOT / "data"
 

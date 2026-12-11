@@ -1,7 +1,10 @@
 # Written by write_order_config.py from refusal_llama31/direction.json (layer 12, position -5).
 run_id: order
 results_dir: experiments/refusal-llama31-tails
-model: meta-llama/Llama-3.1-8B-Instruct
+model:
+  family: hf
+  name: meta-llama/Llama-3.1-8B-Instruct
+  revision: 0e9e39f249a16976918f6564b8830bc894c89659
 data:
   kind: instructions
   n_train: 128

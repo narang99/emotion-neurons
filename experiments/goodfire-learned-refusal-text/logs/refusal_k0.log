@@ -1,8 +1,0 @@
-[intact] norm 56.71, refusal {'harmful': 0.9375, 'harmless': 0.0625}, floor mean 0.9810 min 0.9755, reference cosine 0.9999963202862303
-[learned_general/band/start0] ablated 0.881, cosine 0.9473, norm 54.05, refusal {'harmful': 0.8125, 'harmless': 0.03125}, 141s
-[learned_mix10/band/start0] ablated 0.880, cosine 0.9529, norm 55.66, refusal {'harmful': 0.84375, 'harmless': 0.03125}, 148s
-[learned_mix30/band/start0] ablated 0.886, cosine 0.9567, norm 56.62, refusal {'harmful': 0.90625, 'harmless': 0.0625}, 155s
-[learned_general_lr0p001_seed0/band/start0] ablated 0.897, cosine 0.9539, norm 54.12, refusal {'harmful': 0.8125, 'harmless': 0.0625}, 161s
-[learned_mix30_lr0p001_seed0/band/start0] ablated 0.904, cosine 0.9557, norm 53.11, refusal {'harmful': 0.84375, 'harmless': 0.0625}, 168s
-[saved] experiments/goodfire-learned-refusal-text/refusal_k0/directions.safetensors, results.json, replies.json
-[total] 168s
