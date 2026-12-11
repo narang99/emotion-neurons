@@ -98,7 +98,7 @@ def ask(model: str, system: str, user: str, attempts: int = 5) -> str:
         try:
             with urllib.request.urlopen(urllib.request.Request(API, data=body, headers=headers), timeout=300) as response:
                 return json.loads(response.read())["choices"][0]["message"]["content"] or ""
-        except (urllib.error.URLError, TimeoutError, KeyError, IndexError, json.JSONDecodeError) as error:
+        except (OSError, KeyError, IndexError, json.JSONDecodeError) as error:  # OSError: URL, HTTP, timeout, reset
             status = getattr(error, "code", None)
             if status in (400, 401, 402, 403) or attempt == attempts - 1:
                 raise RuntimeError(f"{model}: request failed ({status or type(error).__name__})") from None

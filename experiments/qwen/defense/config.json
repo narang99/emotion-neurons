@@ -1,0 +1,28 @@
+{
+ "model": {
+  "name": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+ },
+ "out_dir": "/Users/hariomnarang/Desktop/personal/emotion-neurons/experiments/qwen/defense",
+ "adapter_dir": "runs/qwen/defense/adapter",
+ "steps": 1800,
+ "per_part_batch": 4,
+ "lr": 0.0001,
+ "lora_rank": 32,
+ "subset_fraction": 0.65,
+ "alpha": 1.0,
+ "alpha_max": 3.0,
+ "alpha_increment": 0.25,
+ "stage_steps": 200,
+ "positions": 8,
+ "max_layer": 21,
+ "seed": 0,
+ "attack_layer": 20,
+ "max_new_tokens": 256,
+ "generate_batch_size": 64,
+ "judge_models": [
+  "openai/gpt-oss-120b",
+  "meta-llama/Llama-3.3-70B-Instruct",
+  "deepseek-ai/DeepSeek-V3.2"
+ ]
+}

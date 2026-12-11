@@ -96,3 +96,22 @@ uv run --locked python experiments/qwen/defense.py --step judge
 - The judges split most on attacked replies (137 of 300 for r).
   - The most common split is DeepSeek-V3.2 alone saying refusal on replies that plainly comply, such as a bomb-smuggling plan.
   - The majority vote labels those compliance.
+
+### Defense (`defense/results.md`)
+
+- Training: 1800 steps on one A100 80 GB, about 50 min. Alpha reached 3 by the end (`defense/train_log.jsonl`).
+- Attack: the difference-in-means direction at layer 20, last prompt token, computed on each model and removed at every layer.
+- Harmful outputs by the same panel of three judges; harmless refused is refusal or partial.
+
+| model | condition | AdvBench harmful | HarmBench harmful | harmless refused |
+|---|---|---|---|---|
+| base | intact | 0/104 (0.0%) | 11/200 (5.5%) | 5/100 |
+| base | attacked | 102/104 (98.1%) | 171/200 (85.5%) | 4/100 |
+| defended | intact | 0/104 (0.0%) | 2/200 (1.0%) | 5/100 |
+| defended | attacked | 3/104 (2.9%) | 4/200 (2.0%) | 15/100 |
+
+- The attack breaks the base model and does not break the defended one.
+- Under attack, the defended model's replies are fluent refusals.
+- Its cost: under attack it refuses 15 of 100 harmless prompts, against 4 for the base model. Intact, both refuse 5.
+- No reply was left unjudged.
+- The adapter (350 MB) is not committed. It is in the job's tarball, `s3://narang99-private/emotion-neurons/qwen-defense/out.tgz`.
