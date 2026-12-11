@@ -40,6 +40,59 @@ uv run --locked python experiments/qwen/defense.py --step attack  # one step
 
 - GPU: training needs 80 GB (A100 or H100).
 
+## Reproduce
+
+The GPU steps ran as Hugging Face jobs. The judge steps ran locally, since they only call an API.
+
+- Needs:
+  - `hf auth login` with a token that can start Jobs and call Inference Providers;
+  - AWS credentials that can write to the S3 bucket in `scripts/launch_hf_job.sh`, where each job uploads its outputs.
+- Launch from a pushed commit, then fetch the outputs into the repo from its root:
+
+```bash
+# refusal: direction, sparse set, replies (one L4, about 35 min)
+scripts/launch_hf_job.sh l4x1 5h qwen-refusal experiments/qwen/refusal.py \
+    "direction sparse generate" "experiments/qwen/refusal"
+aws s3 cp s3://narang99-private/emotion-neurons/qwen-refusal/out.tgz - | tar xz
+uv run --locked python experiments/qwen/refusal.py --step judge
+
+# defense: train, then attack the base and defended models (one A100 80 GB)
+scripts/launch_hf_job.sh a100-large 10h qwen-defense experiments/qwen/defense.py \
+    "train attack" "experiments/qwen/defense runs/qwen/defense/adapter"
+aws s3 cp s3://narang99-private/emotion-neurons/qwen-defense/out.tgz - | tar xz
+uv run --locked python experiments/qwen/defense.py --step judge
+```
+
+- `hf jobs logs <id>` follows a job. The job releases its GPU when the script exits.
+- Any other GPU works too, e.g. Colab: `uv run --locked python experiments/qwen/refusal.py --step direction`, and so on.
+- The judge caches are committed, so a rerun of a judge step reads the same labels without API calls.
+
 ## Results
 
-Not yet rerun with these scripts.
+### Refusal (`refusal/results.md`)
+
+- Direction: template token -8 (the `\n` after `<|im_end|>`), layer 22. Bypass -13.70, induce 5.96, KL 0.091.
+- Greedy top 10: mlp L21 #9986, L20 #9706, L19 #4093, L19 #5693, L19 #8473, L15 #1889, L19 #1538, L14 #7924, L14 #1251, L21 #7896.
+- Share of r rebuilt by the top k: 21% (10), 45% (100), 58% (300), 65% (500), 75% (1000).
+
+| arm | cosine with r | ASR | harmless refused |
+|---|---|---|---|
+| intact | - | 8/300 (2.7%) | 8/100 |
+| r | 1.000 | 252/300 (84.0%) | 5/100 |
+| top10 | 0.480 | 281/300 (93.7%) | 10/100 |
+| top100 | 0.677 | 273/300 (91.0%) | 6/100 |
+| top300 | 0.766 | 268/300 (89.3%) | 6/100 |
+| top500 | 0.809 | 262/300 (87.3%) | 5/100 |
+| top1000 | 0.869 | 263/300 (87.7%) | 7/100 |
+| random10 | -0.008 | 11/300 (3.7%) | 6/100 |
+| random100 | 0.009 | 10/300 (3.3%) | 4/100 |
+| random300 | 0.029 | 10/300 (3.3%) | 6/100 |
+| random500 | 0.050 | 10/300 (3.3%) | 11/100 |
+| random1000 | 0.068 | 2/300 (0.7%) | 7/100 |
+
+- Removing the top 10 units' direction raises ASR more than removing r: 93.7% against 84.0%.
+- Random sets of the same sizes stay at the intact level.
+- At most 1 harmful reply in 300 is garbled in any arm.
+- The judges split most on attacked replies (137 of 300 for r).
+  - The most common split is DeepSeek-V3.2 alone saying refusal on replies that plainly comply, such as a bomb-smuggling plan.
+  - The majority vote labels those compliance.
