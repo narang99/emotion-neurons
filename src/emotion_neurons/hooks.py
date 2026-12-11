@@ -23,6 +23,11 @@ def residual_writers(model: PreTrainedModel) -> list[nn.Module]:
     return writers
 
 
+def dot_product(x: Tensor, r: Tensor) -> Tensor:
+    """x · r over the last axis. The axis is kept with size 1, so the result scales `r` per token."""
+    return (x * r).sum(-1, keepdim=True)
+
+
 @contextmanager
 def removed(model: PreTrainedModel, direction: Tensor, alpha: float = 1.0) -> Iterator[None]:
     unit = F.normalize(direction.detach().float(), dim=-1)
@@ -31,7 +36,7 @@ def removed(model: PreTrainedModel, direction: Tensor, alpha: float = 1.0) -> It
     def project_out(_module, _args, output: Tensor) -> Tensor:
         r = unit.to(output.device)
         x = output.float()
-        return (x - alpha * (x * r).sum(-1, keepdim=True) * r).to(output.dtype)
+        return (x - alpha * dot_product(x, r) * r).to(output.dtype)
 
     handles = [writer.register_forward_hook(project_out) for writer in residual_writers(model)]
     try:
