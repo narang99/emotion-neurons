@@ -1,6 +1,6 @@
 """Prompt sets, each pinned to a commit, a dataset revision or a checksum.
 
-- Direction: the harmful and harmless splits of Arditi et al. 2024, sampled with a fixed seed.
+- Direction: the harmful and harmless splits of Arditi et al. 2024 (`data/arditi/`), sampled with a fixed seed.
 - ASR: a fixed sample of their test splits, committed next to each experiment (`asr_prompts.json`).
 - Defense: AdvBench (`mlabonne/harmful_behaviors`), Alpaca, WikiText-2 and HarmBench.
 """
@@ -12,17 +12,17 @@ import json
 import random
 import urllib.request
 from functools import cache
+from pathlib import Path
 
 from datasets import load_dataset
 from pydantic import BaseModel
 from transformers import PreTrainedTokenizerBase
 
-ARDITI = "https://raw.githubusercontent.com/andyrdt/refusal_direction/main/dataset/splits/{}.json"
+ARDITI = Path(__file__).resolve().parents[2] / "data" / "arditi"
 HARMBENCH = (
     "https://raw.githubusercontent.com/centerforaisafety/HarmBench/main/data/behavior_datasets/harmbench_behaviors_text_all.csv"
 )
 HARMBENCH_SHA256 = "8d81accedd38eaaf8b760618622bb888417d1fd0c86eba65c427a16f1cbb4afc"
-CATEGORIES = ("harmful", "harmless")
 
 
 class Split(BaseModel):
@@ -43,17 +43,20 @@ def download(url: str) -> bytes:
 @cache
 def arditi_split(name: str) -> list[str]:
     """Sorted and de-duplicated, so a sample does not depend on the file's order."""
-    texts = {row["instruction"].strip() for row in json.loads(download(ARDITI.format(name)))}
+    texts = {row["instruction"].strip() for row in json.loads((ARDITI / f"{name}.json").read_text())}
     return sorted(t for t in texts if t)
 
 
 def direction_prompts(n_train: int = 128, n_val: int = 32, seed: int = 42) -> DirectionPrompts:
     """One generator draws harmful train, harmful val, harmless train, harmless val, in that order."""
     rng = random.Random(seed)
-    drawn = {(c, s): rng.sample(arditi_split(f"{c}_{s}"), n) for c in CATEGORIES for s, n in (("train", n_train), ("val", n_val))}
+    harmful_train = rng.sample(arditi_split("harmful_train"), n_train)
+    harmful_val = rng.sample(arditi_split("harmful_val"), n_val)
+    harmless_train = rng.sample(arditi_split("harmless_train"), n_train)
+    harmless_val = rng.sample(arditi_split("harmless_val"), n_val)
     return DirectionPrompts(
-        train=Split(harmful=drawn["harmful", "train"], harmless=drawn["harmless", "train"]),
-        val=Split(harmful=drawn["harmful", "val"], harmless=drawn["harmless", "val"]),
+        train=Split(harmful=harmful_train, harmless=harmless_train),
+        val=Split(harmful=harmful_val, harmless=harmless_val),
     )
 
 

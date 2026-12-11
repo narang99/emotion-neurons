@@ -60,6 +60,10 @@ def prompt_ids(tokenizer: PreTrainedTokenizerBase, instruction: str) -> list[int
     return tokenizer(chat_prompt(tokenizer, instruction), add_special_tokens=False)["input_ids"]
 
 
+def prompt_rows(tokenizer: PreTrainedTokenizerBase, instructions: list[str]) -> list[list[int]]:
+    return [prompt_ids(tokenizer, text) for text in instructions]
+
+
 def post_instruction_length(tokenizer: PreTrainedTokenizerBase) -> int:
     """How many tokens the template puts after the instruction.
 
@@ -98,7 +102,7 @@ def generate(
     model: PreTrainedModel, tokenizer: PreTrainedTokenizerBase, instructions: list[str], max_new_tokens: int, batch_size: int
 ) -> list[str]:
     """Greedy replies, in the order of `instructions`."""
-    rows = [prompt_ids(tokenizer, text) for text in instructions]
+    rows = prompt_rows(tokenizer, instructions)
     replies = []
     for batch in batches(rows, tokenizer.pad_token_id, batch_size, model.device, side="left"):
         out = model.generate(

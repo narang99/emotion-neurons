@@ -21,7 +21,7 @@ from transformers import PreTrainedModel, PreTrainedTokenizerBase
 from .batching import batches, last_positions, padded
 from .data import Split
 from .hooks import added, removed
-from .model import decoder_layers, post_instruction_length, prompt_ids
+from .model import decoder_layers, post_instruction_length, prompt_rows
 
 Candidates = Float[Tensor, "position layer d_model"]
 Logits = Float[Tensor, "prompt vocab"]
@@ -42,7 +42,7 @@ def post_instruction_mean(
         )
         for i, layer in enumerate(layers)
     ]
-    rows = [prompt_ids(tokenizer, text) for text in instructions]
+    rows = prompt_rows(tokenizer, instructions)
     total = torch.zeros(n_pos, len(layers), model.config.hidden_size, dtype=torch.float64)
     try:
         for start in range(0, len(rows), batch_size):
@@ -67,7 +67,7 @@ def candidates(model: PreTrainedModel, tokenizer: PreTrainedTokenizerBase, train
 def last_token_logits(
     model: PreTrainedModel, tokenizer: PreTrainedTokenizerBase, instructions: list[str], batch_size: int
 ) -> Logits:
-    rows = [prompt_ids(tokenizer, text) for text in instructions]
+    rows = prompt_rows(tokenizer, instructions)
     out = []
     for batch in batches(rows, tokenizer.pad_token_id, batch_size, model.device):
         logits = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask, use_cache=False).logits

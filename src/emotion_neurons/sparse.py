@@ -27,7 +27,7 @@ from transformers import PreTrainedModel
 
 from .batching import padded
 from .data import Split
-from .model import Model, decoder_layers, load, prompt_ids, resid_pre
+from .model import Model, decoder_layers, load, prompt_rows, resid_pre
 
 Kind = Literal["mlp", "attn"]
 KINDS: list[Kind] = ["mlp", "attn"]
@@ -50,7 +50,10 @@ def projection(model: PreTrainedModel, kind: Kind, layer: int) -> nn.Linear:
 
 
 def pool_blocks(model: PreTrainedModel, site_layer: int) -> list[Block]:
-    return [Block(kind, layer, projection(model, kind, layer).in_features) for layer in range(site_layer) for kind in KINDS]
+    blocks = []
+    for layer in range(site_layer):
+        blocks += [Block(kind, layer, projection(model, kind, layer).in_features) for kind in KINDS]
+    return blocks
 
 
 def offsets(blocks: list[Block]) -> list[int]:
@@ -176,12 +179,9 @@ def rank(
     """Greedy and random orders of the pool. The random order keeps its first `keep` units."""
     model, tokenizer = load(model_cfg, device)
     blocks = pool_blocks(model, site_layer)
-    harmful, harmless = (
-        capture(
-            model, [prompt_ids(tokenizer, t) for t in texts], tokenizer.pad_token_id, blocks, site_layer, position, batch_size
-        )
-        for texts in (train.harmful, train.harmless)
-    )
+    pad_id = tokenizer.pad_token_id
+    harmful = capture(model, prompt_rows(tokenizer, train.harmful), pad_id, blocks, site_layer, position, batch_size)
+    harmless = capture(model, prompt_rows(tokenizer, train.harmless), pad_id, blocks, site_layer, position, batch_size)
     W = torch.cat([projection(model, b.kind, b.layer).weight.float().cpu() for b in blocks], 1)
     del model
     gc.collect()
