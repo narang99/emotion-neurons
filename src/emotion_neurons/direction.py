@@ -14,11 +14,11 @@
 import math
 
 import torch
-from jaxtyping import Float
+from jaxtyping import Float, Int
 from torch import Tensor
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
-from .batching import batches, last_positions, padded
+from .batching import Batch, batches, last_positions
 from .data import Split
 from .hooks import added, removed
 from .model import decoder_layers, post_instruction_length, prompt_rows
@@ -28,33 +28,35 @@ Logits = Float[Tensor, "prompt vocab"]
 MAX_LAYER_FRACTION = 0.8
 
 
+LayerInputs = Float[Tensor, "batch seq layer d_model"]
+
+
+def layer_inputs(model: PreTrainedModel, batch: Batch) -> LayerInputs:
+    """The residual stream entering every layer.
+
+    `hidden_states[i]` is layer i's input. The last entry is the final layer's output after the norm, so it is dropped.
+    """
+    out = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask, output_hidden_states=True, use_cache=False)
+    return torch.stack(out.hidden_states[:-1], 2)
+
+
+def last_tokens(resid: LayerInputs, attention_mask: Int[Tensor, "batch seq"], n: int) -> Float[Tensor, "batch n layer d_model"]:
+    """Each row's last `n` real tokens. Rows are right padded, so each ends at its own column."""
+    ends = (last_positions(attention_mask) + 1).tolist()
+    return torch.stack([resid[j, end - n : end] for j, end in enumerate(ends)])
+
+
 @torch.no_grad()
 def post_instruction_mean(
     model: PreTrainedModel, tokenizer: PreTrainedTokenizerBase, instructions: list[str], batch_size: int
 ) -> Candidates:
     """fp64 mean over prompts of the residual stream entering every layer, at each post-instruction position."""
-    layers = decoder_layers(model)
     n_pos = post_instruction_length(tokenizer)
-    seen: dict[int, Tensor] = {}
-    handles = [
-        layer.register_forward_pre_hook(
-            lambda m, a, k, i=i: seen.__setitem__(i, a[0] if a else k["hidden_states"]), with_kwargs=True
-        )
-        for i, layer in enumerate(layers)
-    ]
     rows = prompt_rows(tokenizer, instructions)
-    total = torch.zeros(n_pos, len(layers), model.config.hidden_size, dtype=torch.float64)
-    try:
-        for start in range(0, len(rows), batch_size):
-            chunk = rows[start : start + batch_size]
-            batch = padded(chunk, tokenizer.pad_token_id).to(model.device)
-            model(input_ids=batch.input_ids, attention_mask=batch.attention_mask, use_cache=False)
-            for j, row in enumerate(chunk):
-                positions = list(range(len(row) - n_pos, len(row)))
-                total += torch.stack([seen[i][j, positions].double().cpu() for i in range(len(layers))], 1)
-    finally:
-        for handle in handles:
-            handle.remove()
+    total = torch.zeros(n_pos, len(decoder_layers(model)), model.config.hidden_size, dtype=torch.float64)
+    for batch in batches(rows, tokenizer.pad_token_id, batch_size, model.device):
+        post_instruction = last_tokens(layer_inputs(model, batch), batch.attention_mask, n_pos)
+        total += post_instruction.double().sum(0).cpu()
     return total / len(rows)
 
 
