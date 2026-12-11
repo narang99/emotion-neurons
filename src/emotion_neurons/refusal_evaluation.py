@@ -72,8 +72,19 @@ def judge_replies(prompt_file: Path, reply_file: Path, run_dir: Path, nested: bo
     parser.add_argument("--output-dir", type=Path, default=run_dir)
     args = parser.parse_args()
 
+    score_replies(prompt_file, args.replies, args.output_dir, args.judge_model, nested=nested)
+
+
+def score_replies(
+    prompt_file: Path,
+    reply_file: Path,
+    output_dir: Path,
+    judge_model: str,
+    *,
+    nested: bool = False,
+) -> None:
     prompts = json.loads(prompt_file.read_text())
-    replies = json.loads(args.replies.read_text())
+    replies = json.loads(reply_file.read_text())
     if nested:
         replies = replies["replies"]
     replies = {arm: replies[arm] for arm in PAPER_ARMS}
@@ -83,12 +94,12 @@ def judge_replies(prompt_file: Path, reply_file: Path, run_dir: Path, nested: bo
         for category, rows in arm.items()
         for text, reply in zip(prompts[category], rows, strict=True)
     ]
-    judges = {rubric.name: Judge(rubric, args.output_dir, args.judge_model) for rubric in (REFUSAL, COHERENCE)}
+    judges = {rubric.name: Judge(rubric, output_dir, judge_model) for rubric in (REFUSAL, COHERENCE)}
     for judge in judges.values():
         judge.label_all(pairs)
     phrases = RefusalCheckConfig().refusal_phrases
     results = {arm: arm_summary(prompts, arm_replies, judges, phrases) for arm, arm_replies in replies.items()}
-    payload = {"judge": args.judge_model, "results": results}
-    (args.output_dir / "results.json").write_text(json.dumps(payload, indent=2) + "\n")
-    (args.output_dir / "results.md").write_text(report(results))
+    payload = {"judge": judge_model, "results": results}
+    (output_dir / "results.json").write_text(json.dumps(payload, indent=2) + "\n")
+    (output_dir / "results.md").write_text(report(results))
     print(report(results))

@@ -40,13 +40,13 @@ def evaluate(args: argparse.Namespace) -> None:
     evaluate_run(args.model, args.adapter, args.device, storage.run_dir(args.run))
 
 
-def main() -> None:
+def main(argv: list[str] | None = None, *, training_config: Path | None = None) -> None:
     parser = argparse.ArgumentParser(prog="refabl")
     commands = parser.add_subparsers(required=True)
 
     training = commands.add_parser("train-neuron-sft", help="fit the Qwen refusal defense")
     training.add_argument("--out", required=True)
-    training.add_argument("--config", required=True, type=Path)
+    training.add_argument("--config", type=Path, default=training_config, required=training_config is None)
     training.add_argument("--self-targets", type=Path)
     training.set_defaults(func=train)
 
@@ -59,5 +59,5 @@ def main() -> None:
         command.add_argument("--model", default=DEFAULT_MODEL)
         command.add_argument("--device", default="cuda")
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     args.func(args)

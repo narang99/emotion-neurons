@@ -46,8 +46,8 @@ def method_for(cfg: ExtractionRunConfig) -> ExtractionMethod:
             return DirectionMethod(cfg)
 
 
+@torch.no_grad()
 def run_extraction(cfg: ExtractionRunConfig) -> None:
-    torch.set_grad_enabled(False)
     method = method_for(cfg)
     steps = {
         "capture": method.capture,

@@ -25,6 +25,8 @@ The legacy defense handoff lists 4/104 and 8/200 for the defended model under th
 
 ## GPU reproduction
 
+The [Qwen entry points](../experiments/qwen/README.md) run the direction, ranking, and ASR pipeline and launch defense fine-tuning. They share the configurations and prompts listed below.
+
 Use a separate checkout for fresh generations. The original GPU programs write outputs alongside their configs. Obtain access to the Llama checkpoint before starting the Llama runs. The model revisions in the configs were read from the available model caches. The historical result files do not record their exact model or dataset revisions.
 
 | Stage | Entry points, in order |
