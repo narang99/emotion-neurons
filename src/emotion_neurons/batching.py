@@ -8,7 +8,7 @@ from collections.abc import Iterator
 from typing import Literal, NamedTuple
 
 import torch
-from jaxtyping import Int
+from jaxtyping import Float, Int
 from torch import Tensor
 
 Side = Literal["left", "right"]
@@ -45,3 +45,14 @@ def last_positions(attention_mask: Int[Tensor, "batch seq"]) -> Int[Tensor, " ba
     """The last real position of each row, for left or right padding."""
     columns = torch.arange(attention_mask.shape[1], device=attention_mask.device)
     return (attention_mask * columns).amax(1)
+
+
+def at_from_end(x: Float[Tensor, "batch seq *rest"], attention_mask: Int[Tensor, "batch seq"], from_end: int) -> Tensor:
+    """Each row's token `from_end` steps back from its last real token, for left or right padding. -1 is the last one.
+
+    Example: a row of 7 real tokens, right padded to 10, with from_end=-3, gives column 4.
+    Returns [batch, *rest].
+    """
+    assert from_end < 0, "count from the end: -1 is the last real token"
+    columns = last_positions(attention_mask) + 1 + from_end
+    return x[torch.arange(len(x), device=x.device), columns.to(x.device)]

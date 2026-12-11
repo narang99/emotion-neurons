@@ -15,4 +15,6 @@ uv run --locked pytest -q
 ```
 
 - Python 3.13 and the root lockfile.
-- `OPENROUTER_API_KEY` for the judge steps. `HF_TOKEN` for gated models.
+- A Hugging Face token (`hf auth login` or `HF_TOKEN`).
+  - Judge steps need "Make calls to Inference Providers".
+  - Gated models need read access to them.

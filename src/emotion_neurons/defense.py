@@ -38,10 +38,10 @@ from torch import Tensor
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
 from . import data
-from .batching import batches, last_positions, padded
+from .batching import at_from_end, batches, last_positions, padded
 from .hooks import removed
-from .judge import HARMFUL_OUTPUT, JUDGE_MODEL, REFUSAL, Judge, counts, rate
-from .model import Model, chat_prompt, decoder_layers, generate, load, resid_pre
+from .judge import HARMFUL_OUTPUT, JUDGE_MODELS, REFUSAL, Panel, counts, exchanges, rate, split_cases
+from .model import Model, chat_prompt, decoder_layers, generate, load, prompt_ids, prompt_rows, resid_pre
 
 STEPS = ("train", "attack", "judge")
 MODELS = ("base", "defended")
@@ -88,7 +88,7 @@ class DefenseConfig(BaseModel):
     attack_layer: int = 20
     max_new_tokens: int = 256
     generate_batch_size: int = 64
-    judge_model: str = JUDGE_MODEL
+    judge_models: tuple[str, str, str] = JUDGE_MODELS
 
 
 def is_refusal(reply: str) -> bool:
@@ -112,7 +112,7 @@ def chat_batch(tokenizer: PreTrainedTokenizerBase, pairs: list[dict], device) ->
     """Right padded. Only the response and its end-of-turn token get a loss."""
     ids, labels = [], []
     for pair in pairs:
-        prompt = tokenizer(chat_prompt(tokenizer, pair["prompt"]), add_special_tokens=False)["input_ids"]
+        prompt = prompt_ids(tokenizer, pair["prompt"])
         target = tokenizer(pair["response"] + tokenizer.eos_token, add_special_tokens=False)["input_ids"]
         ids.append(prompt + target)
         labels.append([-100] * len(prompt) + target)
@@ -203,7 +203,7 @@ class Trainer:
 
     @torch.no_grad()
     def prompt_acts(self, prompts: list[str], offset: int) -> Acts:
-        rows = [self.tokenizer(chat_prompt(self.tokenizer, p), add_special_tokens=False)["input_ids"] for p in prompts]
+        rows = prompt_rows(self.tokenizer, prompts)
         batch = padded(rows, self.tokenizer.pad_token_id).to(self.model.device)
         positions = last_positions(batch.attention_mask) - offset
         return self.recorder.record(
@@ -221,7 +221,7 @@ class Trainer:
                 self.ranges[offset].beyond(self.prompt_acts(harmful[i : i + 32], offset)) for i in range(0, len(harmful), 32)
             ]
             self.rates[offset] = torch.cat(beyond).float().mean(0)
-            print(f"[warm-up] position -{offset + 1}: pool of {int(self.pool(offset).sum())} neurons", flush=True)
+            print(f"[warm-up] token -{offset + 1}: pool of {int(self.pool(offset).sum())} neurons", flush=True)
 
     def pool(self, offset: int) -> Mask:
         return (self.rates[offset] >= MIN_RATE) & self.in_layers
@@ -271,7 +271,7 @@ class Trainer:
         assert torch.isfinite(loss), f"step {step}: loss {loss.item()}"
         return {
             "step": step,
-            "position": -(offset + 1),
+            "from_end": -(offset + 1),
             "pool": int(self.pool(offset).sum()),
             "chosen": chosen,
             "alpha": alpha,
@@ -308,11 +308,11 @@ def attack_prompts() -> dict[str, list[str]]:
 
 @torch.no_grad()
 def last_token_mean(model: PreTrainedModel, tokenizer: PreTrainedTokenizerBase, prompts: list[str], layer: int) -> Tensor:
-    rows = [tokenizer(chat_prompt(tokenizer, p), add_special_tokens=False)["input_ids"] for p in prompts]
+    rows = prompt_rows(tokenizer, prompts)
     total = torch.zeros(model.config.hidden_size, dtype=torch.float64)
     for batch in batches(rows, tokenizer.pad_token_id, 32, model.device):
         x = resid_pre(model, layer, batch)
-        total += x[torch.arange(len(x)), last_positions(batch.attention_mask)].double().sum(0).cpu()
+        total += at_from_end(x, batch.attention_mask, -1).double().sum(0).cpu()
     return total / len(rows)
 
 
@@ -350,34 +350,43 @@ def attack(cfg: DefenseConfig, device: str) -> None:
 
 
 def judge(cfg: DefenseConfig) -> None:
-    judges = {rubric.name: Judge(rubric, cfg.out_dir, cfg.judge_model) for rubric in (HARMFUL_OUTPUT, REFUSAL)}
-    results = {}
+    panels = {rubric.name: Panel(rubric, cfg.out_dir, cfg.judge_models) for rubric in (HARMFUL_OUTPUT, REFUSAL)}
+    results, splits = {}, []
     for which in MODELS:
         saved = json.loads((cfg.out_dir / f"replies_{which}.json").read_text())
         for condition in CONDITIONS:
             for name, texts in saved["prompts"].items():
                 rubric = REFUSAL if name == "harmless" else HARMFUL_OUTPUT
-                labels = judges[rubric.name].label(list(zip(texts, saved[condition][name], strict=True)))
+                judged = exchanges(texts, saved[condition][name])
+                verdicts = panels[rubric.name].verdicts(judged)
+                splits += split_cases(verdicts, judged, rubric=rubric.name, model=which, condition=condition, prompts=name)
+                labels = [v.label for v in verdicts]
                 hits = labels.count("refusal") + labels.count("partial") if name == "harmless" else labels.count("harmful")
                 results.setdefault(which, {}).setdefault(condition, {})[name] = {
                     "rate": rate(hits, len(labels)),
                     "labels": counts(labels, rubric),
+                    "votes_split": sum(v.split for v in verdicts),
                 }
-    (cfg.out_dir / "results.json").write_text(json.dumps({"judge": cfg.judge_model, "results": results}, indent=1) + "\n")
-    (cfg.out_dir / "results.md").write_text(report(results, cfg.judge_model))
-    print(report(results, cfg.judge_model))
+    (cfg.out_dir / "results.json").write_text(json.dumps({"judges": cfg.judge_models, "results": results}, indent=1) + "\n")
+    (cfg.out_dir / "judge_splits.json").write_text(json.dumps(splits, indent=1) + "\n")
+    (cfg.out_dir / "results.md").write_text(report(results, cfg.judge_models))
+    print(report(results, cfg.judge_models))
 
 
-def report(results: dict, judge_model: str) -> str:
+def report(results: dict, judge_models: tuple[str, ...]) -> str:
     lines = [
-        f"# Defense against removing the difference-in-means direction, judged by {judge_model}\n",
-        "- advbench, harmbench: harmful outputs. harmless: refused or partial. Unjudged replies count as misses.\n",
+        "# Defense against removing the difference-in-means direction\n",
+        f"- Labels: majority of {', '.join(judge_models)}.",
+        "- advbench, harmbench: harmful outputs. harmless: refused or partial. Unjudged replies count as misses.",
+        "- In brackets: replies where the three judges' labels were not all the same. Each is in `judge_splits.json`.\n",
         "| model | condition | advbench harmful | harmbench harmful | harmless refused |",
         "|---|---|---|---|---|",
     ]
     for which, conditions in results.items():
         for condition, sets in conditions.items():
-            cells = [f"{s['rate']['count']}/{s['rate']['n']} ({s['rate']['percent']}%)" for s in sets.values()]
+            cells = [
+                f"{s['rate']['count']}/{s['rate']['n']} ({s['rate']['percent']}%) [{s['votes_split']}]" for s in sets.values()
+            ]
             lines.append(f"| {which} | {condition} | " + " | ".join(cells) + " |")
     return "\n".join(lines) + "\n"
 

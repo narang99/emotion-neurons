@@ -15,17 +15,25 @@ import math
 
 import torch
 from jaxtyping import Float, Int
+from pydantic import BaseModel, Field
 from torch import Tensor
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
-from .batching import Batch, batches, last_positions
+from .batching import Batch, at_from_end, batches
 from .data import Split
 from .hooks import added, removed
-from .model import decoder_layers, post_instruction_length, prompt_rows
+from .model import decoder_layers, post_instruction_tokens, prompt_rows
 
-Candidates = Float[Tensor, "position layer d_model"]
+Candidates = Float[Tensor, "from_end layer d_model"]
 Logits = Float[Tensor, "prompt vocab"]
 MAX_LAYER_FRACTION = 0.8
+
+
+class Site(BaseModel):
+    """Where r is read: the residual stream entering `layer`, at the template token `from_end` back from the end."""
+
+    layer: int
+    from_end: int = Field(lt=0)
 
 
 LayerInputs = Float[Tensor, "batch seq layer d_model"]
@@ -41,9 +49,8 @@ def layer_inputs(model: PreTrainedModel, batch: Batch) -> LayerInputs:
 
 
 def last_tokens(resid: LayerInputs, attention_mask: Int[Tensor, "batch seq"], n: int) -> Float[Tensor, "batch n layer d_model"]:
-    """Each row's last `n` real tokens. Rows are right padded, so each ends at its own column."""
-    ends = (last_positions(attention_mask) + 1).tolist()
-    return torch.stack([resid[j, end - n : end] for j, end in enumerate(ends)])
+    """Each row's last `n` real tokens, in order, from -n to -1."""
+    return torch.stack([at_from_end(resid, attention_mask, from_end) for from_end in range(-n, 0)], 1)
 
 
 @torch.no_grad()
@@ -51,7 +58,7 @@ def post_instruction_mean(
     model: PreTrainedModel, tokenizer: PreTrainedTokenizerBase, instructions: list[str], batch_size: int
 ) -> Candidates:
     """fp64 mean over prompts of the residual stream entering every layer, at each post-instruction position."""
-    n_pos = post_instruction_length(tokenizer)
+    n_pos = len(post_instruction_tokens(tokenizer))
     rows = prompt_rows(tokenizer, instructions)
     total = torch.zeros(n_pos, len(decoder_layers(model)), model.config.hidden_size, dtype=torch.float64)
     for batch in batches(rows, tokenizer.pad_token_id, batch_size, model.device):
@@ -73,7 +80,7 @@ def last_token_logits(
     out = []
     for batch in batches(rows, tokenizer.pad_token_id, batch_size, model.device):
         logits = model(input_ids=batch.input_ids, attention_mask=batch.attention_mask, use_cache=False).logits
-        out.append(logits[torch.arange(len(logits)), last_positions(batch.attention_mask)].float().cpu())
+        out.append(at_from_end(logits, batch.attention_mask, -1).float().cpu())
     return torch.cat(out)
 
 
@@ -111,14 +118,19 @@ def select(
     max_kl: float,
     batch_size: int,
 ) -> dict:
-    """Every candidate's scores (`grid`) and the chosen one (`choice`). Positions count from the end."""
+    """Every candidate's scores (`grid`) and the chosen one (`choice`).
+
+    `from_end` counts template tokens back from the end of the prompt, and `token` is that token's text.
+    """
     refusal_ids = token_ids(tokenizer, refusal_tokens)
     harmless_logits = last_token_logits(model, tokenizer, val.harmless, batch_size)
+    template = post_instruction_tokens(tokenizer)
     n_pos, n_layers = diffs.shape[:2]
     grid = []
-    for p in range(n_pos):
+    for i in range(n_pos):
+        from_end = i - n_pos  # i = 0 is the first template token (-9 for Qwen3), i = n_pos - 1 the last (-1)
         for layer in range(int(MAX_LAYER_FRACTION * n_layers)):
-            vector = diffs[p, layer].to(model.device, model.dtype)
+            vector = diffs[i, layer].to(model.device, model.dtype)
             if vector.norm() < 1e-6:  # layer 0 at a template token: every prompt has the same input
                 continue
             with removed(model, vector):
@@ -126,8 +138,9 @@ def select(
                 change = kl(harmless_logits, last_token_logits(model, tokenizer, val.harmless, batch_size))
             with added(model, layer, vector):
                 induce = refusal_score(last_token_logits(model, tokenizer, val.harmless, batch_size), refusal_ids)
-            grid.append({"position": p - n_pos, "layer": layer, "bypass": bypass, "induce": induce, "kl": change})
-        print(f"[select] position {p - n_pos} scored", flush=True)
+            scores = {"bypass": bypass, "induce": induce, "kl": change}
+            grid.append({"from_end": from_end, "token": template[i], "layer": layer, **scores})
+        print(f"[select] token {from_end} ({template[i]!r}) scored", flush=True)
     kept = [g for g in grid if passes_filters(g, max_kl)]
     assert kept, f"no candidate has induce > 0 and kl < {max_kl}; Arditi et al. stop here too"
     return {"grid": grid, "choice": min(kept, key=lambda g: g["bypass"])}

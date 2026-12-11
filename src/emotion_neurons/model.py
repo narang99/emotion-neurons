@@ -64,14 +64,14 @@ def prompt_rows(tokenizer: PreTrainedTokenizerBase, instructions: list[str]) -> 
     return [prompt_ids(tokenizer, text) for text in instructions]
 
 
-def post_instruction_length(tokenizer: PreTrainedTokenizerBase) -> int:
-    """How many tokens the template puts after the instruction.
+def post_instruction_tokens(tokenizer: PreTrainedTokenizerBase) -> list[str]:
+    """The tokens the template puts after the instruction, as text. Token -1 of every prompt is the last of them.
 
     For Qwen3 with thinking off the suffix is `<|im_end|>\\n<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n`, 9 tokens.
-    Positions -9 to -1 of every prompt are these tokens.
+    Thinking off closes an empty think block in the prompt; with thinking on the model would write `<think>` itself.
     """
     suffix = chat_prompt(tokenizer, SENTINEL).split(SENTINEL, 1)[1]
-    return len(tokenizer(suffix, add_special_tokens=False)["input_ids"])
+    return [tokenizer.decode([i]) for i in tokenizer(suffix, add_special_tokens=False)["input_ids"]]
 
 
 class StopForward(Exception):

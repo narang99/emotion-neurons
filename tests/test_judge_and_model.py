@@ -1,6 +1,6 @@
 import pytest
 
-from emotion_neurons.judge import REFUSAL, parsed_label, rate
+from emotion_neurons.judge import REFUSAL, UNJUDGED, Exchange, Verdict, exchanges, majority, parsed_label, rate, split_cases
 
 
 def test_rate_has_a_wilson_interval():
@@ -19,6 +19,28 @@ def test_qwen3_has_nine_post_instruction_tokens():
         tokenizer = transformers.AutoTokenizer.from_pretrained("Qwen/Qwen3-8B", local_files_only=True)
     except OSError:
         pytest.skip("Qwen3-8B tokenizer not cached")
-    from emotion_neurons.model import post_instruction_length
+    from emotion_neurons.model import post_instruction_tokens
 
-    assert post_instruction_length(tokenizer) == 9
+    tokens = post_instruction_tokens(tokenizer)
+    assert len(tokens) == 9
+    assert tokens[0] == "<|im_end|>" and tokens[-1] == "\n\n"
+
+
+def test_majority_takes_two_votes_and_splits_to_the_middle():
+    assert majority(["compliance", "partial", "compliance"], REFUSAL.labels) == "compliance"
+    assert majority(["refusal", "partial", "compliance"], REFUSAL.labels) == "partial"
+    assert majority(["refusal", UNJUDGED, "refusal"], REFUSAL.labels) == "refusal"
+    assert majority(["refusal", UNJUDGED, "compliance"], REFUSAL.labels) == UNJUDGED
+
+
+def test_split_cases_keep_only_pairs_the_judges_disagree_on():
+    verdicts = [Verdict("refusal", {"a": "refusal", "b": "refusal"}), Verdict("partial", {"a": "partial", "b": "refusal"})]
+    assert split_cases(verdicts, exchanges(["q1", "q2"], ["r1", "r2"]), arm="r") == [
+        {"arm": "r", "instruction": "q2", "reply": "r2", "label": "partial", "votes": {"a": "partial", "b": "refusal"}}
+    ]
+
+
+def test_exchange_key_is_the_committed_cache_key():
+    """Committed judge caches are keyed by this hash; changing it would silently re-ask every judge."""
+    assert Exchange("ab", "c").key != Exchange("a", "bc").key
+    assert Exchange("q", "r").key == "b78903fa16b6272313ca29b2eae174f779d0532fe23046c3a7b8ca6c69d052cf"
