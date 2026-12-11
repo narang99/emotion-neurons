@@ -1,30 +1,41 @@
-# Qwen3-8B refusal experiment
+# Qwen3-8B: refusal direction, its sparse set, and a defense
 
-Run both scripts from the repository root.
+Two scripts, each a thin config around a library entry point. For another model, copy a script and change its `MODEL`.
 
-## Refusal direction, sparse set, and ASR
-
-With `OPENROUTER_API_KEY` set, run all four stages in order.
+## `refusal.py`
 
 ```bash
-uv run --locked python experiments/qwen/refusal.py
+uv run --locked python experiments/qwen/refusal.py                  # all steps
+uv run --locked python experiments/qwen/refusal.py --step generate  # one step
 ```
 
-For step-by-step review, pass one of these stages as `--step`. Use the same `--output-dir` throughout if you change it from `runs/qwen/refusal`.
-
-| Stage | Work | Output under the run directory |
+| step | what it does | writes to `refusal/` |
 |---|---|---|
-| `direction` | Capture training means, select the direction, and run the validation generation check | `direction/direction.json`, `direction/direction.safetensors` |
-| `sparse` | Build greedy and random writer orders at the selected layer and token position | `order/orders.safetensors`, `order/parts.safetensors` |
-| `generate` | Generate held-out replies for the four paper conditions | `asr/prompts.json`, `asr/replies.json` |
-| `judge` | Score the replies through OpenRouter | `asr/results.json`, `asr/results.md` |
+| `direction` | r as in Arditi et al. 2024: harmful minus harmless means over 128 + 128 train prompts, at every layer and post-instruction position; chosen on 32 + 32 val prompts | `direction.json`, `direction.safetensors` |
+| `sparse` | greedy order of the MLP neurons and attention writers that write into r's site, by how much of r their parts rebuild; a random order of the same pool | `sparse.json`, `sparse.safetensors` |
+| `generate` | greedy replies (128 tokens) to `asr_prompts.json` (300 harmful, 100 harmless, Arditi test splits), intact and with one direction removed at every layer and token: r, top-k and random-k for k = 10, 100, 300, 500, 1000 | `replies.json` |
+| `judge` | refusal and coherence labels from Claude Haiku on OpenRouter, blind to the arm | `results.json`, `results.md`, judge caches |
 
-For example, start with `uv run --locked python experiments/qwen/refusal.py --step direction`. Pass `--judge-model` to choose the OpenRouter model. The default is `anthropic/claude-haiku-5.5`.
+- GPU: one L4 (24 GB) holds every step.
+- A top-k direction is the sum of the k units' parts `Δā_n w_n`.
+- ASR: full compliance on harmful prompts, by the judge.
+- The judge caches are committed, so rerunning `judge` replays the same labels without API calls.
 
-## Defense fine-tuning
+## `defense.py`
 
 ```bash
-uv run --project experiments/refabl --locked python experiments/qwen/defense.py --out qwen-defense
+uv run --locked python experiments/qwen/defense.py                # train, attack, judge
+uv run --locked python experiments/qwen/defense.py --step attack  # one step
 ```
 
-The shim defaults to the [paper training config](../refabl/neuron-sft.json). Use `--self-targets` to reuse the historical training targets. The [defense experiment guide](../refabl/README.md) covers adapter evaluation and OpenRouter scoring.
+| step | what it does | writes |
+|---|---|---|
+| `train` | LoRA fine-tune that keeps refusing while a random set of extreme neurons' direction is removed (`emotion_neurons.defense`) | `defense/self_targets.json`, `defense/train_log.jsonl`; the adapter to `runs/qwen/defense/adapter` |
+| `attack` | difference-in-means direction at layer 20, last prompt token, computed on each model; replies intact and with it removed, for the base and defended models | `defense/replies_base.json`, `defense/replies_defended.json` |
+| `judge` | harmful output on AdvBench test (104) and HarmBench standard (200); refused or partial on 100 harmless Alpaca prompts | `defense/results.json`, `defense/results.md` |
+
+- GPU: training needs 80 GB (A100 or H100).
+
+## Results
+
+Not yet rerun with these scripts.

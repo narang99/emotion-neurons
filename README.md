@@ -1,8 +1,18 @@
 # Refusal lives in a few extreme neurons
 
-Code and reference results for the Qwen3-8B refusal experiments, the Llama-3.1-8B-Instruct replication, and Qwen3-8B defensive fine-tuning.
+Code for the refusal experiments on Qwen3-8B, and for a defensive fine-tune against removing the refusal direction.
 
-- [Qwen experiment entry points](experiments/qwen/README.md)
-- [Reproduction guide](docs/reproduce.md)
-- [Defense experiment](experiments/refabl/README.md)
-- [Historical experiment index](archive.md)
+- [Qwen experiment](experiments/qwen/README.md): the two scripts, what they do, and their results.
+- Library: `src/emotion_neurons/`.
+  - `refusal.py` and `defense.py` run the two experiments; the other modules are their pieces.
+- Earlier work, including the Llama-3.1 replication, is on the `archive` branch and the `paper-reproduction-baseline` tag ([index](archive.md)).
+
+## Setup
+
+```bash
+uv sync --locked
+uv run --locked pytest -q
+```
+
+- Python 3.13 and the root lockfile.
+- `OPENROUTER_API_KEY` for the judge steps. `HF_TOKEN` for gated models.
