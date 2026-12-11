@@ -93,6 +93,15 @@ def token_ids(tokenizer: PreTrainedTokenizerBase, tokens: list[str]) -> list[int
     return [i[0] for i in ids]
 
 
+def passes_filters(score: dict, max_kl: float) -> bool:
+    """Arditi et al.'s filters: the scores are finite, adding the candidate induces refusal, and removing it barely
+    changes the harmless next-token distribution."""
+    finite = all(map(math.isfinite, score.values()))
+    induces = score["induce"] > 0
+    small_change = score["kl"] < max_kl
+    return finite and induces and small_change
+
+
 def select(
     model: PreTrainedModel,
     tokenizer: PreTrainedTokenizerBase,
@@ -119,6 +128,6 @@ def select(
                 induce = refusal_score(last_token_logits(model, tokenizer, val.harmless, batch_size), refusal_ids)
             grid.append({"position": p - n_pos, "layer": layer, "bypass": bypass, "induce": induce, "kl": change})
         print(f"[select] position {p - n_pos} scored", flush=True)
-    kept = [g for g in grid if all(map(math.isfinite, g.values())) and g["induce"] > 0 and g["kl"] < max_kl]
+    kept = [g for g in grid if passes_filters(g, max_kl)]
     assert kept, f"no candidate has induce > 0 and kl < {max_kl}; Arditi et al. stop here too"
     return {"grid": grid, "choice": min(kept, key=lambda g: g["bypass"])}
