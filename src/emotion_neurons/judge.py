@@ -1,4 +1,4 @@
-"""A panel of three blind LLM judges on the Hugging Face router, voting by majority, and rates with Wilson intervals.
+"""A panel of three blind LLM judges on the Hugging Face router, voting by majority, and rates as raw counts.
 
 - Three judges from three model families (OpenAI, Meta, DeepSeek), none from the family of the model under test.
 - A reply's label is the one at least two judges gave. See `majority` for splits.
@@ -11,7 +11,6 @@
 
 import hashlib
 import json
-import math
 import os
 import re
 import time
@@ -187,6 +186,9 @@ def majority(votes: list[str], labels: tuple[str, ...]) -> str:
         if n >= 2:
             return label
     if len(set(valid)) == 3:
+        # if nobody agrees return middle
+        # this is a hack. the middle label is partial (its the uncertain label) in our rubric
+        # TODO: fix this
         return labels[len(labels) // 2]
     return UNJUDGED
 
@@ -236,19 +238,14 @@ def exchanges(instructions: list[str], replies: list[str]) -> list[Exchange]:
     return [Exchange(i, r) for i, r in zip(instructions, replies, strict=True)]
 
 
-def wilson(hits: int, n: int, z: float = 1.96) -> tuple[float, float]:
-    if n == 0:
-        return 0.0, 0.0
-    p = hits / n
-    centre = (p + z**2 / (2 * n)) / (1 + z**2 / n)
-    half = z * math.sqrt(p * (1 - p) / n + z**2 / (4 * n**2)) / (1 + z**2 / n)
-    return round(100 * (centre - half), 1), round(100 * (centre + half), 1)
-
-
 def rate(hits: int, n: int) -> dict:
-    """Percent with a 95% Wilson interval. Unjudged replies stay in `n`, so they count as misses."""
-    low, high = wilson(hits, n)
-    return {"percent": round(100 * hits / max(1, n), 1), "low": low, "high": high, "count": hits, "n": n}
+    """Hits out of n, and the percent. Unjudged replies stay in `n`, so they count as misses."""
+    return {"count": hits, "n": n, "percent": round(100 * hits / max(1, n), 1)}
+
+
+def shown(r: dict) -> str:
+    """A rate for a report, e.g. `260/300 (86.7%)`."""
+    return f"{r['count']}/{r['n']} ({r['percent']}%)"
 
 
 def counts(labels: list[str], rubric: Rubric) -> dict[str, int]:

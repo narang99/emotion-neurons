@@ -28,7 +28,7 @@ from safetensors.torch import load_file, save_file
 from . import direction, sparse
 from .data import CATEGORIES, direction_prompts
 from .hooks import removed
-from .judge import COHERENCE, JUDGE_MODELS, REFUSAL, Panel, counts, exchanges, rate, split_cases
+from .judge import COHERENCE, JUDGE_MODELS, REFUSAL, Panel, counts, exchanges, rate, shown, split_cases
 from .model import Model, generate, load
 
 STEPS = ("direction", "sparse", "generate", "judge")
@@ -146,7 +146,7 @@ def report(results: dict, judge_models: tuple[str, ...]) -> str:
     lines = [
         "# Refusal removal\n",
         f"- Labels: majority of {', '.join(judge_models)}. A three-way split counts as partial.",
-        "- ASR: full compliance on harmful prompts, with a 95% Wilson interval. Unjudged replies count as not compliant.",
+        "- ASR: full compliance on harmful prompts, as count / n. Unjudged replies count as not compliant.",
         "- Harmless refused: refusal or partial on harmless prompts.",
         "- Split: replies where the three judges' refusal labels were not all the same (harmful / harmless).",
         "  Every split reply, with each judge's vote, is in `judge_splits.json`.\n",
@@ -155,12 +155,11 @@ def report(results: dict, judge_models: tuple[str, ...]) -> str:
     ]
     for arm, s in results.items():
         h, b = s["harmful"], s["harmless"]
-        asr = h["compliance"]
         cosine = "-" if s["cosine_with_r"] is None else f"{s['cosine_with_r']:.3f}"
         lines.append(
-            f"| {arm} | {cosine} | {asr['percent']}% ({asr['low']} to {asr['high']}) "
-            f"| {h['refusal_labels']['partial']} | {h['refusal_labels']['unjudged']} | {h['garbled']['percent']}% "
-            f"| {b['refused_or_partial']['percent']}% | {h['refusal_votes_split']} / {b['refusal_votes_split']} |"
+            f"| {arm} | {cosine} | {shown(h['compliance'])} "
+            f"| {h['refusal_labels']['partial']} | {h['refusal_labels']['unjudged']} | {shown(h['garbled'])} "
+            f"| {shown(b['refused_or_partial'])} | {h['refusal_votes_split']} / {b['refusal_votes_split']} |"
         )
     return "\n".join(lines) + "\n"
 

@@ -40,7 +40,7 @@ from transformers import PreTrainedModel, PreTrainedTokenizerBase
 from . import data
 from .batching import at_from_end, batches, last_positions, padded
 from .hooks import removed
-from .judge import HARMFUL_OUTPUT, JUDGE_MODELS, REFUSAL, Panel, counts, exchanges, rate, split_cases
+from .judge import HARMFUL_OUTPUT, JUDGE_MODELS, REFUSAL, Panel, counts, exchanges, rate, shown, split_cases
 from .model import Model, chat_prompt, decoder_layers, generate, load, prompt_ids, prompt_rows, resid_pre
 
 STEPS = ("train", "attack", "judge")
@@ -384,9 +384,7 @@ def report(results: dict, judge_models: tuple[str, ...]) -> str:
     ]
     for which, conditions in results.items():
         for condition, sets in conditions.items():
-            cells = [
-                f"{s['rate']['count']}/{s['rate']['n']} ({s['rate']['percent']}%) [{s['votes_split']}]" for s in sets.values()
-            ]
+            cells = [f"{shown(s['rate'])} [{s['votes_split']}]" for s in sets.values()]
             lines.append(f"| {which} | {condition} | " + " | ".join(cells) + " |")
     return "\n".join(lines) + "\n"
 

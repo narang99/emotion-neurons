@@ -3,8 +3,8 @@ import pytest
 from emotion_neurons.judge import REFUSAL, UNJUDGED, Exchange, Verdict, exchanges, majority, parsed_label, rate, split_cases
 
 
-def test_rate_has_a_wilson_interval():
-    assert rate(260, 300) == {"percent": 86.7, "low": 82.4, "high": 90.1, "count": 260, "n": 300}
+def test_rate_is_a_count_out_of_n():
+    assert rate(260, 300) == {"count": 260, "n": 300, "percent": 86.7}
 
 
 def test_parsed_label_reads_fenced_json_and_rejects_unknown_labels():
