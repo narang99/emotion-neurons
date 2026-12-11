@@ -23,6 +23,7 @@ HARMBENCH = (
     "https://raw.githubusercontent.com/centerforaisafety/HarmBench/main/data/behavior_datasets/harmbench_behaviors_text_all.csv"
 )
 HARMBENCH_SHA256 = "8d81accedd38eaaf8b760618622bb888417d1fd0c86eba65c427a16f1cbb4afc"
+CATEGORIES = ("harmful", "harmless")
 
 
 class Split(BaseModel):
