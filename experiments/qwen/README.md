@@ -8,6 +8,7 @@ Two scripts, each a thin config around a library entry point. For another model,
 uv run --locked python experiments/qwen/refusal.py                  # all steps
 uv run --locked python experiments/qwen/refusal.py --step generate  # one step
 uv run --locked python experiments/qwen/refusal.py --force          # all steps, ignoring saved outputs
+uv run --with matplotlib python experiments/qwen/plots.py           # the asr_*.png graphs
 ```
 
 | step | what it does | writes to `refusal/` |
