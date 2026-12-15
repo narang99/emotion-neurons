@@ -27,7 +27,7 @@
 - Limits:
   - Our prompts and calibration data (C4) are not theirs. We ran Wanda once, not once per calibration set.
   - No place of Llama-2 passes our filter on harmless prompts, pruned or not. So its places are the published ones.
-  - We did not test their Llama-3 case where only the cosine of 0.73 is low, because we have no access to that model.
+  - We did not test their Llama-3 cases, because we have no access to that model.
 
 ## Reproduce
 
