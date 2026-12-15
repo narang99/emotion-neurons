@@ -177,6 +177,30 @@
 - So damage to these neurons is not enough to break refusal, but repairing them undoes most of the loss.
 - Limit: the controls match in layer and size, not in how strongly they react to harm.
 
+**What has to be repaired is how strongly the neurons react, not what they write.**
+
+![Refusals by what is repaired in the 50% pruned model](graphs/causes.png)
+
+- In the 50% pruned model, for the top 100 refusal neurons:
+
+| what is repaired | coherent refusals of 300 |
+|---|---|
+| nothing | 236 |
+| all their weights | 271 |
+| only their strength, no weight | 262 |
+| only their input weights | 260 |
+| only their output weights | 243 |
+| all weights of 100 matched controls | 240 |
+| all weights of 100 other neurons that react strongly to harm | 237 |
+
+- Strength: each activation is multiplied, so that its reaction to harm is the intact model's. The factor is at most 3.
+  - It beats doing nothing on 34 prompts to 8 (p = 7e-5). With controls scaled alike: 240 refusals.
+  - With the top 10 alone: 251 refusals, controls 234.
+- Input against output weights: 20 prompts to 3 (p = 5e-4). Output weights alone are not clearly better than nothing (p = 0.26).
+- The last row rules out that any neurons that react to harm would do.
+- The other way round does nothing: the intact model with these 100 neurons weakened to their strength at 50% still refuses 284.
+  - So their weakening is not enough to break refusal. Something else in the pruned model must be weaker too.
+
 ## 7. Does the model need these neurons to refuse, and to write well?
 
 **It needs them to refuse. It writes just as well without them.**

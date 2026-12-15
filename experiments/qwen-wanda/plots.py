@@ -267,6 +267,29 @@ def draw_repair(results: dict[str, dict]) -> None:
     save(fig, "repair")
 
 
+def draw_causes(results: dict[str, dict]) -> None:
+    """What is repaired in the 100 neurons, or in which 100 neurons all weights are repaired."""
+    arms = (
+        ("nothing", "plain/s50/plain", GREY),
+        ("all their\nweights", "swaps/s50/refusal100", BLUE),
+        ("only their\nstrength", "causes/s50/strength_refusal100", BLUE),
+        ("only input\nweights", "causes/s50/reads_refusal100", BLUE),
+        ("only output\nweights", "causes/s50/writes_refusal100", BLUE),
+        ("matched\ncontrols", "swaps/s50/control100", GREY),
+        ("others that\nreact to harm", "causes/s50/reactive100", GREY),
+    )
+    fig, ax = plt.subplots(figsize=(8.5, 4))
+    labelled_bars(ax, [(name, refusal_percent(results, arm), color) for name, arm, color in arms])
+    ax.axhline(refusal_percent(results, "plain/intact/plain"), color=BLUE, linewidth=1, linestyle="--", label="intact model")
+    mark_r_removed(ax)
+    clean(ax, "50% pruned model: what is repaired (blue: in the top 100 refusal neurons)", "", "refuses harmful prompts (%)")
+    for label in ax.texts:  # inside the bars, clear of the line of the intact model
+        label.set(position=(0, -14), color="white")
+    ax.set_ylim(0, 115)
+    ax.legend(frameon=False, fontsize=8.5, loc="upper right", ncols=2)
+    save(fig, "causes")
+
+
 def draw_knockout(results: dict[str, dict]) -> None:
     fig, ax = plt.subplots(figsize=(6, 4))
     by_size(ax, results, "zero/intact", "plain/intact/plain")
@@ -363,6 +386,7 @@ def draw_changes(path: Path) -> None:
     draw_outcomes(path)
     for needed, draw in (
         ("swaps/s50", draw_repair),
+        ("causes/s50", draw_causes),
         ("zero/intact", draw_knockout),
         ("backup/intact", draw_groups),
         ("directions/intact", draw_directions),

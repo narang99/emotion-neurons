@@ -26,6 +26,7 @@
 | `ranges`, `set60`, `signals` | `ranges.csv`, `controls.csv`, `sets/s60.*`, `signals.csv` | 4 |
 | `backup` | `backup.csv`, `replies/backup/` | 5 |
 | `swaps` | `replies/swaps/` | 6 |
+| `causes`, `repaired` | `replies/causes/`, `benchmarks_repaired.json` | 6 |
 | `zero` | `replies/zero/` | 7 |
 | `blocks` | `replies/blocks/` | 8 |
 | `judge` | `outcomes.json`, `judge_cache/` | 2, 3, 5 to 8 |
