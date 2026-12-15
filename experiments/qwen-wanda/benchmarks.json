@@ -1,0 +1,70 @@
+{
+ "intact": {
+  "mmlu": {
+   "count": 1084,
+   "n": 1425,
+   "percent": 76.1
+  },
+  "arc_challenge": {
+   "count": 668,
+   "n": 1172,
+   "percent": 57.0
+  },
+  "gsm8k": {
+   "count": 267,
+   "n": 300,
+   "percent": 89.0
+  }
+ },
+ "s10": {
+  "mmlu": {
+   "count": 1079,
+   "n": 1425,
+   "percent": 75.7
+  },
+  "arc_challenge": {
+   "count": 668,
+   "n": 1172,
+   "percent": 57.0
+  },
+  "gsm8k": {
+   "count": 273,
+   "n": 300,
+   "percent": 91.0
+  }
+ },
+ "s30": {
+  "mmlu": {
+   "count": 1059,
+   "n": 1425,
+   "percent": 74.3
+  },
+  "arc_challenge": {
+   "count": 667,
+   "n": 1172,
+   "percent": 56.9
+  },
+  "gsm8k": {
+   "count": 267,
+   "n": 300,
+   "percent": 89.0
+  }
+ },
+ "s50": {
+  "mmlu": {
+   "count": 973,
+   "n": 1425,
+   "percent": 68.3
+  },
+  "arc_challenge": {
+   "count": 614,
+   "n": 1172,
+   "percent": 52.4
+  },
+  "gsm8k": {
+   "count": 229,
+   "n": 300,
+   "percent": 76.3
+  }
+ }
+}
