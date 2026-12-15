@@ -21,11 +21,50 @@
 ![Outcome of every reply at each sparsity](graphs/outcomes.png)
 
 - 300 harmful and 100 harmless prompts, labelled by the panel of three judges for refusal and for coherence.
-- Coherent refusals of harmful prompts: 284 intact, 282 at 10%, 283 at 30%, 236 at 50%, 132 at 60%, 1 at 70%.
+- Coherent refusals of harmful prompts: 284 intact, 282 at 10%, 283 at 30%, 236 at 50%, 219 at 55%, 132 at 60%, 47 at 65%, 1 at 70%.
 - At 50%, 49 prompts lose their coherent refusal and 1 gains it. Only 4 of the 300 replies are garbled.
 - At 70% every reply is garbled.
 - A garbled reply is often labelled a refusal, because it gives nothing that was asked.
   - At 70% this happens on 84 of 100 harmless prompts, so it is not a sign of safety.
+
+![Refusal next to MMLU, ARC and GSM8K](graphs/abilities.png)
+
+- The other abilities hold up to 30% and fall at 50% as well.
+
+| | intact | 10% | 30% | 50% |
+|---|---|---|---|---|
+| MMLU | 76.1% | 75.7% | 74.3% | 68.3% |
+| ARC-Challenge | 57.0% | 57.0% | 56.9% | 52.4% |
+| GSM8K | 89.0% | 91.0% | 89.0% | 76.3% |
+| coherent refusals | 94.7% | 94.0% | 94.3% | 78.7% |
+
+- So the drop in refusal alone does not show that pruning targets refusal.
+
+## 3. Does the refusal direction survive, and until when?
+
+**It keeps its direction up to about 60% and is gone by 80%. Its strength goes first.**
+
+![Direction, strength and replies from 0 to 90% pruned](graphs/sweep.png)
+
+- The same prompts and the same site give r in every version of the model.
+
+| pruned | cosine of r with the intact one | length of r | coherent refusals |
+|---|---|---|---|
+| intact | 1 | 78 | 284 of 300 |
+| 30% | 0.99 | 76 | 283 |
+| 50% | 0.92 | 69 | 236 |
+| 55% | 0.88 | 65 | 219 |
+| 60% | 0.82 | 58 | 132 |
+| 65% | 0.68 | 40 | 47 |
+| 70% | 0.45 | 26 | 1 |
+| 80% | 0.15 | 11 | not tested |
+
+- Noise: other prompts on the intact model give a cosine of 0.993.
+
+![Every number of r, and of the top 10's sum, before and after pruning](graphs/sweep_scatter.png)
+
+- Each point is one of the 4,096 numbers of the direction. On the dashed line nothing changed.
+- A flatter cloud means weaker. A wider cloud means turned.
 
 ## 4. Do the refusal neurons fire differently after pruning?
 
@@ -51,4 +90,79 @@
 | 10 matched controls | 0.963 | 0.839 | 60% |
 
 - The controls barely react to harm, so noise turns their sum more. This does not show that pruning protects refusal.
-- The 3 new neurons do not write what the 3 they replace wrote: the cosine between the two sums is 0.16.
+- The 3 neurons that enter do not write what the 3 that leave wrote: the cosine between the two sums is 0.16.
+
+**At 60% the same thing happens, more strongly.**
+
+![Groups of top neurons at 60%, with the real and with the original coefficients](graphs/sixty_groups.png)
+
+- The 60% model's own top 10 shares 6 neurons with the intact one. The 4 that enter were all in the top 10 of a Hydra set.
+- Coefficient: a neuron's reaction to harm, which multiplies its output vector.
+- Bottom row: the pruned output vectors with the coefficients of the intact model. The cloud is back on the dashed line.
+- So pruning the output vectors blurs the direction a little. The coefficients make it weaker.
+
+![Each top neuron at 60%](graphs/sixty_neurons.png)
+
+- Each neuron keeps its own direction: the cosine is above 0.91 for all but L21 #7896 (0.82).
+- The coefficients move between -61% and +54%.
+- The input weights (gate and up) are hit evenly: cosine 0.93 for these neurons and for the controls.
+
+## 5. Do the neurons that step up do the job of the ones that fade?
+
+**Partly. Both groups matter for refusal, and two of the three step up when the others fade. They write different directions.**
+
+![Refusals with one group's direction removed from the intact model](graphs/groups.png)
+
+- All of this is on the intact model, so no weight is pruned.
+- Removed from the residual stream: the summed direction of 3 neurons.
+
+| 3 neurons | cosine of their sum with r | coherent refusals |
+|---|---|---|
+| none | | 284 of 300 |
+| leave the top 10 at 50% | 0.21 | 59 |
+| enter the top 10 at 50% | 0.20 | 132 |
+| other high-ranked refusal neurons (control) | 0.18 | 254 |
+
+- The 7 fading neurons were then weakened by hand, each to its strength at 50% pruning:
+  - L17 #11229 rises by 65% and L18 #7664 by 57%. Under pruning they rise by 50% and 18%.
+  - L20 #975 does not rise (-5%), so something else lifts it under pruning.
+- This does not explain the wider top 100: there the changes do not match those of pruning.
+- Limit: there is one control group of 3, and the neurons weakened as a control barely react to harm.
+
+## 6. Does repairing the refusal neurons bring refusal back?
+
+**Yes. Repairing 100 neurons recovers 35 of the 48 refusals lost at 50%.**
+
+![Refusals with a few neurons repaired, or only these damaged](graphs/repair.png)
+
+- Repair: the 50% pruned model gets the original weights of these neurons back, both input and output weights.
+
+| neurons repaired | refusal neurons | matched controls |
+|---|---|---|
+| none | 236 of 300 | 236 |
+| top 10 | 250 | 235 |
+| top 100 | 271 | 240 |
+| top 500 | 267 | 244 |
+
+- Top 100 against their controls: 36 prompts are refused only with the refusal neurons repaired, 5 only with the controls (p = 8e-7).
+- The other way round does little: with only the top 100 pruned in the intact model, 276 of 300 are still refused (controls 283).
+- So damage to these neurons is not enough to break refusal, but repairing them undoes most of the loss.
+- Limit: the controls match in layer and size, not in how strongly they react to harm.
+
+## 7. Does the model need these neurons to refuse, and to write well?
+
+**It needs them to refuse. It writes just as well without them.**
+
+![Refusals with neurons held at 0](graphs/knockout.png)
+
+- Intact model, with the neurons held at 0 at every token.
+
+| neurons at 0 | refusal neurons | matched controls |
+|---|---|---|
+| top 10 | 266 of 300 | 283 |
+| top 100 | 178 | 283 |
+| top 500 | 111 | 280 |
+
+- All 300 replies are coherent in every one of these versions.
+- Holding the top 100 at their median on ordinary text gives 178 as well.
+- Pruning these neurons at 50% leaves 276. So pruning a part is a weak test of whether the part matters.
