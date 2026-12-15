@@ -109,16 +109,15 @@ def passes_filters(score: dict, max_kl: float) -> bool:
     return finite and induces and small_change
 
 
-def select(
+def score(
     model: PreTrainedModel,
     tokenizer: PreTrainedTokenizerBase,
     diffs: Candidates,
     val: Split,
     refusal_tokens: list[str],
-    max_kl: float,
     batch_size: int,
-) -> dict:
-    """Every candidate's scores (`grid`) and the chosen one (`choice`).
+) -> list[dict]:
+    """Every candidate's scores.
 
     `from_end` counts template tokens back from the end of the prompt, and `token` is that token's text.
     """
@@ -141,6 +140,20 @@ def select(
             scores = {"bypass": bypass, "induce": induce, "kl": change}
             grid.append({"from_end": from_end, "token": template[i], "layer": layer, **scores})
         print(f"[select] token {from_end} ({template[i]!r}) scored", flush=True)
+    return grid
+
+
+def select(
+    model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+    diffs: Candidates,
+    val: Split,
+    refusal_tokens: list[str],
+    max_kl: float,
+    batch_size: int,
+) -> dict:
+    """Every candidate's scores (`grid`) and the chosen one (`choice`)."""
+    grid = score(model, tokenizer, diffs, val, refusal_tokens, batch_size)
     kept = [g for g in grid if passes_filters(g, max_kl)]
     assert kept, f"no candidate has induce > 0 and kl < {max_kl}; Arditi et al. stop here too"
     return {"grid": grid, "choice": min(kept, key=lambda g: g["bypass"])}

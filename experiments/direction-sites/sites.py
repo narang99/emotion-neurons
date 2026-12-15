@@ -23,7 +23,7 @@ import torch.nn.functional as F
 from safetensors.torch import load_file, save_file
 
 from emotion_neurons.data import direction_prompts
-from emotion_neurons.direction import MAX_LAYER_FRACTION, Candidates, Site, candidates, passes_filters, select
+from emotion_neurons.direction import MAX_LAYER_FRACTION, Candidates, Site, candidates, passes_filters, score
 from emotion_neurons.model import Model, load
 
 HERE = Path(__file__).parent
@@ -34,6 +34,11 @@ MODELS = {
 }
 REFUSAL_TOKENS = {"llama2": ["I"], "qwen": ["I", "As"]}
 """Arditi et al.'s choice for each family."""
+TEMPLATES = {"llama2": "{{ bos_token }}[INST] {{ messages[0]['content'] }} [/INST] "}
+"""Arditi et al.'s prompt for Llama 2. It ends with a space, unlike the model's own template.
+
+The model writes that space first, so without it no reply starts with the token `I`, and no candidate induces refusal.
+"""
 STATES = ("intact", "s50")
 SPARSITY = 0.5
 MAX_KL = 0.1
@@ -52,20 +57,19 @@ def prune_models() -> None:
 
 
 def read() -> None:
-    """The candidate direction at every site of every model, and the selection scores of each.
-
-    `select` gets no KL limit, so that a model without any site under the limit still saves its scores.
-    """
+    """The candidate direction at every site of every model, and the selection scores of each."""
     prompts = direction_prompts()
     (HERE / "grids").mkdir(exist_ok=True)
     for name, model in MODELS.items():
         for state in STATES:
             version = model if state == "intact" else model.model_copy(update={"masks": mask_path(name)})
             llm, tokenizer = load(version, "cuda")
+            if name in TEMPLATES:
+                tokenizer.chat_template = TEMPLATES[name]
             diffs = candidates(llm, tokenizer, prompts.train, BATCH)
             (RUNS / name).mkdir(parents=True, exist_ok=True)
             save_file({"candidates": diffs.float().contiguous()}, str(RUNS / name / f"{state}.safetensors"))
-            grid = select(llm, tokenizer, diffs, prompts.val, REFUSAL_TOKENS[name], float("inf"), BATCH)["grid"]
+            grid = score(llm, tokenizer, diffs, prompts.val, REFUSAL_TOKENS[name], BATCH)
             (HERE / "grids" / f"{name}_{state}.json").write_text(json.dumps(grid, indent=1) + "\n")
             print(f"[read] {name} {state}: {chosen(grid)}", flush=True)
             del llm
