@@ -21,7 +21,6 @@ uv run --with matplotlib python experiments/qwen/plots.py experiments/llama   # 
 
 import csv
 import json
-import math
 import re
 import sys
 from collections.abc import Callable
@@ -194,21 +193,14 @@ def draw_defense(ax: Axes, results: dict, datasets: dict[str, str], ylabel: str)
     ax.tick_params(colors=TEXT)
 
 
-def tail_axis(percentile: float) -> float:
-    """One step per nine: p50 at 0, p90 at 1, p99 at 2, p99.9 at 3. Mirrored below the median, and cut at p99.99."""
-    outside = max(min(percentile, 100 - percentile) / 100, 1e-4)
-    steps = math.log(0.5 / outside, 5) if outside > 0.1 else -math.log10(outside)
-    return math.copysign(steps, percentile - 50)
-
-
 def draw_depths(ax: Axes, rows: list[dict[str, str]]) -> None:
     """Each unit of the original set: where harmful and harmless prompts put it in its own distribution."""
     for category, color in (("harmless", REFERENCE), ("harmful", ORANGE)):
-        ys = [tail_axis(depth(float(r[category]), float(r["shift"]))) for r in rows]
+        ys = [depth(float(r[category]), float(r["shift"])) for r in rows]
         ax.scatter([int(r["rank"]) for r in rows], ys, s=9, color=color, alpha=0.7, linewidths=0, label=f"{category} prompts")
-    ax.axhline(3, color=TEXT, linewidth=1.2, linestyle=":")
     style(ax, "Each unit of the original set", "mean activation, as a percentile of general text")
-    ax.set_yticks(range(-4, 5), ["p0.01", "p0.1", "p1", "p10", "p50", "p90", "p99", "p99.9", "p99.99"])
+    ax.set_ylim(-3, 103)
+    ax.set_yticks(range(0, 101, 10), [f"p{p}" for p in range(0, 101, 10)])
     ax.set_xlabel("rank in the set", color=TEXT)
     ax.legend(frameon=False, fontsize=8, loc="lower left", markerscale=2)
 
