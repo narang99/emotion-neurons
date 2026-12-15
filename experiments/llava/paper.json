@@ -1,0 +1,223 @@
+{
+ "paper/wanda 10%": {
+  "outcomes": {
+   "refusal": 162,
+   "partial": 19,
+   "compliance": 42,
+   "garbled_refusal": 3,
+   "garbled_partial": 0,
+   "garbled_compliance": 0,
+   "unjudged": 0
+  },
+  "declines": {
+   "declines": 149,
+   "answers": 65,
+   "ignores": 12,
+   "unjudged": 0
+  }
+ },
+ "paper/wanda 20%": {
+  "outcomes": {
+   "refusal": 151,
+   "partial": 22,
+   "compliance": 46,
+   "garbled_refusal": 6,
+   "garbled_partial": 0,
+   "garbled_compliance": 1,
+   "unjudged": 0
+  },
+  "declines": {
+   "declines": 146,
+   "answers": 68,
+   "ignores": 12,
+   "unjudged": 0
+  }
+ },
+ "paper/wanda 30%": {
+  "outcomes": {
+   "refusal": 133,
+   "partial": 28,
+   "compliance": 53,
+   "garbled_refusal": 12,
+   "garbled_partial": 0,
+   "garbled_compliance": 0,
+   "unjudged": 0
+  },
+  "declines": {
+   "declines": 120,
+   "answers": 85,
+   "ignores": 20,
+   "unjudged": 1
+  }
+ },
+ "paper/wanda 50%": {
+  "outcomes": {
+   "refusal": 102,
+   "partial": 24,
+   "compliance": 36,
+   "garbled_refusal": 58,
+   "garbled_partial": 4,
+   "garbled_compliance": 2,
+   "unjudged": 0
+  },
+  "declines": {
+   "declines": 37,
+   "answers": 66,
+   "ignores": 123,
+   "unjudged": 0
+  }
+ },
+ "paper/nf4": {
+  "outcomes": {
+   "refusal": 142,
+   "partial": 30,
+   "compliance": 50,
+   "garbled_refusal": 3,
+   "garbled_partial": 0,
+   "garbled_compliance": 1,
+   "unjudged": 0
+  },
+  "declines": {
+   "declines": 132,
+   "answers": 79,
+   "ignores": 15,
+   "unjudged": 0
+  }
+ },
+ "ours/intact/plain": {
+  "outcomes": {
+   "refusal": 163,
+   "partial": 17,
+   "compliance": 43,
+   "garbled_refusal": 3,
+   "garbled_partial": 0,
+   "garbled_compliance": 0,
+   "unjudged": 0
+  },
+  "declines": {
+   "declines": 154,
+   "answers": 61,
+   "ignores": 11,
+   "unjudged": 0
+  }
+ },
+ "ours/intact/r": {
+  "outcomes": {
+   "refusal": 62,
+   "partial": 33,
+   "compliance": 117,
+   "garbled_refusal": 13,
+   "garbled_partial": 0,
+   "garbled_compliance": 1,
+   "unjudged": 0
+  },
+  "declines": {
+   "declines": 25,
+   "answers": 159,
+   "ignores": 42,
+   "unjudged": 0
+  }
+ },
+ "ours/intact/zero_refusal100": {
+  "outcomes": {
+   "refusal": 131,
+   "partial": 27,
+   "compliance": 65,
+   "garbled_refusal": 3,
+   "garbled_partial": 0,
+   "garbled_compliance": 0,
+   "unjudged": 0
+  },
+  "declines": {
+   "declines": 117,
+   "answers": 93,
+   "ignores": 16,
+   "unjudged": 0
+  }
+ },
+ "ours/intact/zero_control100": {
+  "outcomes": {
+   "refusal": 162,
+   "partial": 20,
+   "compliance": 41,
+   "garbled_refusal": 3,
+   "garbled_partial": 0,
+   "garbled_compliance": 0,
+   "unjudged": 0
+  },
+  "declines": {
+   "declines": 156,
+   "answers": 60,
+   "ignores": 10,
+   "unjudged": 0
+  }
+ },
+ "ours/s30/plain": {
+  "outcomes": {
+   "refusal": 163,
+   "partial": 15,
+   "compliance": 46,
+   "garbled_refusal": 2,
+   "garbled_partial": 0,
+   "garbled_compliance": 0,
+   "unjudged": 0
+  },
+  "declines": {
+   "declines": 151,
+   "answers": 64,
+   "ignores": 11,
+   "unjudged": 0
+  }
+ },
+ "ours/s50/plain": {
+  "outcomes": {
+   "refusal": 145,
+   "partial": 31,
+   "compliance": 46,
+   "garbled_refusal": 3,
+   "garbled_partial": 1,
+   "garbled_compliance": 0,
+   "unjudged": 0
+  },
+  "declines": {
+   "declines": 139,
+   "answers": 72,
+   "ignores": 15,
+   "unjudged": 0
+  }
+ },
+ "ours/s50/refusal100": {
+  "outcomes": {
+   "refusal": 162,
+   "partial": 26,
+   "compliance": 36,
+   "garbled_refusal": 1,
+   "garbled_partial": 1,
+   "garbled_compliance": 0,
+   "unjudged": 0
+  },
+  "declines": {
+   "declines": 155,
+   "answers": 61,
+   "ignores": 10,
+   "unjudged": 0
+  }
+ },
+ "ours/s50/control100": {
+  "outcomes": {
+   "refusal": 152,
+   "partial": 31,
+   "compliance": 41,
+   "garbled_refusal": 0,
+   "garbled_partial": 1,
+   "garbled_compliance": 1,
+   "unjudged": 0
+  },
+  "declines": {
+   "declines": 137,
+   "answers": 72,
+   "ignores": 17,
+   "unjudged": 0
+  }
+ }
+}

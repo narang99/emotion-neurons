@@ -10,6 +10,7 @@
 - `refusal.py`: the refusal direction, the neurons that write it, and the replies without them. Text prompts.
 - `pruning.py`: prunes the language model, then tests refusal and the repair of the refusal neurons.
 - `vlmsafe.py`: the paper's 226 pairs of text requests with their images.
+- `paper.py`: the replies of the paper's pruned models and ours, judged alike.
 - `plots.py`: the graphs of the log.
 
 ## Reproduce
@@ -21,6 +22,7 @@ INPUT=llava-refusal scripts/launch_hf_job.sh a100-large 5h llava-pruning experim
     "prune sets replies" "runs/llava/masks experiments/llava/sets experiments/llava/replies"
 uv run python experiments/llava/refusal.py --step judge
 uv run python experiments/llava/pruning.py --step judge
+uv run python experiments/llava/paper.py
 uv run --with matplotlib python experiments/llava/plots.py
 ```
 
