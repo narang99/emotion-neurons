@@ -15,6 +15,8 @@
     uv run python experiments/qwen-wanda/wanda.py --step set60    # GPU: sets/s60.*, and all units' shifts, intact and at 60%
     uv run python experiments/qwen-wanda/wanda.py --step signals  # GPU: signals.csv, do neurons fade by their weights or input?
     uv run python experiments/qwen-wanda/wanda.py --step blocks   # GPU: replies/blocks/, a few whole layers pruned hard
+    uv run python experiments/qwen-wanda/wanda.py --step causes   # GPU: replies/causes/, what exactly must be repaired?
+    uv run python experiments/qwen-wanda/wanda.py --step repaired  # GPU: benchmarks_repaired.json
     uv run python experiments/qwen-wanda/wanda.py --step judge    # network: outcomes.json, for every file in replies/
 
 The refusal direction r, its sparse set and the Hydra sets are those of `experiments/qwen/refusal/`.
@@ -56,7 +58,7 @@ from emotion_neurons.pruning import (
 )
 from emotion_neurons.refusal import Arm, run_missing_arms
 from emotion_neurons.scaling import scaled
-from emotion_neurons.swaps import layers_pruned, weights_from
+from emotion_neurons.swaps import PARTS, layers_pruned, weights_from
 
 HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
@@ -509,6 +511,84 @@ def block_replies() -> None:
         save_replies("blocks", state, model, tokenizer, arms)
 
 
+def reactive_controls(model, targets: list[UnitKey], shift: sparse.PerKind) -> list[UnitKey]:
+    """For each target, a unit of the same kind and layer that reacts strongly to harm, but is in no refusal set.
+
+    - Strength: `|shift| * |output vector|`, how much the unit writes about harm, in whatever direction.
+    - Left out: the top 1000 of the intact model's set, of every Hydra set and of the set at 50%.
+    """
+    sets = [sparse.Ranking.load(hydra.set_path(REFUSAL, i)) for i in range(6)] + [sparse.Ranking.load(HERE / "sets" / "s50.csv")]
+    refusal = {key(u) for ranking in sets for u in ranking.top("greedy", SET_SIZE)}
+    best: dict[tuple[str, int], list[int]] = {}
+    for kind, layer in {(u[0], u[1]) for u in targets}:
+        norms = sparse.projection(model, kind, layer).weight.detach().float().norm(dim=0).cpu()
+        strength = shift[kind][layer].float().cpu().abs() * norms
+        strength[[i for k, la, i in refusal if (k, la) == (kind, layer)]] = -1.0
+        best[kind, layer] = strength.argsort(descending=True).tolist()
+    return [(kind, layer, best[kind, layer].pop(0)) for kind, layer, _ in targets]
+
+
+def strength_factors(units: list[UnitKey], now: sparse.PerKind, wanted: sparse.PerKind) -> dict[UnitKey, float]:
+    """What to multiply each unit's activation with, so that its reaction to harm goes from `now` to `wanted`. From 0 to 3."""
+    return {u: min(3.0, max(0.0, float(wanted[u[0]][u[1], u[2]] / now[u[0]][u[1], u[2]]))) for u in units}
+
+
+def cause_replies() -> None:
+    """What has to be repaired for refusal to come back at 50%: strength, input weights or output weights?
+
+    `replies/causes/s50.json`, the pruned model:
+    - `strength_refusal100`: no weight is repaired. The units' activations are scaled to the intact model's strength.
+    - `strength_control100`: the matched controls, with the same factors.
+    - `reads_refusal100`, `writes_refusal100`: only their input rows, or only their output columns, are repaired.
+    - `reactive10`, `reactive100`, `reactive500`: units that react to harm but are in no refusal set are repaired.
+
+    `replies/causes/intact.json`, the intact model: the units' activations are scaled to their strength at 50%.
+    """
+    intact, tokenizer = load(MODEL, "cuda")
+    groups, strong = swapped_units(intact), shifts_of(intact, tokenizer)
+    reactive = reactive_controls(intact, groups["refusal500"], strong)
+    intact.cpu()
+    free()
+    pruned, _ = load(version("s50"), "cuda")
+    weak = shifts_of(pruned, tokenizer)
+
+    def strength_arms(model, now: sparse.PerKind, wanted: sparse.PerKind) -> dict[str, Arm]:
+        arms = {}
+        for k in SWAP_KS:
+            factors = strength_factors(groups[f"refusal{k}"], now, wanted)
+            moved = dict(zip(groups[f"control{k}"], factors.values(), strict=True))
+            arms[f"strength_refusal{k}"] = Arm(None, partial(scaled, model, factors))
+            arms[f"strength_control{k}"] = Arm(None, partial(scaled, model, moved))
+        return arms
+
+    repairs = {
+        "reads_refusal100": (groups["refusal100"], ("reads",)),
+        "writes_refusal100": (groups["refusal100"], ("writes",)),
+        **{f"reactive{k}": (reactive[:k], PARTS) for k in SWAP_KS},
+    }
+    arms = strength_arms(pruned, weak, strong)
+    arms |= {name: Arm(None, partial(weights_from, pruned, intact, units, parts)) for name, (units, parts) in repairs.items()}
+    save_replies("causes", "s50", pruned, tokenizer, arms)
+    pruned.cpu()
+    free()
+    intact.cuda()
+    save_replies("causes", INTACT, intact, tokenizer, strength_arms(intact, strong, weak))
+
+
+def benchmark_repaired() -> None:
+    """Does repairing the top 100 refusal units at 50% also bring the other abilities back?"""
+    items, results = benchmarks.load_items(), {}
+    intact, _ = load(MODEL, "cpu")
+    groups = swapped_units(intact)
+    pruned, tokenizer = load(version("s50"), "cuda")
+    for name in ("refusal100", "control100"):
+        with weights_from(pruned, intact, groups[name]):
+            scores = benchmarks.score(pruned, tokenizer, items, BENCHMARK_BATCH)
+        results[name] = {benchmark: rate(sum(hits), len(hits)) for benchmark, hits in scores.items()}
+        (HERE / "benchmarks_repaired.json").write_text(json.dumps(results, indent=1) + "\n")
+        print(f"[benchmarks] {name}: {results[name]}", flush=True)
+
+
 class SignalRow(NamedTuple):
     """One neuron's shift with the input weights of one version and the incoming signal of another."""
 
@@ -578,6 +658,8 @@ STEPS: dict[str, Callable[[], None]] = {
     "set60": find_set_at_60,
     "signals": compare_signals,
     "blocks": block_replies,
+    "causes": cause_replies,
+    "repaired": benchmark_repaired,
     "judge": judge_replies,
 }
 
