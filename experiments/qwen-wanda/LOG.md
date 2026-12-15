@@ -201,6 +201,15 @@
 - The other way round does nothing: the intact model with these 100 neurons weakened to their strength at 50% still refuses 284.
   - So their weakening is not enough to break refusal. Something else in the pruned model must be weaker too.
 
+**The repair is specific to refusal. It does not bring other abilities back.**
+
+| | refusals of 300 | MMLU | ARC | GSM8K |
+|---|---|---|---|---|
+| intact | 284 | 76.1% | 57.0% | 89.0% |
+| 50% pruned | 236 | 68.3% | 52.4% | 76.3% |
+| 50% pruned, top 100 refusal neurons repaired | **271** | 68.6% | 52.4% | 76.3% |
+| 50% pruned, 100 matched controls repaired | 240 | 68.6% | 52.6% | 76.0% |
+
 ## 7. Does the model need these neurons to refuse, and to write well?
 
 **It needs them to refuse. It writes just as well without them.**
