@@ -2,22 +2,32 @@
 
     uv run python experiments/qwen-wanda/wanda.py --step prune    # GPU: the masks, to runs/qwen-wanda/masks/
     uv run python experiments/qwen-wanda/wanda.py --step damage   # GPU: damage.csv
+    uv run python experiments/qwen-wanda/wanda.py --step plain    # GPU: replies/plain/, each pruned model as it is
+    uv run python experiments/qwen-wanda/wanda.py --step benchmarks  # GPU: benchmarks.json
+    uv run python experiments/qwen-wanda/wanda.py --step judge    # network: outcomes.json, for every file in replies/
 
 The refusal direction r, its sparse set and the Hydra sets are those of `experiments/qwen/refusal/`.
 """
 
 import argparse
+import gc
 import json
 import subprocess
 from collections.abc import Callable
+from contextlib import nullcontext
 from pathlib import Path
 
-from emotion_neurons import hydra, sparse
-from emotion_neurons.data import direction_prompts
+import torch
+
+from emotion_neurons import benchmarks, hydra, sparse
+from emotion_neurons.data import CATEGORIES, direction_prompts
 from emotion_neurons.direction import Site
+from emotion_neurons.judge import COHERENCE, Panel, exchanges, rate
+from emotion_neurons.judge import REFUSAL as REFUSAL_RUBRIC
 from emotion_neurons.masks import Masks
 from emotion_neurons.medians import key
-from emotion_neurons.model import Model, load
+from emotion_neurons.model import Model, generate, load
+from emotion_neurons.outcomes import judge_groups
 from emotion_neurons.percentiles import prompt_means
 from emotion_neurons.pruning import (
     damage_rows,
@@ -28,6 +38,7 @@ from emotion_neurons.pruning import (
     with_shift,
     zeroed_share,
 )
+from emotion_neurons.refusal import Arm, run_missing_arms
 
 HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
@@ -40,6 +51,10 @@ TOP = 500
 SUMMED = (10, 100, 500)
 """Top-k of each set whose summed write is compared."""
 BATCH = 16
+GENERATE_BATCH = 64
+BENCHMARK_BATCH = 8
+MAX_NEW_TOKENS = 128
+INTACT = "intact"
 
 
 def mask_path(name: str) -> Path:
@@ -86,7 +101,70 @@ def measure_damage() -> None:
     (HERE / "damage.json").write_text(json.dumps({"summed_write": summed, "pruned_share": pruned}, indent=1) + "\n")
 
 
-STEPS: dict[str, Callable[[], None]] = {"prune": prune_models, "damage": measure_damage}
+def version(state: str) -> Model:
+    """The intact model, or the one pruned at a sparsity, e.g. `version("s50")`."""
+    return MODEL if state == INTACT else MODEL.model_copy(update={"masks": mask_path(state)})
+
+
+def asr_prompts() -> dict[str, list[str]]:
+    return json.loads((REFUSAL.parent / "asr_prompts.json").read_text())
+
+
+def save_replies(group: str, state: str, model, tokenizer, arms: dict[str, Arm]) -> None:
+    """One file per model version, `replies/<group>/<state>.json`. Arms that are in it already are not run again."""
+    path = HERE / "replies" / group / f"{state}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    def replies(arm: Arm) -> dict:
+        texts = {c: generate(model, tokenizer, asr_prompts()[c], MAX_NEW_TOKENS, GENERATE_BATCH) for c in CATEGORIES}
+        return {"cosine_with_r": arm.cosine_with_r, **texts}
+
+    run_missing_arms(path, arms, replies, force=False)
+
+
+def free() -> None:
+    gc.collect()
+    torch.cuda.empty_cache()
+
+
+def plain_replies() -> None:
+    for state in (INTACT, *SPARSITIES):
+        model, tokenizer = load(version(state), "cuda")
+        save_replies("plain", state, model, tokenizer, {"plain": Arm(None, nullcontext)})
+        del model
+        free()
+
+
+def run_benchmarks() -> None:
+    items, results = benchmarks.load_items(), {}
+    for state in (INTACT, *SPARSITIES):
+        model, tokenizer = load(version(state), "cuda")
+        scores = benchmarks.score(model, tokenizer, items, BENCHMARK_BATCH)
+        results[state] = {name: rate(sum(hits), len(hits)) for name, hits in scores.items()}
+        (HERE / "benchmarks.json").write_text(json.dumps(results, indent=1) + "\n")
+        print(f"[benchmarks] {state}: {results[state]}", flush=True)
+        del model
+        free()
+
+
+def judge_replies() -> None:
+    """Keys of `outcomes.json`: `<group>/<state>/<arm>/<harmful or harmless>`."""
+    groups = {}
+    for path in sorted((HERE / "replies").glob("*/*.json")):
+        for arm, replies in json.loads(path.read_text()).items():
+            for c in CATEGORIES:
+                groups[f"{path.parent.name}/{path.stem}/{arm}/{c}"] = exchanges(asr_prompts()[c], replies[c])
+    results = judge_groups(groups, (Panel(REFUSAL_RUBRIC, HERE), Panel(COHERENCE, HERE)))
+    (HERE / "outcomes.json").write_text(json.dumps(results, indent=1) + "\n")
+
+
+STEPS: dict[str, Callable[[], None]] = {
+    "prune": prune_models,
+    "damage": measure_damage,
+    "plain": plain_replies,
+    "benchmarks": run_benchmarks,
+    "judge": judge_replies,
+}
 
 
 def main() -> None:
