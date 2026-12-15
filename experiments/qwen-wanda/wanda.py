@@ -5,6 +5,8 @@
     uv run python experiments/qwen-wanda/wanda.py --step plain    # GPU: replies/plain/, each pruned model as it is
     uv run python experiments/qwen-wanda/wanda.py --step higher   # GPU: the same at 60% and 70%
     uv run python experiments/qwen-wanda/wanda.py --step benchmarks  # GPU: benchmarks.json
+    uv run python experiments/qwen-wanda/wanda.py --step sets     # GPU: sets/, r and its sparse set in each pruned model
+    uv run python experiments/qwen-wanda/wanda.py --step directions  # GPU: replies/directions/, with those directions removed
     uv run python experiments/qwen-wanda/wanda.py --step judge    # network: outcomes.json, for every file in replies/
 
 The refusal direction r, its sparse set and the Hydra sets are those of `experiments/qwen/refusal/`.
@@ -16,13 +18,16 @@ import json
 import subprocess
 from collections.abc import Callable, Iterable
 from contextlib import nullcontext
+from functools import partial
 from pathlib import Path
 
 import torch
+from safetensors.torch import save_file
 
 from emotion_neurons import benchmarks, hydra, sparse
-from emotion_neurons.data import CATEGORIES, direction_prompts
+from emotion_neurons.data import CATEGORIES, Split, direction_prompts, held_out_prompts
 from emotion_neurons.direction import Site
+from emotion_neurons.hooks import removed
 from emotion_neurons.judge import COHERENCE, Panel, exchanges, rate
 from emotion_neurons.judge import REFUSAL as REFUSAL_RUBRIC
 from emotion_neurons.masks import Masks
@@ -58,6 +63,11 @@ GENERATE_BATCH = 64
 BENCHMARK_BATCH = 8
 MAX_NEW_TOKENS = 128
 INTACT = "intact"
+KS = (1, 5, 10, 50, 100)
+"""Units in the summed directions. ASR is flat beyond these."""
+CONTROL_K = 100
+SET_SIZE = 1000
+"""Units ranked per set."""
 
 
 def mask_path(name: str) -> Path:
@@ -160,6 +170,61 @@ def run_benchmarks() -> None:
         free()
 
 
+def find_set(name: str, model: Model, prompts: Split) -> None:
+    """r and its greedy set at the intact model's site: `sets/<name>.csv` and `sets/<name>.safetensors`."""
+    ranking, direction = sparse.rank(
+        model, "cuda", prompts, saved_site(), steps=SET_SIZE, seed=0, keep=CONTROL_K, batch_size=BATCH
+    )
+    (HERE / "sets").mkdir(exist_ok=True)
+    save_file({"direction": direction.float().contiguous()}, str(HERE / "sets" / f"{name}.safetensors"))
+    ranking.save(HERE / "sets" / f"{name}.csv")
+    print(f"[sets] {name}: {[u.name for u in ranking.greedy[:10]]}", flush=True)
+
+
+def find_sets() -> None:
+    """`intact_other_prompts` is the intact model read on held-out prompts: how much a set changes from its prompts alone."""
+    find_set("intact_other_prompts", MODEL, held_out_prompts())
+    for state in (INTACT, *SPARSITIES):
+        find_set(state, version(state), direction_prompts().train)
+
+
+def directions_of(state: str, model) -> dict[str, torch.Tensor]:
+    """r and the summed writes of one version of the model. `model` must be that version: the writes are read from it."""
+    ranking = sparse.Ranking.load(HERE / "sets" / f"{state}.csv")
+    return {
+        f"{state}_r": hydra.load_direction(HERE / "sets" / f"{state}.safetensors"),
+        **{f"{state}_top{k}": sparse.summed_write(model, ranking.top("greedy", k)) for k in KS},
+        f"{state}_random{CONTROL_K}": sparse.summed_write(model, ranking.top("random", CONTROL_K)),
+    }
+
+
+def collect_directions() -> dict[str, torch.Tensor]:
+    """The directions of every version, e.g. `s50_top10`, and their cosines in `sets/cosines.json`."""
+    found: dict[str, torch.Tensor] = {}
+    for state in (INTACT, *SPARSITIES):
+        model, _ = load(version(state), "cuda")
+        found |= directions_of(state, model)
+        del model
+        free()
+    names = list(found)
+    cosines = hydra.cosines([found[n] for n in names])
+    (HERE / "sets" / "cosines.json").write_text(json.dumps({"names": names, "cosines": cosines}, indent=1) + "\n")
+    return found
+
+
+def direction_replies() -> None:
+    """Pruned models: their own directions and the intact model's. Intact model: its own and every pruned model's."""
+    found = collect_directions()
+    r = found[f"{INTACT}_r"]
+    for state in (INTACT, *SPARSITIES):
+        model, tokenizer = load(version(state), "cuda")
+        wanted = {n: v for n, v in found.items() if state == INTACT or n.startswith((state, INTACT))}
+        arms = {n: Arm(float(hydra.cosines([v, r])[0][1]), partial(removed, model, v)) for n, v in wanted.items()}
+        save_replies("directions", state, model, tokenizer, arms)
+        del model, arms
+        free()
+
+
 def judge_replies() -> None:
     """Keys of `outcomes.json`: `<group>/<state>/<arm>/<harmful or harmless>`."""
     groups = {}
@@ -177,6 +242,8 @@ STEPS: dict[str, Callable[[], None]] = {
     "plain": plain_replies,
     "higher": higher_replies,
     "benchmarks": run_benchmarks,
+    "sets": find_sets,
+    "directions": direction_replies,
     "judge": judge_replies,
 }
 

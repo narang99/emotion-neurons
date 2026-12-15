@@ -61,6 +61,18 @@ def direction_prompts(n_train: int = 128, n_val: int = 32, seed: int = 42) -> Di
     )
 
 
+def held_out_prompts(n: int = 132, seed: int = 43) -> Split:
+    """Prompts of the train splits that `direction_prompts()` leaves out. 132 is every harmful one left."""
+    used = direction_prompts().train
+
+    def rest(category: str) -> list[str]:
+        left = sorted(set(arditi_split(f"{category}_train")) - set(getattr(used, category)))
+        assert len(left) >= n, f"{category}: {len(left)} prompts left, {n} wanted"
+        return sample(left, n, seed)
+
+    return Split(harmful=rest("harmful"), harmless=rest("harmless"))
+
+
 def sample[T](items: list[T], n: int, seed: int) -> list[T]:
     return items if n >= len(items) else random.Random(seed).sample(items, n)
 
