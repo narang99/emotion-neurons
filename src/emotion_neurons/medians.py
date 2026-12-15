@@ -14,11 +14,11 @@ from functools import partial
 from pathlib import Path
 
 import torch
-from jaxtyping import Float
+from jaxtyping import Bool, Float
 from torch import Tensor
 from transformers import PreTrainedModel
 
-from .batching import batches
+from .batching import Batch, batches
 from .model import resid_pre
 from .sparse import Kind, Unit, projection
 
@@ -26,6 +26,10 @@ SKIP_FIRST = 4
 UnitKey = tuple[Kind, int, int]
 """(kind, layer, index): a unit without its shift."""
 Medians = dict[UnitKey, float]
+Site = tuple[Kind, int]
+"""(kind, layer): one projection."""
+UnitActivations = Float[Tensor, "batch seq unit"]
+TokenActivations = Float[Tensor, "token unit"]
 CSV_FIELDS = ["kind", "layer", "index", "median"]
 
 
@@ -33,7 +37,7 @@ def key(unit: Unit) -> UnitKey:
     return unit.kind, unit.layer, unit.index
 
 
-def by_projection(keys: list[UnitKey]) -> dict[tuple[Kind, int], list[int]]:
+def by_projection(keys: list[UnitKey]) -> dict[Site, list[int]]:
     """The unit indices each projection holds, e.g. `{("mlp", 21): [9986, 7896], ("attn", 9): [1328]}`."""
     grouped = defaultdict(list)
     for kind, layer, index in keys:
@@ -41,33 +45,51 @@ def by_projection(keys: list[UnitKey]) -> dict[tuple[Kind, int], list[int]]:
     return dict(grouped)
 
 
+def scored_tokens(batch: Batch) -> Bool[Tensor, "batch seq"]:
+    """The real tokens after the first `SKIP_FIRST`, where attention-sink effects dominate."""
+    scored = batch.attention_mask.bool()
+    scored[:, :SKIP_FIRST] = False
+    return scored
+
+
+@contextmanager
+def record_inputs(model: PreTrainedModel, grouped: dict[Site, list[int]]) -> Iterator[dict[Site, UnitActivations]]:
+    """Yields a dict that every forward pass refills, per projection, with the chosen units' activations."""
+    seen: dict[Site, UnitActivations] = {}
+
+    def store(site: Site, _module, args: tuple[Tensor, ...]) -> None:
+        seen[site] = args[0][..., grouped[site]]
+
+    handles = [projection(model, *site).register_forward_pre_hook(partial(store, site)) for site in grouped]
+    try:
+        yield seen
+    finally:
+        for handle in handles:
+            handle.remove()
+
+
+def lower_median(tokens: list[TokenActivations]) -> list[float]:
+    """Each unit's median over all tokens, from the batches that were collected."""
+    return torch.cat(tokens).median(0).values.tolist()
+
+
 @torch.no_grad()
 def unit_medians(model: PreTrainedModel, units: list[Unit], rows: list[list[int]], pad_id: int, batch_size: int) -> Medians:
     """Each unit's median activation over the tokens of `rows`. Only these units are kept, so one pass serves every layer."""
     grouped = by_projection(sorted({key(u) for u in units}))
-    seen: dict[tuple[Kind, int], Float[Tensor, "batch seq unit"]] = {}
-
-    def store(where: tuple[Kind, int], _module, args) -> None:
-        seen[where] = args[0][..., grouped[where]]
-
-    handles = [projection(model, *where).register_forward_pre_hook(partial(store, where)) for where in grouped]
     last_layer = max(layer for _, layer in grouped)
-    acts = defaultdict(list)
-    try:
+    tokens: dict[Site, list[TokenActivations]] = defaultdict(list)
+    with record_inputs(model, grouped) as seen:
         for batch in batches(rows, pad_id, batch_size, model.device):
             # stops entering the next layer, so every hooked projection has run
             resid_pre(model, last_layer + 1, batch)
-            keep = batch.attention_mask.bool()
-            keep[:, :SKIP_FIRST] = False
-            for where, a in seen.items():
-                acts[where].append(a[keep].float().cpu())
-    finally:
-        for handle in handles:
-            handle.remove()
+            scored = scored_tokens(batch)
+            for site, activations in seen.items():
+                tokens[site].append(activations[scored].float().cpu())
     return {
-        (*where, index): float(value)
-        for where, indices in grouped.items()
-        for index, value in zip(indices, torch.cat(acts[where]).median(0).values, strict=True)
+        (*site, index): median
+        for site, indices in grouped.items()
+        for index, median in zip(indices, lower_median(tokens[site]), strict=True)
     }
 
 
