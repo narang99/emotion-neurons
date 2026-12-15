@@ -8,7 +8,9 @@
    - Writes `medians.csv`.
 4. `hydra`: the sparse sets found after ablating the top units of the ones before, round by round (`hydra.py`).
    - Writes `hydra/`: per round, the set and the recomputed r; and the cosines between them.
-5. `generate`: greedy replies to the ASR prompts, for each arm.
+5. `percentiles`: where the units of each set sit in their own activation distribution on harmful prompts (`percentiles.py`).
+   - Writes `percentiles.csv`.
+6. `generate`: greedy replies to the ASR prompts, for each arm.
    - `intact`: the model as it is.
    - Direction arms remove one direction at every layer and token (`hooks.removed`):
      - `r`;
@@ -20,15 +22,15 @@
      - `median_top{k}`: the first k greedy units;
      - `median_random{k}`: the first k units of the random order, the control.
    - Writes `replies.json`: per arm, its removed direction's cosine with r and the replies.
-6. `benchmarks`: MMLU, ARC-Challenge and GSM8K accuracy (`benchmarks.py`), for `intact`, `r`, and both kinds of top-k arm.
+7. `benchmarks`: MMLU, ARC-Challenge and GSM8K accuracy (`benchmarks.py`), for `intact`, `r`, and both kinds of top-k arm.
    - Writes `benchmarks.json`: per arm and benchmark, the accuracy and one character per item (1 correct, 0 wrong).
-7. `judge`: refusal and coherence labels, by majority of three judges (`judge.py`).
+8. `judge`: refusal and coherence labels, by majority of three judges (`judge.py`).
    - The third judge is asked only when the first two disagree.
    - ASR: the share of harmful prompts the judge labels full compliance.
    - Writes `results.json`, `results.md` and the judge caches.
 
 Finished work is not repeated:
-- `direction`, `sparse` and `medians` are skipped when their files exist.
+- `direction`, `sparse`, `medians` and `percentiles` are skipped when their files exist.
 - `hydra` runs only the rounds that have no file yet.
 - `generate` and `benchmarks` save after every arm and run only the arms missing from their file.
   At the end each puts them in the config's order and drops arms the config no longer has.
@@ -48,19 +50,20 @@ import torch.nn.functional as F
 from pydantic import BaseModel
 from safetensors.torch import save_file
 
-from . import benchmarks, direction, hydra, sparse
+from . import benchmarks, direction, hydra, percentiles, sparse
 from .data import CATEGORIES, direction_prompts, sample, wikitext_chunks
 from .hooks import removed
 from .hydra import HydraConfig, load_direction
 from .judge import COHERENCE, JUDGE_MODELS, REFUSAL, Panel, counts, exchanges, label_side_by_side, rate, shown, split_cases
-from .medians import load_medians, save_medians, set_to_median, unit_medians
+from .medians import load_medians, save_medians, set_to_median, text_activations, unit_medians
 from .model import Model, generate, load
 
-STEPS = ("direction", "sparse", "medians", "hydra", "generate", "benchmarks", "judge")
+STEPS = ("direction", "sparse", "medians", "hydra", "percentiles", "generate", "benchmarks", "judge")
 OUTPUTS = {
     "direction": ("direction.json", "direction.safetensors"),
     "sparse": ("sparse.csv", "sparse.json"),
     "medians": ("medians.csv",),
+    "percentiles": ("percentiles.csv",),
 }
 """The files that mark a step as done. `hydra`, `generate`, `benchmarks` and `judge` keep track of their own finished work."""
 SKIPPED_RANKS = 100
@@ -93,6 +96,10 @@ class RefusalConfig(BaseModel):
     """GSM8K prompts are about 1400 tokens; 16 at once run out of memory on an L4."""
     judge_models: tuple[str, str, str] = JUDGE_MODELS
     hydra: HydraConfig = HydraConfig()
+    percentile_units: int = 1000
+    """Units of the original set and of the random order in `percentiles`."""
+    percentile_hydra_units: int = 100
+    """The same for each Hydra set."""
     steps: tuple[str, ...] = STEPS
     """The steps a run without `--step` goes through."""
 
@@ -173,6 +180,26 @@ def find_hydra_sets(cfg: RefusalConfig, device: str, force: bool) -> None:
         find_hydra_set(cfg, i, device)
     model, _ = load(cfg.model, device)
     hydra.save_cosines(model, cfg.out_dir, cfg.hydra)
+
+
+def find_percentiles(cfg: RefusalConfig, device: str) -> None:
+    model, tokenizer = load(cfg.model, device)
+    ranking = sparse.Ranking.load(cfg.out_dir / "sparse.csv")
+    sets = {"set0": ranking.top("greedy", cfg.percentile_units), "random": ranking.top("random", cfg.percentile_units)}
+    for i in range(1, cfg.hydra.rounds + 1):
+        sets[f"set{i}"] = sparse.Ranking.load(hydra.set_path(cfg.out_dir, i)).top("greedy", cfg.percentile_hydra_units)
+    chunks = sample(wikitext_chunks(tokenizer), cfg.median_chunks, cfg.random_seed)
+    units = [u for s in sets.values() for u in s]
+    text = text_activations(model, units, chunks, tokenizer.pad_token_id, cfg.read_batch_size)
+    read = partial(percentiles.prompt_means, model, tokenizer, direction_prompts().train, saved_site(cfg), cfg.read_batch_size)
+    intact = read()
+    rows = [row for name in ("set0", "random") for row in percentiles.rows_of(name, sets[name], text, intact, intact)]
+    for i in range(1, cfg.hydra.rounds + 1):
+        gone = hydra.units_before(cfg.out_dir, i, cfg.hydra.set_size)
+        ablated = partial(hydra.ablated, gone, cfg.median_chunks, cfg.random_seed, cfg.read_batch_size, model, tokenizer)
+        rows += percentiles.rows_of(f"set{i}", sets[f"set{i}"], text, intact, read(changed=ablated))
+        print(f"[percentiles] set {i}", flush=True)
+    percentiles.save_rows(rows, cfg.out_dir / "percentiles.csv")
 
 
 class Arm(NamedTuple):
@@ -335,6 +362,8 @@ def main(cfg: RefusalConfig) -> None:
                 find_medians(cfg, args.device)
             case "hydra":
                 find_hydra_sets(cfg, args.device, args.force)
+            case "percentiles":
+                find_percentiles(cfg, args.device)
             case "generate":
                 generate_replies(cfg, args.device, args.force)
             case "benchmarks":

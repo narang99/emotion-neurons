@@ -1,11 +1,13 @@
+import csv
 import json
+from collections import Counter
 from pathlib import Path
 
 import pytest
 import torch
 from safetensors.torch import save_file
 
-from emotion_neurons import hydra, refusal, sparse
+from emotion_neurons import hydra, percentiles, refusal, sparse
 from emotion_neurons.data import Split
 from emotion_neurons.hydra import HydraConfig
 from emotion_neurons.medians import key
@@ -29,8 +31,10 @@ def cfg(tmp_path: Path, tiny_qwen, monkeypatch) -> RefusalConfig:
     save_file({"direction": torch.ones(tiny_qwen.config.hidden_size)}, str(tmp_path / "direction.safetensors"))
     for module in (sparse, refusal):
         monkeypatch.setattr(module, "load", lambda *_: (tiny_qwen, FakeTokenizer()))
-    monkeypatch.setattr(sparse, "prompt_rows", lambda _t, prompts: [TOKENS[p] for p in prompts])
-    monkeypatch.setattr(hydra, "wikitext_chunks", lambda _t: list(TOKENS.values()))
+    for module in (sparse, percentiles):
+        monkeypatch.setattr(module, "prompt_rows", lambda _t, prompts: [TOKENS[p] for p in prompts])
+    for module in (hydra, refusal):
+        monkeypatch.setattr(module, "wikitext_chunks", lambda _t: list(TOKENS.values()))
     prompts = type("Prompts", (), {"train": Split(harmful=["a", "b"], harmless=["c", "d"])})
     monkeypatch.setattr(refusal, "direction_prompts", lambda: prompts)
     return RefusalConfig(
@@ -86,3 +90,19 @@ def test_the_config_says_which_directions_to_test(cfg, tiny_qwen):
     assert list(hydra.directions(tiny_qwen, cfg.out_dir, cfg.hydra)) == names
     cfg.hydra.recomputed_r = False
     assert list(hydra.directions(tiny_qwen, cfg.out_dir, cfg.hydra)) == [n for n in names if not n.endswith("_r")]
+
+
+def test_percentiles_cover_every_set_and_read_hydra_units_as_they_were_found(cfg):
+    refusal.find_hydra_sets(cfg, "cpu", force=False)
+    cfg.percentile_units, cfg.percentile_hydra_units = 2, 3
+    refusal.find_percentiles(cfg, "cpu")
+    with (cfg.out_dir / "percentiles.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    assert Counter(r["set"] for r in rows) == {"set0": 2, "random": 2, "set1": 3, "set2": 3}
+    assert all(0 <= float(r[c]) <= 100 for r in rows for c in ("harmful", "harmless", "found_harmful", "found_harmless"))
+    assert all(r["harmful"] == r["found_harmful"] for r in rows if r["set"] in ("set0", "random"))
+
+
+def test_percentile_is_the_share_of_tokens_below():
+    assert percentiles.percentile(torch.tensor([0.0, 1.0, 2.0, 3.0]), 2.0) == 50
+    assert percentiles.depth(0.1, shift=-2.0) == pytest.approx(99.9)

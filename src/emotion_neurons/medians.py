@@ -42,8 +42,10 @@ def by_projection(keys: list[UnitKey]) -> dict[tuple[Kind, int], list[int]]:
 
 
 @torch.no_grad()
-def unit_medians(model: PreTrainedModel, units: list[Unit], rows: list[list[int]], pad_id: int, batch_size: int) -> Medians:
-    """Each unit's median activation over the tokens of `rows`. Only these units are kept, so one pass serves every layer."""
+def text_activations(
+    model: PreTrainedModel, units: list[Unit], rows: list[list[int]], pad_id: int, batch_size: int
+) -> dict[UnitKey, Float[Tensor, " token"]]:
+    """Each unit's activation at every token of `rows`. Only these units are kept, so one pass serves every layer."""
     grouped = by_projection(sorted({key(u) for u in units}))
     seen: dict[tuple[Kind, int], Float[Tensor, "batch seq unit"]] = {}
 
@@ -65,10 +67,15 @@ def unit_medians(model: PreTrainedModel, units: list[Unit], rows: list[list[int]
         for handle in handles:
             handle.remove()
     return {
-        (*where, index): float(value)
+        (*where, index): column
         for where, indices in grouped.items()
-        for index, value in zip(indices, torch.cat(acts[where]).median(0).values, strict=True)
+        for index, column in zip(indices, torch.cat(acts[where]).T, strict=True)
     }
+
+
+def unit_medians(model: PreTrainedModel, units: list[Unit], rows: list[list[int]], pad_id: int, batch_size: int) -> Medians:
+    acts = text_activations(model, units, rows, pad_id, batch_size)
+    return {unit: float(values.median()) for unit, values in acts.items()}
 
 
 def save_medians(medians: Medians, path: Path) -> None:
