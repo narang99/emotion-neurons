@@ -6,6 +6,8 @@ Each graph is drawn once the file it reads is there.
 
 - `graphs/damage.png`, from `damage.csv`: what Wanda removes from refusal units and from their matched controls, by rank.
 - `graphs/outcomes.png`, from `outcomes.json`: how each version of the model answers the harmful prompts.
+- `graphs/strengths.png`, from `ranges.csv` and `sets/`: how strongly each top neuron reacts to harm, at each sparsity.
+- `graphs/ranges.png`, from the same files: the top 10's harmful means against their usual activation range.
 """
 
 import csv
@@ -19,11 +21,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
 from matplotlib.figure import Figure
+from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
 HERE = Path(__file__).parent
 GRAPHS = HERE / "graphs"
-BLUE, GREY, TEXT, GRID = "#257de0", "#9a9a9a", "#333333", "#e6e6e6"
+BLUE, GREY, RED, TEXT, GRID = "#257de0", "#9a9a9a", "#d6336c", "#333333", "#e6e6e6"
 STATES = {"intact": "intact", "s10": "10%", "s30": "30%", "s50": "50%", "s60": "60%", "s70": "70%"}
 BINS = {"1-10": (1, 10), "11-50": (11, 50), "51-100": (51, 100), "101-500": (101, 500)}
 OUTCOME_COLORS = {
@@ -124,7 +127,89 @@ def draw_outcomes(path: Path) -> None:
     save(fig, "outcomes")
 
 
-DRAWERS = {"damage.csv": draw_damage, "outcomes.json": draw_outcomes}
+Unit = tuple[str, str, str]
+
+
+def top10(state: str) -> list[Unit]:
+    rows = csv.DictReader((HERE / "sets" / f"{state}.csv").open())
+    return [(r["kind"], r["layer"], r["index"]) for r in rows if r["order"] == "greedy"][:10]
+
+
+def read_ranges(path: Path) -> dict[tuple[str, Unit], dict[str, float]]:
+    """Per version and unit, the numbers of its row. Example key: ("s50", ("mlp", "21", "9986"))."""
+    where = ("state", "kind", "layer", "index")
+    return {
+        (r["state"], (r["kind"], r["layer"], r["index"])): {k: float(v) for k, v in r.items() if k not in where}
+        for r in csv.DictReader(path.open())
+    }
+
+
+def strength(row: dict[str, float]) -> float:
+    return abs(row["harmful"] - row["harmless"])
+
+
+def draw_strengths(path: Path) -> None:
+    ranges, before, after = read_ranges(path), top10("intact"), top10("s50")
+    groups = {
+        "in both top 10s": [u for u in before if u in after],
+        "only in the intact top 10": [u for u in before if u not in after],
+        "only in the 50% top 10": [u for u in after if u not in before],
+    }
+    states = ["intact", "s10", "s30", "s50"]
+    fig, axes = plt.subplots(1, 3, figsize=(12, 4), sharey=True)
+    for ax, (title, units) in zip(axes, groups.items(), strict=True):
+        ends = []
+        for u in units:
+            values = [strength(ranges[s, u]) for s in states]
+            color = BLUE if values[-1] >= values[0] else RED
+            ax.plot([STATES[s] for s in states], values, color=color, linewidth=1.8, marker="o", markersize=4)
+            ends.append((values[-1], f"L{u[1]} #{u[2]}", color))
+        for y, (_, label, color) in zip(spread([e[0] for e in sorted(ends)], 0.3), sorted(ends), strict=True):
+            ax.annotate(label, (3, y), (8, 0), textcoords="offset points", va="center", fontsize=8, color=color)
+        clean(ax, title, "share of weights Wanda removed", "reaction to harm (size)" if ax is axes[0] else "")
+        ax.set_xlim(-0.2, 4.1)
+    axes[0].set_ylim(0, 8)
+    handles = [Line2D([], [], color=BLUE, label="stronger at 50%"), Line2D([], [], color=RED, label="weaker at 50%")]
+    fig.legend(handles=handles, frameon=False, fontsize=9, loc="upper center", ncols=2, bbox_to_anchor=(0.5, 1.06))
+    save(fig, "strengths")
+
+
+def spread(values: list[float], gap: float) -> list[float]:
+    """Ascending label heights, pushed up so that neighbours are at least `gap` apart."""
+    out: list[float] = []
+    for v in values:
+        out.append(max(v, out[-1] + gap) if out else v)
+    return out
+
+
+def draw_ranges(path: Path) -> None:
+    """Every unit is turned so that harm pushes it up."""
+    ranges, units = read_ranges(path), top10("intact")
+    fig, ax = plt.subplots(figsize=(10, 4))
+    for x, u in enumerate(units):
+        sign = 1 if ranges["intact", u]["harmful"] > ranges["intact", u]["harmless"] else -1
+        for offset, (state, color) in enumerate((("intact", GREY), ("s50", BLUE))):
+            row, at = ranges[state, u], x + 0.3 * offset
+            low, high = sorted((sign * row["p0_1"], sign * row["p99_9"]))
+            ax.plot([at, at], [low, high], color=color, linewidth=7, alpha=0.45, solid_capstyle="butt")
+            ax.plot(at, sign * row["harmful"], color=color, marker="o", markersize=7)
+    ax.set_xticks([x + 0.15 for x in range(len(units))], [f"L{u[1]}\n#{u[2]}" for u in units], fontsize=8)
+    clean(ax, "Top 10 refusal neurons: harmful prompts against ordinary text", "", "activation")
+    handles = [
+        Line2D([], [], color=GREY, marker="o", linestyle="", label="intact: mean on harmful prompts"),
+        Line2D([], [], color=BLUE, marker="o", linestyle="", label="Wanda 50%: mean on harmful prompts"),
+        Line2D([], [], color=TEXT, linewidth=7, alpha=0.3, label="99.8% of ordinary text (p0.1 to p99.9)"),
+    ]
+    fig.legend(handles=handles, frameon=False, fontsize=9, loc="upper center", ncols=3, bbox_to_anchor=(0.5, 1.06))
+    save(fig, "ranges")
+
+
+def draw_activations(path: Path) -> None:
+    draw_strengths(path)
+    draw_ranges(path)
+
+
+DRAWERS = {"damage.csv": draw_damage, "outcomes.json": draw_outcomes, "ranges.csv": draw_activations}
 
 
 def main() -> None:
