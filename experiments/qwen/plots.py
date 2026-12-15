@@ -76,9 +76,9 @@ def save(fig: Figure, path: Path) -> None:
     print(f"[saved] {path}")
 
 
-def reference(ax: Axes, y: float, label: str, offset: int, style: str = ":") -> None:
+def reference(ax: Axes, y: float, label: str, offset: int) -> None:
     """A grey line with its label at the right end, `offset` points above it."""
-    ax.axhline(y, color=REFERENCE, linewidth=1.2, linestyle=style)
+    ax.axhline(y, color=REFERENCE, linewidth=1.2, linestyle=":")
     where = {"xycoords": ("axes fraction", "data"), "xytext": (0, offset), "textcoords": "offset points"}
     ax.annotate(label, (0.99, y), **where, color=TEXT, fontsize=8, ha="right")
 
@@ -104,7 +104,7 @@ def draw_benchmark_cost(ax: Axes, arms: dict[str, dict], top: str) -> None:
         label = f"{label} (intact {intact[benchmark]['percent']}%)"
         ax.plot(ks, ys, color=color, linewidth=2, marker="o", markersize=5, label=label)
         ax.axhline(percent_change(arms["r"], intact, benchmark), color=color, linewidth=1.6, linestyle=":")
-    reference(ax, 0, "intact model (solid grey)", 14, style="-")
+    ax.axhline(0, color=REFERENCE, linewidth=1.2, label="intact model")
     ax.plot([], [], color=REFERENCE, linewidth=1.6, linestyle=":", label="refusal direction r projected out, same colors")
     style(ax, "Benchmark cost", "change in accuracy (% of the intact model's)")
     low, high = ax.get_ylim()
