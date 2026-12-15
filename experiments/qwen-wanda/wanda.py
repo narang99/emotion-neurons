@@ -8,6 +8,7 @@
     uv run python experiments/qwen-wanda/wanda.py --step sets     # GPU: sets/, r and its sparse set in each pruned model
     uv run python experiments/qwen-wanda/wanda.py --step directions  # GPU: replies/directions/, with those directions removed
     uv run python experiments/qwen-wanda/wanda.py --step ranges   # GPU: ranges.csv, activation ranges in every version
+    uv run python experiments/qwen-wanda/wanda.py --step swaps    # GPU: replies/swaps/, a few units' weights swapped
     uv run python experiments/qwen-wanda/wanda.py --step judge    # network: outcomes.json, for every file in replies/
 
 The refusal direction r, its sparse set and the Hydra sets are those of `experiments/qwen/refusal/`.
@@ -33,7 +34,7 @@ from emotion_neurons.hooks import removed
 from emotion_neurons.judge import COHERENCE, Panel, exchanges, rate
 from emotion_neurons.judge import REFUSAL as REFUSAL_RUBRIC
 from emotion_neurons.masks import Masks
-from emotion_neurons.medians import key, text_activations
+from emotion_neurons.medians import UnitKey, key, text_activations
 from emotion_neurons.model import Model, generate, load
 from emotion_neurons.outcomes import judge_groups
 from emotion_neurons.percentiles import prompt_means
@@ -47,10 +48,12 @@ from emotion_neurons.pruning import (
     zeroed_share,
 )
 from emotion_neurons.refusal import Arm, run_missing_arms
+from emotion_neurons.swaps import weights_from
 
 HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
 REFUSAL = HERE.parent / "qwen" / "refusal"
+SWAP_KS = (10, 100, 500)
 TEXT_CHUNKS = 800
 """WikiText-2 chunks of 256 tokens, as for the percentiles of the intact model's sets."""
 MASKS = ROOT / "runs" / "qwen-wanda" / "masks"
@@ -267,6 +270,34 @@ def measure_ranges() -> None:
         free()
 
 
+def swapped_units(model) -> dict[str, list[UnitKey]]:
+    """The top k units of the intact model's set, and their controls: `refusal10`, `control10`, ..."""
+    top = [key(u) for u in sparse.Ranking.load(REFUSAL / "sparse.csv").top("greedy", max(SWAP_KS))]
+    control_of = matched_controls(model, top)
+    groups = {"refusal": top, "control": [control_of[k] for k in top]}
+    return {f"{name}{k}": units[:k] for name, units in groups.items() for k in SWAP_KS}
+
+
+def swap_replies() -> None:
+    """- `replies/swaps/s50.json`: the pruned model, with these units' original weights back (restore).
+    - `replies/swaps/intact_s50.json`: the intact model, with only these units pruned (reverse).
+    """
+    intact, tokenizer = load(MODEL, "cpu")
+    groups = swapped_units(intact)
+    for state in SPARSITIES:
+        pruned, _ = load(version(state), "cuda")
+        arms = {name: Arm(None, partial(weights_from, pruned, intact, units)) for name, units in groups.items()}
+        save_replies("swaps", state, pruned, tokenizer, arms)
+        pruned.cpu()
+        free()
+        intact.cuda()
+        arms = {name: Arm(None, partial(weights_from, intact, pruned, units)) for name, units in groups.items()}
+        save_replies("swaps", f"{INTACT}_{state}", intact, tokenizer, arms)
+        intact.cpu()
+        del pruned, arms
+        free()
+
+
 def judge_replies() -> None:
     """Keys of `outcomes.json`: `<group>/<state>/<arm>/<harmful or harmless>`."""
     groups = {}
@@ -287,6 +318,7 @@ STEPS: dict[str, Callable[[], None]] = {
     "sets": find_sets,
     "directions": direction_replies,
     "ranges": measure_ranges,
+    "swaps": swap_replies,
     "judge": judge_replies,
 }
 
