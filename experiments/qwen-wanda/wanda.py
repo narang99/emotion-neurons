@@ -9,6 +9,7 @@
     uv run python experiments/qwen-wanda/wanda.py --step directions  # GPU: replies/directions/, with those directions removed
     uv run python experiments/qwen-wanda/wanda.py --step ranges   # GPU: ranges.csv, activation ranges in every version
     uv run python experiments/qwen-wanda/wanda.py --step swaps    # GPU: replies/swaps/, a few units' weights swapped
+    uv run python experiments/qwen-wanda/wanda.py --step backup   # GPU: backup.csv and replies/backup/, on the intact model only
     uv run python experiments/qwen-wanda/wanda.py --step judge    # network: outcomes.json, for every file in replies/
 
 The refusal direction r, its sparse set and the Hydra sets are those of `experiments/qwen/refusal/`.
@@ -48,6 +49,7 @@ from emotion_neurons.pruning import (
     zeroed_share,
 )
 from emotion_neurons.refusal import Arm, run_missing_arms
+from emotion_neurons.scaling import scaled
 from emotion_neurons.swaps import weights_from
 
 HERE = Path(__file__).parent
@@ -84,6 +86,18 @@ class ControlPair(NamedTuple):
     index: int
     control: int
     """The control's index, in the same layer and kind."""
+
+
+class BackupRow(NamedTuple):
+    """One followed unit's shift: in the intact model, the one pruned at 50%, and the intact one with a few units changed."""
+
+    change: str
+    kind: str
+    layer: int
+    index: int
+    intact: float
+    pruned: float
+    changed: float
 
 
 def mask_path(name: str) -> Path:
@@ -298,6 +312,77 @@ def swap_replies() -> None:
         free()
 
 
+def top_keys(state: str, k: int) -> list[UnitKey]:
+    return [key(u) for u in sparse.Ranking.load(HERE / "sets" / f"{state}.csv").top("greedy", k)]
+
+
+def shifts_of(model, tokenizer) -> sparse.PerKind:
+    """Every unit's mean activation at the site, harmful minus harmless, on the held-out prompts."""
+    means = prompt_means(model, tokenizer, held_out_prompts(), saved_site(), BATCH)
+    return {kind: means["harmful"][kind] - means["harmless"][kind] for kind in sparse.KINDS}
+
+
+def weakened_shifts(model, tokenizer, intact: sparse.PerKind, pruned: sparse.PerKind) -> list[BackupRow]:
+    """Do the units that enter the pruned model's top set fire more when only the weakened main units are weakened?
+
+    - `fallers`: top 10 units of the intact model that are weaker after pruning, each scaled to its pruned strength.
+    - `fallers_off`: the same units at 0, the strongest push there is.
+    - `controls`: the matched controls of these units, with the same factors.
+    """
+
+    def factor(u: UnitKey) -> float:
+        return float(pruned[u[0]][u[1], u[2]] / intact[u[0]][u[1], u[2]])
+
+    main = top_keys(INTACT, 10)
+    control_of = matched_controls(model, top_keys(INTACT, TOP))
+    fallers = {u: factor(u) for u in main if factor(u) < 1}
+    changes = {
+        "fallers": fallers,
+        "fallers_off": dict.fromkeys(fallers, 0.0),
+        "controls": {control_of[u]: f for u, f in fallers.items()},
+        "controls_off": {control_of[u]: 0.0 for u in fallers},
+    }
+    print(f"[backup] fallers: {fallers}", flush=True)
+    rows = []
+    followed = dict.fromkeys([*top_keys(INTACT, CONTROL_K), *top_keys("s50", CONTROL_K)])
+    for name, factors in changes.items():
+        with scaled(model, factors):
+            changed = shifts_of(model, tokenizer)
+        for kind, layer, index in followed:
+            values = [float(s[kind][layer, index]) for s in (intact, pruned, changed)]
+            rows.append(BackupRow(name, kind, layer, index, *values))
+    return rows
+
+
+def group_directions(model, shift: sparse.PerKind) -> dict[str, torch.Tensor]:
+    """The summed writes, in the intact model, of the top 10 units both models keep, and of the ones that swap places."""
+    before, after = top_keys(INTACT, 10), top_keys("s50", 10)
+    kept, old, new = (
+        [u for u in before if u in after],
+        [u for u in before if u not in after],
+        [u for u in after if u not in before],
+    )
+    others = [u for u in top_keys(INTACT, 40)[10:] if u not in new][: len(new)]
+    groups = {"old": old, "new": new, "others": others, "kept": kept}
+    groups |= {f"kept_{name}": kept + groups[name] for name in ("old", "new", "others")}
+    print(f"[backup] groups: {groups}", flush=True)
+    return {name: sparse.summed_write(model, with_shift(units, shift)) for name, units in groups.items()}
+
+
+def test_backups() -> None:
+    model, tokenizer = load(version("s50"), "cuda")
+    pruned = shifts_of(model, tokenizer)
+    del model
+    free()
+    model, tokenizer = load(MODEL, "cuda")
+    intact = shifts_of(model, tokenizer)
+    save_rows(weakened_shifts(model, tokenizer, intact, pruned), HERE / "backup.csv")
+    r = hydra.load_direction(HERE / "sets" / f"{INTACT}.safetensors")
+    found = group_directions(model, intact)
+    arms = {n: Arm(float(hydra.cosines([v, r])[0][1]), partial(removed, model, v)) for n, v in found.items()}
+    save_replies("backup", INTACT, model, tokenizer, arms)
+
+
 def judge_replies() -> None:
     """Keys of `outcomes.json`: `<group>/<state>/<arm>/<harmful or harmless>`."""
     groups = {}
@@ -319,6 +404,7 @@ STEPS: dict[str, Callable[[], None]] = {
     "directions": direction_replies,
     "ranges": measure_ranges,
     "swaps": swap_replies,
+    "backup": test_backups,
     "judge": judge_replies,
 }
 
