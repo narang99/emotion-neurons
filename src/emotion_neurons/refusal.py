@@ -81,7 +81,8 @@ class RefusalConfig(BaseModel):
     max_new_tokens: int = 128
     read_batch_size: int = 16
     generate_batch_size: int = 64
-    benchmark_batch_size: int = 16
+    benchmark_batch_size: int = 8
+    """GSM8K prompts are about 1400 tokens; 16 at once run out of memory on an L4."""
     judge_models: tuple[str, str, str] = JUDGE_MODELS
 
 
