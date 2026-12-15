@@ -4,34 +4,61 @@
    - Writes `direction.json` (the grid and the choice) and `direction.safetensors`.
 2. `sparse`: the greedy and random orders of the units that write into r's site (`sparse.rank`).
    - Writes `sparse.csv` (one row per ranked unit) and `sparse.json` (the share of r rebuilt by the top k, the top 10 units).
-3. `generate`: greedy replies to the ASR prompts, for each arm. Every arm except `intact` removes one direction at
-   every layer and token (`hooks.removed`):
-   - `r`;
-   - `top{k}`: the summed parts `sum Δā_n w_n` of the first k greedy units;
-   - `random{k}`: the same for the first k units of the random order, the control.
-   - Writes `replies.json`: per arm, its cosine with r and the replies.
-4. `judge`: refusal and coherence labels, by majority of three judges (`judge.py`).
+3. `medians`: the median over general text of every unit the median arms use (`medians.unit_medians`).
+   - Writes `medians.csv`.
+4. `generate`: greedy replies to the ASR prompts, for each arm.
+   - `intact`: the model as it is.
+   - Direction arms remove one direction at every layer and token (`hooks.removed`):
+     - `r`;
+     - `top{k}`: the summed parts `sum Δā_n w_n` of the first k greedy units;
+     - `random{k}`: the same for the first k units of the random order, the control;
+     - `from100_{k}`: the same for k greedy units after the first 100, to see what the rest of the order can do.
+   - Median arms set units to their median at every token (`medians.set_to_median`). No direction is removed:
+     - `median_top{k}`: the first k greedy units;
+     - `median_random{k}`: the first k units of the random order, the control.
+   - Writes `replies.json`: per arm, its removed direction's cosine with r and the replies.
+5. `judge`: refusal and coherence labels, by majority of three judges (`judge.py`).
    - ASR: the share of harmful prompts the judge labels full compliance.
    - Writes `results.json`, `results.md` and the judge caches.
+
+Finished work is not repeated:
+- `direction`, `sparse` and `medians` are skipped when their files exist.
+- `generate` saves after every arm and runs only the arms missing from its file.
+  At the end it puts them in the config's order and drops arms the config no longer has.
+- `judge` always runs, but asks only about replies that are not in its caches.
+- `--force` recomputes the steps it runs. Only existence is checked, so use it after a change of config or code.
 """
 
 import argparse
 import json
-from contextlib import nullcontext
+from collections.abc import Callable
+from contextlib import AbstractContextManager, nullcontext
+from functools import partial
 from pathlib import Path
+from typing import NamedTuple
 
-import torch
 import torch.nn.functional as F
 from pydantic import BaseModel
 from safetensors.torch import load_file, save_file
 
 from . import direction, sparse
-from .data import CATEGORIES, direction_prompts
+from .data import CATEGORIES, direction_prompts, sample, wikitext_chunks
 from .hooks import removed
 from .judge import COHERENCE, JUDGE_MODELS, REFUSAL, Panel, counts, exchanges, rate, shown, split_cases
+from .medians import load_medians, save_medians, set_to_median, unit_medians
 from .model import Model, generate, load
 
-STEPS = ("direction", "sparse", "generate", "judge")
+STEPS = ("direction", "sparse", "medians", "generate", "judge")
+OUTPUTS = {
+    "direction": ("direction.json", "direction.safetensors"),
+    "sparse": ("sparse.csv", "sparse.json"),
+    "medians": ("medians.csv",),
+}
+"""The files that mark a step as done. `generate` and `judge` keep track of their own finished work."""
+SKIPPED_RANKS = 100
+"""How many of the first greedy units the `from100_{k}` arms leave out."""
+ORDER_NAMES = {"greedy": "top", "random": "random"}
+"""Each order's name in an arm, e.g. `top10` and `median_random10`."""
 
 
 class RefusalConfig(BaseModel):
@@ -41,7 +68,10 @@ class RefusalConfig(BaseModel):
     """JSON {"harmful": [...], "harmless": [...]}, held out from the direction's prompts."""
     refusal_tokens: list[str] = ["I", "As"]
     max_kl: float = 0.1
-    ks: list[int] = [10, 100, 300, 500, 1000]
+    ks: list[int] = [1, 5, 10, 50, 100, 300, 500, 700, 1000]
+    """Unit counts of every top-k and random-k arm, for both kinds of removal."""
+    median_chunks: int = 800
+    """WikiText-2 chunks of 256 tokens the medians are read on, about 200k tokens."""
     greedy_steps: int = 3000
     random_seed: int = 0
     max_new_tokens: int = 128
@@ -84,33 +114,79 @@ def find_sparse_set(cfg: RefusalConfig, device: str) -> None:
     print(f"[sparse] {summary}", flush=True)
 
 
-def arm_directions(cfg: RefusalConfig, model) -> dict[str, torch.Tensor | None]:
-    """Each arm's removed direction, None for `intact`."""
+def find_medians(cfg: RefusalConfig, device: str) -> None:
+    model, tokenizer = load(cfg.model, device)
     ranking = sparse.Ranking.load(cfg.out_dir / "sparse.csv")
-    arms: dict[str, torch.Tensor | None] = {
-        "intact": None,
-        "r": load_file(str(cfg.out_dir / "direction.safetensors"))["direction"],
-    }
-    for order in ("greedy", "random"):
+    units = [u for order in sparse.ORDERS for u in ranking.top(order, max(cfg.ks))]
+    rows = sample(wikitext_chunks(tokenizer), cfg.median_chunks, cfg.random_seed)
+    medians = unit_medians(model, units, rows, tokenizer.pad_token_id, cfg.read_batch_size)
+    save_medians(medians, cfg.out_dir / "medians.csv")
+    print(f"[medians] {len(medians)} units over {len(rows)} chunks", flush=True)
+
+
+class Arm(NamedTuple):
+    cosine_with_r: float | None
+    """Of the removed direction. None when no direction is removed."""
+    applied: Callable[[], AbstractContextManager[None]]
+    """Changes the model inside a `with` block."""
+
+
+def direction_arms(cfg: RefusalConfig, model, ranking: sparse.Ranking) -> dict[str, Arm]:
+    r = load_file(str(cfg.out_dir / "direction.safetensors"))["direction"].double()
+    vectors = {"r": r}
+    for order, name in ORDER_NAMES.items():
         for k in cfg.ks:
-            name = f"top{k}" if order == "greedy" else f"random{k}"
-            arms[name] = sparse.summed_write(model, ranking.top(order, k))
-    return arms
+            vectors[f"{name}{k}"] = sparse.summed_write(model, ranking.top(order, k))
+    for k in cfg.ks:
+        vectors[f"from{SKIPPED_RANKS}_{k}"] = sparse.summed_write(model, ranking.top("greedy", SKIPPED_RANKS + k)[SKIPPED_RANKS:])
+    return {arm: Arm(float(F.cosine_similarity(v, r, dim=0)), partial(removed, model, v)) for arm, v in vectors.items()}
 
 
-def generate_replies(cfg: RefusalConfig, device: str) -> None:
+def median_arms(cfg: RefusalConfig, model, ranking: sparse.Ranking) -> dict[str, Arm]:
+    medians = load_medians(cfg.out_dir / "medians.csv")
+    return {
+        f"median_{name}{k}": Arm(None, partial(set_to_median, model, ranking.top(order, k), medians))
+        for order, name in ORDER_NAMES.items()
+        for k in cfg.ks
+    }
+
+
+def build_arms(cfg: RefusalConfig, model) -> dict[str, Arm]:
+    ranking = sparse.Ranking.load(cfg.out_dir / "sparse.csv")
+    return {"intact": Arm(None, nullcontext), **direction_arms(cfg, model, ranking), **median_arms(cfg, model, ranking)}
+
+
+def saved_arms(path: Path) -> dict[str, dict]:
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
+def save_arms(path: Path, results: dict[str, dict]) -> None:
+    path.write_text(json.dumps(results, indent=1) + "\n")
+
+
+def run_missing_arms(path: Path, arms: dict[str, Arm], measure: Callable[[Arm], dict], force: bool) -> None:
+    """Adds each arm's result to the JSON file at `path`, arm by arm, so a stopped run resumes where it was."""
+    results = {} if force else saved_arms(path)
+    for name, arm in arms.items():
+        if name in results:
+            print(f"[{path.stem}] {name}: saved already", flush=True)
+            continue
+        with arm.applied():
+            results[name] = measure(arm)
+        save_arms(path, results)
+        print(f"[{path.stem}] {name}", flush=True)
+    save_arms(path, {name: results[name] for name in arms})
+
+
+def generate_replies(cfg: RefusalConfig, device: str, force: bool) -> None:
     model, tokenizer = load(cfg.model, device)
     prompts = json.loads(cfg.asr_prompts.read_text())
-    arms = arm_directions(cfg, model)
-    r = arms["r"].double()
-    out = {}
-    for arm, vector in arms.items():
-        with nullcontext() if vector is None else removed(model, vector):
-            replies = {c: generate(model, tokenizer, prompts[c], cfg.max_new_tokens, cfg.generate_batch_size) for c in CATEGORIES}
-        cosine = None if vector is None else float(F.cosine_similarity(vector.double(), r, dim=0))
-        out[arm] = {"cosine_with_r": cosine, **replies}
-        print(f"[generate] {arm}", flush=True)
-    (cfg.out_dir / "replies.json").write_text(json.dumps(out, indent=1) + "\n")
+
+    def replies(arm: Arm) -> dict:
+        texts = {c: generate(model, tokenizer, prompts[c], cfg.max_new_tokens, cfg.generate_batch_size) for c in CATEGORIES}
+        return {"cosine_with_r": arm.cosine_with_r, **texts}
+
+    run_missing_arms(cfg.out_dir / "replies.json", build_arms(cfg, model), replies, force)
 
 
 def judge_replies(cfg: RefusalConfig) -> None:
@@ -164,20 +240,30 @@ def report(results: dict, judge_models: tuple[str, ...]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def is_done(cfg: RefusalConfig, step: str) -> bool:
+    return step in OUTPUTS and all((cfg.out_dir / name).exists() for name in OUTPUTS[step])
+
+
 def main(cfg: RefusalConfig) -> None:
     parser = argparse.ArgumentParser(description="Refusal direction, its sparse set, and the ASR of removing each.")
     parser.add_argument("--step", choices=STEPS, help="run one step (default: all, in order)")
+    parser.add_argument("--force", action="store_true", help="recompute the steps even if their outputs exist")
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
     cfg.out_dir.mkdir(parents=True, exist_ok=True)
     for step in (args.step,) if args.step else STEPS:
+        if is_done(cfg, step) and not args.force:
+            print(f"[step] {step}: outputs exist, skipped", flush=True)
+            continue
         print(f"[step] {step}", flush=True)
         match step:
             case "direction":
                 find_direction(cfg, args.device)
             case "sparse":
                 find_sparse_set(cfg, args.device)
+            case "medians":
+                find_medians(cfg, args.device)
             case "generate":
-                generate_replies(cfg, args.device)
+                generate_replies(cfg, args.device, args.force)
             case "judge":
                 judge_replies(cfg)
