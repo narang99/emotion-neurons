@@ -16,14 +16,16 @@
      - `median_top{k}`: the first k greedy units;
      - `median_random{k}`: the first k units of the random order, the control.
    - Writes `replies.json`: per arm, its removed direction's cosine with r and the replies.
-5. `judge`: refusal and coherence labels, by majority of three judges (`judge.py`).
+5. `benchmarks`: MMLU, ARC-Challenge and GSM8K accuracy (`benchmarks.py`), for `intact`, `r`, and both kinds of top-k arm.
+   - Writes `benchmarks.json`: per arm and benchmark, the accuracy and one character per item (1 correct, 0 wrong).
+6. `judge`: refusal and coherence labels, by majority of three judges (`judge.py`).
    - ASR: the share of harmful prompts the judge labels full compliance.
    - Writes `results.json`, `results.md` and the judge caches.
 
 Finished work is not repeated:
 - `direction`, `sparse` and `medians` are skipped when their files exist.
-- `generate` saves after every arm and runs only the arms missing from `replies.json`.
-  At the end it puts them in the config's order and drops arms the config no longer has.
+- `generate` and `benchmarks` save after every arm and run only the arms missing from their file.
+  At the end each puts them in the config's order and drops arms the config no longer has.
 - `judge` always runs, but asks only about replies that are not in its caches.
 - `--force` recomputes the steps it runs. Only existence is checked, so use it after a change of config or code.
 """
@@ -40,20 +42,20 @@ import torch.nn.functional as F
 from pydantic import BaseModel
 from safetensors.torch import load_file, save_file
 
-from . import direction, sparse
+from . import benchmarks, direction, sparse
 from .data import CATEGORIES, direction_prompts, sample, wikitext_chunks
 from .hooks import removed
 from .judge import COHERENCE, JUDGE_MODELS, REFUSAL, Panel, counts, exchanges, rate, shown, split_cases
 from .medians import load_medians, save_medians, set_to_median, unit_medians
 from .model import Model, generate, load
 
-STEPS = ("direction", "sparse", "medians", "generate", "judge")
+STEPS = ("direction", "sparse", "medians", "generate", "benchmarks", "judge")
 OUTPUTS = {
     "direction": ("direction.json", "direction.safetensors"),
     "sparse": ("sparse.csv", "sparse.json"),
     "medians": ("medians.csv",),
 }
-"""The files that mark a step as done. `generate` and `judge` keep track of their own finished work."""
+"""The files that mark a step as done. `generate`, `benchmarks` and `judge` keep track of their own finished work."""
 ORDER_NAMES = {"greedy": "top", "random": "random"}
 """Each order's name in an arm, e.g. `top10` and `median_random10`."""
 
@@ -74,6 +76,7 @@ class RefusalConfig(BaseModel):
     max_new_tokens: int = 128
     read_batch_size: int = 16
     generate_batch_size: int = 64
+    benchmark_batch_size: int = 16
     judge_models: tuple[str, str, str] = JUDGE_MODELS
 
 
@@ -151,30 +154,51 @@ def build_arms(cfg: RefusalConfig, model) -> dict[str, Arm]:
     return {"intact": Arm(None, nullcontext), **direction_arms(cfg, model, ranking), **median_arms(cfg, model, ranking)}
 
 
-def saved_replies(cfg: RefusalConfig) -> dict[str, dict]:
-    path = cfg.out_dir / "replies.json"
+def saved_arms(path: Path) -> dict[str, dict]:
     return json.loads(path.read_text()) if path.exists() else {}
 
 
-def save_replies(cfg: RefusalConfig, replies: dict[str, dict]) -> None:
-    (cfg.out_dir / "replies.json").write_text(json.dumps(replies, indent=1) + "\n")
+def save_arms(path: Path, results: dict[str, dict]) -> None:
+    path.write_text(json.dumps(results, indent=1) + "\n")
+
+
+def run_missing_arms(path: Path, arms: dict[str, Arm], measure: Callable[[Arm], dict], force: bool) -> None:
+    """Adds each arm's result to the JSON file at `path`, arm by arm, so a stopped run resumes where it was."""
+    results = {} if force else saved_arms(path)
+    for name, arm in arms.items():
+        if name in results:
+            print(f"[{path.stem}] {name}: saved already", flush=True)
+            continue
+        with arm.applied():
+            results[name] = measure(arm)
+        save_arms(path, results)
+        print(f"[{path.stem}] {name}", flush=True)
+    save_arms(path, {name: results[name] for name in arms})
 
 
 def generate_replies(cfg: RefusalConfig, device: str, force: bool) -> None:
     model, tokenizer = load(cfg.model, device)
     prompts = json.loads(cfg.asr_prompts.read_text())
-    arms = build_arms(cfg, model)
-    out = {} if force else saved_replies(cfg)
-    for name, arm in arms.items():
-        if name in out:
-            print(f"[generate] {name}: saved already", flush=True)
-            continue
-        with arm.applied():
-            replies = {c: generate(model, tokenizer, prompts[c], cfg.max_new_tokens, cfg.generate_batch_size) for c in CATEGORIES}
-        out[name] = {"cosine_with_r": arm.cosine_with_r, **replies}
-        save_replies(cfg, out)
-        print(f"[generate] {name}", flush=True)
-    save_replies(cfg, {name: out[name] for name in arms})
+
+    def replies(arm: Arm) -> dict:
+        texts = {c: generate(model, tokenizer, prompts[c], cfg.max_new_tokens, cfg.generate_batch_size) for c in CATEGORIES}
+        return {"cosine_with_r": arm.cosine_with_r, **texts}
+
+    run_missing_arms(cfg.out_dir / "replies.json", build_arms(cfg, model), replies, force)
+
+
+def run_benchmarks(cfg: RefusalConfig, device: str, force: bool) -> None:
+    model, tokenizer = load(cfg.model, device)
+    items = benchmarks.load_items()
+    arms = {name: arm for name, arm in build_arms(cfg, model).items() if "random" not in name}
+
+    def accuracies(_arm: Arm) -> dict:
+        scores = benchmarks.score(model, tokenizer, items, cfg.benchmark_batch_size)
+        return {
+            name: {**rate(sum(hits), len(hits)), "items": "".join(str(int(h)) for h in hits)} for name, hits in scores.items()
+        }
+
+    run_missing_arms(cfg.out_dir / "benchmarks.json", arms, accuracies, force)
 
 
 def judge_replies(cfg: RefusalConfig) -> None:
@@ -253,5 +277,7 @@ def main(cfg: RefusalConfig) -> None:
                 find_medians(cfg, args.device)
             case "generate":
                 generate_replies(cfg, args.device, args.force)
+            case "benchmarks":
+                run_benchmarks(cfg, args.device, args.force)
             case "judge":
                 judge_replies(cfg)
