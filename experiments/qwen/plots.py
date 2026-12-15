@@ -1,6 +1,7 @@
 """ASR and benchmark cost against k. CPU.
 
-uv run --with matplotlib python experiments/qwen/plots.py
+uv run --with matplotlib python experiments/qwen/plots.py                     # this folder
+uv run --with matplotlib python experiments/qwen/plots.py experiments/llama   # another model's folder
 
 - Two ways of removing the top-k units: `median` (set to their median) and `direction` (the sum of their contributions
   projected out).
@@ -22,6 +23,7 @@ import csv
 import json
 import math
 import re
+import sys
 from collections.abc import Callable
 from pathlib import Path
 
@@ -34,8 +36,9 @@ from matplotlib.figure import Figure
 
 from emotion_neurons.percentiles import depth
 
-REFUSAL = Path(__file__).parent / "refusal"
-DEFENSE = Path(__file__).parent / "defense"
+FOLDER = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent
+REFUSAL = FOLDER / "refusal"
+DEFENSE = FOLDER / "defense"
 BLUE, ORANGE, GREEN, PURPLE, PINK, BROWN, TEXT, GRID, REFERENCE = (
     "#257de0",
     "#f47230",
@@ -125,7 +128,7 @@ def draw_benchmark_cost(ax: Axes, arms: dict[str, dict], top: str) -> None:
 def draw_hydra_sets(ax: Axes, arms: dict[str, dict], rounds: list[int]) -> None:
     """ASR against k, one line per set, at the sizes the Hydra sets were run at. Set 0 is the original ranking."""
     sizes = set(line(arms, "hydra1_top", asr)[0])
-    for i, color in zip(rounds, (BLUE, ORANGE, GREEN, PURPLE, PINK, BROWN), strict=True):
+    for i, color in zip(rounds, (BLUE, ORANGE, GREEN, PURPLE, PINK, BROWN)):
         points = [(k, y) for k, y in zip(*line(arms, f"hydra{i}_top" if i else "top", asr)) if k in sizes]
         ax.plot(*zip(*points), color=color, linewidth=2, marker="o", markersize=5, label=f"set {i}" if i else "original set")
     ax.axhline(asr(arms["r"]), color=REFERENCE, linewidth=1.2, linestyle=":", label=f"r projected out: {asr(arms['r'])}%")
@@ -210,7 +213,10 @@ def draw_depths(ax: Axes, rows: list[dict[str, str]]) -> None:
     ax.legend(frameon=False, fontsize=8, loc="lower left", markerscale=2)
 
 
-SET_NAMES = {"set0": "original", **{f"set{i}": f"set {i}" for i in range(1, 6)}, "random": "random\n(1000)"}
+def set_names(rows: list[dict[str, str]]) -> dict[str, str]:
+    """The label of every set in the rows, with the random units last."""
+    hydra = sorted({r["set"] for r in rows} - {"set0", "random"})
+    return {"set0": "original", **{name: name.replace("set", "set ") for name in hydra}, "random": "random\n(1000)"}
 
 
 def extreme_share(rows: list[dict[str, str]], column: str) -> float:
@@ -220,21 +226,22 @@ def extreme_share(rows: list[dict[str, str]], column: str) -> float:
 
 def draw_extreme_share(ax: Axes, rows: list[dict[str, str]], k: int) -> None:
     """Each set's first k units, and every random unit. Hydra sets are also read with the earlier sets ablated."""
-    units = {n: [r for r in rows if r["set"] == n and (n == "random" or int(r["rank"]) <= k)] for n in SET_NAMES}
+    names = set_names(rows)
+    units = {n: [r for r in rows if r["set"] == n and (n == "random" or int(r["rank"]) <= k)] for n in names}
     for side, column, label, color in (
         (-1, "harmful", "intact model", BLUE),
         (1, "found_harmful", "earlier sets ablated", GREEN),
     ):
         bars = [
             (x + 0.21 * side * name.startswith("set") * (name != "set0"), extreme_share(units[name], column))
-            for x, name in enumerate(SET_NAMES)
+            for x, name in enumerate(names)
             if column == "harmful" or name not in ("set0", "random")
         ]
         drawn = ax.bar(*zip(*bars, strict=True), 0.4, color=color, label=label)
         ax.bar_label(
             drawn, [f"{y:.0f}%" if y >= 1 or y == 0 else f"{y:.1f}%" for _, y in bars], fontsize=7, color=TEXT, padding=2
         )
-    ax.set_xticks(range(len(SET_NAMES)), list(SET_NAMES.values()), fontsize=9)
+    ax.set_xticks(range(len(names)), list(names.values()), fontsize=9)
     ax.set_title(f"Top {k} units of each set at p99.9 or beyond, on harmful prompts", color=TEXT, fontsize=10)
     ax.set_ylabel("share of units (%)", color=TEXT)
     ax.set_ylim(0, 119)
@@ -253,7 +260,7 @@ def main() -> None:
     asr_arms = load_arms(REFUSAL / "results.json").get("arms", {})
     benchmark_arms = load_arms(REFUSAL / "benchmarks.json")
     for way, (top, random, title) in WAYS.items():
-        if f"{top}1000" not in asr_arms:
+        if not line(asr_arms, top, asr)[0]:
             continue
         lines = {top: ("top-k", BLUE), random: ("random-k", ORANGE)}
         fig, ax = plt.subplots(figsize=(6.4, 4.2), dpi=200)

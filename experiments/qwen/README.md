@@ -32,6 +32,7 @@ uv run --with matplotlib python experiments/qwen/plots.py           # the asr_*.
 - What runs is set in `RefusalConfig`, in `refusal.py` here:
   - `steps`: which steps, e.g. `("hydra", "generate", "judge")`;
   - `ks`, `benchmark_ks`: the sizes of the top-k and random-k arms;
+  - `random_ks`, `from100_ks`, `median_ks`, `median_random_ks`: sizes for one family, in place of `ks`. An empty list turns it off;
   - `hydra`: `rounds`, `set_size`, `ks` and `recomputed_r`. `HydraConfig(rounds=0)` turns Hydra off.
 - Finished work is not repeated:
   - `direction`, `sparse`, `medians` and `percentiles` are skipped when their files exist;
