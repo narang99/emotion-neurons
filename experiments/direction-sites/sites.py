@@ -9,6 +9,7 @@
   - But the selection often picks another layer or token in the pruned model. So two things change at once.
 - Here both are separated, at 50% Wanda: the cosine at the same site, and between the two selected sites.
 - The baseline: the cosine between two sites of the intact model, where no weight changed.
+- Sites: for Llama-2 the published ones, for Qwen the ones our selection picks.
 - Models: Llama-2-7B chat, which is theirs, and Qwen3-8B. Their calibration data and prompts differ from ours.
 """
 
@@ -38,6 +39,16 @@ TEMPLATES = {"llama2": "{{ bos_token }}[INST] {{ messages[0]['content'] }} [/INS
 """Arditi et al.'s prompt for Llama 2. It ends with a space, unlike the model's own template.
 
 The model writes that space first, so without it no reply starts with the token `I`, and no candidate induces refusal.
+"""
+PUBLISHED = {
+    "llama2": {
+        "Wanda, Alpaca": (Site(layer=14, from_end=-1), Site(layer=14, from_end=-5)),
+        "Wanda, Align": (Site(layer=14, from_end=-1), Site(layer=12, from_end=-5)),
+    }
+}
+"""The sites selected by Chhabra & Khalili, before and after pruning (their Table 3), per calibration set.
+
+With our prompts no site of Llama-2 passes the KL filter, pruned or not, so our selection cannot be used for it.
 """
 STATES = ("intact", "s50")
 SPARSITY = 0.5
@@ -87,33 +98,32 @@ def cosine(a: Candidates, at: Site, b: Candidates, there: Site) -> float:
 
 
 def compare() -> None:
-    """Every site's cosine with itself after pruning, and with the intact model's selected site."""
+    """Per pair of sites, the cosine between the two with and without pruning, and each site's cosine with itself."""
     results = {}
     for name in MODELS:
         intact, pruned = (load_file(str(RUNS / name / f"{state}.safetensors"))["candidates"] for state in STATES)
         picks = [chosen(json.loads((HERE / "grids" / f"{name}_{state}.json").read_text())) for state in STATES]
-        before, after = (Site.model_validate(p) if p else None for p in picks)
-        assert before, f"{name}: the intact model has no site that passes the filters"
+        pairs = PUBLISHED.get(name) or {"selected": tuple(Site.model_validate(pick) for pick in picks)}
         n_tokens, n_layers = intact.shape[:2]
         sites = [
             Site(layer=x, from_end=t - n_tokens) for t in range(n_tokens) for x in range(1, int(MAX_LAYER_FRACTION * n_layers))
         ]
         results[name] = {
-            "selected": dict(zip(STATES, picks)),
-            "same_site": cosine(intact, before, pruned, before),
-            "selected_sites": cosine(intact, before, pruned, after) if after else None,
-            "selected_sites_both_intact": cosine(intact, before, intact, after) if after else None,
-            "sites": [
-                {
-                    **site.model_dump(),
-                    "same_site": cosine(intact, site, pruned, site),
-                    "intact_with_selected": cosine(intact, before, intact, site),
-                    "pruned_with_selected": cosine(intact, before, pruned, site),
+            "selected_here": dict(zip(STATES, picks, strict=True)),
+            "pairs": {
+                label: {
+                    "before": before.model_dump(),
+                    "after": after.model_dump(),
+                    "intact_before_pruned_after": cosine(intact, before, pruned, after),
+                    "both_intact": cosine(intact, before, intact, after),
+                    "before_site_pruned": cosine(intact, before, pruned, before),
+                    "after_site_pruned": cosine(intact, after, pruned, after),
                 }
-                for site in sites
-            ],
+                for label, (before, after) in pairs.items()
+            },
+            "same_site": [{**site.model_dump(), "cosine": cosine(intact, site, pruned, site)} for site in sites],
         }
-        print(name, {k: v for k, v in results[name].items() if k != "sites"})
+        print(name, results[name]["pairs"])
     (HERE / "sites.json").write_text(json.dumps(results, indent=1) + "\n")
 
 
