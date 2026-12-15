@@ -13,6 +13,7 @@
     uv run python experiments/qwen-wanda/wanda.py --step sweep    # GPU: sweep/, the same units followed up to 90%
     uv run python experiments/qwen-wanda/wanda.py --step zero     # GPU: replies/zero/, the intact model with a few units at 0
     uv run python experiments/qwen-wanda/wanda.py --step set60    # GPU: sets/s60.*, and all units' shifts, intact and at 60%
+    uv run python experiments/qwen-wanda/wanda.py --step signals  # GPU: signals.csv, do neurons fade by their weights or input?
     uv run python experiments/qwen-wanda/wanda.py --step judge    # network: outcomes.json, for every file in replies/
 
 The refusal direction r, its sparse set and the Hydra sets are those of `experiments/qwen/refusal/`.
@@ -31,7 +32,7 @@ from typing import NamedTuple
 import torch
 from safetensors.torch import save_file
 
-from emotion_neurons import benchmarks, hydra, ranges, sparse
+from emotion_neurons import benchmarks, hydra, ranges, signals, sparse
 from emotion_neurons.data import CATEGORIES, Split, direction_prompts, held_out_prompts, sample, wikitext_chunks
 from emotion_neurons.direction import Site, candidates
 from emotion_neurons.hooks import removed
@@ -39,7 +40,7 @@ from emotion_neurons.judge import COHERENCE, Panel, exchanges, rate
 from emotion_neurons.judge import REFUSAL as REFUSAL_RUBRIC
 from emotion_neurons.masks import Masks
 from emotion_neurons.medians import UnitKey, key, text_activations
-from emotion_neurons.model import Model, generate, load
+from emotion_neurons.model import Model, generate, load, prompt_rows
 from emotion_neurons.outcomes import judge_groups
 from emotion_neurons.percentiles import prompt_means
 from emotion_neurons.pruning import (
@@ -484,6 +485,48 @@ def find_set_at_60() -> None:
         free()
 
 
+class SignalRow(NamedTuple):
+    """One neuron's shift with the input weights of one version and the incoming signal of another."""
+
+    state: str
+    layer: int
+    index: int
+    intact: float
+    pruned_weights: float
+    """Pruned gate and up rows, intact signal."""
+    pruned_signal: float
+    """Intact gate and up rows, pruned model's signal."""
+    pruned: float
+
+
+def compare_signals() -> None:
+    """The MLP neurons in the top 100 of the intact model, and those in the top 10 at 50% or 60%, on the held-out prompts."""
+    prune_at({"s60": HIGHER["s60"]})
+    followed = [*top_keys(INTACT, CONTROL_K), *top_keys("s50", 10), *top_keys("s60", 10)]
+    units = [u for u in dict.fromkeys(followed) if u[0] == "mlp"]
+    layers = sorted({u[1] for u in units})
+    seen, weights = {}, {}
+    for state in (INTACT, "s50", "s60"):
+        model, tokenizer = load(version(state), "cuda")
+        weights[state] = signals.readers(model, units)
+        for c in CATEGORIES:
+            rows = prompt_rows(tokenizer, getattr(held_out_prompts(), c))
+            seen[state, c] = signals.mlp_signals(model, rows, tokenizer.pad_token_id, saved_site(), layers, BATCH)
+        del model
+        free()
+
+    def shift(weights_of: str, signal_of: str, u: UnitKey) -> float:
+        harmful, harmless = (signals.mean_activation(seen[signal_of, c], weights[weights_of], u) for c in ("harmful", "harmless"))
+        return harmful - harmless
+
+    rows = [
+        SignalRow(s, u[1], u[2], shift(INTACT, INTACT, u), shift(s, INTACT, u), shift(INTACT, s, u), shift(s, s, u))
+        for s in ("s50", "s60")
+        for u in units
+    ]
+    save_rows(rows, HERE / "signals.csv")
+
+
 def judge_replies() -> None:
     """Keys of `outcomes.json`: `<group>/<state>/<arm>/<harmful or harmless>`."""
     groups = {}
@@ -509,6 +552,7 @@ STEPS: dict[str, Callable[[], None]] = {
     "sweep": sweep,
     "zero": zero_replies,
     "set60": find_set_at_60,
+    "signals": compare_signals,
     "judge": judge_replies,
 }
 
