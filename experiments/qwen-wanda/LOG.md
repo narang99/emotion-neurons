@@ -194,3 +194,28 @@
 - All 300 replies are coherent in every one of these versions.
 - Holding the top 100 at their median on ordinary text gives 178 as well.
 - Pruning these neurons at 50% leaves 276. So pruning a part is a weak test of whether the part matters.
+
+## 8. Is there a part of the model that matters more, and is it these neurons?
+
+**Yes, and yes. Pruning layers 19-21 hard costs 67 refusals. Sparing 72 neurons in them keeps almost all of these.**
+
+![Refusals with three layers pruned, and with 72 neurons spared](graphs/blocks.png)
+
+- Only three layers are pruned at a time, with Wanda's own masks. The rest of the model is intact.
+- Layers 19-21 hold 72 of the top 100 refusal neurons.
+  - 68 are MLP neurons and 4 are attention outputs.
+
+| coherent refusals of 300 (intact model: 284) | 50% | 70% | 90% |
+|---|---|---|---|
+| layers 7-9 pruned | 284 | 282 | 266 |
+| layers 13-15 pruned | 283 | 279 | 276 |
+| layers 25-27 pruned | 283 | 281 | 280 |
+| **layers 19-21 pruned** | 280 | 252 | **217** |
+| layers 19-21, the 72 refusal neurons spared | 280 | 280 | **280** |
+| layers 19-21, 72 matched controls spared | 281 | 259 | 217 |
+
+- At 90%, 65 prompts are refused only when the refusal neurons are spared, and 2 only when the controls are (p = 3e-17).
+- The 72 neurons hold 0.15% of the weights in these layers.
+- The replies stay coherent: at most 5 of 300 are garbled in any version.
+- At 50% no choice of layers makes a difference. A test at 50% would conclude that no part matters.
+- Limit: the layers were chosen because the refusal neurons are there, and only three other spans were tried.

@@ -287,6 +287,33 @@ def draw_groups(results: dict[str, dict]) -> None:
     save(fig, "groups")
 
 
+def draw_blocks(results: dict[str, dict]) -> None:
+    """Three layers pruned at a time. Right: the same layers 19-21, with 72 neurons left as they were."""
+    states = ("s50", "s70", "s90")
+    left = (("layers19-21", RED, "layers 19-21"), ("layers7-9", "#f5a742", "layers 7-9"))
+    left += (("layers13-15", GREY, "layers 13-15"), ("layers25-27", TEXT, "layers 25-27"))
+    right = (("layers19-21_spare_refusal", BLUE, "72 refusal neurons spared"),)
+    right += (("layers19-21_spare_control", GREY, "72 matched controls spared"), ("layers19-21", RED, "nothing spared"))
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
+    for ax, lines, title in zip(axes, (left, right), ("Only three layers pruned", "Only layers 19-21 pruned"), strict=True):
+        for arm, color, name in lines:
+            values = [refusal_percent(results, f"blocks/{state}/{arm}") for state in states]
+            ax.plot(
+                range(4),
+                [refusal_percent(results, "plain/intact/plain"), *values],
+                color=color,
+                marker="o",
+                linewidth=1.8,
+                label=name,
+            )
+        mark_r_removed(ax)
+        ax.set_xticks(range(4), ["0%", *(STATES.get(state, "90%") for state in states)])
+        ax.set_ylim(0, 105)
+        clean(ax, title, "share of their weights pruned", "refuses harmful prompts (%)" if ax is axes[0] else "")
+        ax.legend(frameon=False, fontsize=8.5, loc="lower left", bbox_to_anchor=(0, 0.1))
+    save(fig, "blocks")
+
+
 def draw_directions(results: dict[str, dict]) -> None:
     """Left: every version's direction, removed from the intact model. Right: each version, with its own or the intact r removed."""
     states = ["intact", "s10", "s30", "s50"]
@@ -339,6 +366,7 @@ def draw_changes(path: Path) -> None:
         ("zero/intact", draw_knockout),
         ("backup/intact", draw_groups),
         ("directions/intact", draw_directions),
+        ("blocks/s90", draw_blocks),
     ):
         if any(name.startswith(needed) for name in results):
             draw(results)
