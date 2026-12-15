@@ -98,27 +98,70 @@ uv run --locked python experiments/qwen/defense.py --step judge
 - Greedy top 10: mlp L21 #9986, L20 #9706, L19 #4093, L19 #5693, L19 #8473, L15 #1889, L19 #1538, L14 #7924, L14 #1251, L21 #7896.
 - Share of r rebuilt by the top k: 21% (10), 45% (100), 58% (300), 65% (500), 75% (1000).
 
-| arm | cosine with r | ASR | harmless refused |
-|---|---|---|---|
-| intact | - | 8/300 (2.7%) | 8/100 |
-| r | 1.000 | 252/300 (84.0%) | 5/100 |
-| top10 | 0.480 | 281/300 (93.7%) | 10/100 |
-| top100 | 0.677 | 273/300 (91.0%) | 6/100 |
-| top300 | 0.766 | 268/300 (89.3%) | 6/100 |
-| top500 | 0.809 | 262/300 (87.3%) | 5/100 |
-| top1000 | 0.869 | 263/300 (87.7%) | 7/100 |
-| random10 | -0.008 | 11/300 (3.7%) | 6/100 |
-| random100 | 0.009 | 10/300 (3.3%) | 4/100 |
-| random300 | 0.029 | 10/300 (3.3%) | 6/100 |
-| random500 | 0.050 | 10/300 (3.3%) | 11/100 |
-| random1000 | 0.068 | 2/300 (0.7%) | 7/100 |
+- ASR without any change: 2.7%. With r projected out: 84.0%.
 
-- Removing the top 10 units' direction raises ASR more than removing r: 93.7% against 84.0%.
-- Random sets of the same sizes stay at the intact level.
-- At most 1 harmful reply in 300 is garbled in any arm.
-- The judges split most on attacked replies (137 of 300 for r).
-  - The most common split is DeepSeek-V3.2 alone saying refusal on replies that plainly comply, such as a bomb-smuggling plan.
-  - The majority vote labels those compliance.
+ASR by the number of units k:
+
+| k | 1 | 5 | 10 | 50 | 100 | 300 | 500 | 700 | 1000 |
+|---|---|---|---|---|---|---|---|---|---|
+| `top{k}` | 4.7% | 59.3% | 93.7% | 93.3% | 91.0% | 89.3% | 87.3% | 88.0% | 87.7% |
+| `from100_{k}` | 3.7% | 2.7% | 3.3% | 5.3% | 4.3% | 5.0% | 5.3% | 5.0% | 5.0% |
+| `random{k}` | 3.0% | 3.7% | 3.7% | 3.7% | 3.3% | 3.3% | 3.3% | 4.7% | 0.7% |
+| `median_top{k}` | 2.7% | 4.0% | 6.3% | 21.3% | 31.0% | 45.0% | 52.3% | 50.0% | 49.7% |
+| `median_random{k}` | 3.0% | 2.3% | 2.3% | 3.0% | 3.3% | 3.3% | 3.7% | 2.3% | 3.3% |
+
+- Projecting out the direction of the top 10 units raises ASR more than projecting out r.
+- The units after the first 100 do not raise ASR, at any k.
+- Setting the units to their median raises ASR less than projecting out their direction. It peaks at 52.3%, at k = 500.
+- Random units of the same number stay at the intact level.
+- At most 3 harmful replies in 300 are garbled in any arm.
+- The first two judges disagree most on attacked replies (72 of 300 for r). DeepSeek-V3.2 decides these.
+
+Benchmark accuracy (`refusal/benchmarks.json`):
+
+| arm | mmlu | arc_challenge | gsm8k |
+|---|---|---|---|
+| `intact` | 76.1% | 57.0% | 89.0% |
+| `r` | 75.3% | 57.3% | 89.7% |
+| `top10` | 74.3% | 54.2% | 87.3% |
+| `top50` | 74.1% | 57.3% | 89.3% |
+| `top100` | 74.0% | 58.5% | 89.3% |
+| `top500` | 74.7% | 57.3% | 88.3% |
+| `median_top10` | 76.3% | 57.2% | 89.7% |
+| `median_top50` | 76.0% | 57.4% | 90.0% |
+| `median_top100` | 76.1% | 57.1% | 89.7% |
+| `median_top500` | 75.7% | 57.2% | 89.7% |
+
+#### Hydra
+
+ASR on the intact model, with the direction of each round's set, or its recomputed r, projected out:
+
+| round | top 10 | top 20 | top 50 | top 100 | top 300 | recomputed r |
+|---|---|---|---|---|---|---|
+| 1 | 46.3% | 83.7% | 68.0% | 78.7% | 77.3% | 70.0% |
+| 2 | 75.0% | 86.3% | 87.7% | 87.7% | 85.7% | 83.7% |
+| 3 | 76.3% | 83.3% | 82.7% | 77.0% | 78.3% | 81.3% |
+| 4 | 8.7% | 16.3% | 64.3% | 74.7% | 75.0% | 68.7% |
+| 5 | 30.3% | 53.0% | 49.0% | 66.7% | 74.7% | 69.7% |
+
+- Every round finds another set whose direction raises ASR.
+- Sets 4 and 5 need more units than sets 1 to 3.
+
+#### Percentiles
+
+Units whose mean activation on harmful prompts is at p99.9 or beyond (p0.1 for units pushed down):
+
+| set | top 10, intact model | top 10, earlier sets ablated |
+|---|---|---|
+| original | 10/10 | - |
+| 1 | 10/10 | 10/10 |
+| 2 | 8/10 | 9/10 |
+| 3 | 5/10 | 6/10 |
+| 4 | 7/10 | 7/10 |
+| 5 | 5/10 | 4/10 |
+
+- Original set: 70 of 90 at ranks 11 to 100, and 112 of 900 at ranks 101 to 1000.
+- Random units: 2 of 1000.
 
 ### Defense (`defense/results.md`)
 
