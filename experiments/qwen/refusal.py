@@ -1,7 +1,7 @@
 """Qwen3-8B: the refusal direction, the sparse set of units behind it, and the ASR of removing each. GPU, then network.
 
     uv run python experiments/qwen/refusal.py                 # every step
-    uv run python experiments/qwen/refusal.py --step judge    # one step: direction, sparse, medians, generate, benchmarks or judge
+    uv run python experiments/qwen/refusal.py --step judge    # one step: direction, sparse, medians, hydra, generate, benchmarks or judge
 
 For another model, copy this file and change `MODEL` and `OUT`.
 """

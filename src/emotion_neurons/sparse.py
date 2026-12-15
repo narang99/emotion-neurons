@@ -17,6 +17,8 @@
 
 import csv
 import gc
+from collections.abc import Callable
+from contextlib import AbstractContextManager, nullcontext
 from dataclasses import dataclass
 from functools import partial
 from pathlib import Path
@@ -25,7 +27,7 @@ from typing import Literal, NamedTuple, Self
 import torch
 from jaxtyping import Float, Int
 from torch import Tensor, nn
-from transformers import PreTrainedModel
+from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
 from .batching import at_from_end, batches
 from .data import Split
@@ -200,17 +202,27 @@ def units_in(rows: list[dict[str, str]], order: str) -> list[Unit]:
 
 @torch.no_grad()
 def rank(
-    model_cfg: Model, device: str, train: Split, site: Site, steps: int, seed: int, keep: int, batch_size: int
+    model_cfg: Model,
+    device: str,
+    train: Split,
+    site: Site,
+    steps: int,
+    seed: int,
+    keep: int,
+    batch_size: int,
+    changed: Callable[[PreTrainedModel, PreTrainedTokenizerBase], AbstractContextManager] = lambda *_: nullcontext(),
 ) -> tuple[Ranking, Float[Tensor, " d_model"]]:
     """Greedy and random orders of the pool, and the direction read at the site (r, recomputed).
 
     The pool is one flat axis only inside this function (`flat_parts`); the orders come back as named units.
     The random order keeps its first `keep` units.
+    `changed` alters the model while activations are read, e.g. with some units ablated.
     """
     model, tokenizer = load(model_cfg, device)
     pad_id = tokenizer.pad_token_id
-    harmful_resid, harmful_acts = capture(model, prompt_rows(tokenizer, train.harmful), pad_id, site, batch_size)
-    harmless_resid, harmless_acts = capture(model, prompt_rows(tokenizer, train.harmless), pad_id, site, batch_size)
+    with changed(model, tokenizer):
+        harmful_resid, harmful_acts = capture(model, prompt_rows(tokenizer, train.harmful), pad_id, site, batch_size)
+        harmless_resid, harmless_acts = capture(model, prompt_rows(tokenizer, train.harmless), pad_id, site, batch_size)
     W = {kind: writer_weights(model, kind, site.layer) for kind in KINDS}
     del model
     gc.collect()

@@ -5,6 +5,7 @@ import torch
 from safetensors.torch import save_file
 
 from emotion_neurons import refusal
+from emotion_neurons.hydra import HydraConfig
 from emotion_neurons.model import Model
 from emotion_neurons.refusal import Arm, RefusalConfig
 from emotion_neurons.sparse import Ranking, Unit
@@ -50,7 +51,7 @@ def test_generate_orders_arms_by_config_and_drops_stale_ones(tmp_path, monkeypat
 
 
 def test_from100_arms_sum_the_greedy_units_after_the_first_100(tmp_path, monkeypatch):
-    cfg = config(tmp_path).model_copy(update={"ks": [2]})
+    cfg = config(tmp_path).model_copy(update={"ks": [2], "hydra": HydraConfig(rounds=0)})
     units = [Unit("mlp", 0, i, 1.0) for i in range(103)]
     save_file({"direction": torch.ones(4)}, str(tmp_path / "direction.safetensors"))
     summed = []

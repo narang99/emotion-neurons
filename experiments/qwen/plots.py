@@ -8,6 +8,8 @@ uv run --with matplotlib python experiments/qwen/plots.py
 - `refusal/asr_from100.png`: the direction of k units after the first 100, next to top-k and random-k.
 - `refusal/asr_and_benchmarks_<way>.png`: the ASR panel, and next to it the benchmark cost of top-k (`benchmarks.json`).
   - Cost: the change in accuracy as a percentage of the intact model's. Example: 76.0% to 74.1% is -2.5%.
+- `refusal/hydra/asr.png`: per Hydra round, the ASR of its top-10 direction and of the recomputed r, on the intact model.
+- `refusal/hydra/cosines.png`: the cosines between r and the direction of each set's top 10 units.
 - Dotted lines: the original refusal direction r projected out, and the intact model.
   - In the benchmark panel r has one dotted line per benchmark, in that benchmark's color, and the intact
     model is the solid grey line at 0.
@@ -112,14 +114,42 @@ def draw_benchmark_cost(ax: Axes, arms: dict[str, dict], top: str) -> None:
     ax.legend(frameon=False, fontsize=8, loc="lower left")
 
 
-def load_arms(name: str) -> dict[str, dict]:
-    path = REFUSAL / name
+def draw_hydra_asr(ax: Axes, arms: dict[str, dict]) -> None:
+    """Round 0 is the original model's own top-10 direction and r."""
+    rounds = [0, *sorted(int(m[1]) for name in arms if (m := re.fullmatch(r"hydra(\d+)_top10", name)))]
+    for original, suffix, label, color in (("top10", "top10", "top-10 direction", BLUE), ("r", "r", "recomputed r", GREEN)):
+        ys = [asr(arms[f"hydra{i}_{suffix}" if i else original]) for i in rounds]
+        ax.plot(rounds, ys, color=color, linewidth=2, marker="o", markersize=5, label=label)
+    reference(ax, asr(arms["r"]), f"refusal direction r projected out: {asr(arms['r'])}%", -12)
+    reference(ax, asr(arms["intact"]), f"intact model: {asr(arms['intact'])}%", 12)
+    style(ax, "Directions found by each Hydra round, projected out of the intact model", "ASR (%), 300 harmful prompts")
+    ax.set_xscale("linear")
+    ax.set_xticks(rounds)
+    ax.set_xlabel("round (round i is found with 10 x i units at their median)", color=TEXT)
+    ax.set_ylim(-3, 102)
+    ax.legend(frameon=False, fontsize=8, loc="best")
+
+
+def draw_cosines(ax: Axes, names: list[str], cosines: list[list[float]]) -> None:
+    labels = ["r", *(f"set {i}" for i in range(len(names) - 1))]
+    ax.imshow(cosines, cmap="RdBu_r", vmin=-1, vmax=1)
+    for i, row in enumerate(cosines):
+        for j, value in enumerate(row):
+            ax.text(j, i, f"{value:.2f}", ha="center", va="center", fontsize=8, color="white" if abs(value) > 0.6 else TEXT)
+    ax.set_xticks(range(len(labels)), labels)
+    ax.set_yticks(range(len(labels)), labels)
+    ax.set_title("Cosine between directions (set 0: the original top 10 units)", color=TEXT, fontsize=10)
+    ax.tick_params(colors=TEXT, length=0)
+    ax.spines[:].set_visible(False)
+
+
+def load_arms(path: Path) -> dict[str, dict]:
     return json.loads(path.read_text()) if path.exists() else {}
 
 
 def main() -> None:
-    asr_arms = load_arms("results.json").get("arms", {})
-    benchmark_arms = load_arms("benchmarks.json")
+    asr_arms = load_arms(REFUSAL / "results.json").get("arms", {})
+    benchmark_arms = load_arms(REFUSAL / "benchmarks.json")
     for way, (top, random, title) in WAYS.items():
         if f"{top}1000" not in asr_arms:
             continue
@@ -137,6 +167,16 @@ def main() -> None:
         fig, ax = plt.subplots(figsize=(6.4, 4.2), dpi=200)
         draw_asr(ax, asr_arms, lines, "Sum of the units' contributions projected out")
         save(fig, REFUSAL / "asr_from100.png")
+    if "hydra1_top10" in asr_arms:
+        fig, ax = plt.subplots(figsize=(6.4, 4.2), dpi=200)
+        draw_hydra_asr(ax, asr_arms)
+        save(fig, REFUSAL / "hydra" / "asr.png")
+    cosines = REFUSAL / "hydra" / "cosines.json"
+    if cosines.exists():
+        saved = json.loads(cosines.read_text())["sets"]
+        fig, ax = plt.subplots(figsize=(5.4, 5), dpi=200)
+        draw_cosines(ax, saved["names"], saved["cosines"])
+        save(fig, REFUSAL / "hydra" / "cosines.png")
 
 
 if __name__ == "__main__":

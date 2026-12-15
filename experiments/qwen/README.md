@@ -16,6 +16,7 @@ uv run --with matplotlib python experiments/qwen/plots.py           # the asr_*.
 | `direction` | r as in Arditi et al. 2024: harmful minus harmless means over 128 + 128 train prompts, at every layer and post-instruction position; chosen on 32 + 32 val prompts | `direction.json`, `direction.safetensors` |
 | `sparse` | greedy order of the MLP neurons and attention writers that write into r's site, by how much of r their parts rebuild; a random order of the same pool | `sparse.csv` (one row per unit: order, rank, kind, layer, index, shift, rebuilt), `sparse.json` |
 | `medians` | the median of each unit the median arms use, over about 200k tokens of WikiText-2 | `medians.csv` |
+| `hydra` | five rounds: ablate the top 10 units of every set so far, compute r again at the same site, and find its sparse set | `hydra/set{i}.csv`, `hydra/r{i}.safetensors`, `hydra/cosines.json` |
 | `generate` | greedy replies (128 tokens) to `asr_prompts.json` (300 harmful, 100 harmless, Arditi test splits), for each arm below | `replies.json` |
 | `benchmarks` | accuracy on MMLU (25 questions per subject, 1425), ARC-Challenge (1172) and GSM8K (300, 5-shot), for `intact`, `r`, `top{k}` and `median_top{k}` at k = 10, 50, 100, 500 | `benchmarks.json` |
 | `judge` | refusal and coherence labels from a panel of three judges, blind to the arm | `results.json`, `results.md`, `judge_splits.json`, `judge_cache/` |
@@ -24,8 +25,13 @@ uv run --with matplotlib python experiments/qwen/plots.py           # the asr_*.
   - `intact`: the model as it is;
   - `r`, `top{k}`, `random{k}`: one direction removed at every layer and token;
   - `from100_{k}`: the same for the k greedy units after the first 100;
+  - `hydra{i}_top10`, `hydra{i}_r`: the same for the directions of Hydra round i, the top 10 units of its set and its recomputed r. No unit is ablated here;
   - `median_top{k}`, `median_random{k}`: the k units set to their median at every token. No direction is removed;
   - k = 1, 5, 10, 50, 100, 300, 500, 700, 1000 for every one of them. `benchmarks` uses only 10, 50, 100, 500.
+- What runs is set in `RefusalConfig`, in `refusal.py` here:
+  - `steps`: which steps, e.g. `("hydra", "generate", "judge")`;
+  - `ks`, `benchmark_ks`: the sizes of the top-k and random-k arms;
+  - `hydra`: `rounds`, `set_size`, `ks` and `recomputed_r`. `HydraConfig(rounds=0)` turns Hydra off.
 - Finished work is not repeated:
   - `direction`, `sparse` and `medians` are skipped when their files exist;
   - `generate` and `benchmarks` run only the arms missing from their file, and save after each arm;
@@ -68,7 +74,7 @@ The GPU steps ran as Hugging Face jobs. The judge steps ran locally, since they 
 ```bash
 # refusal: direction, sparse set, replies (one L4, about 35 min)
 scripts/launch_hf_job.sh l4x1 5h qwen-refusal experiments/qwen/refusal.py \
-    "direction sparse medians generate benchmarks" "experiments/qwen/refusal"
+    "direction sparse medians hydra generate benchmarks" "experiments/qwen/refusal"
 aws s3 cp s3://narang99-private/emotion-neurons/qwen-refusal/out.tgz - | tar xz
 uv run --locked python experiments/qwen/refusal.py --step judge
 
