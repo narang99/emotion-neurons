@@ -1,7 +1,7 @@
 """Llama 3.1 8B Instruct: how many units make up the refusal direction, their median ablation, and two Hydra rounds.
 
     uv run python experiments/llama/refusal.py                 # every step
-    uv run python experiments/llama/refusal.py --step judge    # one step: direction, sparse, medians, hydra, generate or judge
+    uv run python experiments/llama/refusal.py --step judge    # one step: direction, sparse, medians, hydra, percentiles, generate or judge
 
 The same pipeline and ASR prompts as `experiments/qwen/refusal.py`, with fewer arms.
 """
@@ -25,7 +25,7 @@ CONFIG = RefusalConfig(
     median_ks=[10, 100, 300, 1000],
     median_random_ks=[1000],
     hydra=HydraConfig(rounds=2, ks=[1, 10, 100]),
-    steps=("direction", "sparse", "medians", "hydra", "generate", "judge"),
+    steps=("direction", "sparse", "medians", "hydra", "percentiles", "generate", "judge"),
 )
 
 if __name__ == "__main__":

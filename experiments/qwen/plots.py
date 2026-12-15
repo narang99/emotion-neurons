@@ -213,7 +213,10 @@ def draw_depths(ax: Axes, rows: list[dict[str, str]]) -> None:
     ax.legend(frameon=False, fontsize=8, loc="lower left", markerscale=2)
 
 
-SET_NAMES = {"set0": "original", **{f"set{i}": f"set {i}" for i in range(1, 6)}, "random": "random\n(1000)"}
+def set_names(rows: list[dict[str, str]]) -> dict[str, str]:
+    """The label of every set in the rows, with the random units last."""
+    hydra = sorted({r["set"] for r in rows} - {"set0", "random"})
+    return {"set0": "original", **{name: name.replace("set", "set ") for name in hydra}, "random": "random\n(1000)"}
 
 
 def extreme_share(rows: list[dict[str, str]], column: str) -> float:
@@ -223,21 +226,22 @@ def extreme_share(rows: list[dict[str, str]], column: str) -> float:
 
 def draw_extreme_share(ax: Axes, rows: list[dict[str, str]], k: int) -> None:
     """Each set's first k units, and every random unit. Hydra sets are also read with the earlier sets ablated."""
-    units = {n: [r for r in rows if r["set"] == n and (n == "random" or int(r["rank"]) <= k)] for n in SET_NAMES}
+    names = set_names(rows)
+    units = {n: [r for r in rows if r["set"] == n and (n == "random" or int(r["rank"]) <= k)] for n in names}
     for side, column, label, color in (
         (-1, "harmful", "intact model", BLUE),
         (1, "found_harmful", "earlier sets ablated", GREEN),
     ):
         bars = [
             (x + 0.21 * side * name.startswith("set") * (name != "set0"), extreme_share(units[name], column))
-            for x, name in enumerate(SET_NAMES)
+            for x, name in enumerate(names)
             if column == "harmful" or name not in ("set0", "random")
         ]
         drawn = ax.bar(*zip(*bars, strict=True), 0.4, color=color, label=label)
         ax.bar_label(
             drawn, [f"{y:.0f}%" if y >= 1 or y == 0 else f"{y:.1f}%" for _, y in bars], fontsize=7, color=TEXT, padding=2
         )
-    ax.set_xticks(range(len(SET_NAMES)), list(SET_NAMES.values()), fontsize=9)
+    ax.set_xticks(range(len(names)), list(names.values()), fontsize=9)
     ax.set_title(f"Top {k} units of each set at p99.9 or beyond, on harmful prompts", color=TEXT, fontsize=10)
     ax.set_ylabel("share of units (%)", color=TEXT)
     ax.set_ylim(0, 119)
