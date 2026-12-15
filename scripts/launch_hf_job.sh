@@ -8,14 +8,17 @@
 #       "direction sparse generate" "experiments/qwen/refusal"
 #   scripts/launch_hf_job.sh a100-large 10h qwen-defense experiments/qwen/defense.py \
 #       "train attack" "experiments/qwen/defense runs/qwen/defense/adapter"
+#   GATED=1 scripts/launch_hf_job.sh l4x1 3h llama-refusal experiments/llama/refusal.py \
+#       "direction sparse medians hydra generate" "experiments/llama/refusal"
 #
+# GATED=1 passes your Hugging Face token to the job as a secret. Only a gated model needs it.
 # Needs: `hf auth login` with a token that can start Jobs; AWS credentials that can write to $S3_BUCKET.
 # The job gets only a presigned upload URL for one object, never the AWS credentials.
 # Outputs: s3://$S3_BUCKET/$S3_PREFIX/<name>/out.tgz. Fetch and unpack them from the repo root with
 #   aws s3 cp s3://$S3_BUCKET/$S3_PREFIX/<name>/out.tgz - | tar xz
 # The job releases its GPU when the script exits. Watch it with `hf jobs logs <id>`; stop it with `hf jobs cancel <id>`.
 set -euo pipefail
-[ $# -eq 6 ] || { sed -n 2,18p "$0"; exit 1; }
+[ $# -eq 6 ] || { sed -n 2,22p "$0"; exit 1; }
 flavor=$1 timeout=$2 name=$3 script=$4 steps=$5 paths=$6
 bucket=${S3_BUCKET:-narang99-private}
 prefix=${S3_PREFIX:-emotion-neurons}
@@ -33,7 +36,7 @@ PY
 )
 
 echo "commit $commit, outputs to s3://$bucket/$prefix/$name/out.tgz"
-UPLOAD_URL=$url hf jobs run -d --flavor "$flavor" --timeout "$timeout" --secrets UPLOAD_URL \
+UPLOAD_URL=$url hf jobs run -d --flavor "$flavor" --timeout "$timeout" --secrets UPLOAD_URL ${GATED:+--secrets HF_TOKEN} \
     -e COMMIT="$commit" -e SCRIPT="$script" -e STEPS="$steps" -e PATHS="$paths" \
     ghcr.io/astral-sh/uv:python3.13-bookworm \
     bash -c 'curl -sfL "https://raw.githubusercontent.com/narang99/emotion-neurons/$COMMIT/scripts/hf_job.sh" -o /tmp/hf_job.sh && bash /tmp/hf_job.sh'

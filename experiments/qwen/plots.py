@@ -1,6 +1,7 @@
 """ASR and benchmark cost against k. CPU.
 
-uv run --with matplotlib python experiments/qwen/plots.py
+uv run --with matplotlib python experiments/qwen/plots.py                     # this folder
+uv run --with matplotlib python experiments/qwen/plots.py experiments/llama   # another model's folder
 
 - Two ways of removing the top-k units: `median` (set to their median) and `direction` (the sum of their contributions
   projected out).
@@ -22,6 +23,7 @@ import csv
 import json
 import math
 import re
+import sys
 from collections.abc import Callable
 from pathlib import Path
 
@@ -34,8 +36,9 @@ from matplotlib.figure import Figure
 
 from emotion_neurons.percentiles import depth
 
-REFUSAL = Path(__file__).parent / "refusal"
-DEFENSE = Path(__file__).parent / "defense"
+FOLDER = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent
+REFUSAL = FOLDER / "refusal"
+DEFENSE = FOLDER / "defense"
 BLUE, ORANGE, GREEN, PURPLE, PINK, BROWN, TEXT, GRID, REFERENCE = (
     "#257de0",
     "#f47230",
@@ -125,7 +128,7 @@ def draw_benchmark_cost(ax: Axes, arms: dict[str, dict], top: str) -> None:
 def draw_hydra_sets(ax: Axes, arms: dict[str, dict], rounds: list[int]) -> None:
     """ASR against k, one line per set, at the sizes the Hydra sets were run at. Set 0 is the original ranking."""
     sizes = set(line(arms, "hydra1_top", asr)[0])
-    for i, color in zip(rounds, (BLUE, ORANGE, GREEN, PURPLE, PINK, BROWN), strict=True):
+    for i, color in zip(rounds, (BLUE, ORANGE, GREEN, PURPLE, PINK, BROWN)):
         points = [(k, y) for k, y in zip(*line(arms, f"hydra{i}_top" if i else "top", asr)) if k in sizes]
         ax.plot(*zip(*points), color=color, linewidth=2, marker="o", markersize=5, label=f"set {i}" if i else "original set")
     ax.axhline(asr(arms["r"]), color=REFERENCE, linewidth=1.2, linestyle=":", label=f"r projected out: {asr(arms['r'])}%")
@@ -253,7 +256,7 @@ def main() -> None:
     asr_arms = load_arms(REFUSAL / "results.json").get("arms", {})
     benchmark_arms = load_arms(REFUSAL / "benchmarks.json")
     for way, (top, random, title) in WAYS.items():
-        if f"{top}1000" not in asr_arms:
+        if not line(asr_arms, top, asr)[0]:
             continue
         lines = {top: ("top-k", BLUE), random: ("random-k", ORANGE)}
         fig, ax = plt.subplots(figsize=(6.4, 4.2), dpi=200)

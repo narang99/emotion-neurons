@@ -44,7 +44,7 @@ from collections.abc import Callable
 from contextlib import AbstractContextManager, nullcontext
 from functools import partial
 from pathlib import Path
-from typing import NamedTuple
+from typing import NamedTuple, Self
 
 import torch.nn.functional as F
 from pydantic import BaseModel
@@ -70,8 +70,6 @@ SKIPPED_RANKS = 100
 """How many of the first greedy units the `from100_{k}` arms leave out."""
 ORDER_NAMES = {"greedy": "top", "random": "random"}
 """Each order's name in an arm, e.g. `top10` and `median_random10`."""
-ASR_ONLY = ("random", "median_random", f"from{SKIPPED_RANKS}_")
-"""Name prefixes of the arms that are not benchmarked."""
 
 
 class RefusalConfig(BaseModel):
@@ -82,7 +80,12 @@ class RefusalConfig(BaseModel):
     refusal_tokens: list[str] = ["I", "As"]
     max_kl: float = 0.1
     ks: list[int] = [1, 5, 10, 50, 100, 300, 500, 700, 1000]
-    """Unit counts of every top-k and random-k arm, for both kinds of removal."""
+    """Unit counts of the `top{k}` arms, and of every family below that has no list of its own."""
+    random_ks: list[int] | None = None
+    from100_ks: list[int] | None = None
+    """An empty list turns a family off."""
+    median_ks: list[int] | None = None
+    median_random_ks: list[int] | None = None
     median_chunks: int = 800
     """WikiText-2 chunks of 256 tokens the medians are read on, about 200k tokens."""
     greedy_steps: int = 3000
@@ -102,6 +105,25 @@ class RefusalConfig(BaseModel):
     """The same for each Hydra set."""
     steps: tuple[str, ...] = STEPS
     """The steps a run without `--step` goes through."""
+
+    def sizes(self, family: str) -> list[int]:
+        """The unit counts of one arm family, e.g. `sizes("median_top")`."""
+        own = {
+            "random": self.random_ks,
+            f"from{SKIPPED_RANKS}_": self.from100_ks,
+            "median_top": self.median_ks,
+            "median_random": self.median_random_ks,
+        }.get(family)
+        return self.ks if own is None else own
+
+    def largest(self, *families: str) -> int:
+        """The most units any of the families uses. 0 when all are off."""
+        return max((k for family in families for k in self.sizes(family)), default=0)
+
+    def only_top(self, ks: list[int]) -> Self:
+        """The same experiment with only `intact`, `r`, `top{k}` and `median_top{k}`, at these sizes."""
+        off = {"random_ks": [], "from100_ks": [], "median_random_ks": [], "hydra": HydraConfig(rounds=0)}
+        return self.model_copy(update={"ks": ks, "median_ks": ks, **off})
 
 
 def find_direction(cfg: RefusalConfig, device: str) -> None:
@@ -129,7 +151,7 @@ def find_sparse_set(cfg: RefusalConfig, device: str) -> None:
         site=site,
         steps=cfg.greedy_steps,
         seed=cfg.random_seed,
-        keep=max(cfg.ks),
+        keep=cfg.largest("random", "median_random"),
         batch_size=cfg.read_batch_size,
     )
     r = load_direction(cfg.out_dir / "direction.safetensors")
@@ -145,7 +167,7 @@ def find_sparse_set(cfg: RefusalConfig, device: str) -> None:
 def find_medians(cfg: RefusalConfig, device: str) -> None:
     model, tokenizer = load(cfg.model, device)
     ranking = sparse.Ranking.load(cfg.out_dir / "sparse.csv")
-    units = [u for order in sparse.ORDERS for u in ranking.top(order, max(cfg.ks))]
+    units = [u for order, name in ORDER_NAMES.items() for u in ranking.top(order, cfg.largest(f"median_{name}"))]
     rows = sample(wikitext_chunks(tokenizer), cfg.median_chunks, cfg.random_seed)
     medians = unit_medians(model, units, rows, tokenizer.pad_token_id, cfg.read_batch_size)
     save_medians(medians, cfg.out_dir / "medians.csv")
@@ -213,9 +235,9 @@ def direction_arms(cfg: RefusalConfig, model, ranking: sparse.Ranking) -> dict[s
     r = load_direction(cfg.out_dir / "direction.safetensors")
     vectors = {"r": r}
     for order, name in ORDER_NAMES.items():
-        for k in cfg.ks:
+        for k in cfg.sizes(name):
             vectors[f"{name}{k}"] = sparse.summed_write(model, ranking.top(order, k))
-    for k in cfg.ks:
+    for k in cfg.sizes(f"from{SKIPPED_RANKS}_"):
         vectors[f"from{SKIPPED_RANKS}_{k}"] = sparse.summed_write(model, ranking.top("greedy", SKIPPED_RANKS + k)[SKIPPED_RANKS:])
     vectors |= hydra.directions(model, cfg.out_dir, cfg.hydra)
     return {arm: Arm(float(F.cosine_similarity(v, r, dim=0)), partial(removed, model, v)) for arm, v in vectors.items()}
@@ -226,7 +248,7 @@ def median_arms(cfg: RefusalConfig, model, ranking: sparse.Ranking) -> dict[str,
     return {
         f"median_{name}{k}": Arm(None, partial(set_to_median, model, ranking.top(order, k), medians))
         for order, name in ORDER_NAMES.items()
-        for k in cfg.ks
+        for k in cfg.sizes(f"median_{name}")
     }
 
 
@@ -271,8 +293,7 @@ def generate_replies(cfg: RefusalConfig, device: str, force: bool) -> None:
 def run_benchmarks(cfg: RefusalConfig, device: str, force: bool) -> None:
     model, tokenizer = load(cfg.model, device)
     items = benchmarks.load_items()
-    built = build_arms(cfg.model_copy(update={"ks": cfg.benchmark_ks, "hydra": HydraConfig(rounds=0)}), model)
-    arms = {name: arm for name, arm in built.items() if not name.startswith(ASR_ONLY)}
+    arms = build_arms(cfg.only_top(cfg.benchmark_ks), model)
 
     def accuracies(_arm: Arm) -> dict:
         scores = benchmarks.score(model, tokenizer, items, cfg.benchmark_batch_size)

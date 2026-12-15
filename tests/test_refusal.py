@@ -59,3 +59,16 @@ def test_from100_arms_sum_the_greedy_units_after_the_first_100(tmp_path, monkeyp
     arms = refusal.direction_arms(cfg, None, Ranking(greedy=units, rebuilt=[1.0] * 103, random=units))
     assert list(arms) == ["r", "top2", "random2", "from100_2"]
     assert summed[-1] == [100, 101]
+
+
+def test_each_arm_family_can_have_its_own_sizes(tmp_path, monkeypatch):
+    sizes = {"ks": [1, 3], "random_ks": [2], "from100_ks": [], "median_ks": [4], "median_random_ks": []}
+    cfg = config(tmp_path).model_copy(update={**sizes, "hydra": HydraConfig(rounds=0)})
+    units = [Unit("mlp", 0, i, 1.0) for i in range(4)]
+    Ranking(greedy=units, rebuilt=[1.0] * 4, random=units[:2]).save(tmp_path / "sparse.csv")
+    save_file({"direction": torch.ones(4)}, str(tmp_path / "direction.safetensors"))
+    (tmp_path / "medians.csv").write_text("kind,layer,index,median\n")
+    monkeypatch.setattr(refusal.sparse, "summed_write", lambda *_: torch.ones(4))
+    assert list(refusal.build_arms(cfg, None)) == ["intact", "r", "top1", "top3", "random2", "median_top4"]
+    assert list(refusal.build_arms(cfg.only_top([2]), None)) == ["intact", "r", "top2", "median_top2"]
+    assert cfg.largest("random", "median_random") == 2
