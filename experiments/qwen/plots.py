@@ -87,10 +87,10 @@ def draw_asr(ax: Axes, arms: dict[str, dict], lines: Lines, title: str) -> None:
     for prefix, (label, color) in lines.items():
         ax.plot(*line(arms, prefix, asr), color=color, linewidth=2, marker="o", markersize=5, label=label)
     reference(ax, asr(arms["r"]), f"refusal direction r projected out: {asr(arms['r'])}%", -12)
-    reference(ax, asr(arms["intact"]), f"intact model: {asr(arms['intact'])}%", 8)
+    reference(ax, asr(arms["intact"]), f"intact model: {asr(arms['intact'])}%", 12)
     style(ax, title, f"ASR (%), {arms['intact']['harmful']['compliance']['n']} harmful prompts")
     ax.set_ylim(-3, 102)
-    ax.legend(frameon=False, fontsize=8, loc="center right")
+    ax.legend(frameon=False, fontsize=8, loc="best")
 
 
 def percent_change(arm: dict, intact: dict, benchmark: str) -> float:
