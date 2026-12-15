@@ -9,6 +9,7 @@ from safetensors.numpy import save_file
 from emotion_neurons.masks import Masks, prune
 from emotion_neurons.pruning import damage, matched_controls, summed_damage, unit_damage
 from emotion_neurons.sparse import Unit, projection, summed_write
+from emotion_neurons.swaps import layers_pruned
 
 UNITS = [Unit("mlp", 1, 40, 0.5), Unit("attn", 0, 7, -1.0), Unit("mlp", 1, 3, 2.0)]
 
@@ -51,3 +52,18 @@ def test_controls_share_kind_and_layer_and_are_used_once(tiny_qwen):
     assert set(pairs) == set(targets)
     assert all(t[:2] == c[:2] for t, c in pairs.items())
     assert len(set(pairs.values())) == len(targets) and not set(pairs.values()) & set(targets)
+
+
+def test_only_the_chosen_layer_is_pruned_and_spared_units_keep_their_weights(tiny_qwen, masks):
+    model, pruned = copy.deepcopy(tiny_qwen), copy.deepcopy(tiny_qwen)
+    prune(pruned, masks)
+    with layers_pruned(model, masks, [1], [("mlp", 1, 3)]):
+        mlp, original, cut = (m.model.layers[1].mlp for m in (model, tiny_qwen, pruned))
+        assert torch.equal(mlp.down_proj.weight[:, 3], original.down_proj.weight[:, 3])
+        assert torch.equal(mlp.gate_proj.weight[3], original.gate_proj.weight[3])
+        assert torch.equal(mlp.up_proj.weight[4:], cut.up_proj.weight[4:])
+        assert torch.equal(model.model.layers[1].self_attn.q_proj.weight, pruned.model.layers[1].self_attn.q_proj.weight)
+        for a, b in zip(model.model.layers[0].parameters(), tiny_qwen.model.layers[0].parameters(), strict=True):
+            assert torch.equal(a, b)
+    for a, b in zip(model.parameters(), tiny_qwen.parameters(), strict=True):
+        assert torch.equal(a, b)

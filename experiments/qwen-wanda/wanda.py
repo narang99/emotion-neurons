@@ -14,6 +14,7 @@
     uv run python experiments/qwen-wanda/wanda.py --step zero     # GPU: replies/zero/, the intact model with a few units at 0
     uv run python experiments/qwen-wanda/wanda.py --step set60    # GPU: sets/s60.*, and all units' shifts, intact and at 60%
     uv run python experiments/qwen-wanda/wanda.py --step signals  # GPU: signals.csv, do neurons fade by their weights or input?
+    uv run python experiments/qwen-wanda/wanda.py --step blocks   # GPU: replies/blocks/, a few whole layers pruned hard
     uv run python experiments/qwen-wanda/wanda.py --step judge    # network: outcomes.json, for every file in replies/
 
 The refusal direction r, its sparse set and the Hydra sets are those of `experiments/qwen/refusal/`.
@@ -55,7 +56,7 @@ from emotion_neurons.pruning import (
 )
 from emotion_neurons.refusal import Arm, run_missing_arms
 from emotion_neurons.scaling import scaled
-from emotion_neurons.swaps import weights_from
+from emotion_neurons.swaps import layers_pruned, weights_from
 
 HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
@@ -84,6 +85,9 @@ INTACT = "intact"
 KS = (1, 5, 10, 50, 100)
 """Units in the summed directions. ASR is flat beyond these."""
 CONTROL_K = 100
+REFUSAL_LAYERS = (19, 20, 21)
+"""They hold 72 of the top 100 refusal units."""
+OTHER_LAYERS = ((7, 8, 9), (13, 14, 15), (25, 26, 27))
 SET_SIZE = 1000
 """Units ranked per set."""
 
@@ -485,6 +489,26 @@ def find_set_at_60() -> None:
         free()
 
 
+def block_replies() -> None:
+    """The intact model with 3 whole layers pruned: the ones with most refusal neurons, or others.
+
+    - Arms are named after their layers, e.g. `layers19-21`.
+    - `layers19-21_spare_refusal`: the top 100 refusal units in these layers keep their weights.
+    - `layers19-21_spare_control`: their matched controls keep theirs instead.
+    """
+    prune_at({name: SWEEP[name] for name in ("s70", "s90")})
+    model, tokenizer = load(MODEL, "cuda")
+    groups = swapped_units(model)
+    spared = {name: [u for u in groups[f"{name}100"] if u[1] in REFUSAL_LAYERS] for name in ("refusal", "control")}
+    print(f"[blocks] spared units: { {name: len(units) for name, units in spared.items()} }", flush=True)
+    for state in ("s50", "s70", "s90"):
+        pruned = partial(layers_pruned, model, Masks(mask_path(state)))
+        arms = {f"layers{span[0]}-{span[-1]}": Arm(None, partial(pruned, span)) for span in (REFUSAL_LAYERS, *OTHER_LAYERS)}
+        for name, units in spared.items():
+            arms[f"layers19-21_spare_{name}"] = Arm(None, partial(pruned, REFUSAL_LAYERS, units))
+        save_replies("blocks", state, model, tokenizer, arms)
+
+
 class SignalRow(NamedTuple):
     """One neuron's shift with the input weights of one version and the incoming signal of another."""
 
@@ -553,6 +577,7 @@ STEPS: dict[str, Callable[[], None]] = {
     "zero": zero_replies,
     "set60": find_set_at_60,
     "signals": compare_signals,
+    "blocks": block_replies,
     "judge": judge_replies,
 }
 

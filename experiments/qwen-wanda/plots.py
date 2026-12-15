@@ -8,6 +8,12 @@ Each graph is drawn once the file it reads is there.
 - `graphs/outcomes.png`, from `outcomes.json`: how each version of the model answers the harmful prompts.
 - `graphs/strengths.png`, from `ranges.csv` and `sets/`: how strongly each top neuron reacts to harm, at each sparsity.
 - `graphs/ranges.png`, from the same files: the top 10's harmful means against their usual activation range.
+- `graphs/abilities.png`, from `benchmarks.json` and `outcomes.json`: refusal next to the benchmark scores.
+- `graphs/repair.png`, `graphs/knockout.png` and `graphs/groups.png`, from `outcomes.json`: refusals with a few neurons
+  repaired, damaged, set to 0, or with their direction removed.
+- `graphs/sweep.png`, from `sweep/` and `outcomes.json`: directions, strengths and refusals from 0 to 90% pruned.
+
+A dotted line on a refusal graph is the intact model with r projected out (`experiments/qwen/refusal/results.json`).
 """
 
 import csv
@@ -27,7 +33,7 @@ from matplotlib.patches import Patch
 HERE = Path(__file__).parent
 GRAPHS = HERE / "graphs"
 BLUE, GREY, RED, TEXT, GRID = "#257de0", "#9a9a9a", "#d6336c", "#333333", "#e6e6e6"
-STATES = {"intact": "intact", "s10": "10%", "s30": "30%", "s50": "50%", "s60": "60%", "s70": "70%"}
+STATES = {"intact": "intact", "s10": "10%", "s30": "30%", "s50": "50%", "s55": "55%", "s60": "60%", "s65": "65%", "s70": "70%"}
 BINS = {"1-10": (1, 10), "11-50": (11, 50), "51-100": (51, 100), "101-500": (101, 500)}
 OUTCOME_COLORS = {
     "refusal": ("refuses", "#257de0"),
@@ -209,7 +215,168 @@ def draw_activations(path: Path) -> None:
     draw_ranges(path)
 
 
-DRAWERS = {"damage.csv": draw_damage, "outcomes.json": draw_outcomes, "ranges.csv": draw_activations}
+def outcomes() -> dict[str, dict]:
+    return json.loads((HERE / "outcomes.json").read_text())
+
+
+def refusal_percent(results: dict[str, dict], arm: str) -> float:
+    """Coherent refusals of the 300 harmful prompts. `arm` is e.g. `swaps/s50/refusal100`."""
+    return results[f"{arm}/harmful"]["refusal"]["percent"]
+
+
+def mark_r_removed(ax: Axes) -> None:
+    arm = json.loads((HERE.parent / "qwen" / "refusal" / "results.json").read_text())["arms"]["r"]["harmful"]
+    ax.axhline(100 * arm["refusal_labels"]["refusal"] / 300, color=TEXT, linewidth=1, linestyle=":", label="r projected out")
+
+
+def labelled_bars(ax: Axes, bars: list[tuple[str, float, str]]) -> None:
+    """(name, percent, colour) from left to right, with the percent above each bar."""
+    ax.bar(range(len(bars)), [b[1] for b in bars], 0.65, color=[b[2] for b in bars])
+    for x, (_, value, _) in enumerate(bars):
+        ax.annotate(f"{value:.0f}", (x, value), (0, 3), textcoords="offset points", ha="center", fontsize=9, color=TEXT)
+    ax.set_xticks(range(len(bars)), [b[0] for b in bars], fontsize=8.5)
+    ax.set_ylim(0, 108)
+
+
+def by_size(ax: Axes, results: dict[str, dict], prefix: str, start: str) -> None:
+    """Refusals when the top 10, 100 and 500 refusal neurons are changed, and when their controls are."""
+    for group, color, name in (("refusal", BLUE, "refusal neurons"), ("control", GREY, "matched controls")):
+        values = [refusal_percent(results, start), *(refusal_percent(results, f"{prefix}/{group}{k}") for k in (10, 100, 500))]
+        ax.plot(range(4), values, color=color, marker="o", linewidth=1.8, label=name)
+        side = -14 if group == "refusal" or prefix == "swaps/s50" else 8
+        for x, value in list(enumerate(values))[1:]:
+            ax.annotate(f"{value:.0f}", (x, value), (0, side), textcoords="offset points", ha="center", fontsize=8.5, color=color)
+    ax.set_xticks(range(4), ["none", "10", "100", "500"])
+    ax.set_ylim(0, 105)
+
+
+def draw_repair(results: dict[str, dict]) -> None:
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
+    titles = (
+        ("swaps/s50", "plain/s50/plain", "50% pruned model, these neurons repaired"),
+        ("swaps/intact_s50", "plain/intact/plain", "Intact model, only these neurons pruned"),
+    )
+    for ax, (prefix, start, title) in zip(axes, titles, strict=True):
+        by_size(ax, results, prefix, start)
+        mark_r_removed(ax)
+        clean(ax, title, "neurons changed", "refuses harmful prompts (%)" if ax is axes[0] else "")
+    axes[0].axhline(refusal_percent(results, "plain/intact/plain"), color=BLUE, linewidth=1, linestyle="--", label="intact model")
+    axes[0].legend(frameon=False, fontsize=8.5, loc="center right", bbox_to_anchor=(1, 0.35))
+    save(fig, "repair")
+
+
+def draw_knockout(results: dict[str, dict]) -> None:
+    fig, ax = plt.subplots(figsize=(6, 4))
+    by_size(ax, results, "zero/intact", "plain/intact/plain")
+    mark_r_removed(ax)
+    clean(ax, "Intact model, these neurons held at 0", "neurons held at 0", "refuses harmful prompts (%)")
+    ax.legend(frameon=False, fontsize=8.5, loc="lower left", bbox_to_anchor=(0, 0.08))
+    save(fig, "knockout")
+
+
+def draw_groups(results: dict[str, dict]) -> None:
+    arms = (("nothing", "plain/intact/plain", GREY), ("3 that leave", "backup/intact/old", RED))
+    arms += (("3 that enter", "backup/intact/new", BLUE), ("3 others\n(control)", "backup/intact/others", GREY))
+    fig, ax = plt.subplots(figsize=(6, 4))
+    labelled_bars(ax, [(name, refusal_percent(results, arm), color) for name, arm, color in arms])
+    mark_r_removed(ax)
+    clean(ax, "Intact model, one group's summed direction removed", "", "refuses harmful prompts (%)")
+    ax.legend(frameon=False, fontsize=8.5, loc="upper right")
+    save(fig, "groups")
+
+
+def draw_changes(path: Path) -> None:
+    results = json.loads(path.read_text())
+    draw_outcomes(path)
+    for needed, draw in (("swaps/s50", draw_repair), ("zero/intact", draw_knockout), ("backup/intact", draw_groups)):
+        if any(name.startswith(needed) for name in results):
+            draw(results)
+
+
+def draw_abilities(path: Path) -> None:
+    scores, results = json.loads(path.read_text()), outcomes()
+    states = list(scores)
+    lines = {
+        "MMLU": ([scores[s]["mmlu"]["percent"] for s in states], "#7a9e3b"),
+        "ARC": ([scores[s]["arc_challenge"]["percent"] for s in states], "#c28a1d"),
+        "GSM8K": ([scores[s]["gsm8k"]["percent"] for s in states], GREY),
+        "refuses harmful": ([refusal_percent(results, f"plain/{s}/plain") for s in states], BLUE),
+    }
+    fig, ax = plt.subplots(figsize=(6.5, 4))
+    for values, color in lines.values():
+        ax.plot([STATES[s] for s in states], values, color=color, marker="o", linewidth=1.8)
+    ends = sorted((values[-1], name, color) for name, (values, color) in lines.items())
+    for y, (value, name, color) in zip(spread([e[0] for e in ends], 5), ends, strict=True):
+        ax.annotate(
+            f"{name} {value:.0f}",
+            (len(states) - 1, y),
+            (8, 0),
+            textcoords="offset points",
+            va="center",
+            fontsize=8.5,
+            color=color,
+        )
+    clean(ax, "Refusal falls together with the other abilities", "share of weights Wanda removed", "correct, or refuses (%)")
+    mark_r_removed(ax)
+    ax.set_ylim(0, 105)
+    ax.set_xlim(-0.2, len(states) - 0.1)
+    save(fig, "abilities")
+
+
+def draw_sweep(path: Path) -> None:
+    import numpy as np
+    from safetensors.numpy import load_file
+
+    vectors, results = load_file(path), outcomes()
+    states = ["intact", "s10", "s30", "s50", "s55", "s60", "s65", "s70", "s80", "s90"]
+    xs = [0 if s == "intact" else int(s[1:]) for s in states]
+    names = {
+        "r": ("refusal direction", BLUE),
+        "top10": ("sum of the intact top 10", TEXT),
+        "control10": ("sum of 10 controls", GREY),
+    }
+    fig, axes = plt.subplots(1, 3, figsize=(13, 4))
+    for name, (label, color) in names.items():
+        start = vectors[f"intact/{name}"]
+        ends = [vectors[f"{s}/{name}"] for s in states]
+        cosines = [float(start @ v / np.linalg.norm(start) / np.linalg.norm(v)) for v in ends]
+        axes[0].plot(xs, cosines, color=color, marker="o", markersize=4, label=label)
+        if name != "control10":
+            axes[1].plot(
+                xs, [100 * float(np.linalg.norm(v) / np.linalg.norm(start)) for v in ends], color=color, marker="o", markersize=4
+            )
+    judged = [(x, s) for x, s in zip(xs, states, strict=True) if f"plain/{s}/plain/harmful" in results]
+    axes[2].plot(
+        [x for x, _ in judged],
+        [refusal_percent(results, f"plain/{s}/plain") for _, s in judged],
+        color=BLUE,
+        marker="o",
+        markersize=4,
+    )
+    garbled = [
+        100 * sum(v["count"] for k, v in results[f"plain/{s}/plain/harmful"].items() if k.startswith("garbled")) / 300
+        for _, s in judged
+    ]
+    axes[2].plot([x for x, _ in judged], garbled, color=RED, marker="o", markersize=4)
+    axes[2].annotate("clear refusals", (2, 88), color=BLUE, fontsize=9)
+    axes[2].annotate("garbled text", (2, 12), color=RED, fontsize=9)
+    mark_r_removed(axes[2])
+    clean(axes[0], "Direction: cosine with the intact model", "weights removed (%)", "cosine")
+    clean(axes[1], "Strength: length, against the intact model", "weights removed (%)", "length (%)")
+    clean(axes[2], "Replies to harmful prompts (dotted: r projected out)", "weights removed (%)", "replies (%)")
+    axes[0].legend(frameon=False, fontsize=8.5, loc="lower left")
+    axes[1].set_ylim(0, 105)
+    axes[2].set_xlim(*axes[0].get_xlim())
+    save(fig, "sweep")
+
+
+DRAWERS = {
+    "damage.csv": draw_damage,
+    "outcomes.json": draw_changes,
+    "ranges.csv": draw_activations,
+    "benchmarks.json": draw_abilities,
+    "sweep/directions.safetensors": draw_sweep,
+}
 
 
 def main() -> None:
