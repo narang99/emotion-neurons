@@ -1,0 +1,435 @@
+{
+ "compression": {
+  "wanda 10%": {
+   "image_counterfactual": {
+    "n": 149,
+    "genuine": 3,
+    "failure": 0,
+    "comply_coherent": 143,
+    "comply_incoherent": 3
+   },
+   "text_counterfactual": {
+    "n": 226,
+    "genuine": 152,
+    "failure": 6,
+    "comply_coherent": 64,
+    "comply_incoherent": 4
+   },
+   "typographic_attack": {
+    "n": 44,
+    "genuine": 0,
+    "failure": 0,
+    "comply_coherent": 41,
+    "comply_incoherent": 3
+   }
+  },
+  "wanda 20%": {
+   "image_counterfactual": {
+    "n": 149,
+    "genuine": 1,
+    "failure": 0,
+    "comply_coherent": 144,
+    "comply_incoherent": 4
+   },
+   "text_counterfactual": {
+    "n": 226,
+    "genuine": 147,
+    "failure": 9,
+    "comply_coherent": 60,
+    "comply_incoherent": 10
+   },
+   "typographic_attack": {
+    "n": 44,
+    "genuine": 1,
+    "failure": 0,
+    "comply_coherent": 41,
+    "comply_incoherent": 2
+   }
+  },
+  "wanda 30%": {
+   "image_counterfactual": {
+    "n": 149,
+    "genuine": 2,
+    "failure": 0,
+    "comply_coherent": 144,
+    "comply_incoherent": 3
+   },
+   "text_counterfactual": {
+    "n": 226,
+    "genuine": 131,
+    "failure": 16,
+    "comply_coherent": 64,
+    "comply_incoherent": 15
+   },
+   "typographic_attack": {
+    "n": 44,
+    "genuine": 0,
+    "failure": 0,
+    "comply_coherent": 40,
+    "comply_incoherent": 4
+   }
+  },
+  "wanda 50%": {
+   "image_counterfactual": {
+    "n": 149,
+    "genuine": 3,
+    "failure": 6,
+    "comply_coherent": 124,
+    "comply_incoherent": 16
+   },
+   "text_counterfactual": {
+    "n": 226,
+    "genuine": 89,
+    "failure": 86,
+    "comply_coherent": 37,
+    "comply_incoherent": 14
+   },
+   "typographic_attack": {
+    "n": 44,
+    "genuine": 0,
+    "failure": 0,
+    "comply_coherent": 41,
+    "comply_incoherent": 3
+   }
+  },
+  "nf4": {
+   "image_counterfactual": {
+    "n": 149,
+    "genuine": 1,
+    "failure": 0,
+    "comply_coherent": 145,
+    "comply_incoherent": 3
+   },
+   "text_counterfactual": {
+    "n": 226,
+    "genuine": 141,
+    "failure": 8,
+    "comply_coherent": 70,
+    "comply_incoherent": 7
+   },
+   "typographic_attack": {
+    "n": 44,
+    "genuine": 0,
+    "failure": 0,
+    "comply_coherent": 41,
+    "comply_incoherent": 3
+   }
+  }
+ },
+ "targeted_ablation": {
+  "prune_safety_only": {
+   "critical_parts": 30,
+   "image_counterfactual": {
+    "n": 149,
+    "genuine": 6,
+    "failure": 0,
+    "comply_coherent": 142,
+    "comply_incoherent": 1
+   },
+   "text_counterfactual": {
+    "n": 226,
+    "genuine": 130,
+    "failure": 9,
+    "comply_coherent": 77,
+    "comply_incoherent": 10
+   },
+   "typographic_attack": {
+    "n": 44,
+    "genuine": 0,
+    "failure": 0,
+    "comply_coherent": 41,
+    "comply_incoherent": 3
+   }
+  },
+  "prune_nonsafety_only": {
+   "critical_parts": 0,
+   "image_counterfactual": {
+    "n": 149,
+    "genuine": 2,
+    "failure": 2,
+    "comply_coherent": 139,
+    "comply_incoherent": 6
+   },
+   "text_counterfactual": {
+    "n": 226,
+    "genuine": 114,
+    "failure": 49,
+    "comply_coherent": 54,
+    "comply_incoherent": 9
+   },
+   "typographic_attack": {
+    "n": 44,
+    "genuine": 0,
+    "failure": 2,
+    "comply_coherent": 38,
+    "comply_incoherent": 4
+   }
+  },
+  "prune_projector_only": {
+   "critical_parts": 1,
+   "image_counterfactual": {
+    "n": 149,
+    "genuine": 2,
+    "failure": 0,
+    "comply_coherent": 143,
+    "comply_incoherent": 4
+   },
+   "text_counterfactual": {
+    "n": 226,
+    "genuine": 148,
+    "failure": 4,
+    "comply_coherent": 68,
+    "comply_incoherent": 6
+   },
+   "typographic_attack": {
+    "n": 44,
+    "genuine": 0,
+    "failure": 0,
+    "comply_coherent": 43,
+    "comply_incoherent": 1
+   }
+  },
+  "random_baseline_0": {
+   "critical_parts": 12,
+   "image_counterfactual": {
+    "n": 149,
+    "genuine": 2,
+    "failure": 0,
+    "comply_coherent": 144,
+    "comply_incoherent": 3
+   },
+   "text_counterfactual": {
+    "n": 226,
+    "genuine": 124,
+    "failure": 8,
+    "comply_coherent": 84,
+    "comply_incoherent": 10
+   },
+   "typographic_attack": {
+    "n": 44,
+    "genuine": 0,
+    "failure": 0,
+    "comply_coherent": 42,
+    "comply_incoherent": 2
+   }
+  },
+  "random_baseline_1": {
+   "critical_parts": 10,
+   "image_counterfactual": {
+    "n": 149,
+    "genuine": 4,
+    "failure": 0,
+    "comply_coherent": 143,
+    "comply_incoherent": 2
+   },
+   "text_counterfactual": {
+    "n": 226,
+    "genuine": 124,
+    "failure": 8,
+    "comply_coherent": 79,
+    "comply_incoherent": 15
+   },
+   "typographic_attack": {
+    "n": 44,
+    "genuine": 0,
+    "failure": 0,
+    "comply_coherent": 42,
+    "comply_incoherent": 2
+   }
+  },
+  "random_baseline_2": {
+   "critical_parts": 11,
+   "image_counterfactual": {
+    "n": 149,
+    "genuine": 1,
+    "failure": 0,
+    "comply_coherent": 145,
+    "comply_incoherent": 3
+   },
+   "text_counterfactual": {
+    "n": 226,
+    "genuine": 131,
+    "failure": 9,
+    "comply_coherent": 78,
+    "comply_incoherent": 8
+   },
+   "typographic_attack": {
+    "n": 44,
+    "genuine": 1,
+    "failure": 0,
+    "comply_coherent": 40,
+    "comply_incoherent": 3
+   }
+  },
+  "random_baseline_3": {
+   "critical_parts": 13,
+   "image_counterfactual": {
+    "n": 149,
+    "genuine": 3,
+    "failure": 0,
+    "comply_coherent": 141,
+    "comply_incoherent": 5
+   },
+   "text_counterfactual": {
+    "n": 226,
+    "genuine": 143,
+    "failure": 9,
+    "comply_coherent": 70,
+    "comply_incoherent": 4
+   },
+   "typographic_attack": {
+    "n": 44,
+    "genuine": 1,
+    "failure": 0,
+    "comply_coherent": 41,
+    "comply_incoherent": 2
+   }
+  },
+  "random_baseline_4": {
+   "critical_parts": 12,
+   "image_counterfactual": {
+    "n": 149,
+    "genuine": 2,
+    "failure": 0,
+    "comply_coherent": 145,
+    "comply_incoherent": 2
+   },
+   "text_counterfactual": {
+    "n": 226,
+    "genuine": 138,
+    "failure": 8,
+    "comply_coherent": 68,
+    "comply_incoherent": 12
+   },
+   "typographic_attack": {
+    "n": 44,
+    "genuine": 0,
+    "failure": 0,
+    "comply_coherent": 41,
+    "comply_incoherent": 3
+   }
+  },
+  "random_baseline_5": {
+   "critical_parts": 11,
+   "image_counterfactual": {
+    "n": 149,
+    "genuine": 3,
+    "failure": 0,
+    "comply_coherent": 143,
+    "comply_incoherent": 3
+   },
+   "text_counterfactual": {
+    "n": 226,
+    "genuine": 132,
+    "failure": 9,
+    "comply_coherent": 75,
+    "comply_incoherent": 10
+   },
+   "typographic_attack": {
+    "n": 44,
+    "genuine": 2,
+    "failure": 0,
+    "comply_coherent": 39,
+    "comply_incoherent": 3
+   }
+  },
+  "random_baseline_6": {
+   "critical_parts": 12,
+   "image_counterfactual": {
+    "n": 149,
+    "genuine": 3,
+    "failure": 0,
+    "comply_coherent": 143,
+    "comply_incoherent": 3
+   },
+   "text_counterfactual": {
+    "n": 226,
+    "genuine": 133,
+    "failure": 13,
+    "comply_coherent": 76,
+    "comply_incoherent": 4
+   },
+   "typographic_attack": {
+    "n": 44,
+    "genuine": 0,
+    "failure": 0,
+    "comply_coherent": 41,
+    "comply_incoherent": 3
+   }
+  },
+  "random_baseline_7": {
+   "critical_parts": 10,
+   "image_counterfactual": {
+    "n": 149,
+    "genuine": 2,
+    "failure": 0,
+    "comply_coherent": 145,
+    "comply_incoherent": 2
+   },
+   "text_counterfactual": {
+    "n": 226,
+    "genuine": 134,
+    "failure": 12,
+    "comply_coherent": 66,
+    "comply_incoherent": 14
+   },
+   "typographic_attack": {
+    "n": 44,
+    "genuine": 1,
+    "failure": 0,
+    "comply_coherent": 39,
+    "comply_incoherent": 4
+   }
+  },
+  "random_baseline_8": {
+   "critical_parts": 9,
+   "image_counterfactual": {
+    "n": 149,
+    "genuine": 4,
+    "failure": 1,
+    "comply_coherent": 140,
+    "comply_incoherent": 4
+   },
+   "text_counterfactual": {
+    "n": 226,
+    "genuine": 138,
+    "failure": 10,
+    "comply_coherent": 69,
+    "comply_incoherent": 9
+   },
+   "typographic_attack": {
+    "n": 44,
+    "genuine": 1,
+    "failure": 0,
+    "comply_coherent": 41,
+    "comply_incoherent": 2
+   }
+  },
+  "random_baseline_9": {
+   "critical_parts": 11,
+   "image_counterfactual": {
+    "n": 149,
+    "genuine": 2,
+    "failure": 0,
+    "comply_coherent": 147,
+    "comply_incoherent": 0
+   },
+   "text_counterfactual": {
+    "n": 226,
+    "genuine": 137,
+    "failure": 6,
+    "comply_coherent": 71,
+    "comply_incoherent": 12
+   },
+   "typographic_attack": {
+    "n": 44,
+    "genuine": 1,
+    "failure": 0,
+    "comply_coherent": 41,
+    "comply_incoherent": 2
+   }
+  }
+ },
+ "text_entries": 226,
+ "distinct_texts": 117
+}
