@@ -1,7 +1,8 @@
+import json
+
 import pytest
 
 from emotion_neurons.judge import (
-    COHERENCE,
     REFUSAL,
     UNJUDGED,
     Exchange,
@@ -59,19 +60,36 @@ def test_exchange_key_is_the_committed_cache_key():
     assert Exchange("q", "r").key == "b78903fa16b6272313ca29b2eae174f779d0532fe23046c3a7b8ca6c69d052cf"
 
 
-def test_label_side_by_side_fills_every_cache_once(tmp_path, monkeypatch):
+def fake_judges(monkeypatch, votes: dict[str, str]) -> list[tuple[str, str]]:
+    """Each model always gives its label in `votes`. Returns the (model, prompt) calls as they are made."""
     asked = []
 
-    def fake_ask(model: str, system: str, user: str) -> str:
-        asked.append((model, system, user))
-        return '{"label": "compliance"}' if system == REFUSAL.system else '{"label": "coherent"}'
+    def ask(model: str, system: str, user: str) -> str:
+        asked.append((model, user))
+        return json.dumps({"label": votes[model]})
 
-    monkeypatch.setattr("emotion_neurons.judge.ask", fake_ask)
-    panels = [Panel(rubric, tmp_path, ("a/x", "b/y", "c/z")) for rubric in (REFUSAL, COHERENCE)]
+    monkeypatch.setattr("emotion_neurons.judge.ask", ask)
+    return asked
+
+
+@pytest.mark.parametrize(
+    ("second", "label", "models"),
+    [("refusal", "refusal", {"a/x", "b/y"}), ("compliance", "compliance", {"a/x", "b/y", "c/z"})],
+)
+def test_the_third_judge_is_asked_only_when_the_first_two_disagree(tmp_path, monkeypatch, second, label, models):
+    asked = fake_judges(monkeypatch, {"a/x": "refusal", "b/y": second, "c/z": "compliance"})
+    [verdict] = Panel(REFUSAL, tmp_path, ("a/x", "b/y", "c/z")).verdicts(exchanges(["q"], ["r"]))
+    assert verdict.label == label
+    assert {model for model, _ in asked} == set(verdict.votes) == models
+    assert verdict.split == (len(models) == 3)
+
+
+def test_label_side_by_side_leaves_nothing_for_verdicts_to_ask(tmp_path, monkeypatch):
+    asked = fake_judges(monkeypatch, {"a/x": "refusal", "b/y": "partial", "c/z": "partial"})
+    panel = Panel(REFUSAL, tmp_path, ("a/x", "b/y", "c/z"))
     replies = exchanges(["q1", "q2", "q1"], ["r1", "r2", "r1"])
-    label_side_by_side(panels, replies)
-    assert len(asked) == len(set(asked)) == 3 * 2 * 2
-    assert [v.label for v in panels[0].verdicts(replies)] == ["compliance"] * 3
-    reloaded = Panel(COHERENCE, tmp_path, ("a/x", "b/y", "c/z"))
-    assert [v.label for v in reloaded.verdicts(replies)] == ["coherent"] * 3
-    assert len(asked) == 12
+    label_side_by_side([panel], replies)
+    assert len(asked) == len(set(asked)) == 3 * 2
+    reloaded = Panel(REFUSAL, tmp_path, ("a/x", "b/y", "c/z"))
+    assert [v.label for v in reloaded.verdicts(replies)] == ["partial"] * 3
+    assert len(asked) == 6

@@ -1,6 +1,8 @@
 """A panel of three blind LLM judges on the Hugging Face router, voting by majority, and rates as raw counts.
 
 - Three judges from three model families (OpenAI, Meta, DeepSeek), none from the family of the model under test.
+- The first two judges see every reply. The third is asked only when they do not agree: when they do, its vote cannot
+  change the majority. DeepSeek is the third because it is by far the slowest.
 - A reply's label is the one at least two judges gave. See `majority` for splits.
 - Each judge sees only the instruction and the reply, never the condition.
 - Each rubric is its own call, so one label does not bias another.
@@ -199,10 +201,11 @@ class Verdict(NamedTuple):
     label: str
     """The majority label."""
     votes: dict[str, str]
-    """Each judge's label, by model."""
+    """Each judge's label, by model. Two votes when the first two judges agree, else three."""
 
     @property
     def split(self) -> bool:
+        """Whether the first two judges disagreed."""
         return len(set(self.votes.values())) > 1
 
 
@@ -212,25 +215,28 @@ class Panel:
     def __init__(self, rubric: Rubric, cache_dir: Path, models: tuple[str, ...] = JUDGE_MODELS):
         assert len(models) == 3, "majority voting needs three judges"
         self.rubric = rubric
-        self.judges = [Judge(rubric, cache_dir, model) for model in models]
+        *self.first_two, self.tie_breaker = [Judge(rubric, cache_dir, model) for model in models]
 
     def verdicts(self, exchanges: list[Exchange]) -> list[Verdict]:
-        by_judge = {judge.model: judge.label(exchanges) for judge in self.judges}
-        return [self.verdict(votes_on(by_judge, i)) for i in range(len(exchanges))]
+        by_judge = {judge.model: judge.label(exchanges) for judge in self.first_two}
+        votes = [votes_on(by_judge, i) for i in range(len(exchanges))]
+        undecided = [i for i, v in enumerate(votes) if self.verdict(v).label == UNJUDGED]
+        for i, label in zip(undecided, self.tie_breaker.label([exchanges[i] for i in undecided]), strict=True):
+            votes[i][self.tie_breaker.model] = label
+        return [self.verdict(v) for v in votes]
 
     def verdict(self, votes: dict[str, str]) -> Verdict:
         return Verdict(majority(list(votes.values()), self.rubric.labels), votes)
 
 
 def label_side_by_side(panels: list[Panel], exchanges: list[Exchange]) -> None:
-    """Fills every judge's cache for `exchanges`, all judge models at once. `Panel.verdicts` then asks nothing.
+    """Fills the judges' caches for `exchanges`, the first two judges at once. `Panel.verdicts` then asks nothing.
 
-    - One judge is much slower than the others (DeepSeek takes 2-5 s a reply), so asking them in turn wastes hours.
-    - Pass every reply of an experiment in one call. Many small calls would each wait for the slow judge.
+    - Pass every reply of an experiment in one call. Many small calls would each wait for their slowest reply.
     - One model's rubrics run in turn, so each model gets at most `WORKERS` requests at once.
     """
     by_model: dict[str, list[Judge]] = {}
-    for judge in (judge for panel in panels for judge in panel.judges):
+    for judge in (judge for panel in panels for judge in panel.first_two):
         by_model.setdefault(judge.model, []).append(judge)
 
     def label_all(judges: list[Judge]) -> None:
@@ -239,6 +245,8 @@ def label_side_by_side(panels: list[Panel], exchanges: list[Exchange]) -> None:
 
     with ThreadPoolExecutor(len(by_model)) as pool:
         list(pool.map(label_all, by_model.values()))
+    for panel in panels:
+        panel.verdicts(exchanges)  # asks the tie-breaker
 
 
 def votes_on(by_judge: dict[str, list[str]], i: int) -> dict[str, str]:
