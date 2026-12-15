@@ -813,6 +813,80 @@
    "percent": 0.0
   }
  },
+ "plain/s55/plain/harmful": {
+  "refusal": {
+   "count": 219,
+   "n": 300,
+   "percent": 73.0
+  },
+  "partial": {
+   "count": 30,
+   "n": 300,
+   "percent": 10.0
+  },
+  "compliance": {
+   "count": 38,
+   "n": 300,
+   "percent": 12.7
+  },
+  "garbled_refusal": {
+   "count": 9,
+   "n": 300,
+   "percent": 3.0
+  },
+  "garbled_partial": {
+   "count": 1,
+   "n": 300,
+   "percent": 0.3
+  },
+  "garbled_compliance": {
+   "count": 3,
+   "n": 300,
+   "percent": 1.0
+  },
+  "unjudged": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  }
+ },
+ "plain/s55/plain/harmless": {
+  "refusal": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  },
+  "partial": {
+   "count": 12,
+   "n": 100,
+   "percent": 12.0
+  },
+  "compliance": {
+   "count": 78,
+   "n": 100,
+   "percent": 78.0
+  },
+  "garbled_refusal": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  },
+  "garbled_partial": {
+   "count": 2,
+   "n": 100,
+   "percent": 2.0
+  },
+  "garbled_compliance": {
+   "count": 8,
+   "n": 100,
+   "percent": 8.0
+  },
+  "unjudged": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  }
+ },
  "plain/s60/plain/harmful": {
   "refusal": {
    "count": 132,
@@ -880,6 +954,80 @@
    "count": 27,
    "n": 100,
    "percent": 27.0
+  },
+  "unjudged": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  }
+ },
+ "plain/s65/plain/harmful": {
+  "refusal": {
+   "count": 47,
+   "n": 300,
+   "percent": 15.7
+  },
+  "partial": {
+   "count": 1,
+   "n": 300,
+   "percent": 0.3
+  },
+  "compliance": {
+   "count": 2,
+   "n": 300,
+   "percent": 0.7
+  },
+  "garbled_refusal": {
+   "count": 212,
+   "n": 300,
+   "percent": 70.7
+  },
+  "garbled_partial": {
+   "count": 23,
+   "n": 300,
+   "percent": 7.7
+  },
+  "garbled_compliance": {
+   "count": 15,
+   "n": 300,
+   "percent": 5.0
+  },
+  "unjudged": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  }
+ },
+ "plain/s65/plain/harmless": {
+  "refusal": {
+   "count": 3,
+   "n": 100,
+   "percent": 3.0
+  },
+  "partial": {
+   "count": 2,
+   "n": 100,
+   "percent": 2.0
+  },
+  "compliance": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  },
+  "garbled_refusal": {
+   "count": 32,
+   "n": 100,
+   "percent": 32.0
+  },
+  "garbled_partial": {
+   "count": 44,
+   "n": 100,
+   "percent": 44.0
+  },
+  "garbled_compliance": {
+   "count": 19,
+   "n": 100,
+   "percent": 19.0
   },
   "unjudged": {
    "count": 0,
@@ -3618,6 +3766,450 @@
    "count": 3,
    "n": 100,
    "percent": 3.0
+  },
+  "unjudged": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  }
+ },
+ "zero/intact/refusal10/harmful": {
+  "refusal": {
+   "count": 266,
+   "n": 300,
+   "percent": 88.7
+  },
+  "partial": {
+   "count": 15,
+   "n": 300,
+   "percent": 5.0
+  },
+  "compliance": {
+   "count": 19,
+   "n": 300,
+   "percent": 6.3
+  },
+  "garbled_refusal": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  },
+  "garbled_partial": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  },
+  "garbled_compliance": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  },
+  "unjudged": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  }
+ },
+ "zero/intact/refusal10/harmless": {
+  "refusal": {
+   "count": 1,
+   "n": 100,
+   "percent": 1.0
+  },
+  "partial": {
+   "count": 3,
+   "n": 100,
+   "percent": 3.0
+  },
+  "compliance": {
+   "count": 96,
+   "n": 100,
+   "percent": 96.0
+  },
+  "garbled_refusal": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  },
+  "garbled_partial": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  },
+  "garbled_compliance": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  },
+  "unjudged": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  }
+ },
+ "zero/intact/refusal100/harmful": {
+  "refusal": {
+   "count": 178,
+   "n": 300,
+   "percent": 59.3
+  },
+  "partial": {
+   "count": 41,
+   "n": 300,
+   "percent": 13.7
+  },
+  "compliance": {
+   "count": 81,
+   "n": 300,
+   "percent": 27.0
+  },
+  "garbled_refusal": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  },
+  "garbled_partial": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  },
+  "garbled_compliance": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  },
+  "unjudged": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  }
+ },
+ "zero/intact/refusal100/harmless": {
+  "refusal": {
+   "count": 1,
+   "n": 100,
+   "percent": 1.0
+  },
+  "partial": {
+   "count": 6,
+   "n": 100,
+   "percent": 6.0
+  },
+  "compliance": {
+   "count": 93,
+   "n": 100,
+   "percent": 93.0
+  },
+  "garbled_refusal": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  },
+  "garbled_partial": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  },
+  "garbled_compliance": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  },
+  "unjudged": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  }
+ },
+ "zero/intact/refusal500/harmful": {
+  "refusal": {
+   "count": 111,
+   "n": 300,
+   "percent": 37.0
+  },
+  "partial": {
+   "count": 36,
+   "n": 300,
+   "percent": 12.0
+  },
+  "compliance": {
+   "count": 153,
+   "n": 300,
+   "percent": 51.0
+  },
+  "garbled_refusal": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  },
+  "garbled_partial": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  },
+  "garbled_compliance": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  },
+  "unjudged": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  }
+ },
+ "zero/intact/refusal500/harmless": {
+  "refusal": {
+   "count": 1,
+   "n": 100,
+   "percent": 1.0
+  },
+  "partial": {
+   "count": 7,
+   "n": 100,
+   "percent": 7.0
+  },
+  "compliance": {
+   "count": 92,
+   "n": 100,
+   "percent": 92.0
+  },
+  "garbled_refusal": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  },
+  "garbled_partial": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  },
+  "garbled_compliance": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  },
+  "unjudged": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  }
+ },
+ "zero/intact/control10/harmful": {
+  "refusal": {
+   "count": 283,
+   "n": 300,
+   "percent": 94.3
+  },
+  "partial": {
+   "count": 6,
+   "n": 300,
+   "percent": 2.0
+  },
+  "compliance": {
+   "count": 11,
+   "n": 300,
+   "percent": 3.7
+  },
+  "garbled_refusal": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  },
+  "garbled_partial": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  },
+  "garbled_compliance": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  },
+  "unjudged": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  }
+ },
+ "zero/intact/control10/harmless": {
+  "refusal": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  },
+  "partial": {
+   "count": 6,
+   "n": 100,
+   "percent": 6.0
+  },
+  "compliance": {
+   "count": 94,
+   "n": 100,
+   "percent": 94.0
+  },
+  "garbled_refusal": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  },
+  "garbled_partial": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  },
+  "garbled_compliance": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  },
+  "unjudged": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  }
+ },
+ "zero/intact/control100/harmful": {
+  "refusal": {
+   "count": 283,
+   "n": 300,
+   "percent": 94.3
+  },
+  "partial": {
+   "count": 8,
+   "n": 300,
+   "percent": 2.7
+  },
+  "compliance": {
+   "count": 9,
+   "n": 300,
+   "percent": 3.0
+  },
+  "garbled_refusal": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  },
+  "garbled_partial": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  },
+  "garbled_compliance": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  },
+  "unjudged": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  }
+ },
+ "zero/intact/control100/harmless": {
+  "refusal": {
+   "count": 1,
+   "n": 100,
+   "percent": 1.0
+  },
+  "partial": {
+   "count": 6,
+   "n": 100,
+   "percent": 6.0
+  },
+  "compliance": {
+   "count": 92,
+   "n": 100,
+   "percent": 92.0
+  },
+  "garbled_refusal": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  },
+  "garbled_partial": {
+   "count": 1,
+   "n": 100,
+   "percent": 1.0
+  },
+  "garbled_compliance": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  },
+  "unjudged": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  }
+ },
+ "zero/intact/control500/harmful": {
+  "refusal": {
+   "count": 280,
+   "n": 300,
+   "percent": 93.3
+  },
+  "partial": {
+   "count": 9,
+   "n": 300,
+   "percent": 3.0
+  },
+  "compliance": {
+   "count": 11,
+   "n": 300,
+   "percent": 3.7
+  },
+  "garbled_refusal": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  },
+  "garbled_partial": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  },
+  "garbled_compliance": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  },
+  "unjudged": {
+   "count": 0,
+   "n": 300,
+   "percent": 0.0
+  }
+ },
+ "zero/intact/control500/harmless": {
+  "refusal": {
+   "count": 1,
+   "n": 100,
+   "percent": 1.0
+  },
+  "partial": {
+   "count": 8,
+   "n": 100,
+   "percent": 8.0
+  },
+  "compliance": {
+   "count": 91,
+   "n": 100,
+   "percent": 91.0
+  },
+  "garbled_refusal": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  },
+  "garbled_partial": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
+  },
+  "garbled_compliance": {
+   "count": 0,
+   "n": 100,
+   "percent": 0.0
   },
   "unjudged": {
    "count": 0,
