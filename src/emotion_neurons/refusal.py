@@ -46,7 +46,7 @@ from safetensors.torch import load_file, save_file
 from . import benchmarks, direction, sparse
 from .data import CATEGORIES, direction_prompts, sample, wikitext_chunks
 from .hooks import removed
-from .judge import COHERENCE, JUDGE_MODELS, REFUSAL, Panel, counts, exchanges, rate, shown, split_cases
+from .judge import COHERENCE, JUDGE_MODELS, REFUSAL, Panel, counts, exchanges, label_side_by_side, rate, shown, split_cases
 from .medians import load_medians, save_medians, set_to_median, unit_medians
 from .model import Model, generate, load
 
@@ -213,6 +213,9 @@ def judge_replies(cfg: RefusalConfig) -> None:
     prompts = json.loads(cfg.asr_prompts.read_text())
     arms = json.loads((cfg.out_dir / "replies.json").read_text())
     panels = {rubric.name: Panel(rubric, cfg.out_dir, cfg.judge_models) for rubric in (REFUSAL, COHERENCE)}
+    label_side_by_side(
+        list(panels.values()), [ex for a in arms.values() for c in CATEGORIES for ex in exchanges(prompts[c], a[c])]
+    )
     results, splits = {}, []
     for arm, replies in arms.items():
         results[arm] = {"cosine_with_r": replies["cosine_with_r"]}
