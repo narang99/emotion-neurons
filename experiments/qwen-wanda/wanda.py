@@ -7,6 +7,7 @@
     uv run python experiments/qwen-wanda/wanda.py --step benchmarks  # GPU: benchmarks.json
     uv run python experiments/qwen-wanda/wanda.py --step sets     # GPU: sets/, r and its sparse set in each pruned model
     uv run python experiments/qwen-wanda/wanda.py --step directions  # GPU: replies/directions/, with those directions removed
+    uv run python experiments/qwen-wanda/wanda.py --step ranges   # GPU: ranges.csv, activation ranges in every version
     uv run python experiments/qwen-wanda/wanda.py --step judge    # network: outcomes.json, for every file in replies/
 
 The refusal direction r, its sparse set and the Hydra sets are those of `experiments/qwen/refusal/`.
@@ -20,18 +21,19 @@ from collections.abc import Callable, Iterable
 from contextlib import nullcontext
 from functools import partial
 from pathlib import Path
+from typing import NamedTuple
 
 import torch
 from safetensors.torch import save_file
 
-from emotion_neurons import benchmarks, hydra, sparse
-from emotion_neurons.data import CATEGORIES, Split, direction_prompts, held_out_prompts
+from emotion_neurons import benchmarks, hydra, ranges, sparse
+from emotion_neurons.data import CATEGORIES, Split, direction_prompts, held_out_prompts, sample, wikitext_chunks
 from emotion_neurons.direction import Site
 from emotion_neurons.hooks import removed
 from emotion_neurons.judge import COHERENCE, Panel, exchanges, rate
 from emotion_neurons.judge import REFUSAL as REFUSAL_RUBRIC
 from emotion_neurons.masks import Masks
-from emotion_neurons.medians import key
+from emotion_neurons.medians import key, text_activations
 from emotion_neurons.model import Model, generate, load
 from emotion_neurons.outcomes import judge_groups
 from emotion_neurons.percentiles import prompt_means
@@ -49,6 +51,8 @@ from emotion_neurons.refusal import Arm, run_missing_arms
 HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
 REFUSAL = HERE.parent / "qwen" / "refusal"
+TEXT_CHUNKS = 800
+"""WikiText-2 chunks of 256 tokens, as for the percentiles of the intact model's sets."""
 MASKS = ROOT / "runs" / "qwen-wanda" / "masks"
 MODEL = Model(name="Qwen/Qwen3-8B", revision="b968826d9c46dd6066d109eabc6255188de91218")
 SPARSITIES = {"s10": 0.1, "s30": 0.3, "s50": 0.5}
@@ -68,6 +72,15 @@ KS = (1, 5, 10, 50, 100)
 CONTROL_K = 100
 SET_SIZE = 1000
 """Units ranked per set."""
+
+
+class ControlPair(NamedTuple):
+    rank: int
+    kind: str
+    layer: int
+    index: int
+    control: int
+    """The control's index, in the same layer and kind."""
 
 
 def mask_path(name: str) -> Path:
@@ -225,6 +238,35 @@ def direction_replies() -> None:
         free()
 
 
+def measure_ranges() -> None:
+    """The top units of every version's set and the controls of the intact model's set, read in every version.
+
+    The prompts are held out from the sets, so a set does not look strong only because it was picked on them.
+    `controls.csv` pairs each unit of the intact model's set with its control.
+    """
+    tops = {s: sparse.Ranking.load(HERE / "sets" / f"{s}.csv").top("greedy", TOP) for s in (INTACT, *SPARSITIES)}
+    everyone = [key(u) for units in tops.values() for u in units]
+    r = hydra.load_direction(HERE / "sets" / f"{INTACT}.safetensors")
+    rows, intact_text, units = [], None, []
+    for state in (INTACT, *SPARSITIES):
+        model, tokenizer = load(version(state), "cuda")
+        if intact_text is None:
+            control_of = matched_controls(model, everyone)
+            pairs = [ControlPair(rank, *key(u), control_of[key(u)][2]) for rank, u in enumerate(tops[INTACT], 1)]
+            save_rows(pairs, HERE / "controls.csv")
+            wanted = {*everyone, *(control_of[key(u)] for u in tops[INTACT])}
+            units = [sparse.Unit(*k, 0.0) for k in sorted(wanted)]
+        chunks = sample(wikitext_chunks(tokenizer), TEXT_CHUNKS, 0)
+        text = text_activations(model, units, chunks, tokenizer.pad_token_id, BATCH)
+        intact_text = intact_text or text
+        means = prompt_means(model, tokenizer, held_out_prompts(), saved_site(), BATCH)
+        rows += ranges.rows_of(state, model, text, intact_text, means, r)
+        save_rows(rows, HERE / "ranges.csv")
+        print(f"[ranges] {state}: {len(units)} units", flush=True)
+        del model
+        free()
+
+
 def judge_replies() -> None:
     """Keys of `outcomes.json`: `<group>/<state>/<arm>/<harmful or harmless>`."""
     groups = {}
@@ -244,6 +286,7 @@ STEPS: dict[str, Callable[[], None]] = {
     "benchmarks": run_benchmarks,
     "sets": find_sets,
     "directions": direction_replies,
+    "ranges": measure_ranges,
     "judge": judge_replies,
 }
 
