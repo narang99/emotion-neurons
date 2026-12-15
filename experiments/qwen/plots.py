@@ -120,14 +120,14 @@ def draw_hydra_asr(ax: Axes, arms: dict[str, dict]) -> None:
     for original, suffix, label, color in (("top10", "top10", "top-10 direction", BLUE), ("r", "r", "recomputed r", GREEN)):
         ys = [asr(arms[f"hydra{i}_{suffix}" if i else original]) for i in rounds]
         ax.plot(rounds, ys, color=color, linewidth=2, marker="o", markersize=5, label=label)
-    reference(ax, asr(arms["r"]), f"refusal direction r projected out: {asr(arms['r'])}%", -12)
-    reference(ax, asr(arms["intact"]), f"intact model: {asr(arms['intact'])}%", 12)
+    reference(ax, asr(arms["r"]), f"refusal direction r projected out: {asr(arms['r'])}%", 6)
+    reference(ax, asr(arms["intact"]), f"intact model: {asr(arms['intact'])}%", 6)
     style(ax, "Directions found by each Hydra round, projected out of the intact model", "ASR (%), 300 harmful prompts")
     ax.set_xscale("linear")
     ax.set_xticks(rounds)
     ax.set_xlabel("round (round i is found with 10 x i units at their median)", color=TEXT)
     ax.set_ylim(-3, 102)
-    ax.legend(frameon=False, fontsize=8, loc="best")
+    ax.legend(frameon=False, fontsize=8, loc="lower left", bbox_to_anchor=(0, 0.08))
 
 
 def draw_cosines(ax: Axes, names: list[str], cosines: list[list[float]]) -> None:
