@@ -107,6 +107,17 @@
 - The coefficients move between -61% and +54%.
 - The input weights (gate and up) are hit evenly: cosine 0.93 for these neurons and for the controls.
 
+**The signal that reaches a neuron decides whether it rises or fades.**
+
+![Change of each neuron by its own pruned weights, and by its input](graphs/signals.png)
+
+- Each neuron was read twice: with pruned input weights and the intact model's signal, and the other way round.
+- 94 MLP neurons at 50%: the intact top 100's, and those in the top 10 at 50% or 60%.
+- Its own pruned weights weaken 86 of the 94, whether they end up rising or fading.
+- The change in signal follows the real change closely (correlation 0.91). The weights alone do not (0.44).
+- Of the 28 neurons that get stronger, 27 get a stronger signal.
+- Not shown: one neuron outside the axes. Without it the correlations are 0.89 and 0.46.
+
 ## 5. Do the neurons that step up do the job of the ones that fade?
 
 **Partly. Both groups matter for refusal, and two of the three step up when the others fade. They write different directions.**

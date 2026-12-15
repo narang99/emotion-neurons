@@ -12,6 +12,7 @@ Each graph is drawn once the file it reads is there.
 - `graphs/repair.png`, `graphs/knockout.png` and `graphs/groups.png`, from `outcomes.json`: refusals with a few neurons
   repaired, damaged, set to 0, or with their direction removed.
 - `graphs/sweep.png`, from `sweep/` and `outcomes.json`: directions, strengths and refusals from 0 to 90% pruned.
+- `graphs/signals.png`, from `signals.csv`: is a neuron's change due to its own pruned weights, or to its input?
 
 A dotted line on a refusal graph is the intact model with r projected out (`experiments/qwen/refusal/results.json`).
 """
@@ -370,11 +371,51 @@ def draw_sweep(path: Path) -> None:
     save(fig, "sweep")
 
 
+def draw_signals(path: Path) -> None:
+    """Each point is one neuron. On the dashed line, that cause alone gives the whole change."""
+    rows = [r for r in csv.DictReader(path.open()) if r["state"] == "s50"]
+    tops = {(layer, index) for state in ("intact", "s50") for _, layer, index in top10(state)}
+
+    def percent(row: dict[str, str], name: str) -> float:
+        return 100 * (float(row[name]) / float(row["intact"]) - 1)
+
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.6), sharey=True)
+    causes = (
+        ("pruned_weights", "only its own input weights are pruned"),
+        ("pruned_signal", "only the signal reaching it changes"),
+    )
+    for ax, (name, title) in zip(axes, causes, strict=True):
+        for row in rows:
+            main = (row["layer"], row["index"]) in tops
+            ax.scatter(
+                percent(row, name),
+                percent(row, "pruned"),
+                s=36 if main else 14,
+                color=BLUE if main else GREY,
+                alpha=0.85,
+                zorder=3 if main else 2,
+            )
+        ax.plot([-100, 100], [-100, 100], color=TEXT, linewidth=1, linestyle="--")
+        ax.axhline(0, color=GRID, linewidth=1)
+        ax.axvline(0, color=GRID, linewidth=1)
+        ax.set(xlim=(-100, 100), ylim=(-100, 100))
+        clean(ax, title, "change with this cause alone (%)", "change in the pruned model (%)" if ax is axes[0] else "")
+    outside = sum(abs(percent(r, n)) > 100 for r in rows for n in ("pruned_weights", "pruned_signal", "pruned"))
+    print(f"[signals] values outside the axes: {outside}")
+    handles = [
+        Line2D([], [], color=c, marker="o", linestyle="", label=t)
+        for c, t in ((BLUE, "top 10, intact or at 50%"), (GREY, "rest of the top 100"))
+    ]
+    fig.legend(handles=handles, frameon=False, fontsize=9, loc="upper center", ncols=2, bbox_to_anchor=(0.5, 1.05))
+    save(fig, "signals")
+
+
 DRAWERS = {
     "damage.csv": draw_damage,
     "outcomes.json": draw_changes,
     "ranges.csv": draw_activations,
     "benchmarks.json": draw_abilities,
+    "signals.csv": draw_signals,
     "sweep/directions.safetensors": draw_sweep,
 }
 
