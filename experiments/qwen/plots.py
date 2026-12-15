@@ -127,7 +127,7 @@ def main() -> None:
         fig, ax = plt.subplots(figsize=(6.4, 4.2), dpi=200)
         draw_asr(ax, asr_arms, lines, title)
         save(fig, REFUSAL / f"asr_{way}.png")
-        if f"{top}1000" in benchmark_arms:
+        if f"{top}500" in benchmark_arms:
             fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.2), dpi=200)
             draw_asr(left, asr_arms, lines, title)
             draw_benchmark_cost(right, benchmark_arms, top)
