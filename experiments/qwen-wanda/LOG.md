@@ -66,6 +66,23 @@
 - Each point is one of the 4,096 numbers of the direction. On the dashed line nothing changed.
 - A flatter cloud means weaker. A wider cloud means turned.
 
+**It still controls refusal, and works in the intact model too.**
+
+![Refusals with the refusal direction of each model removed](graphs/directions.png)
+
+- Coherent refusals of 300, with a direction removed at every layer:
+
+| model | its own r removed | the intact model's r removed | nothing removed |
+|---|---|---|---|
+| intact | 24 | 24 | 284 |
+| 10% | 15 | 18 | 282 |
+| 30% | 23 | 21 | 283 |
+| 50% | 11 | 15 | 236 |
+
+- The r found at 50% also works in the intact model: 14 refusals are left.
+- The summed write of the 50% model's top 10 works there too: 12 left. For 100 random neurons, 283 are left.
+- So the model at 50% still refuses through the same direction. It uses it less strongly.
+
 ## 4. Do the refusal neurons fire differently after pruning?
 
 **Yes. At 50% most of the top 10 react less to harm and a few react more. Their usual range barely moves.**

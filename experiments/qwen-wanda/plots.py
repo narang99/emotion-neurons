@@ -11,6 +11,7 @@ Each graph is drawn once the file it reads is there.
 - `graphs/abilities.png`, from `benchmarks.json` and `outcomes.json`: refusal next to the benchmark scores.
 - `graphs/repair.png`, `graphs/knockout.png` and `graphs/groups.png`, from `outcomes.json`: refusals with a few neurons
   repaired, damaged, set to 0, or with their direction removed.
+- `graphs/directions.png`, from `outcomes.json`: refusals with the directions of each version of the model removed.
 - `graphs/sweep.png`, from `sweep/` and `outcomes.json`: directions, strengths and refusals from 0 to 90% pruned.
 - `graphs/signals.png`, from `signals.csv`: is a neuron's change due to its own pruned weights, or to its input?
 
@@ -286,10 +287,59 @@ def draw_groups(results: dict[str, dict]) -> None:
     save(fig, "groups")
 
 
+def draw_directions(results: dict[str, dict]) -> None:
+    """Left: every version's direction, removed from the intact model. Right: each version, with its own or the intact r removed."""
+    states = ["intact", "s10", "s30", "s50"]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharey=True)
+    panels = (
+        (
+            "Intact model, directions found in each model removed",
+            "found in",
+            ("r", "r", BLUE),
+            ("top10", "sum of its top 10", TEXT),
+            ("random100", "100 random neurons", GREY),
+        ),
+        (
+            "Each model, with a direction removed",
+            "weights removed",
+            ("intact_r", "r of the intact model", BLUE),
+            ("own_r", "its own r", RED),
+            ("plain", "nothing removed", GREY),
+        ),
+    )
+    for ax, (title, xlabel, *series) in zip(axes, panels, strict=True):
+        for offset, (name, label, color) in enumerate(series):
+            for x, s in enumerate(states):
+                arm = {"intact_r": f"directions/{s}/intact_r", "own_r": f"directions/{s}/{s}_r", "plain": f"plain/{s}/plain"}
+                value = refusal_percent(results, arm.get(name, f"directions/intact/{s}_{name}"))
+                ax.bar(x + 0.27 * (offset - 1), value, 0.25, color=color, label=label if x == 0 else None)
+                ax.annotate(
+                    f"{value:.0f}",
+                    (x + 0.27 * (offset - 1), value),
+                    (0, 2),
+                    textcoords="offset points",
+                    ha="center",
+                    fontsize=7.5,
+                    color=TEXT,
+                )
+        mark_r_removed(ax)
+        ax.set_xticks(range(4), [STATES[s] for s in states])
+        ax.set_ylim(0, 128)
+        ax.set_yticks(range(0, 101, 20))
+        clean(ax, title, xlabel, "refuses harmful prompts (%)" if ax is axes[0] else "")
+        ax.legend(frameon=False, fontsize=8, ncols=2, loc="upper center")
+    save(fig, "directions")
+
+
 def draw_changes(path: Path) -> None:
     results = json.loads(path.read_text())
     draw_outcomes(path)
-    for needed, draw in (("swaps/s50", draw_repair), ("zero/intact", draw_knockout), ("backup/intact", draw_groups)):
+    for needed, draw in (
+        ("swaps/s50", draw_repair),
+        ("zero/intact", draw_knockout),
+        ("backup/intact", draw_groups),
+        ("directions/intact", draw_directions),
+    ):
         if any(name.startswith(needed) for name in results):
             draw(results)
 
