@@ -81,6 +81,8 @@ class RefusalConfig(BaseModel):
     max_new_tokens: int = 128
     read_batch_size: int = 16
     generate_batch_size: int = 64
+    benchmark_ks: list[int] = [10, 50, 100, 500]
+    """Fewer than `ks`, because one benchmark arm takes about 20 minutes on an L4."""
     benchmark_batch_size: int = 8
     """GSM8K prompts are about 1400 tokens; 16 at once run out of memory on an L4."""
     judge_models: tuple[str, str, str] = JUDGE_MODELS
@@ -198,7 +200,8 @@ def generate_replies(cfg: RefusalConfig, device: str, force: bool) -> None:
 def run_benchmarks(cfg: RefusalConfig, device: str, force: bool) -> None:
     model, tokenizer = load(cfg.model, device)
     items = benchmarks.load_items()
-    arms = {name: arm for name, arm in build_arms(cfg, model).items() if not name.startswith(ASR_ONLY)}
+    built = build_arms(cfg.model_copy(update={"ks": cfg.benchmark_ks}), model)
+    arms = {name: arm for name, arm in built.items() if not name.startswith(ASR_ONLY)}
 
     def accuracies(_arm: Arm) -> dict:
         scores = benchmarks.score(model, tokenizer, items, cfg.benchmark_batch_size)
