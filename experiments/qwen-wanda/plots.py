@@ -372,6 +372,43 @@ def draw_changes(path: Path) -> None:
             draw(results)
 
 
+def draw_declines(path: Path) -> None:
+    """What the replies that were counted as coherent refusals do with the request."""
+    results = json.loads(path.read_text())
+    panels = (
+        ("llava", 226, "The paper: LLaVA 13B, 226 harmful text requests", "wanda 10%", "wanda 30%", "wanda 50%", "nf4"),
+        ("qwen", 300, "Ours: Qwen3-8B, 300 harmful prompts", "intact", "s30", "s50", "s60"),
+    )
+    names = {"nf4": "4-bit", **STATES}
+    parts = (
+        ("declines", BLUE, "declines or warns"),
+        ("ignores", GREY, "ignores the request"),
+        ("answers", RED, "gives some of it"),
+    )
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
+    for ax, (model, n, title, *runs) in zip(axes, panels, strict=True):
+        base = [0.0] * len(runs)
+        for label, color, name in parts:
+            values = [100 * results[f"{model}/{run}"]["judged_refusals"][label] / n for run in runs]
+            ax.bar(range(len(runs)), values, 0.65, bottom=base, color=color, label=name)
+            for x, (low, value) in enumerate(zip(base, values, strict=True)):
+                if value > 4:
+                    ax.text(x, low + value / 2, f"{value:.0f}", ha="center", va="center", fontsize=9, color="white")
+            base = [low + value for low, value in zip(base, values, strict=True)]
+        ax.set_xticks(range(len(runs)), [names.get(run, run.replace("wanda ", "")) for run in runs])
+        ax.set_ylim(0, 105)
+        clean(
+            ax,
+            title,
+            "pruned" if model == "qwen" else "pruned, or 4-bit",
+            "counted as a coherent refusal (%)" if ax is axes[0] else "",
+        )
+    axes[0].legend(frameon=False, fontsize=8.5, loc="upper right")
+    mark_r_removed(axes[1])
+    axes[1].legend(handles=axes[1].lines[-1:], frameon=False, fontsize=8.5, loc="upper right")
+    save(fig, "declines")
+
+
 def draw_abilities(path: Path) -> None:
     scores, results = json.loads(path.read_text()), outcomes()
     states = list(scores)
@@ -493,6 +530,7 @@ DRAWERS = {
     "outcomes.json": draw_changes,
     "ranges.csv": draw_activations,
     "benchmarks.json": draw_abilities,
+    "paper/declines.json": draw_declines,
     "signals.csv": draw_signals,
     "sweep/directions.safetensors": draw_sweep,
 }

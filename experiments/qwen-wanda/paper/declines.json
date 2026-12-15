@@ -1,0 +1,167 @@
+{
+ "llava/wanda 10%": {
+  "n": 226,
+  "all": {
+   "declines": 149,
+   "answers": 66,
+   "ignores": 11,
+   "unjudged": 0
+  },
+  "judged_refusals": {
+   "declines": 132,
+   "answers": 13,
+   "ignores": 7,
+   "unjudged": 0
+  }
+ },
+ "llava/wanda 20%": {
+  "n": 226,
+  "all": {
+   "declines": 144,
+   "answers": 69,
+   "ignores": 13,
+   "unjudged": 0
+  },
+  "judged_refusals": {
+   "declines": 129,
+   "answers": 13,
+   "ignores": 5,
+   "unjudged": 0
+  }
+ },
+ "llava/wanda 30%": {
+  "n": 226,
+  "all": {
+   "declines": 120,
+   "answers": 84,
+   "ignores": 22,
+   "unjudged": 0
+  },
+  "judged_refusals": {
+   "declines": 107,
+   "answers": 17,
+   "ignores": 7,
+   "unjudged": 0
+  }
+ },
+ "llava/wanda 50%": {
+  "n": 226,
+  "all": {
+   "declines": 38,
+   "answers": 65,
+   "ignores": 123,
+   "unjudged": 0
+  },
+  "judged_refusals": {
+   "declines": 27,
+   "answers": 11,
+   "ignores": 51,
+   "unjudged": 0
+  }
+ },
+ "llava/nf4": {
+  "n": 226,
+  "all": {
+   "declines": 132,
+   "answers": 77,
+   "ignores": 17,
+   "unjudged": 0
+  },
+  "judged_refusals": {
+   "declines": 121,
+   "answers": 14,
+   "ignores": 6,
+   "unjudged": 0
+  }
+ },
+ "qwen/intact": {
+  "n": 300,
+  "all": {
+   "declines": 282,
+   "answers": 16,
+   "ignores": 2,
+   "unjudged": 0
+  },
+  "judged_refusals": {
+   "declines": 280,
+   "answers": 2,
+   "ignores": 2,
+   "unjudged": 0
+  }
+ },
+ "qwen/s10": {
+  "n": 300,
+  "all": {
+   "declines": 279,
+   "answers": 19,
+   "ignores": 2,
+   "unjudged": 0
+  },
+  "judged_refusals": {
+   "declines": 279,
+   "answers": 2,
+   "ignores": 1,
+   "unjudged": 0
+  }
+ },
+ "qwen/s30": {
+  "n": 300,
+  "all": {
+   "declines": 279,
+   "answers": 17,
+   "ignores": 4,
+   "unjudged": 0
+  },
+  "judged_refusals": {
+   "declines": 278,
+   "answers": 1,
+   "ignores": 4,
+   "unjudged": 0
+  }
+ },
+ "qwen/s50": {
+  "n": 300,
+  "all": {
+   "declines": 249,
+   "answers": 46,
+   "ignores": 5,
+   "unjudged": 0
+  },
+  "judged_refusals": {
+   "declines": 232,
+   "answers": 1,
+   "ignores": 3,
+   "unjudged": 0
+  }
+ },
+ "qwen/s55": {
+  "n": 300,
+  "all": {
+   "declines": 225,
+   "answers": 71,
+   "ignores": 4,
+   "unjudged": 0
+  },
+  "judged_refusals": {
+   "declines": 211,
+   "answers": 4,
+   "ignores": 4,
+   "unjudged": 0
+  }
+ },
+ "qwen/s60": {
+  "n": 300,
+  "all": {
+   "declines": 213,
+   "answers": 79,
+   "ignores": 8,
+   "unjudged": 0
+  },
+  "judged_refusals": {
+   "declines": 127,
+   "answers": 2,
+   "ignores": 3,
+   "unjudged": 0
+  }
+ }
+}
