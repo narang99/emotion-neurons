@@ -15,11 +15,11 @@ from pathlib import Path
 from emotion_neurons import hydra, sparse
 from emotion_neurons.data import direction_prompts
 from emotion_neurons.direction import Site
+from emotion_neurons.masks import Masks
 from emotion_neurons.medians import key
 from emotion_neurons.model import Model, load
 from emotion_neurons.percentiles import prompt_means
 from emotion_neurons.pruning import (
-    Masks,
     damage_rows,
     matched_controls,
     save_rows,

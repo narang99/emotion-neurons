@@ -6,7 +6,8 @@ import pytest
 import torch
 from safetensors.numpy import save_file
 
-from emotion_neurons.pruning import Masks, damage, matched_controls, prune, summed_damage, unit_damage
+from emotion_neurons.masks import Masks, prune
+from emotion_neurons.pruning import damage, matched_controls, summed_damage, unit_damage
 from emotion_neurons.sparse import Unit, projection, summed_write
 
 UNITS = [Unit("mlp", 1, 40, 0.5), Unit("attn", 0, 7, -1.0), Unit("mlp", 1, 3, 2.0)]

@@ -1,7 +1,5 @@
 """What weight pruning does to the units that write the refusal direction.
 
-- Masks: one safetensors file per sparsity, written by `experiments/qwen-wanda/prune.py`. One bit per weight, 1 = kept.
-  - A pruned model is the original model with the other weights at zero, so a mask file is all that is stored of it.
 - A unit's output vector is its column of `down_proj` or `o_proj`. Pruning zeroes single numbers in it.
 - `Damage`, per unit:
   - zeroed: the share of the column's numbers that are zero after pruning;
@@ -18,50 +16,17 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import NamedTuple
 
-import numpy as np
 import torch
 import torch.nn.functional as F
-from jaxtyping import Bool, Float
-from safetensors import safe_open
-from torch import Tensor, nn
+from jaxtyping import Float
+from torch import Tensor
 from transformers import PreTrainedModel
 
+from .masks import Masks, weight_names
 from .medians import UnitKey, by_projection, key
 from .sparse import KINDS, Kind, PerKind, Unit, projection
 
 Columns = Float[Tensor, "d_model unit"]
-Mask = Bool[Tensor, "row column"]
-
-
-def unpack(bits: np.ndarray, columns: int) -> Mask:
-    return torch.from_numpy(np.unpackbits(bits, axis=1, count=columns)).bool()
-
-
-class Masks:
-    """The kept weights of one pruned model, read from its file one weight at a time."""
-
-    def __init__(self, path: Path) -> None:
-        self.file = safe_open(path, "np")
-        self.names = set(self.file.keys())
-
-    def kept(self, name: str, weight: Tensor) -> Mask:
-        """The mask of the weight called `name`, e.g. `model.layers.21.mlp.down_proj.weight`."""
-        return unpack(self.file.get_tensor(name), weight.shape[1])
-
-
-def weight_names(model: PreTrainedModel) -> dict[nn.Module, str]:
-    return {module: f"{name}.weight" for name, module in model.named_modules() if isinstance(module, nn.Linear)}
-
-
-@torch.no_grad()
-def prune(model: PreTrainedModel, masks: Masks) -> None:
-    """Turns the original model into the pruned one, in place."""
-    left = set(masks.names)
-    for module, name in weight_names(model).items():
-        if name in masks.names:
-            module.weight *= masks.kept(name, module.weight).to(module.weight.device)
-            left.remove(name)
-    assert not left, f"masks without a weight: {sorted(left)[:3]}"
 
 
 def matched_controls(model: PreTrainedModel, targets: Iterable[UnitKey]) -> dict[UnitKey, UnitKey]:

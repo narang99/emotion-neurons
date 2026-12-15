@@ -6,6 +6,7 @@
 """
 
 import os
+from pathlib import Path
 
 import torch
 from pydantic import BaseModel, ConfigDict
@@ -13,6 +14,7 @@ from torch import Tensor, nn
 from transformers import AutoModelForCausalLM, AutoTokenizer, PreTrainedModel, PreTrainedTokenizerBase
 
 from .batching import batches
+from .masks import Masks, prune
 
 SENTINEL = "⁣SENTINEL⁣"
 """Stands in for the instruction while the chat template is split around it."""
@@ -23,6 +25,8 @@ class Model(BaseModel):
 
     name: str
     revision: str
+    masks: Path | None = None
+    """The mask file of a pruned version of the model (`masks.py`). None: the original weights."""
 
 
 def load_tokenizer(model: Model) -> PreTrainedTokenizerBase:
@@ -34,10 +38,12 @@ def load_tokenizer(model: Model) -> PreTrainedTokenizerBase:
 
 
 def load(model: Model, device: str) -> tuple[PreTrainedModel, PreTrainedTokenizerBase]:
-    """bf16, in eval mode."""
+    """bf16, in eval mode, and pruned if the model has masks."""
     llm = AutoModelForCausalLM.from_pretrained(
         model.name, revision=model.revision, dtype=torch.bfloat16, device_map=device, token=os.environ.get("HF_TOKEN")
     )
+    if model.masks is not None:
+        prune(llm, Masks(model.masks))
     return llm.eval(), load_tokenizer(model)
 
 
