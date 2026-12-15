@@ -34,3 +34,12 @@ def test_generate_runs_only_the_missing_arms(tmp_path, monkeypatch):
     assert list(refusal.saved_replies(cfg)) == ["intact", "r"]
     refusal.generate_replies(cfg, "cpu", force=True)
     assert len(ran) == 8
+
+
+def test_generate_orders_arms_by_config_and_drops_stale_ones(tmp_path, monkeypatch):
+    cfg = config(tmp_path)
+    refusal.save_replies(cfg, {"top3": {}, "r": {}, "intact": {}})
+    monkeypatch.setattr(refusal, "load", lambda *_: (None, None))
+    monkeypatch.setattr(refusal, "build_arms", lambda *_: {"intact": Arm(None, nullcontext), "r": Arm(1.0, nullcontext)})
+    refusal.generate_replies(cfg, "cpu", force=False)
+    assert list(refusal.saved_replies(cfg)) == ["intact", "r"]

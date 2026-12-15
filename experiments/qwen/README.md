@@ -21,8 +21,9 @@ uv run --with matplotlib python experiments/qwen/plot_asr.py        # asr_median
 
 - Arms of `generate`:
   - `intact`: the model as it is;
-  - `r`, `top{k}`, `random{k}`: one direction removed at every layer and token, for k = 10, 100, 300, 500, 1000;
-  - `median_top{k}`, `median_random{k}`: the k units set to their median at every token, for k = 1, 3, 5, 10, 20, 30, 50, 100, 300, 1000. No direction is removed.
+  - `r`, `top{k}`, `random{k}`: one direction removed at every layer and token;
+  - `median_top{k}`, `median_random{k}`: the k units set to their median at every token. No direction is removed;
+  - k = 1, 5, 10, 50, 100, 300, 500, 700, 1000 for every one of them.
 - Finished work is not repeated:
   - `direction`, `sparse` and `medians` are skipped when their files exist;
   - `generate` runs only the arms missing from `replies.json`, and saves after each arm;

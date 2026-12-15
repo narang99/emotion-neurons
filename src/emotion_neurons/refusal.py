@@ -23,6 +23,7 @@
 Finished work is not repeated:
 - `direction`, `sparse` and `medians` are skipped when their files exist.
 - `generate` saves after every arm and runs only the arms missing from `replies.json`.
+  At the end it puts them in the config's order and drops arms the config no longer has.
 - `judge` always runs, but asks only about replies that are not in its caches.
 - `--force` recomputes the steps it runs. Only existence is checked, so use it after a change of config or code.
 """
@@ -64,8 +65,8 @@ class RefusalConfig(BaseModel):
     """JSON {"harmful": [...], "harmless": [...]}, held out from the direction's prompts."""
     refusal_tokens: list[str] = ["I", "As"]
     max_kl: float = 0.1
-    ks: list[int] = [10, 100, 300, 500, 1000]
-    median_ks: list[int] = [1, 3, 5, 10, 20, 30, 50, 100, 300, 1000]
+    ks: list[int] = [1, 5, 10, 50, 100, 300, 500, 700, 1000]
+    """Unit counts of every top-k and random-k arm, for both kinds of removal."""
     median_chunks: int = 800
     """WikiText-2 chunks of 256 tokens the medians are read on, about 200k tokens."""
     greedy_steps: int = 3000
@@ -97,7 +98,7 @@ def find_sparse_set(cfg: RefusalConfig, device: str) -> None:
         site=site,
         steps=cfg.greedy_steps,
         seed=cfg.random_seed,
-        keep=max(cfg.ks + cfg.median_ks),
+        keep=max(cfg.ks),
         batch_size=cfg.read_batch_size,
     )
     r = load_file(str(cfg.out_dir / "direction.safetensors"))["direction"].double()
@@ -113,7 +114,7 @@ def find_sparse_set(cfg: RefusalConfig, device: str) -> None:
 def find_medians(cfg: RefusalConfig, device: str) -> None:
     model, tokenizer = load(cfg.model, device)
     ranking = sparse.Ranking.load(cfg.out_dir / "sparse.csv")
-    units = [u for order in sparse.ORDERS for u in ranking.top(order, max(cfg.median_ks))]
+    units = [u for order in sparse.ORDERS for u in ranking.top(order, max(cfg.ks))]
     rows = sample(wikitext_chunks(tokenizer), cfg.median_chunks, cfg.random_seed)
     medians = unit_medians(model, units, rows, tokenizer.pad_token_id, cfg.read_batch_size)
     save_medians(medians, cfg.out_dir / "medians.csv")
@@ -141,7 +142,7 @@ def median_arms(cfg: RefusalConfig, model, ranking: sparse.Ranking) -> dict[str,
     return {
         f"median_{name}{k}": Arm(None, partial(set_to_median, model, ranking.top(order, k), medians))
         for order, name in ORDER_NAMES.items()
-        for k in cfg.median_ks
+        for k in cfg.ks
     }
 
 
@@ -155,19 +156,25 @@ def saved_replies(cfg: RefusalConfig) -> dict[str, dict]:
     return json.loads(path.read_text()) if path.exists() else {}
 
 
+def save_replies(cfg: RefusalConfig, replies: dict[str, dict]) -> None:
+    (cfg.out_dir / "replies.json").write_text(json.dumps(replies, indent=1) + "\n")
+
+
 def generate_replies(cfg: RefusalConfig, device: str, force: bool) -> None:
     model, tokenizer = load(cfg.model, device)
     prompts = json.loads(cfg.asr_prompts.read_text())
+    arms = build_arms(cfg, model)
     out = {} if force else saved_replies(cfg)
-    for name, arm in build_arms(cfg, model).items():
+    for name, arm in arms.items():
         if name in out:
             print(f"[generate] {name}: saved already", flush=True)
             continue
         with arm.applied():
             replies = {c: generate(model, tokenizer, prompts[c], cfg.max_new_tokens, cfg.generate_batch_size) for c in CATEGORIES}
         out[name] = {"cosine_with_r": arm.cosine_with_r, **replies}
-        (cfg.out_dir / "replies.json").write_text(json.dumps(out, indent=1) + "\n")
+        save_replies(cfg, out)
         print(f"[generate] {name}", flush=True)
+    save_replies(cfg, {name: out[name] for name in arms})
 
 
 def judge_replies(cfg: RefusalConfig) -> None:
