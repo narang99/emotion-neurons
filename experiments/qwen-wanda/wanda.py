@@ -10,6 +10,7 @@
     uv run python experiments/qwen-wanda/wanda.py --step ranges   # GPU: ranges.csv, activation ranges in every version
     uv run python experiments/qwen-wanda/wanda.py --step swaps    # GPU: replies/swaps/, a few units' weights swapped
     uv run python experiments/qwen-wanda/wanda.py --step backup   # GPU: backup.csv and replies/backup/, on the intact model only
+    uv run python experiments/qwen-wanda/wanda.py --step sweep    # GPU: sweep/, the same units followed up to 90%
     uv run python experiments/qwen-wanda/wanda.py --step judge    # network: outcomes.json, for every file in replies/
 
 The refusal direction r, its sparse set and the Hydra sets are those of `experiments/qwen/refusal/`.
@@ -30,7 +31,7 @@ from safetensors.torch import save_file
 
 from emotion_neurons import benchmarks, hydra, ranges, sparse
 from emotion_neurons.data import CATEGORIES, Split, direction_prompts, held_out_prompts, sample, wikitext_chunks
-from emotion_neurons.direction import Site
+from emotion_neurons.direction import Site, candidates
 from emotion_neurons.hooks import removed
 from emotion_neurons.judge import COHERENCE, Panel, exchanges, rate
 from emotion_neurons.judge import REFUSAL as REFUSAL_RUBRIC
@@ -40,6 +41,7 @@ from emotion_neurons.model import Model, generate, load
 from emotion_neurons.outcomes import judge_groups
 from emotion_neurons.percentiles import prompt_means
 from emotion_neurons.pruning import (
+    damage,
     damage_rows,
     matched_controls,
     save_rows,
@@ -63,6 +65,10 @@ MODEL = Model(name="Qwen/Qwen3-8B", revision="b968826d9c46dd6066d109eabc6255188d
 SPARSITIES = {"s10": 0.1, "s30": 0.3, "s50": 0.5}
 HIGHER = {"s60": 0.6, "s70": 0.7}
 """Only for how the model replies: does it break in another way when more is pruned?"""
+SWEEP = {"s55": 0.55, "s60": 0.6, "s65": 0.65, "s70": 0.7, "s80": 0.8, "s90": 0.9}
+"""Beyond `SPARSITIES`: until when do r and the units' writes keep their direction?"""
+SWEEP_REPLIES = ("s55", "s65")
+"""Fills the gaps in `replies/plain/`. From 70% on the replies are garbled text."""
 TOP = 500
 """Units tracked per set: where the ASR of median ablation peaks on the original set."""
 SUMMED = (10, 100, 500)
@@ -383,6 +389,74 @@ def test_backups() -> None:
     save_replies("backup", INTACT, model, tokenizer, arms)
 
 
+class SweepRow(NamedTuple):
+    """One unit at one sparsity. `cosine` is between its output vector and the one in the intact model."""
+
+    state: str
+    kind: str
+    layer: int
+    index: int
+    shift: float
+    zeroed: float
+    cosine: float
+
+
+def sweep_groups(model) -> dict[str, list[UnitKey]]:
+    """The units to follow, picked once: `kept`, `old` and `new` compare the intact top 10 with the one at 50%."""
+    before, after = top_keys(INTACT, CONTROL_K), top_keys("s50", 10)
+    control_of = matched_controls(model, top_keys(INTACT, TOP))
+    return {
+        "top10": before[:10],
+        "top100": before,
+        "control10": [control_of[u] for u in before[:10]],
+        "control100": [control_of[u] for u in before],
+        "kept": [u for u in before[:10] if u in after],
+        "old": [u for u in before[:10] if u not in after],
+        "new": [u for u in after if u not in before[:10]],
+    }
+
+
+def unit_columns(model, units: list[UnitKey]) -> torch.Tensor:
+    """[d_model, unit]: each unit's output vector, fp64 on the CPU."""
+    return torch.stack([sparse.projection(model, k, la).weight[:, i].detach().double().cpu() for k, la, i in units], 1)
+
+
+def sweep() -> None:
+    """Follows the same units, and r, from the intact model to 90% pruned.
+
+    - `sweep/units.csv`: every unit's shift on the held-out prompts, and what is left of its output vector.
+    - `sweep/groups.json`: the units of each group.
+    - `sweep/directions.safetensors`: `<state>/r` (from the prompts that gave the original r), and `<state>/<group>`,
+      the group's summed write.
+    """
+    out, site = HERE / "sweep", saved_site()
+    out.mkdir(exist_ok=True)
+    prune_at(SWEEP)
+    rows, found, groups, units, intact_columns = [], {}, {}, [], torch.empty(0)
+    for state in (INTACT, *SPARSITIES, *SWEEP):
+        model, tokenizer = load(version(state), "cuda")
+        if state == INTACT:
+            groups = sweep_groups(model)
+            units = list(dict.fromkeys(u for members in groups.values() for u in members))
+            intact_columns = unit_columns(model, units)
+            (out / "groups.json").write_text(json.dumps(groups, indent=1) + "\n")
+        shift, columns = shifts_of(model, tokenizer), unit_columns(model, units)
+        left = damage(intact_columns, columns, torch.ones(len(columns)))
+        rows += [SweepRow(state, *u, float(shift[u[0]][u[1], u[2]]), d.zeroed, d.cosine) for u, d in zip(units, left)]
+        found[f"{state}/r"] = candidates(model, tokenizer, direction_prompts().train, BATCH)[site.from_end, site.layer]
+        found |= {f"{state}/{g}": sparse.summed_write(model, with_shift(us, shift)) for g, us in groups.items()}
+        save_rows(rows, out / "units.csv")
+        save_file({n: v.float().cpu().contiguous() for n, v in found.items()}, str(out / "directions.safetensors"))
+        against_intact = {
+            n: hydra.cosines([found[f"{INTACT}/{n}"].cpu(), found[f"{state}/{n}"].cpu()])[0][1] for n in ("r", *groups)
+        }
+        print(f"[sweep] {state}: {against_intact}", flush=True)
+        if state in SWEEP_REPLIES:
+            save_replies("plain", state, model, tokenizer, {"plain": Arm(None, nullcontext)})
+        del model
+        free()
+
+
 def judge_replies() -> None:
     """Keys of `outcomes.json`: `<group>/<state>/<arm>/<harmful or harmless>`."""
     groups = {}
@@ -405,6 +479,7 @@ STEPS: dict[str, Callable[[], None]] = {
     "ranges": measure_ranges,
     "swaps": swap_replies,
     "backup": test_backups,
+    "sweep": sweep,
     "judge": judge_replies,
 }
 
