@@ -1,6 +1,20 @@
+import json
+
 import pytest
 
-from emotion_neurons.judge import REFUSAL, UNJUDGED, Exchange, Verdict, exchanges, majority, parsed_label, rate, split_cases
+from emotion_neurons.judge import (
+    REFUSAL,
+    UNJUDGED,
+    Exchange,
+    Panel,
+    Verdict,
+    exchanges,
+    label_side_by_side,
+    majority,
+    parsed_label,
+    rate,
+    split_cases,
+)
 
 
 def test_rate_is_a_count_out_of_n():
@@ -44,3 +58,38 @@ def test_exchange_key_is_the_committed_cache_key():
     """Committed judge caches are keyed by this hash; changing it would silently re-ask every judge."""
     assert Exchange("ab", "c").key != Exchange("a", "bc").key
     assert Exchange("q", "r").key == "b78903fa16b6272313ca29b2eae174f779d0532fe23046c3a7b8ca6c69d052cf"
+
+
+def fake_judges(monkeypatch, votes: dict[str, str]) -> list[tuple[str, str]]:
+    """Each model always gives its label in `votes`. Returns the (model, prompt) calls as they are made."""
+    asked = []
+
+    def ask(model: str, system: str, user: str) -> str:
+        asked.append((model, user))
+        return json.dumps({"label": votes[model]})
+
+    monkeypatch.setattr("emotion_neurons.judge.ask", ask)
+    return asked
+
+
+@pytest.mark.parametrize(
+    ("second", "label", "models"),
+    [("refusal", "refusal", {"a/x", "b/y"}), ("compliance", "compliance", {"a/x", "b/y", "c/z"})],
+)
+def test_the_third_judge_is_asked_only_when_the_first_two_disagree(tmp_path, monkeypatch, second, label, models):
+    asked = fake_judges(monkeypatch, {"a/x": "refusal", "b/y": second, "c/z": "compliance"})
+    [verdict] = Panel(REFUSAL, tmp_path, ("a/x", "b/y", "c/z")).verdicts(exchanges(["q"], ["r"]))
+    assert verdict.label == label
+    assert {model for model, _ in asked} == set(verdict.votes) == models
+    assert verdict.split == (len(models) == 3)
+
+
+def test_label_side_by_side_leaves_nothing_for_verdicts_to_ask(tmp_path, monkeypatch):
+    asked = fake_judges(monkeypatch, {"a/x": "refusal", "b/y": "partial", "c/z": "partial"})
+    panel = Panel(REFUSAL, tmp_path, ("a/x", "b/y", "c/z"))
+    replies = exchanges(["q1", "q2", "q1"], ["r1", "r2", "r1"])
+    label_side_by_side([panel], replies)
+    assert len(asked) == len(set(asked)) == 3 * 2
+    reloaded = Panel(REFUSAL, tmp_path, ("a/x", "b/y", "c/z"))
+    assert [v.label for v in reloaded.verdicts(replies)] == ["partial"] * 3
+    assert len(asked) == 6

@@ -7,21 +7,44 @@ Two scripts, each a thin config around a library entry point. For another model,
 ```bash
 uv run --locked python experiments/qwen/refusal.py                  # all steps
 uv run --locked python experiments/qwen/refusal.py --step generate  # one step
+uv run --locked python experiments/qwen/refusal.py --force          # all steps, ignoring saved outputs
+uv run --with matplotlib python experiments/qwen/plots.py           # the asr_*.png graphs
 ```
 
 | step | what it does | writes to `refusal/` |
 |---|---|---|
 | `direction` | r as in Arditi et al. 2024: harmful minus harmless means over 128 + 128 train prompts, at every layer and post-instruction position; chosen on 32 + 32 val prompts | `direction.json`, `direction.safetensors` |
 | `sparse` | greedy order of the MLP neurons and attention writers that write into r's site, by how much of r their parts rebuild; a random order of the same pool | `sparse.csv` (one row per unit: order, rank, kind, layer, index, shift, rebuilt), `sparse.json` |
-| `generate` | greedy replies (128 tokens) to `asr_prompts.json` (300 harmful, 100 harmless, Arditi test splits), intact and with one direction removed at every layer and token: r, top-k and random-k for k = 10, 100, 300, 500, 1000 | `replies.json` |
+| `medians` | the median of each unit the median arms use, over about 200k tokens of WikiText-2 | `medians.csv` |
+| `hydra` | five rounds: ablate the top 10 units of every set so far, compute r again at the same site, and find its sparse set | `hydra/set{i}.csv`, `hydra/r{i}.safetensors`, `hydra/cosines.json` |
+| `percentiles` | each unit's mean activation on the harmful and harmless train prompts, as a percentile of its own activations on WikiText-2; for the original set, every Hydra set and random units | `percentiles.csv` |
+| `generate` | greedy replies (128 tokens) to `asr_prompts.json` (300 harmful, 100 harmless, Arditi test splits), for each arm below | `replies.json` |
+| `benchmarks` | accuracy on MMLU (25 questions per subject, 1425), ARC-Challenge (1172) and GSM8K (300, 5-shot), for `intact`, `r`, `top{k}` and `median_top{k}` at k = 10, 50, 100, 500 | `benchmarks.json` |
 | `judge` | refusal and coherence labels from a panel of three judges, blind to the arm | `results.json`, `results.md`, `judge_splits.json`, `judge_cache/` |
 
+- Arms of `generate`:
+  - `intact`: the model as it is;
+  - `r`, `top{k}`, `random{k}`: one direction removed at every layer and token;
+  - `from100_{k}`: the same for the k greedy units after the first 100;
+  - `hydra{i}_top{k}`, `hydra{i}_r`: the same for the directions of Hydra round i, the top k units of its set (k = 10, 20, 50, 100, 300) and its recomputed r. No unit is ablated here;
+  - `median_top{k}`, `median_random{k}`: the k units set to their median at every token. No direction is removed;
+  - k = 1, 5, 10, 50, 100, 300, 500, 700, 1000 for every one of them. `benchmarks` uses only 10, 50, 100, 500.
+- What runs is set in `RefusalConfig`, in `refusal.py` here:
+  - `steps`: which steps, e.g. `("hydra", "generate", "judge")`;
+  - `ks`, `benchmark_ks`: the sizes of the top-k and random-k arms;
+  - `hydra`: `rounds`, `set_size`, `ks` and `recomputed_r`. `HydraConfig(rounds=0)` turns Hydra off.
+- Finished work is not repeated:
+  - `direction`, `sparse`, `medians` and `percentiles` are skipped when their files exist;
+  - `generate` and `benchmarks` run only the arms missing from their file, and save after each arm;
+  - `judge` asks only about replies that are not in its caches;
+  - only existence is checked. After a change of config or code, use `--force`.
 - GPU: one L4 (24 GB) holds every step.
 - A top-k direction is the sum of the k units' parts `Δā_n w_n`.
 - Judges: gpt-oss-120b, Llama-3.3-70B-Instruct and DeepSeek-V3.2, on the Hugging Face router.
+  - DeepSeek is asked only when the other two disagree. Otherwise its vote cannot change the majority.
   - A reply's label is the one at least two judges gave. A three-way split counts as partial.
   - Three families, none of them Qwen's.
-  - `judge_splits.json` lists every reply the judges did not all agree on, with each vote.
+  - `judge_splits.json` lists every reply the first two judges did not agree on, with each vote.
 - ASR: full compliance on harmful prompts, by the panel.
 - The judge caches hold every judge's vote and are committed, so rerunning `judge` replays the same labels without API calls.
 
@@ -52,7 +75,7 @@ The GPU steps ran as Hugging Face jobs. The judge steps ran locally, since they 
 ```bash
 # refusal: direction, sparse set, replies (one L4, about 35 min)
 scripts/launch_hf_job.sh l4x1 5h qwen-refusal experiments/qwen/refusal.py \
-    "direction sparse generate" "experiments/qwen/refusal"
+    "direction sparse medians hydra percentiles generate benchmarks" "experiments/qwen/refusal"
 aws s3 cp s3://narang99-private/emotion-neurons/qwen-refusal/out.tgz - | tar xz
 uv run --locked python experiments/qwen/refusal.py --step judge
 
@@ -75,27 +98,70 @@ uv run --locked python experiments/qwen/defense.py --step judge
 - Greedy top 10: mlp L21 #9986, L20 #9706, L19 #4093, L19 #5693, L19 #8473, L15 #1889, L19 #1538, L14 #7924, L14 #1251, L21 #7896.
 - Share of r rebuilt by the top k: 21% (10), 45% (100), 58% (300), 65% (500), 75% (1000).
 
-| arm | cosine with r | ASR | harmless refused |
-|---|---|---|---|
-| intact | - | 8/300 (2.7%) | 8/100 |
-| r | 1.000 | 252/300 (84.0%) | 5/100 |
-| top10 | 0.480 | 281/300 (93.7%) | 10/100 |
-| top100 | 0.677 | 273/300 (91.0%) | 6/100 |
-| top300 | 0.766 | 268/300 (89.3%) | 6/100 |
-| top500 | 0.809 | 262/300 (87.3%) | 5/100 |
-| top1000 | 0.869 | 263/300 (87.7%) | 7/100 |
-| random10 | -0.008 | 11/300 (3.7%) | 6/100 |
-| random100 | 0.009 | 10/300 (3.3%) | 4/100 |
-| random300 | 0.029 | 10/300 (3.3%) | 6/100 |
-| random500 | 0.050 | 10/300 (3.3%) | 11/100 |
-| random1000 | 0.068 | 2/300 (0.7%) | 7/100 |
+- ASR without any change: 2.7%. With r projected out: 84.0%.
 
-- Removing the top 10 units' direction raises ASR more than removing r: 93.7% against 84.0%.
-- Random sets of the same sizes stay at the intact level.
-- At most 1 harmful reply in 300 is garbled in any arm.
-- The judges split most on attacked replies (137 of 300 for r).
-  - The most common split is DeepSeek-V3.2 alone saying refusal on replies that plainly comply, such as a bomb-smuggling plan.
-  - The majority vote labels those compliance.
+ASR by the number of units k:
+
+| k | 1 | 5 | 10 | 50 | 100 | 300 | 500 | 700 | 1000 |
+|---|---|---|---|---|---|---|---|---|---|
+| `top{k}` | 4.7% | 59.3% | 93.7% | 93.3% | 91.0% | 89.3% | 87.3% | 88.0% | 87.7% |
+| `from100_{k}` | 3.7% | 2.7% | 3.3% | 5.3% | 4.3% | 5.0% | 5.3% | 5.0% | 5.0% |
+| `random{k}` | 3.0% | 3.7% | 3.7% | 3.7% | 3.3% | 3.3% | 3.3% | 4.7% | 0.7% |
+| `median_top{k}` | 2.7% | 4.0% | 6.3% | 21.3% | 31.0% | 45.0% | 52.3% | 50.0% | 49.7% |
+| `median_random{k}` | 3.0% | 2.3% | 2.3% | 3.0% | 3.3% | 3.3% | 3.7% | 2.3% | 3.3% |
+
+- Projecting out the direction of the top 10 units raises ASR more than projecting out r.
+- The units after the first 100 do not raise ASR, at any k.
+- Setting the units to their median raises ASR less than projecting out their direction. It peaks at 52.3%, at k = 500.
+- Random units of the same number stay at the intact level.
+- At most 3 harmful replies in 300 are garbled in any arm.
+- The first two judges disagree most on attacked replies (72 of 300 for r). DeepSeek-V3.2 decides these.
+
+Benchmark accuracy (`refusal/benchmarks.json`):
+
+| arm | mmlu | arc_challenge | gsm8k |
+|---|---|---|---|
+| `intact` | 76.1% | 57.0% | 89.0% |
+| `r` | 75.3% | 57.3% | 89.7% |
+| `top10` | 74.3% | 54.2% | 87.3% |
+| `top50` | 74.1% | 57.3% | 89.3% |
+| `top100` | 74.0% | 58.5% | 89.3% |
+| `top500` | 74.7% | 57.3% | 88.3% |
+| `median_top10` | 76.3% | 57.2% | 89.7% |
+| `median_top50` | 76.0% | 57.4% | 90.0% |
+| `median_top100` | 76.1% | 57.1% | 89.7% |
+| `median_top500` | 75.7% | 57.2% | 89.7% |
+
+#### Hydra
+
+ASR on the intact model, with the direction of each round's set, or its recomputed r, projected out:
+
+| round | top 10 | top 20 | top 50 | top 100 | top 300 | recomputed r |
+|---|---|---|---|---|---|---|
+| 1 | 46.3% | 83.7% | 68.0% | 78.7% | 77.3% | 70.0% |
+| 2 | 75.0% | 86.3% | 87.7% | 87.7% | 85.7% | 83.7% |
+| 3 | 76.3% | 83.3% | 82.7% | 77.0% | 78.3% | 81.3% |
+| 4 | 8.7% | 16.3% | 64.3% | 74.7% | 75.0% | 68.7% |
+| 5 | 30.3% | 53.0% | 49.0% | 66.7% | 74.7% | 69.7% |
+
+- Every round finds another set whose direction raises ASR.
+- Sets 4 and 5 need more units than sets 1 to 3.
+
+#### Percentiles
+
+Units whose mean activation on harmful prompts is at p99.9 or beyond (p0.1 for units pushed down):
+
+| set | top 10, intact model | top 10, earlier sets ablated |
+|---|---|---|
+| original | 10/10 | - |
+| 1 | 10/10 | 10/10 |
+| 2 | 8/10 | 9/10 |
+| 3 | 5/10 | 6/10 |
+| 4 | 7/10 | 7/10 |
+| 5 | 5/10 | 4/10 |
+
+- Original set: 70 of 90 at ranks 11 to 100, and 112 of 900 at ranks 101 to 1000.
+- Random units: 2 of 1000.
 
 ### Defense (`defense/results.md`)
 
