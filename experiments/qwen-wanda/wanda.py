@@ -12,6 +12,7 @@
     uv run python experiments/qwen-wanda/wanda.py --step backup   # GPU: backup.csv and replies/backup/, on the intact model only
     uv run python experiments/qwen-wanda/wanda.py --step sweep    # GPU: sweep/, the same units followed up to 90%
     uv run python experiments/qwen-wanda/wanda.py --step zero     # GPU: replies/zero/, the intact model with a few units at 0
+    uv run python experiments/qwen-wanda/wanda.py --step set60    # GPU: sets/s60.*, and all units' shifts, intact and at 60%
     uv run python experiments/qwen-wanda/wanda.py --step judge    # network: outcomes.json, for every file in replies/
 
 The refusal direction r, its sparse set and the Hydra sets are those of `experiments/qwen/refusal/`.
@@ -465,6 +466,24 @@ def sweep() -> None:
         free()
 
 
+def find_set_at_60() -> None:
+    """r and its sparse set at 60%, where about half of the refusals are gone but not all replies are garbled.
+
+    `runs/qwen-wanda/shifts/<state>.safetensors` has every unit's shift on the held-out prompts, so that any group's
+    summed write can be compared between the two models. The mask is uploaded with it, for the pruned output vectors.
+    """
+    prune_at({"s60": HIGHER["s60"]})
+    find_set("s60", version("s60"), direction_prompts().train)
+    out = MASKS.parent / "shifts"
+    out.mkdir(parents=True, exist_ok=True)
+    for state in (INTACT, "s60"):
+        model, tokenizer = load(version(state), "cuda")
+        shift = shifts_of(model, tokenizer)
+        save_file({kind: shift[kind].float().cpu().contiguous() for kind in sparse.KINDS}, str(out / f"{state}.safetensors"))
+        del model
+        free()
+
+
 def judge_replies() -> None:
     """Keys of `outcomes.json`: `<group>/<state>/<arm>/<harmful or harmless>`."""
     groups = {}
@@ -489,6 +508,7 @@ STEPS: dict[str, Callable[[], None]] = {
     "backup": test_backups,
     "sweep": sweep,
     "zero": zero_replies,
+    "set60": find_set_at_60,
     "judge": judge_replies,
 }
 
