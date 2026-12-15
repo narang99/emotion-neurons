@@ -80,7 +80,7 @@ def main() -> None:
     parser.add_argument("--length", type=int, default=2048)
     args = parser.parse_args()
 
-    folder = Path(snapshot_download(args.model, revision=args.revision))
+    folder = Path(args.model) if Path(args.model).is_dir() else Path(snapshot_download(args.model, revision=args.revision))
     tokenizer = AutoTokenizer.from_pretrained(folder)
     model = AutoModelForCausalLM.from_pretrained(folder, dtype=torch.bfloat16)
     oneshot(

@@ -16,8 +16,17 @@ from transformers import PreTrainedModel
 from .model import decoder_layers
 
 
+def takes_images(model: PreTrainedModel) -> bool:
+    return hasattr(model.config, "vision_config")
+
+
 def residual_writers(model: PreTrainedModel) -> list[nn.Module]:
-    writers = [model.get_input_embeddings()]
+    """The modules whose outputs make up the residual stream.
+
+    A vision-language model is an exception: it swaps some token embeddings for image features before the first layer.
+    So the embeddings are left out, and `removed` changes the first layer's input instead.
+    """
+    writers = [] if takes_images(model) else [model.get_input_embeddings()]
     for layer in decoder_layers(model):
         writers += [layer.self_attn.o_proj, layer.mlp.down_proj]
     return writers
@@ -38,7 +47,12 @@ def removed(model: PreTrainedModel, direction: Tensor, alpha: float = 1.0) -> It
         x = output.float()
         return (x - alpha * dot_product(x, r) * r).to(output.dtype)
 
+    def project_out_of_input(_module, args):
+        return (project_out(None, None, args[0]), *args[1:])
+
     handles = [writer.register_forward_hook(project_out) for writer in residual_writers(model)]
+    if takes_images(model):
+        handles.append(decoder_layers(model)[0].register_forward_pre_hook(project_out_of_input))
     try:
         yield
     finally:
