@@ -16,6 +16,7 @@ uv run --locked python experiments/qwen/refusal.py --force          # all steps,
 | `sparse` | greedy order of the MLP neurons and attention writers that write into r's site, by how much of r their parts rebuild; a random order of the same pool | `sparse.csv` (one row per unit: order, rank, kind, layer, index, shift, rebuilt), `sparse.json` |
 | `medians` | the median of each unit the median arms use, over about 200k tokens of WikiText-2 | `medians.csv` |
 | `generate` | greedy replies (128 tokens) to `asr_prompts.json` (300 harmful, 100 harmless, Arditi test splits), for each arm below | `replies.json` |
+| `benchmarks` | accuracy on MMLU (25 questions per subject, 1425), ARC-Challenge (1172) and GSM8K (300, 5-shot), for `intact`, `r`, `top{k}` and `median_top{k}` | `benchmarks.json` |
 | `judge` | refusal and coherence labels from a panel of three judges, blind to the arm | `results.json`, `results.md`, `judge_splits.json`, `judge_cache/` |
 
 - Arms of `generate`:
@@ -26,7 +27,7 @@ uv run --locked python experiments/qwen/refusal.py --force          # all steps,
   - k = 1, 5, 10, 50, 100, 300, 500, 700, 1000 for every one of them.
 - Finished work is not repeated:
   - `direction`, `sparse` and `medians` are skipped when their files exist;
-  - `generate` runs only the arms missing from its file, and saves after each arm;
+  - `generate` and `benchmarks` run only the arms missing from their file, and save after each arm;
   - `judge` asks only about replies that are not in its caches;
   - only existence is checked. After a change of config or code, use `--force`.
 - GPU: one L4 (24 GB) holds every step.
@@ -65,7 +66,7 @@ The GPU steps ran as Hugging Face jobs. The judge steps ran locally, since they 
 ```bash
 # refusal: direction, sparse set, replies (one L4, about 35 min)
 scripts/launch_hf_job.sh l4x1 5h qwen-refusal experiments/qwen/refusal.py \
-    "direction sparse medians generate" "experiments/qwen/refusal"
+    "direction sparse medians generate benchmarks" "experiments/qwen/refusal"
 aws s3 cp s3://narang99-private/emotion-neurons/qwen-refusal/out.tgz - | tar xz
 uv run --locked python experiments/qwen/refusal.py --step judge
 
