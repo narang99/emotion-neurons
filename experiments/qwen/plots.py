@@ -9,6 +9,8 @@ uv run --with matplotlib python experiments/qwen/plots.py
 - `refusal/asr_and_benchmarks_<way>.png`: the ASR panel, and next to it the benchmark cost of top-k (`benchmarks.json`).
   - Cost: the change in accuracy as a percentage of the intact model's. Example: 76.0% to 74.1% is -2.5%.
 - Dotted lines: the original refusal direction r projected out, and the intact model.
+  - In the benchmark panel r has one dotted line per benchmark, in that benchmark's color, and the intact
+    model is the solid grey line at 0.
 - A figure is drawn once its arms are there. x is on a log scale.
 """
 
@@ -74,9 +76,9 @@ def save(fig: Figure, path: Path) -> None:
     print(f"[saved] {path}")
 
 
-def reference(ax: Axes, y: float, label: str, offset: int) -> None:
-    """A dotted line with its label at the right end, `offset` points above it."""
-    ax.axhline(y, color=REFERENCE, linewidth=1.2, linestyle=":")
+def reference(ax: Axes, y: float, label: str, offset: int, style: str = ":") -> None:
+    """A grey line with its label at the right end, `offset` points above it."""
+    ax.axhline(y, color=REFERENCE, linewidth=1.2, linestyle=style)
     where = {"xycoords": ("axes fraction", "data"), "xytext": (0, offset), "textcoords": "offset points"}
     ax.annotate(label, (0.99, y), **where, color=TEXT, fontsize=8, ha="right")
 
@@ -101,9 +103,9 @@ def draw_benchmark_cost(ax: Axes, arms: dict[str, dict], top: str) -> None:
         ks, ys = line(arms, top, lambda arm, b=benchmark: percent_change(arm, intact, b))
         label = f"{label} (intact {intact[benchmark]['percent']}%)"
         ax.plot(ks, ys, color=color, linewidth=2, marker="o", markersize=5, label=label)
-    r_mean = sum(percent_change(arms["r"], intact, b) for b in BENCHMARKS) / len(BENCHMARKS)
-    reference(ax, 0, "intact model", 4)
-    reference(ax, r_mean, f"refusal direction r projected out, mean: {r_mean:+.1f}%", -12)
+        ax.axhline(percent_change(arms["r"], intact, benchmark), color=color, linewidth=1.6, linestyle=":")
+    reference(ax, 0, "intact model (solid grey)", 14, style="-")
+    ax.plot([], [], color=REFERENCE, linewidth=1.6, linestyle=":", label="refusal direction r projected out, same colors")
     style(ax, "Benchmark cost", "change in accuracy (% of the intact model's)")
     low, high = ax.get_ylim()
     ax.set_ylim(min(low, -20), max(high, 5))
