@@ -1,0 +1,329 @@
+{
+ "neurons": [
+  {
+   "name": "L21 #9986",
+   "group": "common",
+   "coef_intact": -7.39,
+   "coef_30": -6.75,
+   "coef_50": -5.24,
+   "column_cosine_30": 0.996,
+   "column_cosine_50": 0.978,
+   "zeroed_percent_50": 42.6,
+   "column_length_intact": 1.744,
+   "column_length_50": 1.705
+  },
+  {
+   "name": "L20 #9706",
+   "group": "common",
+   "coef_intact": -4.52,
+   "coef_30": -4.73,
+   "coef_50": -5.15,
+   "column_cosine_30": 0.992,
+   "column_cosine_50": 0.959,
+   "zeroed_percent_50": 52.3,
+   "column_length_intact": 1.737,
+   "column_length_50": 1.666
+  },
+  {
+   "name": "L19 #4093",
+   "group": "common",
+   "coef_intact": 6.51,
+   "coef_30": 6.08,
+   "coef_50": 5.07,
+   "column_cosine_30": 0.994,
+   "column_cosine_50": 0.968,
+   "zeroed_percent_50": 48.5,
+   "column_length_intact": 1.649,
+   "column_length_50": 1.597
+  },
+  {
+   "name": "L19 #5693",
+   "group": "common",
+   "coef_intact": -4.6,
+   "coef_30": -4.65,
+   "coef_50": -3.72,
+   "column_cosine_30": 0.995,
+   "column_cosine_50": 0.972,
+   "zeroed_percent_50": 46.5,
+   "column_length_intact": 1.681,
+   "column_length_50": 1.635
+  },
+  {
+   "name": "L19 #8473",
+   "group": "common",
+   "coef_intact": 3.22,
+   "coef_30": 3.73,
+   "coef_50": 3.82,
+   "column_cosine_30": 0.993,
+   "column_cosine_50": 0.964,
+   "zeroed_percent_50": 51.6,
+   "column_length_intact": 1.656,
+   "column_length_50": 1.596
+  },
+  {
+   "name": "L15 #1889",
+   "group": "common",
+   "coef_intact": 4.57,
+   "coef_30": 3.96,
+   "coef_50": 2.73,
+   "column_cosine_30": 0.995,
+   "column_cosine_50": 0.976,
+   "zeroed_percent_50": 45.4,
+   "column_length_intact": 1.736,
+   "column_length_50": 1.693
+  },
+  {
+   "name": "L19 #1538",
+   "group": "common",
+   "coef_intact": 2.03,
+   "coef_30": 2.16,
+   "coef_50": 2.34,
+   "column_cosine_30": 0.995,
+   "column_cosine_50": 0.973,
+   "zeroed_percent_50": 46.5,
+   "column_length_intact": 1.736,
+   "column_length_50": 1.689
+  },
+  {
+   "name": "L14 #7924",
+   "group": "replaced",
+   "coef_intact": -4.19,
+   "coef_30": -3.93,
+   "coef_50": -2.76,
+   "column_cosine_30": 0.996,
+   "column_cosine_50": 0.978,
+   "zeroed_percent_50": 43.8,
+   "column_length_intact": 1.776,
+   "column_length_50": 1.736
+  },
+  {
+   "name": "L14 #1251",
+   "group": "replaced",
+   "coef_intact": 3.59,
+   "coef_30": 3.52,
+   "coef_50": 2.73,
+   "column_cosine_30": 0.995,
+   "column_cosine_50": 0.973,
+   "zeroed_percent_50": 46.5,
+   "column_length_intact": 1.644,
+   "column_length_50": 1.599
+  },
+  {
+   "name": "L21 #7896",
+   "group": "replaced",
+   "coef_intact": 2.51,
+   "coef_30": 2.18,
+   "coef_50": 1.61,
+   "column_cosine_30": 0.985,
+   "column_cosine_50": 0.924,
+   "zeroed_percent_50": 61.8,
+   "column_length_intact": 1.6,
+   "column_length_50": 1.478
+  },
+  {
+   "name": "L17 #11229",
+   "group": "new",
+   "coef_intact": 2.23,
+   "coef_30": 2.65,
+   "coef_50": 3.34,
+   "column_cosine_30": 0.995,
+   "column_cosine_50": 0.973,
+   "zeroed_percent_50": 45.1,
+   "column_length_intact": 1.701,
+   "column_length_50": 1.656
+  },
+  {
+   "name": "L18 #7664",
+   "group": "new",
+   "coef_intact": 3.34,
+   "coef_30": 3.83,
+   "coef_50": 3.92,
+   "column_cosine_30": 0.992,
+   "column_cosine_50": 0.959,
+   "zeroed_percent_50": 52.2,
+   "column_length_intact": 1.908,
+   "column_length_50": 1.829
+  },
+  {
+   "name": "L20 #975",
+   "group": "new",
+   "coef_intact": 1.52,
+   "coef_30": 1.75,
+   "coef_50": 2.2,
+   "column_cosine_30": 0.992,
+   "column_cosine_50": 0.96,
+   "zeroed_percent_50": 51.7,
+   "column_length_intact": 1.787,
+   "column_length_50": 1.715
+  }
+ ],
+ "groups": {
+  "common": {
+   "neurons": [
+    "L21 #9986",
+    "L20 #9706",
+    "L19 #4093",
+    "L19 #5693",
+    "L19 #8473",
+    "L15 #1889",
+    "L19 #1538"
+   ],
+   "cosine_30": 0.993,
+   "cosine_50": 0.957,
+   "length_intact": 24.4,
+   "length_30": 23.4,
+   "length_50": 19.8,
+   "along_r_intact": 11.03,
+   "along_r_50": 8.89,
+   "only_coefs_change": {
+    "cosine": 0.98,
+    "length": 20.6
+   },
+   "only_columns_change": {
+    "cosine": 0.976,
+    "length": 23.6
+   }
+  },
+  "replaced": {
+   "neurons": [
+    "L14 #7924",
+    "L14 #1251",
+    "L21 #7896"
+   ],
+   "cosine_30": 0.993,
+   "cosine_50": 0.966,
+   "length_intact": 10.3,
+   "length_30": 9.7,
+   "length_50": 6.9,
+   "along_r_intact": 2.12,
+   "along_r_50": 1.34,
+   "only_coefs_change": {
+    "cosine": 0.998,
+    "length": 7.1
+   },
+   "only_columns_change": {
+    "cosine": 0.968,
+    "length": 10.0
+   }
+  },
+  "new": {
+   "neurons": [
+    "L17 #11229",
+    "L18 #7664",
+    "L20 #975"
+   ],
+   "cosine_30": 0.994,
+   "cosine_50": 0.962,
+   "length_intact": 8.4,
+   "length_30": 9.7,
+   "length_50": 10.5,
+   "along_r_intact": 1.68,
+   "along_r_50": 2.07,
+   "only_coefs_change": {
+    "cosine": 0.995,
+    "length": 10.9
+   },
+   "only_columns_change": {
+    "cosine": 0.967,
+    "length": 8.1
+   }
+  },
+  "intact_top10": {
+   "neurons": [
+    "L21 #9986",
+    "L20 #9706",
+    "L19 #4093",
+    "L19 #5693",
+    "L19 #8473",
+    "L15 #1889",
+    "L19 #1538",
+    "L14 #7924",
+    "L14 #1251",
+    "L21 #7896"
+   ],
+   "cosine_30": 0.993,
+   "cosine_50": 0.959,
+   "length_intact": 27.5,
+   "length_30": 26.2,
+   "length_50": 21.6,
+   "along_r_intact": 13.15,
+   "along_r_50": 10.23,
+   "only_coefs_change": {
+    "cosine": 0.981,
+    "length": 22.5
+   },
+   "only_columns_change": {
+    "cosine": 0.976,
+    "length": 26.4
+   }
+  },
+  "pruned_top10": {
+   "neurons": [
+    "L20 #9706",
+    "L19 #4093",
+    "L19 #8473",
+    "L21 #9986",
+    "L19 #5693",
+    "L17 #11229",
+    "L19 #1538",
+    "L18 #7664",
+    "L20 #975",
+    "L15 #1889"
+   ],
+   "cosine_30": 0.992,
+   "cosine_50": 0.953,
+   "length_intact": 27.0,
+   "length_30": 26.6,
+   "length_50": 23.8,
+   "along_r_intact": 12.71,
+   "along_r_50": 10.96,
+   "only_coefs_change": {
+    "cosine": 0.974,
+    "length": 24.8
+   },
+   "only_columns_change": {
+    "cosine": 0.977,
+    "length": 25.9
+   }
+  },
+  "all13": {
+   "neurons": [
+    "L21 #9986",
+    "L20 #9706",
+    "L19 #4093",
+    "L19 #5693",
+    "L19 #8473",
+    "L15 #1889",
+    "L19 #1538",
+    "L14 #7924",
+    "L14 #1251",
+    "L21 #7896",
+    "L17 #11229",
+    "L18 #7664",
+    "L20 #975"
+   ],
+   "cosine_30": 0.992,
+   "cosine_50": 0.956,
+   "length_intact": 30.2,
+   "length_30": 29.6,
+   "length_50": 25.7,
+   "along_r_intact": 14.83,
+   "along_r_50": 12.3,
+   "only_coefs_change": {
+    "cosine": 0.976,
+    "length": 26.8
+   },
+   "only_columns_change": {
+    "cosine": 0.978,
+    "length": 29.0
+   }
+  }
+ },
+ "between_groups": {
+  "replaced_vs_new_intact": 0.157,
+  "replaced_vs_new_50": 0.16,
+  "common_vs_new_intact": 0.141,
+  "common_vs_replaced_intact": 0.101,
+  "intact_top10_vs_pruned_top10": 0.824
+ }
+}
