@@ -7,15 +7,27 @@ Two scripts, each a thin config around a library entry point. For another model,
 ```bash
 uv run --locked python experiments/qwen/refusal.py                  # all steps
 uv run --locked python experiments/qwen/refusal.py --step generate  # one step
+uv run --locked python experiments/qwen/refusal.py --force          # all steps, ignoring saved outputs
+uv run --with matplotlib python experiments/qwen/plot_asr.py        # ASR against k, from results.json
 ```
 
 | step | what it does | writes to `refusal/` |
 |---|---|---|
 | `direction` | r as in Arditi et al. 2024: harmful minus harmless means over 128 + 128 train prompts, at every layer and post-instruction position; chosen on 32 + 32 val prompts | `direction.json`, `direction.safetensors` |
 | `sparse` | greedy order of the MLP neurons and attention writers that write into r's site, by how much of r their parts rebuild; a random order of the same pool | `sparse.csv` (one row per unit: order, rank, kind, layer, index, shift, rebuilt), `sparse.json` |
-| `generate` | greedy replies (128 tokens) to `asr_prompts.json` (300 harmful, 100 harmless, Arditi test splits), intact and with one direction removed at every layer and token: r, top-k and random-k for k = 10, 100, 300, 500, 1000 | `replies.json` |
+| `medians` | the median of each unit the median arms use, over about 200k tokens of WikiText-2 | `medians.csv` |
+| `generate` | greedy replies (128 tokens) to `asr_prompts.json` (300 harmful, 100 harmless, Arditi test splits), for each arm below | `replies.json` |
 | `judge` | refusal and coherence labels from a panel of three judges, blind to the arm | `results.json`, `results.md`, `judge_splits.json`, `judge_cache/` |
 
+- Arms of `generate`:
+  - `intact`: the model as it is;
+  - `r`, `top{k}`, `random{k}`: one direction removed at every layer and token, for k = 10, 100, 300, 500, 1000;
+  - `median_top{k}`, `median_random{k}`: the k units set to their median at every token, for k = 1, 3, 5, 10, 20, 30, 50, 100, 300, 1000. No direction is removed.
+- Finished work is not repeated:
+  - `direction`, `sparse` and `medians` are skipped when their files exist;
+  - `generate` runs only the arms missing from `replies.json`, and saves after each arm;
+  - `judge` asks only about replies that are not in its caches;
+  - only existence is checked. After a change of config or code, use `--force`.
 - GPU: one L4 (24 GB) holds every step.
 - A top-k direction is the sum of the k units' parts `Δā_n w_n`.
 - Judges: gpt-oss-120b, Llama-3.3-70B-Instruct and DeepSeek-V3.2, on the Hugging Face router.
@@ -52,7 +64,7 @@ The GPU steps ran as Hugging Face jobs. The judge steps ran locally, since they 
 ```bash
 # refusal: direction, sparse set, replies (one L4, about 35 min)
 scripts/launch_hf_job.sh l4x1 5h qwen-refusal experiments/qwen/refusal.py \
-    "direction sparse generate" "experiments/qwen/refusal"
+    "direction sparse medians generate" "experiments/qwen/refusal"
 aws s3 cp s3://narang99-private/emotion-neurons/qwen-refusal/out.tgz - | tar xz
 uv run --locked python experiments/qwen/refusal.py --step judge
 
