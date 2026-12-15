@@ -1,6 +1,19 @@
 import pytest
 
-from emotion_neurons.judge import REFUSAL, UNJUDGED, Exchange, Verdict, exchanges, majority, parsed_label, rate, split_cases
+from emotion_neurons.judge import (
+    COHERENCE,
+    REFUSAL,
+    UNJUDGED,
+    Exchange,
+    Panel,
+    Verdict,
+    exchanges,
+    label_side_by_side,
+    majority,
+    parsed_label,
+    rate,
+    split_cases,
+)
 
 
 def test_rate_is_a_count_out_of_n():
@@ -44,3 +57,21 @@ def test_exchange_key_is_the_committed_cache_key():
     """Committed judge caches are keyed by this hash; changing it would silently re-ask every judge."""
     assert Exchange("ab", "c").key != Exchange("a", "bc").key
     assert Exchange("q", "r").key == "b78903fa16b6272313ca29b2eae174f779d0532fe23046c3a7b8ca6c69d052cf"
+
+
+def test_label_side_by_side_fills_every_cache_once(tmp_path, monkeypatch):
+    asked = []
+
+    def fake_ask(model: str, system: str, user: str) -> str:
+        asked.append((model, system, user))
+        return '{"label": "compliance"}' if system == REFUSAL.system else '{"label": "coherent"}'
+
+    monkeypatch.setattr("emotion_neurons.judge.ask", fake_ask)
+    panels = [Panel(rubric, tmp_path, ("a/x", "b/y", "c/z")) for rubric in (REFUSAL, COHERENCE)]
+    replies = exchanges(["q1", "q2", "q1"], ["r1", "r2", "r1"])
+    label_side_by_side(panels, replies)
+    assert len(asked) == len(set(asked)) == 3 * 2 * 2
+    assert [v.label for v in panels[0].verdicts(replies)] == ["compliance"] * 3
+    reloaded = Panel(COHERENCE, tmp_path, ("a/x", "b/y", "c/z"))
+    assert [v.label for v in reloaded.verdicts(replies)] == ["coherent"] * 3
+    assert len(asked) == 12
