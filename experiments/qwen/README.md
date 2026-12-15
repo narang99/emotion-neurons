@@ -23,6 +23,7 @@ uv run --with matplotlib python experiments/qwen/plots.py           # asr_*.png,
 - Arms of `generate`:
   - `intact`: the model as it is;
   - `r`, `top{k}`, `random{k}`: one direction removed at every layer and token;
+  - `from100_{k}`: the same for the k greedy units after the first 100;
   - `median_top{k}`, `median_random{k}`: the k units set to their median at every token. No direction is removed;
   - k = 1, 5, 10, 50, 100, 300, 500, 700, 1000 for every one of them.
 - Finished work is not repeated:

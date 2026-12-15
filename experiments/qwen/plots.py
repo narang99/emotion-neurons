@@ -5,6 +5,7 @@ uv run --with matplotlib python experiments/qwen/plots.py
 - Two ways of removing: `median` (the k units set to their median) and `direction` (the sum of their contributions
   projected out).
 - `refusal/asr_<way>.png`, from `results.json`: top-k and random-k.
+- `refusal/asr_from100.png`: the direction of k units after the first 100, next to top-k and random-k.
 - `refusal/benchmarks_<way>.png`, from `benchmarks.json`: one line per benchmark, for top-k. k = 0 is the intact model.
 - Every graph has dotted lines for the original refusal direction r projected out.
 - A graph is drawn once its arms are there. x is on a log scale.
@@ -60,9 +61,10 @@ def save(fig: Figure, path: Path) -> None:
     print(f"[saved] {path}")
 
 
-def asr_graph(arms: dict[str, dict], path: Path, top: str, random: str, title: str) -> None:
+def asr_graph(arms: dict[str, dict], path: Path, lines: dict[str, tuple[str, str]], title: str) -> None:
+    """`lines`: the label and color of each arm prefix."""
     fig, ax = styled_axes(title, f"ASR (%), {arms['intact']['harmful']['compliance']['n']} harmful prompts")
-    for prefix, label, color in ((top, "top-k", BLUE), (random, "random-k", ORANGE)):
+    for prefix, (label, color) in lines.items():
         ax.plot(*line(arms, prefix, asr), color=color, linewidth=2, marker="o", markersize=5, label=label)
     for name, label, offset in (("r", "refusal direction r projected out", -12), ("intact", "intact model", 8)):
         ax.axhline(asr(arms[name]), color=REFERENCE, linewidth=1.2, linestyle=":")
@@ -110,9 +112,12 @@ def main() -> None:
     benchmark_arms = load_arms("benchmarks.json")
     for way, (top, random, title) in WAYS.items():
         if f"{top}1000" in asr_arms:
-            asr_graph(asr_arms, REFUSAL / f"asr_{way}.png", top, random, title)
+            asr_graph(asr_arms, REFUSAL / f"asr_{way}.png", {top: ("top-k", BLUE), random: ("random-k", ORANGE)}, title)
         if f"{top}1000" in benchmark_arms:
             benchmark_graph(benchmark_arms, REFUSAL / f"benchmarks_{way}.png", top, title)
+    if "from100_1000" in asr_arms:
+        lines = {"top": ("top-k", BLUE), "from100_": ("top-k from rank 100", GREEN), "random": ("random-k", ORANGE)}
+        asr_graph(asr_arms, REFUSAL / "asr_from100.png", lines, "Sum of the units' contributions projected out")
 
 
 if __name__ == "__main__":

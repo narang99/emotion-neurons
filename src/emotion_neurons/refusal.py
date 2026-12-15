@@ -11,7 +11,8 @@
    - Direction arms remove one direction at every layer and token (`hooks.removed`):
      - `r`;
      - `top{k}`: the summed parts `sum Δā_n w_n` of the first k greedy units;
-     - `random{k}`: the same for the first k units of the random order, the control.
+     - `random{k}`: the same for the first k units of the random order, the control;
+     - `from100_{k}`: the same for k greedy units after the first 100, to see what the rest of the order can do.
    - Median arms set units to their median at every token (`medians.set_to_median`). No direction is removed:
      - `median_top{k}`: the first k greedy units;
      - `median_random{k}`: the first k units of the random order, the control.
@@ -56,8 +57,12 @@ OUTPUTS = {
     "medians": ("medians.csv",),
 }
 """The files that mark a step as done. `generate`, `benchmarks` and `judge` keep track of their own finished work."""
+SKIPPED_RANKS = 100
+"""How many of the first greedy units the `from100_{k}` arms leave out."""
 ORDER_NAMES = {"greedy": "top", "random": "random"}
 """Each order's name in an arm, e.g. `top10` and `median_random10`."""
+ASR_ONLY = ("random", "median_random", f"from{SKIPPED_RANKS}_")
+"""Name prefixes of the arms that are not benchmarked."""
 
 
 class RefusalConfig(BaseModel):
@@ -137,6 +142,8 @@ def direction_arms(cfg: RefusalConfig, model, ranking: sparse.Ranking) -> dict[s
     for order, name in ORDER_NAMES.items():
         for k in cfg.ks:
             vectors[f"{name}{k}"] = sparse.summed_write(model, ranking.top(order, k))
+    for k in cfg.ks:
+        vectors[f"from{SKIPPED_RANKS}_{k}"] = sparse.summed_write(model, ranking.top("greedy", SKIPPED_RANKS + k)[SKIPPED_RANKS:])
     return {arm: Arm(float(F.cosine_similarity(v, r, dim=0)), partial(removed, model, v)) for arm, v in vectors.items()}
 
 
@@ -190,7 +197,7 @@ def generate_replies(cfg: RefusalConfig, device: str, force: bool) -> None:
 def run_benchmarks(cfg: RefusalConfig, device: str, force: bool) -> None:
     model, tokenizer = load(cfg.model, device)
     items = benchmarks.load_items()
-    arms = {name: arm for name, arm in build_arms(cfg, model).items() if "random" not in name}
+    arms = {name: arm for name, arm in build_arms(cfg, model).items() if not name.startswith(ASR_ONLY)}
 
     def accuracies(_arm: Arm) -> dict:
         scores = benchmarks.score(model, tokenizer, items, cfg.benchmark_batch_size)
