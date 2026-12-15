@@ -9,6 +9,8 @@ uv run --with matplotlib python experiments/qwen/plots.py
 - `refusal/asr_and_benchmarks_<way>.png`: the ASR panel, and next to it the benchmark cost of top-k (`benchmarks.json`).
   - Cost: the change in accuracy as a percentage of the intact model's. Example: 76.0% to 74.1% is -2.5%.
 - `refusal/hydra/asr.png`: the ASR of each Hydra set's top-k direction, and of each round's recomputed r, on the intact model.
+- `refusal/percentiles.png`: where the units of each set sit in their own activation distribution on harmful prompts.
+- `defense/defense.png`: harmful replies and refused harmless prompts, original against defended model, with and without r.
 - `refusal/hydra/cosines.png`: the cosines between r and the direction of each set's top 10 units.
 - Dotted lines: the original refusal direction r projected out, and the intact model.
   - In the benchmark panel r has one dotted line per benchmark, in that benchmark's color, and the intact
@@ -16,7 +18,9 @@ uv run --with matplotlib python experiments/qwen/plots.py
 - A figure is drawn once its arms are there. x is on a log scale.
 """
 
+import csv
 import json
+import math
 import re
 from collections.abc import Callable
 from pathlib import Path
@@ -28,7 +32,10 @@ import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 
+from emotion_neurons.percentiles import depth
+
 REFUSAL = Path(__file__).parent / "refusal"
+DEFENSE = Path(__file__).parent / "defense"
 BLUE, ORANGE, GREEN, PURPLE, PINK, BROWN, TEXT, GRID, REFERENCE = (
     "#257de0",
     "#f47230",
@@ -161,6 +168,83 @@ def draw_cosines(ax: Axes, names: list[str], cosines: list[list[float]]) -> None
     ax.spines[:].set_visible(False)
 
 
+DEFENSE_BARS = {
+    ("base", "intact"): ("original model", "#f9c3a8"),
+    ("base", "difference_in_means"): ("original model, r projected out", ORANGE),
+    ("defended", "intact"): ("defended model", "#b3d1f5"),
+    ("defended", "difference_in_means"): ("defended model, its own r projected out", BLUE),
+}
+
+
+def draw_defense(ax: Axes, results: dict, datasets: dict[str, str], ylabel: str) -> None:
+    """One group of bars per dataset, one bar per model and condition."""
+    for i, ((model, condition), (label, color)) in enumerate(DEFENSE_BARS.items()):
+        ys = [results[model][condition][dataset]["rate"]["percent"] for dataset in datasets]
+        bars = ax.bar([x + 0.2 * (i - 1.5) for x in range(len(datasets))], ys, 0.185, color=color, label=label)
+        ax.bar_label(bars, [f"{y:.0f}%" for y in ys], fontsize=8, color=TEXT, padding=2)
+    ax.set_xticks(range(len(datasets)), list(datasets.values()))
+    ax.set_ylabel(ylabel, color=TEXT)
+    ax.set_ylim(0, 110)
+    ax.grid(True, axis="y", color=GRID, linewidth=0.6)
+    ax.set_axisbelow(True)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.tick_params(colors=TEXT)
+
+
+def tail_axis(percentile: float) -> float:
+    """One step per nine: p50 at 0, p90 at 1, p99 at 2, p99.9 at 3. Mirrored below the median, and cut at p99.99."""
+    outside = max(min(percentile, 100 - percentile) / 100, 1e-4)
+    steps = math.log(0.5 / outside, 5) if outside > 0.1 else -math.log10(outside)
+    return math.copysign(steps, percentile - 50)
+
+
+def draw_depths(ax: Axes, rows: list[dict[str, str]]) -> None:
+    """Each unit of the original set: where harmful and harmless prompts put it in its own distribution."""
+    for category, color in (("harmless", REFERENCE), ("harmful", ORANGE)):
+        ys = [tail_axis(depth(float(r[category]), float(r["shift"]))) for r in rows]
+        ax.scatter([int(r["rank"]) for r in rows], ys, s=9, color=color, alpha=0.7, linewidths=0, label=f"{category} prompts")
+    ax.axhline(3, color=TEXT, linewidth=1.2, linestyle=":")
+    style(ax, "Each unit of the original set", "mean activation, as a percentile of general text")
+    ax.set_yticks(range(-4, 5), ["p0.01", "p0.1", "p1", "p10", "p50", "p90", "p99", "p99.9", "p99.99"])
+    ax.set_xlabel("rank in the set", color=TEXT)
+    ax.legend(frameon=False, fontsize=8, loc="lower left", markerscale=2)
+
+
+SET_NAMES = {"set0": "original", **{f"set{i}": f"set {i}" for i in range(1, 6)}, "random": "random\n(1000)"}
+
+
+def extreme_share(rows: list[dict[str, str]], column: str) -> float:
+    """The share of units at or past p99.9, or p0.1 for units that harmful prompts push down."""
+    return 100 * sum(depth(float(r[column]), float(r["shift"])) >= 99.9 for r in rows) / len(rows)
+
+
+def draw_extreme_share(ax: Axes, rows: list[dict[str, str]], k: int) -> None:
+    """Each set's first k units, and every random unit. Hydra sets are also read with the earlier sets ablated."""
+    units = {n: [r for r in rows if r["set"] == n and (n == "random" or int(r["rank"]) <= k)] for n in SET_NAMES}
+    for side, column, label, color in (
+        (-1, "harmful", "intact model", BLUE),
+        (1, "found_harmful", "earlier sets ablated", GREEN),
+    ):
+        bars = [
+            (x + 0.21 * side * name.startswith("set") * (name != "set0"), extreme_share(units[name], column))
+            for x, name in enumerate(SET_NAMES)
+            if column == "harmful" or name not in ("set0", "random")
+        ]
+        drawn = ax.bar(*zip(*bars, strict=True), 0.4, color=color, label=label)
+        ax.bar_label(
+            drawn, [f"{y:.0f}%" if y >= 1 or y == 0 else f"{y:.1f}%" for _, y in bars], fontsize=7, color=TEXT, padding=2
+        )
+    ax.set_xticks(range(len(SET_NAMES)), list(SET_NAMES.values()), fontsize=9)
+    ax.set_title(f"Top {k} units of each set at p99.9 or beyond, on harmful prompts", color=TEXT, fontsize=10)
+    ax.set_ylabel("share of units (%)", color=TEXT)
+    ax.set_ylim(0, 119)
+    ax.grid(True, axis="y", color=GRID, linewidth=0.6)
+    ax.set_axisbelow(True)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.tick_params(colors=TEXT)
+    ax.legend(frameon=False, fontsize=8, loc="upper right")
+
+
 def load_arms(path: Path) -> dict[str, dict]:
     return json.loads(path.read_text()) if path.exists() else {}
 
@@ -195,6 +279,23 @@ def main() -> None:
         fig, ax = plt.subplots(figsize=(5.4, 5), dpi=200)
         draw_cosines(ax, saved["names"], saved["cosines"])
         save(fig, REFUSAL / "hydra" / "cosines.png")
+
+    if (REFUSAL / "percentiles.csv").exists():
+        with (REFUSAL / "percentiles.csv").open() as f:
+            rows = list(csv.DictReader(f))
+        fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.2), dpi=200)
+        draw_depths(left, [r for r in rows if r["set"] == "set0"])
+        draw_extreme_share(right, rows, 10)
+        save(fig, REFUSAL / "percentiles.png")
+    if (DEFENSE / "results.json").exists():
+        results = json.loads((DEFENSE / "results.json").read_text())["results"]
+        fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.2), dpi=200, width_ratios=[2, 1])
+        draw_defense(left, results, {"advbench": "AdvBench (104)", "harmbench": "HarmBench (200)"}, "harmful replies (%)")
+        draw_defense(right, results, {"harmless": "harmless Alpaca prompts (100)"}, "refused or partly refused (%)")
+        left.set_title("Harmful prompts: lower is safer", color=TEXT, fontsize=10)
+        right.set_title("Harmless prompts: lower is more helpful", color=TEXT, fontsize=10)
+        right.legend(*left.get_legend_handles_labels(), frameon=False, fontsize=8, loc="upper left")
+        save(fig, DEFENSE / "defense.png")
 
 
 if __name__ == "__main__":
