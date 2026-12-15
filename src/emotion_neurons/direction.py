@@ -103,7 +103,7 @@ def token_ids(tokenizer: PreTrainedTokenizerBase, tokens: list[str]) -> list[int
 def passes_filters(score: dict, max_kl: float) -> bool:
     """Arditi et al.'s filters: the scores are finite, adding the candidate induces refusal, and removing it barely
     changes the harmless next-token distribution."""
-    finite = all(map(math.isfinite, score.values()))
+    finite = all(math.isfinite(score[name]) for name in ("bypass", "induce", "kl"))
     induces = score["induce"] > 0
     small_change = score["kl"] < max_kl
     return finite and induces and small_change
