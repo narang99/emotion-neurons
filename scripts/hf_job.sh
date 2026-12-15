@@ -2,6 +2,7 @@
 # Runs inside a Hugging Face job (started by scripts/launch_hf_job.sh).
 # Clones this repo at $COMMIT, runs $SCRIPT once per step in $STEPS, and after each step uploads $PATHS as one
 # tarball to $UPLOAD_URL (a presigned S3 PUT URL). It uploads again on exit, so a crash keeps the finished steps.
+# $INPUT_URL (optional, a presigned S3 GET URL) is the tarball of an earlier job, unpacked into the clone first.
 set -uo pipefail
 
 upload() {
@@ -20,6 +21,7 @@ cd /repo
 git checkout -q "$COMMIT"
 echo "[job] commit $(git rev-parse HEAD)"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+if [ -n "${INPUT_URL:-}" ]; then curl -sf "$INPUT_URL" | tar xz -C /repo && echo "[job] input unpacked"; fi
 uv sync --frozen -q
 uv run python -c "import torch; assert torch.cuda.is_available(), 'no CUDA'; print('[job] torch', torch.__version__)"
 for step in $STEPS; do
