@@ -22,6 +22,7 @@ git checkout -q "$COMMIT"
 echo "[job] commit $(git rev-parse HEAD)"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 if [ -n "${INPUT_URL:-}" ]; then curl -sf "$INPUT_URL" | tar xz -C /repo && echo "[job] input unpacked"; fi
+git checkout -q -- "*.py" "*.sh"  # the input can hold older copies of the scripts
 uv sync --frozen -q
 uv run python -c "import torch; assert torch.cuda.is_available(), 'no CUDA'; print('[job] torch', torch.__version__)"
 for step in $STEPS; do
