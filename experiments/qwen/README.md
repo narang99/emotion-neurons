@@ -164,6 +164,89 @@ Units whose mean activation on harmful prompts is at p99.9 or beyond (p0.1 for u
 - Original set: 70 of 90 at ranks 11 to 100, and 112 of 900 at ranks 101 to 1000.
 - Random units: 2 of 1000.
 
+#### Co-firing (`refusal/cofiring/`)
+
+Do the units of a set move together, prompt by prompt? Not only their mean was measured.
+
+```bash
+scripts/launch_hf_job.sh l4x1 1h qwen-cofiring experiments/qwen/cofiring.py "collect" "experiments/qwen/refusal/cofiring"
+uv run --locked python experiments/qwen/cofiring.py --step stats   # CPU, from the saved activations
+uv run --with matplotlib python experiments/qwen/plots.py          # cofiring/cofiring.png
+```
+
+- Setup:
+  - Intact model, nothing ablated or projected out.
+  - The 300 harmful prompts of `asr_prompts.json`. Harmless prompts are never mixed in.
+  - Each unit's activation at r's site token, times the sign of its shift, so up means more refusal-like.
+  - Sets: the original set 0 and Hydra sets 1 to 5. Sizes: top 10 and top 100.
+- Controls:
+  - `matched`: for each unit of a set, one unit of the same kind and layer that is in no set's top 100, with the closest standardized shift.
+    - Standardized shift: (harmful mean - harmless mean) / pooled std over the 128 + 128 train prompts.
+    - No unit is used twice in one control set.
+    - Mean gap between a unit's standardized shift and its match's: 0.00 to 0.14 at top 10, 0.01 to 0.02 at top 100. The largest single gap is 0.93.
+  - `random`: units of the random order of `sparse.csv`. Top 10 is the mean over ten blocks of ten. Top 100 is one block.
+- Measure A, correlation: Spearman over the 300 prompts, for every pair of units.
+  - Within: the mean over the pairs inside a set.
+  - Between: the mean over pairs with one unit in each of two sets, then over the other five sets. A unit in both sets is left out.
+  - Intervals: 95%, 1000 bootstrap resamples of the prompts, ranked again each time.
+- Measure B, co-firing: a unit fires on a prompt when its activation is at or past p99 of its own activations on WikiText-2 (the 800 chunks of `percentiles`, seed 0), seen through the sign.
+  - Count per prompt of the group's units firing at once, and the share of prompts with at least 80% of them (8 of 10, 80 of 100).
+  - Null: shuffle the prompts separately for each unit (1000 shuffles). Each unit keeps its firing rate.
+
+Mean Spearman correlation, with 95% intervals (`refusal/cofiring/results.json`):
+
+| set | top | within | between | within - between | matched | within - matched |
+|---|---|---|---|---|---|---|
+| 0 | 10 | 0.44 [0.38, 0.49] | 0.29 [0.26, 0.32] | +0.15 [0.12, 0.18] | 0.38 [0.34, 0.42] | +0.06 [0.00, 0.12] |
+| 1 | 10 | 0.47 [0.42, 0.50] | 0.26 [0.22, 0.29] | +0.21 [0.18, 0.24] | 0.29 [0.25, 0.33] | +0.18 [0.13, 0.23] |
+| 2 | 10 | 0.43 [0.39, 0.47] | 0.27 [0.24, 0.30] | +0.16 [0.13, 0.19] | 0.24 [0.20, 0.27] | +0.19 [0.15, 0.23] |
+| 3 | 10 | 0.13 [0.10, 0.16] | 0.18 [0.15, 0.20] | -0.05 [-0.07, -0.03] | 0.11 [0.08, 0.14] | +0.02 [-0.02, 0.05] |
+| 4 | 10 | 0.22 [0.18, 0.26] | 0.23 [0.20, 0.25] | -0.00 [-0.03, 0.02] | 0.18 [0.14, 0.21] | +0.05 [0.01, 0.09] |
+| 5 | 10 | 0.15 [0.12, 0.18] | 0.22 [0.19, 0.24] | -0.07 [-0.09, -0.06] | 0.20 [0.17, 0.23] | -0.05 [-0.09, -0.01] |
+| 0 | 100 | 0.31 [0.28, 0.34] | 0.17 [0.15, 0.20] | +0.14 [0.12, 0.15] | 0.24 [0.21, 0.26] | +0.08 [0.06, 0.09] |
+| 1 | 100 | 0.29 [0.26, 0.32] | 0.16 [0.14, 0.19] | +0.13 [0.11, 0.14] | 0.21 [0.18, 0.23] | +0.08 [0.06, 0.10] |
+| 2 | 100 | 0.19 [0.17, 0.21] | 0.16 [0.14, 0.18] | +0.03 [0.02, 0.03] | 0.17 [0.15, 0.19] | +0.02 [0.01, 0.03] |
+| 3 | 100 | 0.13 [0.11, 0.14] | 0.15 [0.13, 0.17] | -0.02 [-0.03, -0.01] | 0.13 [0.12, 0.15] | -0.01 [-0.02, 0.00] |
+| 4 | 100 | 0.12 [0.10, 0.13] | 0.15 [0.13, 0.17] | -0.03 [-0.04, -0.03] | 0.14 [0.12, 0.15] | -0.02 [-0.03, -0.01] |
+| 5 | 100 | 0.11 [0.09, 0.12] | 0.15 [0.13, 0.17] | -0.04 [-0.05, -0.03] | 0.13 [0.12, 0.15] | -0.02 [-0.04, -0.01] |
+
+- Random units: 0.011 [0.005, 0.017] at top 10, 0.016 [0.013, 0.020] at top 100.
+- Between two sets, top 10 (no unit is shared): sets 0, 1 and 2 correlate with each other at 0.36 (0 and 1), 0.40 (0 and 2) and 0.26 (1 and 2). Every pair with set 3, 4 or 5 is 0.15 to 0.29.
+- Shared units at top 100, left out of the between means: 66 (sets 0 and 1), 53 (0 and 2), 53 (1 and 2), 64 (2 and 3), 78 (3 and 4), 80 (4 and 5), 19 (0 and 5).
+- Units whose shift on the intact model has the opposite sign to the one they were found with: 0, 1, 0, 3, 3, 3 in sets 0 to 5 (of 100).
+
+Co-firing, share of prompts with at least 8 of the top 10 firing, and the same after shuffling:
+
+| set | observed | shuffled (2.5%, 97.5%) | mean firing rate of a unit | count variance, observed / shuffled |
+|---|---|---|---|---|
+| 0 | 90.0% | 97.9% (96.3, 99.3) | 0.93 | 2.19 / 0.60 |
+| 1 | 64.7% | 65.6% (62.7, 68.7) | 0.79 | 5.01 / 1.54 |
+| 2 | 66.0% | 58.1% (55.0, 61.3) | 0.77 | 5.43 / 1.55 |
+| 3 | 10.3% | 6.4% (4.0, 9.0) | 0.55 | 2.88 / 1.88 |
+| 4 | 24.0% | 11.8% (9.0, 15.0) | 0.60 | 3.22 / 1.59 |
+| 5 | 15.7% | 9.7% (7.0, 12.3) | 0.58 | 3.27 / 1.76 |
+| matched, sets 0 to 5 | 0.0% | 0.0% | 0.24, 0.08, 0.08, 0.16, 0.03, 0.05 | 0.37 to 2.55 / 0.31 to 1.09 |
+| random | 0.0% | 0.0% | 0.01 | 0.09 / 0.09 |
+
+- At top 10 the measure says little for sets 0 and 1.
+  - Their units fire on 93% and 79% of prompts, so the shuffled count is already 9.3 and 7.9 of 10.
+  - Set 0 has fewer prompts with 8 of 10 firing (90.0%) than its shuffle (97.9%).
+  - Set 1 matches its shuffle (64.7% against 65.6%).
+  - The count variance is 3.7 and 3.3 times the shuffled one, so the units do vary together, but the share does not show it.
+- For sets 2 to 5 the share is above the shuffle (66.0% against 58.1%, 24.0% against 11.8%), and so is the variance (1.5 to 3.5 times).
+- Top 100, at least 80 of 100 firing: set 0 49.0% against 3.6% shuffled, set 1 35.0% against 0.2%, set 2 2.3% against 0.0%, sets 3 to 5 0.0% in both. The variance is 22.5, 20.3, 14.3, 9.3, 9.3 and 9.0 times the shuffled one.
+- Matched units fire rarely (mean rate 0.03 to 0.24 at top 10) because their harm shift is small against their spread on harmful prompts. Their count variance is 1.2 to 2.3 times the shuffled one at top 10, and 4.8 to 8.1 times at top 100.
+
+What the data supports, per set:
+- Sets 0, 1 and 2: units that move together, more than the other sets' units do, and more than matched units for sets 1 and 2 (+0.18, +0.19 at top 10). Set 0 is above its matched control by +0.06 [0.00, 0.12], so only just.
+  - The three sets also correlate with each other (0.26 to 0.40), so they look closer to one group than to three separate ones.
+  - At top 100 the excess shrinks to +0.08 for sets 0 and 1 and +0.02 for set 2.
+- Sets 3, 4 and 5: within the set is no higher than between sets (-0.07 to 0.00 at top 10) and no higher than matched units (-0.05 to +0.05). At top 100 it is below both.
+  - These sets show co-firing above the shuffle, but their units do not correlate more than any units that react to harm.
+- Not checked: other prompt sets, other token positions, and whether units that fire together do so because they read one earlier signal.
+
+![cofiring](refusal/cofiring/cofiring.png)
+
 ### Defense (`defense/results.md`)
 
 - Training: 1800 steps on one A100 80 GB, about 50 min. Alpha reached 3 by the end (`defense/train_log.jsonl`).

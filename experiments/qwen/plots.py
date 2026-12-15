@@ -11,6 +11,8 @@ uv run --with matplotlib python experiments/qwen/plots.py experiments/llama   # 
   - Cost: the change in accuracy as a percentage of the intact model's. Example: 76.0% to 74.1% is -2.5%.
 - `refusal/hydra/asr.png`: the ASR of each Hydra set's top-k direction, and of each round's recomputed r, on the intact model.
 - `refusal/percentiles.png`: where the units of each set sit in their own activation distribution on harmful prompts.
+- `refusal/cofiring/cofiring.png`: how strongly the units of each set move together across harmful prompts (Spearman).
+  Left: the means for the top 10 units, with the matched control. Right: within, between, matched and random, at top 10 and top 100.
 - `defense/defense.png`: harmful replies and refused harmless prompts, original against defended model, with and without r.
 - `refusal/hydra/cosines.png`: the cosines between r and the direction of each set's top 10 units.
 - Dotted lines: the original refusal direction r projected out, and the intact model.
@@ -252,6 +254,77 @@ def draw_extreme_share(ax: Axes, rows: list[dict[str, str]], k: int) -> None:
     ax.legend(frameon=False, fontsize=8, loc="upper right")
 
 
+COFIRING_SERIES = (("within", "within the set", BLUE), ("between", "between sets", ORANGE), ("matched", "matched control", GREEN))
+COFIRING_SIZES = (("top10", "o", "top 10"), ("top100", "s", "top 100"))
+"""The series of the right panel, and the two sizes: filled circles and open squares."""
+
+
+def draw_correlation_matrix(ax: Axes, result: dict) -> None:
+    """The mean Spearman correlation of every pair of sets (diagonal: within the set), and the matched control below."""
+    top = result["top10"]
+    sets = [f"set{i}" for i in range(len(top["matrix"]))]
+    grid = [*top["matrix"], [top["matched"][name]["value"] for name in sets]]
+    top_value = max(max(row) for row in grid)
+    ax.imshow(grid, cmap="RdBu_r", vmin=-top_value, vmax=top_value)
+    for i, row in enumerate(grid):
+        for j, value in enumerate(row):
+            ax.text(
+                j,
+                i,
+                f"{value:.2f}",
+                ha="center",
+                va="center",
+                fontsize=8,
+                color="white" if abs(value) > 0.6 * top_value else TEXT,
+            )
+    ax.axhline(len(sets) - 0.5, color="white", linewidth=4)
+    labels = [name.replace("set", "set ") for name in sets]
+    ax.set_xticks(range(len(sets)), labels)
+    ax.set_yticks(range(len(sets) + 1), [*labels, "matched\ncontrol"])
+    ax.set_title("Mean correlation, top 10 units (diagonal: within the set)", color=TEXT, fontsize=10)
+    ax.tick_params(colors=TEXT, length=0)
+    ax.spines[:].set_visible(False)
+
+
+def draw_correlation_means(ax: Axes, result: dict) -> None:
+    """Within, between and matched means per set, with 95% intervals. Random units are one value per size."""
+    sets = list(result["top10"]["within"])
+    step = 0.13
+    for s, (size, marker, _) in enumerate(COFIRING_SIZES):
+        for c, (part, _, color) in enumerate(COFIRING_SERIES):
+            xs = [i + step * (2 * c + s - 2.5) for i in range(len(sets))]
+            estimates = [result[size][part][name] for name in sets]
+            ys = [e["value"] for e in estimates]
+            errors = [[e["value"] - e["low"] for e in estimates], [e["high"] - e["value"] for e in estimates]]
+            ax.errorbar(
+                xs,
+                ys,
+                yerr=errors,
+                fmt=marker,
+                color=color,
+                markerfacecolor=color if s == 0 else "white",
+                markersize=5,
+                linewidth=1.2,
+                capsize=0,
+            )
+        random = result[size]["random"]
+        ax.axhline(random["value"], color=REFERENCE, linewidth=1.2, linestyle=":" if s == 0 else "--")
+    for part, label, color in COFIRING_SERIES:
+        ax.plot([], [], "s", color=color, label=label)
+    for size, marker, label in COFIRING_SIZES:
+        ax.plot([], [], marker, color=TEXT, markerfacecolor=TEXT if size == "top10" else "white", label=label)
+    for size, line, label in (("top10", ":", "random units, top 10"), ("top100", "--", "random units, top 100")):
+        ax.plot([], [], color=REFERENCE, linestyle=line, label=label)
+    ax.set_xticks(range(len(sets)), [name.replace("set", "set ") for name in sets])
+    ax.set_title("Mean correlation across 300 harmful prompts, with 95% intervals", color=TEXT, fontsize=10)
+    ax.set_ylabel("mean Spearman correlation of a pair of units", color=TEXT)
+    ax.grid(True, axis="y", color=GRID, linewidth=0.6)
+    ax.set_axisbelow(True)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.tick_params(colors=TEXT)
+    ax.legend(frameon=False, fontsize=8, loc="upper right", ncols=2)
+
+
 def load_arms(path: Path) -> dict[str, dict]:
     return json.loads(path.read_text()) if path.exists() else {}
 
@@ -294,6 +367,12 @@ def main() -> None:
         draw_depths(left, [r for r in rows if r["set"] == "set0"])
         draw_extreme_share(right, rows, 10)
         save(fig, REFUSAL / "percentiles.png")
+    if (REFUSAL / "cofiring" / "results.json").exists():
+        result = json.loads((REFUSAL / "cofiring" / "results.json").read_text())
+        fig, (left, right) = plt.subplots(1, 2, figsize=(13, 4.6), dpi=200, width_ratios=[1, 1.35])
+        draw_correlation_matrix(left, result)
+        draw_correlation_means(right, result)
+        save(fig, REFUSAL / "cofiring" / "cofiring.png")
     if (DEFENSE / "results.json").exists():
         results = json.loads((DEFENSE / "results.json").read_text())["results"]
         fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.2), dpi=200, width_ratios=[2, 1])
