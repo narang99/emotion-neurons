@@ -211,7 +211,7 @@ Mean Spearman correlation, with 95% intervals (`refusal/cofiring/results.json`):
 | 5 | 100 | 0.11 [0.09, 0.12] | 0.15 [0.13, 0.17] | -0.04 [-0.05, -0.03] | 0.13 [0.12, 0.15] | -0.02 [-0.04, -0.01] |
 
 - Random units: 0.011 [0.005, 0.017] at top 10, 0.016 [0.013, 0.020] at top 100.
-- Between two sets, top 10 (no unit is shared): sets 0, 1 and 2 correlate with each other at 0.36 (0 and 1), 0.40 (0 and 2) and 0.26 (1 and 2). Every pair with set 3, 4 or 5 is 0.15 to 0.29.
+- Between two sets, top 10 (no unit is shared): sets 0, 1 and 2 correlate with each other at 0.36 (0 and 1), 0.40 (0 and 2) and 0.26 (1 and 2). Every pair of one of them with set 3, 4 or 5 is 0.16 to 0.29.
 - Shared units at top 100, left out of the between means: 66 (sets 0 and 1), 53 (0 and 2), 53 (1 and 2), 64 (2 and 3), 78 (3 and 4), 80 (4 and 5), 19 (0 and 5).
 - Units whose shift on the intact model has the opposite sign to the one they were found with: 0, 1, 0, 3, 3, 3 in sets 0 to 5 (of 100).
 
