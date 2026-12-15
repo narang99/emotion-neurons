@@ -11,6 +11,7 @@
     uv run python experiments/qwen-wanda/wanda.py --step swaps    # GPU: replies/swaps/, a few units' weights swapped
     uv run python experiments/qwen-wanda/wanda.py --step backup   # GPU: backup.csv and replies/backup/, on the intact model only
     uv run python experiments/qwen-wanda/wanda.py --step sweep    # GPU: sweep/, the same units followed up to 90%
+    uv run python experiments/qwen-wanda/wanda.py --step zero     # GPU: replies/zero/, the intact model with a few units at 0
     uv run python experiments/qwen-wanda/wanda.py --step judge    # network: outcomes.json, for every file in replies/
 
 The refusal direction r, its sparse set and the Hydra sets are those of `experiments/qwen/refusal/`.
@@ -318,6 +319,13 @@ def swap_replies() -> None:
         free()
 
 
+def zero_replies() -> None:
+    """The intact model with these units' activations at 0 at every token. Same units as in the swaps."""
+    model, tokenizer = load(MODEL, "cuda")
+    arms = {name: Arm(None, partial(scaled, model, dict.fromkeys(units, 0.0))) for name, units in swapped_units(model).items()}
+    save_replies("zero", INTACT, model, tokenizer, arms)
+
+
 def top_keys(state: str, k: int) -> list[UnitKey]:
     return [key(u) for u in sparse.Ranking.load(HERE / "sets" / f"{state}.csv").top("greedy", k)]
 
@@ -480,6 +488,7 @@ STEPS: dict[str, Callable[[], None]] = {
     "swaps": swap_replies,
     "backup": test_backups,
     "sweep": sweep,
+    "zero": zero_replies,
     "judge": judge_replies,
 }
 
