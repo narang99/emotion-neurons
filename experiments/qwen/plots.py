@@ -8,7 +8,7 @@ uv run --with matplotlib python experiments/qwen/plots.py
 - `refusal/asr_from100.png`: the direction of k units after the first 100, next to top-k and random-k.
 - `refusal/asr_and_benchmarks_<way>.png`: the ASR panel, and next to it the benchmark cost of top-k (`benchmarks.json`).
   - Cost: the change in accuracy as a percentage of the intact model's. Example: 76.0% to 74.1% is -2.5%.
-- `refusal/hydra/asr.png`: per Hydra round, the ASR of its top-10 direction and of the recomputed r, on the intact model.
+- `refusal/hydra/asr.png`: the ASR of each Hydra set's top-k direction, and of each round's recomputed r, on the intact model.
 - `refusal/hydra/cosines.png`: the cosines between r and the direction of each set's top 10 units.
 - Dotted lines: the original refusal direction r projected out, and the intact model.
   - In the benchmark panel r has one dotted line per benchmark, in that benchmark's color, and the intact
@@ -29,12 +29,13 @@ from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 
 REFUSAL = Path(__file__).parent / "refusal"
-BLUE, ORANGE, GREEN, PURPLE, PINK, TEXT, GRID, REFERENCE = (
+BLUE, ORANGE, GREEN, PURPLE, PINK, BROWN, TEXT, GRID, REFERENCE = (
     "#257de0",
     "#f47230",
     "#00a37a",
     "#8e5bd0",
     "#d6336c",
+    "#8a5a2b",
     "#333333",
     "#e6e6e6",
     "#8a8a8a",
@@ -114,20 +115,37 @@ def draw_benchmark_cost(ax: Axes, arms: dict[str, dict], top: str) -> None:
     ax.legend(frameon=False, fontsize=8, loc="lower left")
 
 
-def draw_hydra_asr(ax: Axes, arms: dict[str, dict]) -> None:
-    """Round 0 is the original model's own top-10 direction and r."""
-    rounds = [0, *sorted(int(m[1]) for name in arms if (m := re.fullmatch(r"hydra(\d+)_top10", name)))]
-    for original, suffix, label, color in (("top10", "top10", "top-10 direction", BLUE), ("r", "r", "recomputed r", GREEN)):
-        ys = [asr(arms[f"hydra{i}_{suffix}" if i else original]) for i in rounds]
-        ax.plot(rounds, ys, color=color, linewidth=2, marker="o", markersize=5, label=label)
-    reference(ax, asr(arms["r"]), f"refusal direction r projected out: {asr(arms['r'])}%", 6)
-    reference(ax, asr(arms["intact"]), f"intact model: {asr(arms['intact'])}%", 6)
-    style(ax, "Directions found by each Hydra round, projected out of the intact model", "ASR (%), 300 harmful prompts")
+def draw_hydra_sets(ax: Axes, arms: dict[str, dict], rounds: list[int]) -> None:
+    """ASR against k, one line per set, at the sizes the Hydra sets were run at. Set 0 is the original ranking."""
+    sizes = set(line(arms, "hydra1_top", asr)[0])
+    for i, color in zip(rounds, (BLUE, ORANGE, GREEN, PURPLE, PINK, BROWN), strict=True):
+        points = [(k, y) for k, y in zip(*line(arms, f"hydra{i}_top" if i else "top", asr)) if k in sizes]
+        ax.plot(*zip(*points), color=color, linewidth=2, marker="o", markersize=5, label=f"set {i}" if i else "original set")
+    ax.axhline(asr(arms["r"]), color=REFERENCE, linewidth=1.2, linestyle=":", label=f"r projected out: {asr(arms['r'])}%")
+    style(ax, "Top-k direction of each set, projected out", "ASR (%), 300 harmful prompts")
+    ax.set_xticks(sorted(sizes), [str(k) for k in sorted(sizes)])
+    ax.minorticks_off()
+    ax.legend(frameon=False, fontsize=8, loc="lower right", bbox_to_anchor=(1, 0.1), ncols=2)
+
+
+def draw_hydra_r(ax: Axes, arms: dict[str, dict], rounds: list[int]) -> None:
+    ys = [asr(arms[f"hydra{i}_r" if i else "r"]) for i in rounds]
+    ax.plot(rounds, ys, color=TEXT, linewidth=2, marker="o", markersize=5)
+    style(ax, "Refusal direction computed again in each round, projected out", "ASR (%), 300 harmful prompts")
     ax.set_xscale("linear")
     ax.set_xticks(rounds)
-    ax.set_xlabel("round (round i is found with 10 x i units at their median)", color=TEXT)
-    ax.set_ylim(-3, 102)
-    ax.legend(frameon=False, fontsize=8, loc="lower left", bbox_to_anchor=(0, 0.08))
+    ax.set_xlabel("round i: the top 10 of sets 0 to i - 1 were at their median", color=TEXT)
+
+
+def draw_hydra(axes: tuple[Axes, Axes], arms: dict[str, dict]) -> None:
+    """Both panels are on the intact model. Round 0 is the original r and its set."""
+    rounds = [0, *sorted(int(m[1]) for name in arms if (m := re.fullmatch(r"hydra(\d+)_r", name)))]
+    draw_hydra_sets(axes[0], arms, rounds)
+    draw_hydra_r(axes[1], arms, rounds)
+    reference(axes[1], asr(arms["r"]), f"refusal direction r projected out: {asr(arms['r'])}%", 6)
+    for ax in axes:
+        reference(ax, asr(arms["intact"]), f"intact model: {asr(arms['intact'])}%", 5)
+        ax.set_ylim(-3, 102)
 
 
 def draw_cosines(ax: Axes, names: list[str], cosines: list[list[float]]) -> None:
@@ -168,8 +186,8 @@ def main() -> None:
         draw_asr(ax, asr_arms, lines, "Sum of the units' contributions projected out")
         save(fig, REFUSAL / "asr_from100.png")
     if "hydra1_top10" in asr_arms:
-        fig, ax = plt.subplots(figsize=(6.4, 4.2), dpi=200)
-        draw_hydra_asr(ax, asr_arms)
+        fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), dpi=200)
+        draw_hydra(axes, asr_arms)
         save(fig, REFUSAL / "hydra" / "asr.png")
     cosines = REFUSAL / "hydra" / "cosines.json"
     if cosines.exists():

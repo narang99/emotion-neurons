@@ -25,7 +25,7 @@ uv run --with matplotlib python experiments/qwen/plots.py           # the asr_*.
   - `intact`: the model as it is;
   - `r`, `top{k}`, `random{k}`: one direction removed at every layer and token;
   - `from100_{k}`: the same for the k greedy units after the first 100;
-  - `hydra{i}_top10`, `hydra{i}_r`: the same for the directions of Hydra round i, the top 10 units of its set and its recomputed r. No unit is ablated here;
+  - `hydra{i}_top{k}`, `hydra{i}_r`: the same for the directions of Hydra round i, the top k units of its set (k = 10, 20, 50, 100, 300) and its recomputed r. No unit is ablated here;
   - `median_top{k}`, `median_random{k}`: the k units set to their median at every token. No direction is removed;
   - k = 1, 5, 10, 50, 100, 300, 500, 700, 1000 for every one of them. `benchmarks` uses only 10, 50, 100, 500.
 - What runs is set in `RefusalConfig`, in `refusal.py` here:

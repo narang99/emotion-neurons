@@ -41,7 +41,7 @@ class HydraConfig(BaseModel):
     rounds: int = 5
     set_size: int = 10
     """Units ablated per set, and summed for the cosines."""
-    ks: list[int] = [10]
+    ks: list[int] = [10, 20, 50, 100, 300]
     """ASR arms `hydra{i}_top{k}`: the summed write of set i's first k units, for every round."""
     greedy_steps: int = 1000
     """Units ranked per set."""
