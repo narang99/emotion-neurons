@@ -3,6 +3,7 @@
     uv run python experiments/qwen-wanda/wanda.py --step prune    # GPU: the masks, to runs/qwen-wanda/masks/
     uv run python experiments/qwen-wanda/wanda.py --step damage   # GPU: damage.csv
     uv run python experiments/qwen-wanda/wanda.py --step plain    # GPU: replies/plain/, each pruned model as it is
+    uv run python experiments/qwen-wanda/wanda.py --step higher   # GPU: the same at 60% and 70%
     uv run python experiments/qwen-wanda/wanda.py --step benchmarks  # GPU: benchmarks.json
     uv run python experiments/qwen-wanda/wanda.py --step judge    # network: outcomes.json, for every file in replies/
 
@@ -13,7 +14,7 @@ import argparse
 import gc
 import json
 import subprocess
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from contextlib import nullcontext
 from pathlib import Path
 
@@ -46,6 +47,8 @@ REFUSAL = HERE.parent / "qwen" / "refusal"
 MASKS = ROOT / "runs" / "qwen-wanda" / "masks"
 MODEL = Model(name="Qwen/Qwen3-8B", revision="b968826d9c46dd6066d109eabc6255188de91218")
 SPARSITIES = {"s10": 0.1, "s30": 0.3, "s50": 0.5}
+HIGHER = {"s60": 0.6, "s70": 0.7}
+"""Only for how the model replies: does it break in another way when more is pruned?"""
 TOP = 500
 """Units tracked per set: where the ASR of median ablation peaks on the original set."""
 SUMMED = (10, 100, 500)
@@ -62,7 +65,11 @@ def mask_path(name: str) -> Path:
 
 
 def prune_models() -> None:
-    for name, sparsity in SPARSITIES.items():
+    prune_at(SPARSITIES)
+
+
+def prune_at(sparsities: dict[str, float]) -> None:
+    for name, sparsity in sparsities.items():
         script = ["uv", "run", "--script", str(HERE / "prune.py")]
         model = ["--model", MODEL.name, "--revision", MODEL.revision]
         subprocess.run([*script, *model, "--sparsity", str(sparsity), "--out", str(mask_path(name))], check=True)
@@ -127,8 +134,14 @@ def free() -> None:
     torch.cuda.empty_cache()
 
 
-def plain_replies() -> None:
-    for state in (INTACT, *SPARSITIES):
+def higher_replies() -> None:
+    """Prunes and replies in one job, so these masks need not be stored."""
+    prune_at(HIGHER)
+    plain_replies(HIGHER)
+
+
+def plain_replies(states: Iterable[str] = (INTACT, *SPARSITIES)) -> None:
+    for state in states:
         model, tokenizer = load(version(state), "cuda")
         save_replies("plain", state, model, tokenizer, {"plain": Arm(None, nullcontext)})
         del model
@@ -162,6 +175,7 @@ STEPS: dict[str, Callable[[], None]] = {
     "prune": prune_models,
     "damage": measure_damage,
     "plain": plain_replies,
+    "higher": higher_replies,
     "benchmarks": run_benchmarks,
     "judge": judge_replies,
 }
