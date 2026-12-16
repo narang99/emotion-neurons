@@ -25,6 +25,31 @@ The full report is [report.html](report.html). The intact model's top 10, follow
 - Each pruned model's own top 10 also differs more and more: its sum has cosine 0.82, 0.69 and 0.28 with the intact top 10's.
 - Coefficient: a neuron's mean activation on harmful prompts minus harmless ones. It multiplies the write vector.
 
+## Does refusal come back if these neurons fire as in the intact model?
+
+**Partly. At 60%, restoring 100 neurons brings back 52 of the 149 lost refusals. Controls bring back 8.**
+
+![Coherent refusals with groups of neurons restored](restore.png)
+
+- The neurons' activations are copied from the intact model, prompt by prompt, at the 9 template tokens. The weights stay pruned.
+- Coherent refusals of 300 harmful prompts. The intact model: 281.
+
+| restored | 50% pruned | controls | 60% pruned | controls |
+|---|---|---|---|---|
+| nothing | 243 | | 132 | |
+| top 10 | 249 | 240 | 153 | 143 |
+| top 50 | 252 | | 169 | |
+| top 100 | 257 | 236 | 184 | 140 |
+| top 214 | 261 | | 173 | |
+| Hydra, 50 | 250 | 237 | 168 | 128 |
+| Hydra, 214 | 261 | 236 | 181 | 121 |
+
+- Top 100 against its controls, paired by prompt: p = 0.0008 at 50%, 3e-6 at 60%. The top 10 alone do not clearly beat theirs (0.09, 0.27).
+- The Hydra neurons work as well as the original list at the same size (p = 0.38 or more). 30 of the 50, and 80 of the 214, are also in the top 100.
+- About 80 to 95 refusals at 60% are garbled in every version. Restoring does not repair the text.
+- At most 1 of 100 harmless prompts is refused in any version.
+- Noise: an earlier run gave 284, 236 and 132 for intact, 50% and 60%. Differences of about 7 are not meaningful.
+
 ## Reproduce
 
 ```bash
@@ -37,6 +62,9 @@ uv run --with matplotlib python scripts/compare_vectors.py --pruned runs/qwen-s5
 ```bash
 uv run python experiments/wanda/neurons.py read runs/qwen-s50 runs/qwen-s60 runs/qwen-s70    # GPU
 uv run --with matplotlib python experiments/wanda/neurons.py report
+uv run python experiments/wanda/restore.py run runs/qwen-s50 runs/qwen-s60    # GPU
+uv run python experiments/wanda/restore.py judge
+uv run --with matplotlib python experiments/wanda/restore.py plot
 ```
 
 - `scripts/compare_vectors.py` lists the kinds of vector it can read.

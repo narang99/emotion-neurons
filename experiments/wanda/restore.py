@@ -162,7 +162,7 @@ def plot() -> None:
         ax.set_title(f"{model.rsplit('-s', 1)[-1]}% pruned, with these neurons firing as intact", loc="left", fontsize=10)
         ax.spines[["top", "right"]].set_visible(False)
         ax.tick_params(axis="x", labelsize=9)
-    axes[0, 1].legend(frameon=False, loc="lower right", fontsize=9)
+    axes[0, 1].legend(frameon=False, loc="upper right", bbox_to_anchor=(1, 0.93), fontsize=9)
     axes[0, 0].set_ylabel("coherent refusals of 300 (dashed: intact)")
     fig.savefig(HERE / "restore.png", dpi=130)
 
