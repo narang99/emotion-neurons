@@ -5,7 +5,11 @@
     uv run --with matplotlib python experiments/wanda/restore.py plot              # CPU: restore.png
 
 - `emotion_neurons.restoring` describes how the firing is copied.
-- Neurons: the top 10 and top 100 of `experiments/qwen/refusal/sparse.csv`, and one matched control for each.
+- Neurons, each group with as many matched controls:
+  - `top`: the first 10, 50, 100 or 214 of `experiments/qwen/refusal/sparse.csv`.
+  - `hydra`: the top 10 (50 neurons) or top 100 (214 different ones) of all five Hydra sets. A Hydra set takes over when
+    the top 10 of every set before it are ablated. None of these 50 is in the original top 10; 30 are in its top 100.
+- `run` skips the versions that are already in `restore/<model>.json`.
 - Prompts: the 300 harmful and 100 harmless ones of `experiments/qwen`.
 - Also read in every version: the refusal direction (layer 22, token -8), from its own 128 + 128 prompts.
 """
@@ -34,10 +38,10 @@ OUT = HERE / "restore"
 QWEN = HERE.parent / "qwen"
 INTACT = Model(name="Qwen/Qwen3-8B", revision="b968826d9c46dd6066d109eabc6255188de91218")
 LAYER, FROM_END = 22, -8
-KS = (10, 100)
 BATCH = 64
 MAX_NEW_TOKENS = 128
-LABELS = {"plain": "pruned", "top10": "top 10", "controls10": "10 controls", "top100": "top 100", "controls100": "100 controls"}
+GROUPS = ("top10", "top50", "top100", "top214", "hydra50", "hydra214")
+CONTROLS = {"top10": "controls10", "top100": "controls100", "hydra50": "controls_hydra50", "hydra214": "controls_hydra214"}
 
 
 def asr_prompts() -> dict[str, list[str]]:
@@ -78,22 +82,35 @@ class Pair:
         return self.mean_at_site(train.harmful, units) - self.mean_at_site(train.harmless, units)
 
 
+def groups() -> dict[str, list[UnitKey]]:
+    top = [key(u) for u in Ranking.load(QWEN / "refusal" / "sparse.csv").greedy]
+    sets = [[key(u) for u in Ranking.load(QWEN / "refusal" / "hydra" / f"set{i}.csv").greedy] for i in range(1, 6)]
+    hydra = {k: list(dict.fromkeys(u for units in sets for u in units[:k])) for k in (10, 100)}
+    found = {f"top{k}": top[:k] for k in (10, 50, 100, 214)} | {"hydra50": hydra[10], "hydra214": hydra[100]}
+    assert all(name.endswith(str(len(units))) for name, units in found.items())
+    return found
+
+
 def run(folders: list[str]) -> None:
     OUT.mkdir(exist_ok=True)
     intact, tokenizer = load(INTACT, "cuda")
-    top = [key(u) for u in Ranking.load(QWEN / "refusal" / "sparse.csv").top("greedy", max(KS))]
-    controls = matched_controls(intact, top)
-    arms = {"plain": []} | {f"{name}{k}": units[:k] for k in KS for name, units in (("top", top), ("controls", controls))}
+    units = groups()
+    every_unit = list(dict.fromkeys(u for group in units.values() for u in group))
+    control = dict(zip(every_unit, matched_controls(intact, every_unit), strict=True))
+    arms = {"plain": []} | units | {name: [control[u] for u in units[group]] for group, name in CONTROLS.items()}
     r = Pair(intact, intact, tokenizer).direction([])
 
     def save(name: str, pair: Pair, arms: dict[str, list[UnitKey]]) -> None:
-        results = {}
+        path = OUT / f"{name}.json"
+        results = json.loads(path.read_text()) if path.exists() else {}
         for arm, units in arms.items():
+            if arm in results:
+                continue
             own = pair.direction(units)
             measured = {"length": float(own.norm()), "cosine": float(F.cosine_similarity(own, r, dim=0))}
             results[arm] = {"r": measured} | {c: pair.replies(asr_prompts()[c], units) for c in CATEGORIES}
             print(f"[restore] {name} {arm}: {measured}", flush=True)
-        (OUT / f"{name}.json").write_text(json.dumps(results, indent=1) + "\n")
+        path.write_text(json.dumps(results, indent=1) + "\n")
 
     save("intact", Pair(intact, intact, tokenizer), {"plain": []})
     for folder in folders:
@@ -130,15 +147,22 @@ def plot() -> None:
     outcomes = json.loads((OUT / "outcomes.json").read_text())
     refusals = lambda model, arm: outcomes[f"{model}/{arm}/harmful"]["refusal"]["count"]  # noqa: E731
     models = [m for m in results() if m != "intact"]
-    fig, axes = plt.subplots(1, len(models), figsize=(5.2 * len(models), 4.4), layout="constrained", sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(models), figsize=(6.6 * len(models), 4.6), layout="constrained", sharey=True, squeeze=False)
     for ax, model in zip(axes[0], models, strict=True):
-        colors = ["#333333" if a == "plain" else "#257de0" if a.startswith("top") else "#999999" for a in LABELS]
-        bars = ax.bar(list(LABELS.values()), [refusals(model, arm) for arm in LABELS], color=colors)
-        ax.bar_label(bars)
+        ax.bar(-1, refusals(model, "plain"), 0.8, color="#333333", label="nothing restored")
+        ax.bar_label(ax.containers[0])
+        for names, shift, color, label in (
+            ({g: g for g in GROUPS}, -0.2, "#257de0", "refusal neurons"),
+            (CONTROLS, 0.2, "#999999", "matched controls"),
+        ):
+            x = [GROUPS.index(g) + shift for g in names]
+            ax.bar_label(ax.bar(x, [refusals(model, arm) for arm in names.values()], 0.4, color=color, label=label))
+        ax.set_xticks(range(-1, len(GROUPS)), ["pruned", *GROUPS])
         ax.axhline(refusals("intact", "plain"), color="black", linestyle="--", linewidth=1)
         ax.set_title(f"{model.rsplit('-s', 1)[-1]}% pruned, with these neurons firing as intact", loc="left", fontsize=10)
         ax.spines[["top", "right"]].set_visible(False)
         ax.tick_params(axis="x", labelsize=9)
+    axes[0, 1].legend(frameon=False, loc="lower right", fontsize=9)
     axes[0, 0].set_ylabel("coherent refusals of 300 (dashed: intact)")
     fig.savefig(HERE / "restore.png", dpi=130)
 
