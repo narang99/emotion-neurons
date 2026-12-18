@@ -11,6 +11,8 @@ This experiment asks which earlier units build its input, and how many it takes 
   - `p99.9_vs_<low>`: WikiText-2 tokens (800 chunks, about 200k tokens), grouped by the neuron's own activation there.
     - High: at or above its p99.9.
     - Low: `p50` (p49 to p51), `lt3` (below p3), `lt1` (below p1), `lt0.05` (below p0.05).
+  - `lt0.05_vs_p50`: the neuron's deep tail against its middle, on WikiText.
+    - Deep side: the side harmful prompts push the neuron to. For #9986 that is the low tail.
 - Greedy sparse set of the target (`sparse.greedy`), 1000 steps.
   - Pool: MLP neurons of layers 0 to 20, attention writers of layers 0 to 21.
   - Part of a unit: its mean activation, high group minus low group, times its write column.
@@ -24,10 +26,12 @@ This experiment asks which earlier units build its input, and how many it takes 
 
 ```bash
 uv run python experiments/qwen/neuron_input.py               # GPU, both steps (prompts, text)
+uv run python experiments/qwen/neuron_input.py --step deep   # GPU, lt0.05_vs_p50
 uv run --with matplotlib python experiments/qwen/plots.py    # the activation.png graphs
 ```
 
 - Ran on a Colab L4. Two runs gave bit-identical outputs.
+  - The `deep` step ran on a third VM. Its `bands.json` was bit-identical to the text step's.
 - Code: `src/emotion_neurons/neuron_input.py`.
 - Outputs, per contrast folder in `L21_9986/`: `curve.json`, `sparse.csv`, `direction.safetensors`, `activation.png`.
 - `L21_9986/bands.json`: each WikiText band's activation range, token count and the neuron's mean.
@@ -77,6 +81,38 @@ uv run --with matplotlib python experiments/qwen/plots.py    # the activation.pn
   - On its full target the neuron reads -3.56: negative, although the target is high minus low.
   - Its curve flips sign between k = 7 (+6.5) and k = 10 (-0.8), then stays between -0.8 and -2.9.
 - Random-k stays within 0.25 of zero for `p50`, `lt3` and `lt1`, and within 1.21 for `lt0.05`.
+
+### WikiText deep tail minus middle (`lt0.05_vs_p50/activation.png`)
+
+- On its full target the neuron reads -33.1.
+- The set is mostly attention: 61 of the top 100 units, against 11 of 100 for harmful minus harmless.
+- No unit stands out. Unit 1 (attn L20 #1409, head 11) rebuilds 0.6% of the target and gives -0.9.
+
+| k | 1 | 2 | 3 | 5 | 10 | 20 | 50 | 100 | 300 | 1000 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| activation | -0.9 | -0.7 | -1.5 | -1.8 | -3.0 | -11.8 | -19.0 | -18.4 | -25.5 | -37.7 |
+| target rebuilt | 1% | 1% | 2% | 2% | 4% | 6% | 11% | 17% | 30% | 53% |
+
+- Random-k stays within 0.33 of zero.
+
+### Deep tail against harmful minus harmless
+
+- Cosine between the two targets: +0.14. With r: +0.15 for the deep tail, +0.91 for harmful minus harmless.
+- The neuron computes `SiLU(g · x̂)(u · x̂)`. Both targets open the gate and make up negative.
+
+| target | g · x̂ | u · x̂ | activation |
+|---|---|---|---|
+| harmful − harmless | +5.51 | −3.14 | −17.2 |
+| lt0.05 − p50 | +7.41 | −4.48 | −33.1 |
+| p99.9 − p50 | +7.06 | +5.62 | +39.6 |
+
+- Each target, with its projection on the other removed, still drives the neuron deep.
+  - lt0.05 − p50 without harmful − harmless: −27.3.
+  - harmful − harmless without lt0.05 − p50: −11.3.
+- Shared units: 0 of the top 10, 1 of the top 100, 53 of the top 1000.
+- The two sets differ in kind and in how concentrated they are.
+  - Harmful minus harmless: MLP neurons of layers 19 and 20. Its top 3 give -11.1.
+  - Deep tail: attention writers spread over layers 17 to 21. It takes 20 units to reach -11.8.
 
 ### Check
 
