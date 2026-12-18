@@ -2,11 +2,12 @@
 activation on the sum of the top k of them. GPU.
 
     uv run python experiments/qwen/neuron_input.py                   # both steps, the neuron at rank 1 of refusal/sparse.csv
-    uv run python experiments/qwen/neuron_input.py --step text       # one step: prompts or text
+    uv run python experiments/qwen/neuron_input.py --step text       # one step: prompts, text or deep
     uv run python experiments/qwen/neuron_input.py --rank 2          # another neuron
 
 - `prompts`: harmful minus harmless train prompts, at r's token.
 - `text`: WikiText tokens where the neuron is at p99.9 or above, minus each low band (p49 to p51, below p3, p1, p0.05).
+- `deep`: WikiText tokens below p0.05 minus those at p49 to p51. Not part of the default run.
 - Writes `neuron_input/L<layer>_<index>/<high>_vs_<low>/`: `curve.json`, `sparse.csv`, `direction.safetensors`.
   The text step also writes `bands.json`, each band's activation range and token count.
 """
@@ -62,6 +63,14 @@ def save_contrast(pool: Pool, high: GroupMeans, low: GroupMeans, site: NeuronSit
     print(f"[{folder.name}] top10 {[u.name for u in ranking.greedy[:10]]}", flush=True)
 
 
+def deep_pairs(means: dict[str, GroupMeans]) -> list[tuple[GroupMeans, GroupMeans]]:
+    """The neuron's deep tail against its middle: below p0.05 minus p49 to p51.
+
+    The deep side is the side harmful prompts push the neuron to. For L21 #9986 that is the low tail.
+    """
+    return [(means["lt0.05"], means["p50"])]
+
+
 def groups(step: str, site: NeuronSite, out: Path, device: str) -> tuple[Pool, list[tuple[GroupMeans, GroupMeans]]]:
     """The model is loaded only here, and freed before the greedy searches."""
     model, tokenizer = load(MODEL, device)
@@ -73,7 +82,7 @@ def groups(step: str, site: NeuronSite, out: Path, device: str) -> tuple[Pool, l
         bands = {name: {"range": edges[name], "n": means[name].n, "neuron_mean": means[name].neuron} for name in edges}
         (out / "bands.json").write_text(json.dumps(bands, indent=1) + "\n")
         print(f"[bands] {bands}", flush=True)
-        pairs = [(means[HIGH_BAND[0]], means[low]) for low in LOW_BANDS]
+        pairs = deep_pairs(means) if step == "deep" else [(means[HIGH_BAND[0]], means[low]) for low in LOW_BANDS]
     pool = Pool.of(model, site)
     del model
     gc.collect()
@@ -84,7 +93,7 @@ def groups(step: str, site: NeuronSite, out: Path, device: str) -> tuple[Pool, l
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--rank", type=int, default=1)
-    parser.add_argument("--step", choices=["prompts", "text"], help="run one step (default: both)")
+    parser.add_argument("--step", choices=["prompts", "text", "deep"], help="run one step (default: both)")
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
     site = refusal_neuron(args.rank)
