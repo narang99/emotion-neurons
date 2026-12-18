@@ -13,7 +13,7 @@ uv run --with matplotlib python experiments/qwen/plots.py experiments/llama   # 
 - `refusal/percentiles.png`: where the units of each set sit in their own activation distribution on harmful prompts.
 - `defense/defense.png`: harmful replies and refused harmless prompts, original against defended model, with and without r.
 - `refusal/hydra/cosines.png`: the cosines between r and the direction of each set's top 10 units.
-- `neuron_input/<neuron>/activation.png`, from `curve.json`: the neuron's activation on RMSNorm of the summed write
+- `neuron_input/<neuron>/<high>_vs_<low>/activation.png`, from `curve.json`: the neuron's activation on RMSNorm of the summed write
   of the top k units of its input's sparse set, and the share of that input they rebuild.
 - Dotted lines: the original refusal direction r projected out, and the intact model.
   - In the benchmark panel r has one dotted line per benchmark, in that benchmark's color, and the intact
@@ -251,13 +251,16 @@ def draw_neuron_activation(ax: Axes, curve: dict) -> None:
     ks = range(1, len(curve["top"]) + 1)
     ax.plot(ks, curve["top"], color=BLUE, linewidth=2, label="top-k")
     ax.plot(ks, curve["random"], color=ORANGE, linewidth=1.5, label="random-k")
-    ref = curve["reference"]
-    reference(ax, ref["harmful"], f"actual, mean over harmful prompts: {ref['harmful']:.2f}", -12)
-    reference(ax, ref["harmless"], f"actual, mean over harmless prompts: {ref['harmless']:.2f}", 5)
-    reference(ax, ref["target"], f"on RMSNorm(target): {ref['target']:.2f}", 5)
+    ref, high, low = curve["reference"], curve["high"], curve["low"]
+    upper = max(("high", "low"), key=lambda key: ref[key])
+    for key, name in (("high", high), ("low", low)):
+        label = f"actual, mean over {name} ({curve['n'][name]}): {ref[key]:.2f}"
+        reference(ax, ref[key], label, 5 if key == upper else -12)
+    ax.axhline(ref["target"], color=GREEN, linewidth=1.2, linestyle=":", label=f"on RMSNorm(target): {ref['target']:.2f}")
     site = curve["site"]
-    style(ax, f"Neuron mlp L{site['layer']} #{site['index']} on RMSNorm(sum of the top-k writes)", "activation")
-    ax.legend(frameon=False, fontsize=8, loc="center left")
+    title = f"mlp L{site['layer']} #{site['index']} on RMSNorm(top-k writes), target {high} - {low}"
+    style(ax, title, "activation")
+    ax.legend(frameon=False, fontsize=8, loc="best")
 
 
 def draw_rebuilt(ax: Axes, curve: dict) -> None:
@@ -311,7 +314,7 @@ def main() -> None:
         draw_depths(left, [r for r in rows if r["set"] == "set0"])
         draw_extreme_share(right, rows, 10)
         save(fig, REFUSAL / "percentiles.png")
-    for path in sorted((FOLDER / "neuron_input").glob("*/curve.json")):
+    for path in sorted((FOLDER / "neuron_input").glob("*/*/curve.json")):
         curve = json.loads(path.read_text())
         fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.2), dpi=200)
         draw_neuron_activation(left, curve)
