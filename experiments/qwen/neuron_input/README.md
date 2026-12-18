@@ -114,6 +114,21 @@ uv run --with matplotlib python experiments/qwen/plots.py    # the activation.pn
   - Harmful minus harmless: MLP neurons of layers 19 and 20. Its top 3 give -11.1.
   - Deep tail: attention writers spread over layers 17 to 21. It takes 20 units to reach -11.8.
 
+### The MLP units of the deep tail, on WikiText (`lt0.05_vs_p50/atlas.md`, `units.json`)
+
+- Units: the 14 MLP units among the top 40 of the deep-tail set. Together they make most of the drop to −19.6.
+- Each unit's Δā = its mean over #9986's 101 deep tokens minus its mean over its 4087 p49–51 tokens.
+  - Recomputed from the saved activations, Δā matches `sparse.csv` to 4 decimals.
+- Every deep mean sits in the unit's own tail, on the side of its shift: p97.7 to p99.7, or p0.3 to p1.3.
+  - Except mlp L20 #5809 (p79.9), L18 #10301 (p66.5) and L18 #771 (p79.9).
+- Every middle mean sits between p41.5 and p60.6.
+- The deep means are carried by a few tokens.
+  - The median deep token sits much closer to the middle: e.g. L16 #7500 has mean p99.68, median p95.37; L20 #6887 has mean p0.59, median p22.76.
+  - The 10 strongest of the 101 deep tokens give 48% to 83% of Δā, for 11 of the 14 units.
+- The deep band of #9986 is 101 tokens from 51 chunks. 4 chunks hold 39 of them.
+  - Many are statements of will, duty or obligation: "of course I would not[[ want]] any of them to be hurt" (−8.25), "The Church requires[[ all]] to pray", "filming must[[ be]] a proportion".
+- Run: `unit_atlas.py --step acts` (GPU, Colab L4), then `--step atlas` (CPU). Activations in `runs/qwen/unit_atlas/` (13 MB).
+
 ### Check
 
 - The formula `SiLU(g · x̂)(u · x̂)` matches the captured activation exactly on a small fp32 model (`tests/test_neuron_input.py`).
