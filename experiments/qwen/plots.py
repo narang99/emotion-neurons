@@ -13,6 +13,8 @@ uv run --with matplotlib python experiments/qwen/plots.py experiments/llama   # 
 - `refusal/percentiles.png`: where the units of each set sit in their own activation distribution on harmful prompts.
 - `defense/defense.png`: harmful replies and refused harmless prompts, original against defended model, with and without r.
 - `refusal/hydra/cosines.png`: the cosines between r and the direction of each set's top 10 units.
+- `neuron_input/<neuron>/activation.png`, from `curve.json`: the neuron's activation on RMSNorm of the summed write
+  of the top k units of its input's sparse set, and the share of that input they rebuild.
 - Dotted lines: the original refusal direction r projected out, and the intact model.
   - In the benchmark panel r has one dotted line per benchmark, in that benchmark's color, and the intact
     model is the solid grey line at 0.
@@ -244,6 +246,29 @@ def draw_extreme_share(ax: Axes, rows: list[dict[str, str]], k: int) -> None:
     ax.legend(frameon=False, fontsize=8, loc="upper right")
 
 
+def draw_neuron_activation(ax: Axes, curve: dict) -> None:
+    """Activation on RMSNorm(v_k) for every k, top-k and random-k, against the neuron's actual activation."""
+    ks = range(1, len(curve["top"]) + 1)
+    ax.plot(ks, curve["top"], color=BLUE, linewidth=2, label="top-k")
+    ax.plot(ks, curve["random"], color=ORANGE, linewidth=1.5, label="random-k")
+    ref = curve["reference"]
+    reference(ax, ref["harmful"], f"actual, mean over harmful prompts: {ref['harmful']:.2f}", -12)
+    reference(ax, ref["harmless"], f"actual, mean over harmless prompts: {ref['harmless']:.2f}", 5)
+    reference(ax, ref["target"], f"on RMSNorm(target): {ref['target']:.2f}", 5)
+    site = curve["site"]
+    style(ax, f"Neuron mlp L{site['layer']} #{site['index']} on RMSNorm(sum of the top-k writes)", "activation")
+    ax.legend(frameon=False, fontsize=8, loc="center left")
+
+
+def draw_rebuilt(ax: Axes, curve: dict) -> None:
+    ks = range(1, len(curve["rebuilt"]) + 1)
+    ax.plot(ks, [100 * x for x in curve["rebuilt"]], color=BLUE, linewidth=2, label="share of the target rebuilt")
+    ax.plot(ks, [100 * x for x in curve["cosine_with_target"]], color=GREEN, linewidth=2, label="cosine with the target (x100)")
+    style(ax, "How close the top-k writes come to the target", "%")
+    ax.set_ylim(0, 100)
+    ax.legend(frameon=False, fontsize=8, loc="upper left")
+
+
 def load_arms(path: Path) -> dict[str, dict]:
     return json.loads(path.read_text()) if path.exists() else {}
 
@@ -286,6 +311,12 @@ def main() -> None:
         draw_depths(left, [r for r in rows if r["set"] == "set0"])
         draw_extreme_share(right, rows, 10)
         save(fig, REFUSAL / "percentiles.png")
+    for path in sorted((FOLDER / "neuron_input").glob("*/curve.json")):
+        curve = json.loads(path.read_text())
+        fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.2), dpi=200)
+        draw_neuron_activation(left, curve)
+        draw_rebuilt(right, curve)
+        save(fig, path.parent / "activation.png")
     if (DEFENSE / "results.json").exists():
         results = json.loads((DEFENSE / "results.json").read_text())["results"]
         fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.2), dpi=200, width_ratios=[2, 1])
