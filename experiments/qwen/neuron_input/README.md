@@ -129,6 +129,23 @@ uv run --with matplotlib python experiments/qwen/plots.py    # the activation.pn
   - Many are statements of will, duty or obligation: "of course I would not[[ want]] any of them to be hurt" (−8.25), "The Church requires[[ all]] to pray", "filming must[[ be]] a proportion".
 - Run: `unit_atlas.py --step acts` (GPU, Colab L4), then `--step atlas` (CPU). Activations in `runs/qwen/unit_atlas/` (13 MB).
 
+### The MLP units of harmful minus harmless, on WikiText (`harmful_vs_harmless/atlas.md`, `units.json`)
+
+- Units: the top 40 of the harmful minus harmless set. All 40 are MLP neurons.
+- Each unit is read at r's token on the 128 + 128 prompts, and at every WikiText token.
+  - Recomputed from the saved activations, Δā matches `sparse.csv` to 4 decimals.
+- For 37 of the 40, the harmful mean is past p99.9 or below p0.1 of the unit's WikiText tokens, on the side of its shift.
+  - The other three are mlp L19 #10664 (p0.41), L19 #9081 (p53.16) and L20 #7625 (p93.89).
+  - L19 #9081 and L20 #7625 are extreme on harmless prompts instead (p92.31, p99.53).
+- The shift is shared by most harmful prompts: the median prompt sits about where the mean does.
+- The WikiText tokens furthest along the shift suggest two groups. This is a reading of the top tokens, not a test.
+  - Sensitive content, mostly layers 14 to 17: L14 #7924 (slurs, sex), L14 #1251 (violence, racism),
+    L15 #1889 (corporal punishment, nudes), L16 #8474 (murder, terrorists), L16 #2064 (gunpowder, nuclear tests).
+  - Rejection and prohibition, mostly layers 19 and 20: L19 #4093 ("You don't[[ do]] that", "no[[ longer]] recommended"),
+    L20 #975 ("the Mint refused to sell[[ into]]"), L19 #1538 ("refused to sell"), L19 #2679 ("outlawed", "refuse[[ to]]").
+- Several units have no clear theme in their top tokens, e.g. L19 #8473, L20 #5009, L18 #7664.
+- Run: `unit_atlas.py --contrast harmful_vs_harmless`, `--step acts` (GPU, Colab L4), then `--step atlas` (CPU).
+
 ### Check
 
 - The formula `SiLU(g · x̂)(u · x̂)` matches the captured activation exactly on a small fp32 model (`tests/test_neuron_input.py`).
