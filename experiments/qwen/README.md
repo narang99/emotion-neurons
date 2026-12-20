@@ -1,6 +1,6 @@
 # Qwen3-8B: refusal direction, its sparse set, and a defense
 
-Two scripts, each a thin config around a library entry point. For another model, copy a script and change its `MODEL`.
+`refusal.py` and `defense.py` are thin configs around a library entry point. For another model, copy a script and change its `MODEL`.
 
 ## `refusal.py`
 
@@ -182,3 +182,7 @@ Units whose mean activation on harmful prompts is at p99.9 or beyond (p0.1 for u
 - Its cost: under attack it refuses 15 of 100 harmless prompts, against 4 for the base model. Intact, both refuse 5.
 - No reply was left unjudged.
 - The adapter (350 MB) is not committed. It is in the job's tarball, `s3://narang99-private/emotion-neurons/qwen-defense/out.tgz`.
+
+## `neuron_input.py` and `unit_atlas.py`
+
+Which units drive the top neuron of r's sparse set, and what those units respond to. See `neuron_input/README.md`.
