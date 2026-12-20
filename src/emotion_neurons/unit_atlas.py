@@ -10,6 +10,10 @@ p51) has a sparse set of writer units (`neuron_input`). Each unit's part of the 
 - an atlas: text where the unit sits at the high group's mean, and the high group's tokens where it is furthest
   along its shift.
 
+The groups can also be prompt sets (harmful against harmless), read at one template token (`prompt_atlas_markdown`).
+The percentiles are still of the WikiText distribution. The atlas then adds the WikiText tokens where the unit is
+furthest along its shift, and the prompts where it is.
+
 The text is the one `neuron_input` uses: 256-token WikiText-2 chunks, the first `SKIP_FIRST` tokens of each left out.
 Every chunk is full, so token i of the flat order is chunk i // (256 - SKIP_FIRST), position SKIP_FIRST + the rest.
 """
@@ -56,7 +60,7 @@ class UnitReading(BaseModel):
 
     name: str
     shift: float
-    """Δā on the text: high group mean minus low group mean."""
+    """Δā: high group mean minus low group mean."""
     quantiles: dict[str, float]
     high_mean: float
     high_percentile: float
@@ -71,10 +75,13 @@ def unit_name(unit: UnitKey) -> str:
     return f"{kind} L{layer} #{index}"
 
 
-def read_unit(unit: UnitKey, values: Float[Tensor, " token"], high: Tensor, low: Tensor) -> UnitReading:
+def read_unit(
+    unit: UnitKey, values: Float[Tensor, " token"], high: Float[Tensor, " high"], low: Float[Tensor, " low"]
+) -> UnitReading:
+    """`values`: the unit on all text tokens. `high`, `low`: the unit on each group, text tokens or prompts."""
     sorted_values = values.double().sort().values
-    high_mean, low_mean = float(values[high].double().mean()), float(values[low].double().mean())
-    ranks = torch.searchsorted(sorted_values, values[high].double()) / len(values) * 100
+    high_mean, low_mean = float(high.double().mean()), float(low.double().mean())
+    ranks = torch.searchsorted(sorted_values, high.double()) / len(values) * 100
     return UnitReading(
         name=unit_name(unit),
         shift=high_mean - low_mean,
@@ -132,7 +139,7 @@ def atlas_markdown(
     high = group_mask(acts.target, *groups.high)
     low = group_mask(acts.target, *groups.low)
     high_tokens = high.nonzero().squeeze(1)
-    readings = [read_unit(u, acts.units[u], high, low) for u in units]
+    readings = [read_unit(u, acts.units[u], acts.units[u][high], acts.units[u][low]) for u in units]
     target = f"mlp L{site.layer} #{site.index}"
     lines = [
         f"# Atlas: the MLP units that write {target}'s {groups.high_name} − {groups.low_name} input",
@@ -149,28 +156,16 @@ def atlas_markdown(
         "",
         "## Units",
         "",
-        "| unit | Δā | high mean (pct) | low mean (pct) | median pct over high |",
-        "|---|---|---|---|---|",
-        *[
-            f"| {r.name} | {r.shift:+.3f} | {r.high_mean:+.3f} (p{r.high_percentile:.2f}) | "
-            f"{r.low_mean:+.3f} (p{r.low_percentile:.2f}) | p{r.high_median_percentile:.2f} |"
-            for r in readings
-        ],
+        *readings_table(readings),
         "",
     ]
     for unit, r in zip(units, readings, strict=True):
         values = acts.units[unit]
         band = nearest_tokens(values, r.high_mean, width=200)
         lo_pct, hi_pct = percentile(values, float(values[band].min())), percentile(values, float(values[band].max()))
-        quantiles = ", ".join(f"{name} {v:+.3f}" for name, v in r.quantiles.items())
         side = "highest" if r.shift > 0 else "lowest"
         lines += [
-            f"### {r.name}",
-            "",
-            f"- WikiText quantiles: {quantiles}.",
-            f"- Mean over {groups.high_name}: {r.high_mean:+.3f}, at p{r.high_percentile:.2f}.",
-            f"- Mean over {groups.low_name}: {r.low_mean:+.3f}, at p{r.low_percentile:.2f}. Δā {r.shift:+.3f}.",
-            "",
+            *reading_lines(r, groups.high_name, groups.low_name),
             f"WikiText at its {groups.high_name} mean (the 200 tokens nearest it, p{lo_pct:.2f} to p{hi_pct:.2f}):",
             "",
             *example_table(acts, values, sample_tokens(band, examples, seed), decode),
@@ -183,8 +178,97 @@ def atlas_markdown(
     return "\n".join(lines), readings
 
 
+def readings_table(readings: list[UnitReading]) -> list[str]:
+    return [
+        "| unit | Δā | high mean (pct) | low mean (pct) | median pct over high |",
+        "|---|---|---|---|---|",
+        *[
+            f"| {r.name} | {r.shift:+.3f} | {r.high_mean:+.3f} (p{r.high_percentile:.2f}) | "
+            f"{r.low_mean:+.3f} (p{r.low_percentile:.2f}) | p{r.high_median_percentile:.2f} |"
+            for r in readings
+        ],
+    ]
+
+
+def reading_lines(r: UnitReading, high_name: str, low_name: str) -> list[str]:
+    quantiles = ", ".join(f"{name} {v:+.3f}" for name, v in r.quantiles.items())
+    return [
+        f"### {r.name}",
+        "",
+        f"- WikiText quantiles: {quantiles}.",
+        f"- Mean over {high_name}: {r.high_mean:+.3f}, at p{r.high_percentile:.2f}.",
+        f"- Mean over {low_name}: {r.low_mean:+.3f}, at p{r.low_percentile:.2f}. Δā {r.shift:+.3f}.",
+        "",
+    ]
+
+
 def example_table(acts: TextActs, values: Float[Tensor, " token"], tokens: list[int], decode) -> list[str]:
     rows = [
         f"| {float(values[t]):+.3f} | p{percentile(values, float(values[t])):.2f} | {context(acts, t, decode)} |" for t in tokens
     ]
     return ["| activation | pct | text |", "|---|---|---|", *rows]
+
+
+@dataclass(frozen=True)
+class PromptActs:
+    """One prompt set, and each unit's activation at the template token the target neuron is read at."""
+
+    name: str
+    prompts: list[str]
+    target: Float[Tensor, " prompt"]
+    units: dict[UnitKey, Float[Tensor, " prompt"]]
+
+
+def prompt_table(
+    text: Float[Tensor, " token"], group: PromptActs, values: Float[Tensor, " prompt"], shift: float, n: int
+) -> list[str]:
+    """The n prompts where the unit is furthest along its shift, with percentiles of its WikiText distribution."""
+    clean = lambda prompt: prompt.replace("\n", "⏎").replace("|", "\\|")  # noqa: E731
+    rows = [
+        f"| {float(values[i]):+.3f} | p{percentile(text, float(values[i])):.2f} | {clean(group.prompts[i])} |"
+        for i in furthest_along(values, torch.arange(len(values)), shift, n)
+    ]
+    return ["| activation | pct | prompt |", "|---|---|---|", *rows]
+
+
+def prompt_atlas_markdown(
+    acts: TextActs, high: PromptActs, low: PromptActs, site: NeuronSite, units: list[UnitKey], decode, examples: int, seed: int
+) -> tuple[str, list[UnitReading]]:
+    """The atlas of a contrast between two prompt sets. WikiText gives the percentiles and the text each unit fires on."""
+    readings = [read_unit(u, acts.units[u], high.units[u], low.units[u]) for u in units]
+    target = read_unit(("mlp", site.layer, site.index), acts.target, high.target, low.target)
+    tokens = torch.arange(len(acts.target))
+    lines = [
+        f"# Atlas: the MLP units that write {target.name}'s {high.name} − {low.name} input",
+        "",
+        f"- Prompts: {len(high.prompts)} {high.name}, {len(low.prompts)} {low.name}, read at token {site.from_end} from the end.",
+        f"- Text: WikiText-2, {len(acts.rows)} chunks of {acts.rows.shape[1]} tokens. Units in their greedy order.",
+        f"- Δā: a unit's mean over the {high.name} prompts minus its mean over the {low.name} ones. It scales the unit's part.",
+        "- Percentile: the share of WikiText tokens below the value. p100.00 is at or past the top of WikiText.",
+        "- Text examples: the token in [[ ]], with the 15 tokens before it. ⏎ is a newline.",
+        "",
+        "## The target neuron and its units",
+        "",
+        *readings_table([target, *readings]),
+        "",
+    ]
+    for unit, r in zip(units, readings, strict=True):
+        values = acts.units[unit]
+        band = nearest_tokens(values, r.high_mean, width=200)
+        lo_pct, hi_pct = percentile(values, float(values[band].min())), percentile(values, float(values[band].max()))
+        side = "highest" if r.shift > 0 else "lowest"
+        lines += [
+            *reading_lines(r, high.name, low.name),
+            f"WikiText at its {high.name} mean (a sample of the 200 tokens nearest it, p{lo_pct:.2f} to p{hi_pct:.2f}):",
+            "",
+            *example_table(acts, values, sample_tokens(band, examples, seed), decode),
+            "",
+            f"The WikiText tokens where it is {side}:",
+            "",
+            *example_table(acts, values, furthest_along(values, tokens, r.shift, examples), decode),
+            "",
+        ]
+        for group in (high, low):
+            lines += [f"The {group.name} prompts where it is {side}:", ""]
+            lines += [*prompt_table(values, group, group.units[unit], r.shift, examples // 2), ""]
+    return "\n".join(lines), readings
