@@ -19,6 +19,7 @@
 """
 
 import gc
+from collections.abc import Callable
 from dataclasses import dataclass
 from functools import partial
 
@@ -92,7 +93,7 @@ class Hooked:
         self.seen: dict = {}
 
     def _store(self, key, _module, args) -> None:
-        self.seen[key] = args[0]
+        self.seen[key] = self.pick(args[0])
 
     @staticmethod
     def _stop(_module, _args) -> None:
@@ -113,7 +114,9 @@ class Hooked:
             handle.remove()
 
     @torch.no_grad()
-    def run(self, batch) -> tuple[Tensor, dict[Kind, Tensor]]:
+    def run(self, batch, pick: Callable[[Tensor], Tensor] = lambda x: x) -> tuple[Tensor, dict[Kind, Tensor]]:
+        """`pick` selects tokens from each [batch, seq, ...] tensor as it is stored, so the rest is never kept."""
+        self.pick = pick
         try:
             self.model.get_decoder()(input_ids=batch.input_ids, attention_mask=batch.attention_mask, use_cache=False)
         except StopForward:
