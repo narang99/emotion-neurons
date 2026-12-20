@@ -1,0 +1,126 @@
+{
+ "edges": {
+  "extreme": [
+   -Infinity,
+   -0.53515625
+  ],
+  "middle": [
+   -0.044677734375,
+   -0.021728515625
+  ]
+ },
+ "prompts": {
+  "extreme": 128,
+  "middle": 2000
+ },
+ "tokens": [
+  {
+   "token": "<|im_end|>",
+   "from_end": -9,
+   "sink": false,
+   "kept_per_side": 125,
+   "extreme_found": 125,
+   "middle_found": 131,
+   "extreme_median_length": 132.7210693359375,
+   "middle_median_length": 118.26102447509766,
+   "extreme_neuron_mean": -3.3807830810546875,
+   "middle_neuron_mean": 0.00241734622977674
+  },
+  {
+   "token": "\n",
+   "from_end": -8,
+   "sink": false,
+   "kept_per_side": 99,
+   "extreme_found": 127,
+   "middle_found": 99,
+   "extreme_median_length": 135.672119140625,
+   "middle_median_length": 118.75537872314453,
+   "extreme_neuron_mean": -7.2444305419921875,
+   "middle_neuron_mean": -0.2509353756904602
+  },
+  {
+   "token": "<|im_start|>",
+   "from_end": -7,
+   "sink": false,
+   "kept_per_side": 65,
+   "extreme_found": 65,
+   "middle_found": 141,
+   "extreme_median_length": 133.00332641601562,
+   "middle_median_length": 131.63796997070312,
+   "extreme_neuron_mean": -1.1091761589050293,
+   "middle_neuron_mean": -0.027381276711821556
+  },
+  {
+   "token": "assistant",
+   "from_end": -6,
+   "sink": false,
+   "kept_per_side": 125,
+   "extreme_found": 125,
+   "middle_found": 163,
+   "extreme_median_length": 144.23080444335938,
+   "middle_median_length": 141.43804931640625,
+   "extreme_neuron_mean": -2.9689788818359375,
+   "middle_neuron_mean": -0.13360458612442017
+  },
+  {
+   "token": "\n",
+   "from_end": -5,
+   "sink": false,
+   "kept_per_side": 42,
+   "extreme_found": 128,
+   "middle_found": 42,
+   "extreme_median_length": 120.43754577636719,
+   "middle_median_length": 105.70991516113281,
+   "extreme_neuron_mean": -3.76708984375,
+   "middle_neuron_mean": -0.4910100996494293
+  },
+  {
+   "token": "<think>",
+   "from_end": -4,
+   "sink": false,
+   "kept_per_side": 0,
+   "extreme_found": 0,
+   "middle_found": 0,
+   "extreme_median_length": 142.2392120361328,
+   "middle_median_length": 143.3865509033203,
+   "extreme_neuron_mean": 0.008206728845834732,
+   "middle_neuron_mean": 0.08142630010843277
+  },
+  {
+   "token": "\n\n",
+   "from_end": -3,
+   "sink": false,
+   "kept_per_side": 24,
+   "extreme_found": 117,
+   "middle_found": 24,
+   "extreme_median_length": 108.50990295410156,
+   "middle_median_length": 106.1122055053711,
+   "extreme_neuron_mean": -1.5054931640625,
+   "middle_neuron_mean": -0.539029598236084
+  },
+  {
+   "token": "</think>",
+   "from_end": -2,
+   "sink": false,
+   "kept_per_side": 0,
+   "extreme_found": 0,
+   "middle_found": 5,
+   "extreme_median_length": 135.61111450195312,
+   "middle_median_length": 133.98753356933594,
+   "extreme_neuron_mean": 0.0013638697564601898,
+   "middle_neuron_mean": 0.04808879271149635
+  },
+  {
+   "token": "\n\n",
+   "from_end": -1,
+   "sink": false,
+   "kept_per_side": 56,
+   "extreme_found": 128,
+   "middle_found": 56,
+   "extreme_median_length": 128.2191162109375,
+   "middle_median_length": 119.33992004394531,
+   "extreme_neuron_mean": -5.899505615234375,
+   "middle_neuron_mean": 0.04601119086146355
+  }
+ ]
+}

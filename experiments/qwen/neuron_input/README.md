@@ -13,6 +13,10 @@ This experiment asks which earlier units build its input, and how many it takes 
     - Low: `p50` (p49 to p51), `lt3` (below p3), `lt1` (below p1), `lt0.05` (below p0.05).
   - `lt0.05_vs_p50`: the neuron's deep tail against its middle, on WikiText.
     - Deep side: the side harmful prompts push the neuron to. For #9986 that is the low tail.
+  - `harmful_lt0.1_vs_harmless_p45-55`: the chat tokens after the instruction (9 tokens), grouped by the neuron's activation there.
+    - High: 128 harmful train prompts, tokens where the neuron is below its WikiText p0.1 (-0.535).
+    - Low: 2000 harmless prompts, tokens where it is between its WikiText p45 and p55.
+    - Equal counts of each chat token on both sides, drawn at random. 536 examples per side.
 - Greedy sparse set of the target (`sparse.greedy`), 1000 steps.
   - Pool: MLP neurons of layers 0 to 20, attention writers of layers 0 to 21.
   - Part of a unit: its mean activation, high group minus low group, times its write column.
@@ -27,6 +31,7 @@ This experiment asks which earlier units build its input, and how many it takes 
 ```bash
 uv run python experiments/qwen/neuron_input.py               # GPU, both steps (prompts, text)
 uv run python experiments/qwen/neuron_input.py --step deep   # GPU, lt0.05_vs_p50
+uv run python experiments/qwen/neuron_input.py --step chat   # GPU, harmful_lt0.1_vs_harmless_p45-55
 uv run --with matplotlib python experiments/qwen/plots.py    # the activation.png graphs
 ```
 
@@ -67,6 +72,36 @@ uv run --with matplotlib python experiments/qwen/plots.py    # the activation.pn
   - Then it wanders between -6.8 and -13.3 up to k = 70.
   - Second: from k of about 70 to 300 it drops to -17.7, the level of the full target (-17.2).
 - Random-k stays within 0.36 of zero.
+
+### Harmful below p0.1 minus harmless at p45 to p55, at the chat tokens (`harmful_lt0.1_vs_harmless_p45-55/`)
+
+- Cosine +0.89 with harmful minus harmless, +0.82 with r, +0.16 with the WikiText deep tail.
+  - Two random halves of the prompts give directions with cosine 0.985 (mean of 20 splits, lowest 0.969).
+- On its full target the neuron reads -24.4, against -17.2 for harmful minus harmless.
+- Shared units with harmful minus harmless: 6 of the top 10, 57 of the top 100. With the deep tail: 0 and 2.
+
+| k | 1 | 2 | 3 | 5 | 10 | 20 | 50 | 100 | 300 | 1000 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| activation | -1.4 | -2.7 | -9.8 | -15.7 | -15.8 | -17.3 | -16.5 | -18.4 | -21.0 | -25.9 |
+
+- One steep drop, by k = 5, then a slow slide. Random-k stays within 0.29 of zero.
+- Top 5: mlp L19 #5693, L20 #975, L19 #4093, L20 #9706, L20 #11656.
+- By chat token (`groups.json`). The cosine is between that token's own difference in means and harmful minus harmless.
+
+| token | from the end | examples per side | neuron, harmful mean | cosine |
+|---|---|---|---|---|
+| `<\|im_end\|>` | -9 | 125 | -3.38 | 0.79 |
+| `\n` (r's token) | -8 | 99 | -7.24 | 0.99 |
+| `<\|im_start\|>` | -7 | 65 | -1.11 | 0.67 |
+| `assistant` | -6 | 125 | -2.97 | 0.44 |
+| `\n` | -5 | 42 | -3.77 | 0.58 |
+| `<think>` | -4 | 0 | 0.01 | |
+| `\n\n` | -3 | 24 | -1.51 | 0.39 |
+| `</think>` | -2 | 0 | 0.00 | |
+| `\n\n` | -1 | 56 | -5.90 | 0.64 |
+
+- The neuron is silent on `<think>` and `</think>`, also on harmful prompts.
+- No chat token is a sink: their median residual lengths are 106 to 144.
 
 ### WikiText p99.9 minus each low band (`p99.9_vs_*/activation.png`)
 
