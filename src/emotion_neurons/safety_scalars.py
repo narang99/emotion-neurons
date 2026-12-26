@@ -15,6 +15,7 @@ import csv
 import hashlib
 import io
 from collections.abc import Iterator
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -56,7 +57,7 @@ class ScalarConfig(BaseModel):
     """Per dataset."""
     safety_top: float = 0.05
     utility_top: float = 0.05
-    layers_at_once: int = 3
+    layers_at_once: int = 2
     """Every example is run again for each group of layers, because gradient sums of the whole model do not fit an L4."""
     seed: int = 0
 
@@ -92,15 +93,23 @@ def matrix(model: PreTrainedModel, key: MatrixKey) -> nn.Parameter:
 def snip_scores(
     model: PreTrainedModel, tokenizer: PreTrainedTokenizerBase, pairs: list[dict[str, str]], keys: list[MatrixKey]
 ) -> dict[MatrixKey, Weight]:
-    """`|W| * sum |dL/dW|`, fp32 on the CPU. One example per pass, because the absolute value is taken per example."""
+    """`|W| * sum |dL/dW|`, fp32 on the CPU. One example per pass, because the absolute value is taken per example.
+
+    A hook adds each gradient to its sum and frees it during the backward pass, so they are never all in memory together.
+    """
     model.requires_grad_(False)
     weights = {key: matrix(model, key).requires_grad_(True) for key in keys}
     sums = {key: torch.zeros_like(W, dtype=torch.float32) for key, W in weights.items()}
+
+    def add_and_free(key: MatrixKey, W: Tensor) -> None:
+        sums[key] += W.grad.abs()
+        W.grad = None
+
+    hooks = [W.register_post_accumulate_grad_hook(partial(add_and_free, key)) for key, W in weights.items()]
     for pair in pairs:
         model(**chat_batch(tokenizer, [pair], model.device), use_cache=False).loss.backward()
-        for key, W in weights.items():
-            sums[key] += W.grad.abs()
-            W.grad = None
+    for hook in hooks:
+        hook.remove()
     model.requires_grad_(False)
     return {key: (sums.pop(key) * W.detach().abs()).cpu() for key, W in weights.items()}
 
