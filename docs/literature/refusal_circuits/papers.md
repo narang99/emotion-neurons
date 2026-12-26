@@ -1,0 +1,282 @@
+# Papers: finding and tracing refusal circuits
+
+- Checked: **A** = abstract or page fetched. **S** = search summary only. **M** = title/authors from arXiv, summary from background knowledge.
+- Titles, authors and years of arXiv entries come from the arXiv API. Summaries come from a small fetch model, so check numbers before citing.
+- Not found: a published work that recursively traces a refusal circuit at single MLP neuron level from the neuron's difference-in-means input. This is a search result, not proof of absence.
+
+## refusal-circuits (19)
+
+- **From Detection to Refusal: Safer LLMs via Circuit-Guided Weight Scaling**
+  - Kuan-Lin Chu et al., 2026. arXiv:2609.00051, Findings EMNLP 2026. https://arxiv.org/abs/2609.00051
+  - Harmful-detection heads -> safety neurons -> refusal heads; heads and MLP neurons, zeroing and weight scaling, six LLMs.
+  - relevance: high | group: refusal-circuits | checked: A
+- **How Alignment Routes: Localizing, Scaling, and Controlling Policy Circuits in Language Models**
+  - Gregory N. Frank, 2026. arXiv:2604.04385, arXiv (I read v4). https://arxiv.org/abs/2604.04385
+  - Gate head L17.H17 -> amplifier heads L22-23 in Qwen3-8B; DLA, ablation, interchange. MLP share of routing (23-61%) is not decomposed. Last prompt token.
+  - relevance: high | group: refusal-circuits | checked: A
+- **Safety Fragility Is a Routing Problem: The Attention Bottleneck Between Harm Detection and Refusal**
+  - Thong Bach et al., 2026. arXiv:2612.29802, arXiv; lists ICLR 2027. https://arxiv.org/abs/2612.29802
+  - A few 'gate' heads read harm at chat-template tokens and pass it to refusal layers; causal tests; DFA misranks them. Three model families, names not checked.
+  - relevance: high | group: refusal-circuits | checked: A (abstract only)
+- **Attention Sees, MLP Refuses: Tracing the Attention-to-MLP Safety Pathway in LLMs**
+  - Zixuan Weng et al., 2026. arXiv:2610.13078, arXiv preprint. https://arxiv.org/abs/2610.13078
+  - Attention exposes harmfulness, MLP updates write refusal; module-level interventions, 18 base/instruct pairs incl. Qwen. No neurons or heads.
+  - relevance: high | group: refusal-circuits | checked: A (partial)
+- **Beyond Shallow Alignment: How Post-Training Methods Determine Refusal Circuits And Steering Robustness**
+  - Hoang Cuong Nguyen et al., 2026. arXiv:2609.03887, EMNLP 2026. https://arxiv.org/abs/2609.03887
+  - Activation + attribution patching on MLP blocks and heads; Qwen3-8B refusal circuit is MLP-dominant, late layers. No neurons.
+  - relevance: high | group: refusal-circuits | checked: A (partial)
+- **Understanding Refusal in Language Models with Sparse Autoencoders**
+  - Wei Jie Yeo et al., 2025. arXiv:2505.23556, arXiv. https://arxiv.org/abs/2505.23556
+  - SAE features causally mediating refusal; attribution patching; upstream harm features -> downstream refusal features.
+  - relevance: high | group: refusal-circuits | checked: A
+- **Component and Dimension Sparsity in Transformer Refusal Mechanisms**
+  - Vincent Siu et al., 2026. arXiv:2610.06903, COLM 2026. https://arxiv.org/abs/2610.06903
+  - Refusal steering decomposed into attention/MLP components; 28-48% of upstream components keep 88-101% of the effect.
+  - relevance: medium | group: refusal-circuits | checked: A
+- **From Trait Vectors to Circuits: Tracing Refusal and Sycophancy Through Language Models**
+  - Oscar Miró López-Feliu et al., 2026. arXiv:2609.22224, arXiv. https://arxiv.org/abs/2609.22224
+  - Splits a circuit into reconstruction (upstream of the refusal vector) and transmission; edge attribution / path patching; Qwen2.5-7B.
+  - relevance: medium | group: refusal-circuits | checked: A
+- **What Drives Representation Steering? A Mechanistic Case Study on Steering Refusal**
+  - Stephen Cheng et al., 2026. arXiv:2604.08524, EMNLP 2026. https://arxiv.org/abs/2604.08524
+  - Circuits by which steering vectors act on refusal; multi-token activation patching; mostly the OV circuit, not QK. Includes Qwen3-8B.
+  - relevance: medium | group: refusal-circuits | checked: A
+- **Beyond I'm Sorry, I Can't: Dissecting Large Language Model Refusal**
+  - Nirmalendu Prakash et al., 2025. arXiv:2509.09708, arXiv (also AAAI). https://arxiv.org/abs/2509.09708
+  - Sparse SAE feature sets whose ablation flips refusal, with dormant backups; Gemma-2-2B, Llama-3.1-8B.
+  - relevance: medium | group: refusal-circuits | checked: A
+- **CRaFT: Circuit-Guided Refusal Feature Selection via Cross-Layer Transcoders**
+  - Su-Hyeon Kim et al., 2026. arXiv:2604.01604, arXiv. https://arxiv.org/abs/2604.01604
+  - Cross-layer transcoder graph; ranks refusal features by multi-hop influence on refusal logits.
+  - relevance: medium | group: refusal-circuits | checked: A
+- **JailbreakLens: Interpreting Jailbreak Mechanism in the Lens of Representation and Circuit**
+  - Zeqing He et al., 2024. arXiv:2411.11114, arXiv; later USENIX Sec 2026 as JailbreakScope. https://arxiv.org/abs/2411.11114
+  - Representation plus circuit analysis of how jailbreaks strengthen affirmation and weaken refusal components.
+  - relevance: medium | group: refusal-circuits | checked: S
+- **Circuit Oracle: Automating Attribution Graph Analysis via Natural-Language Queries**
+  - Shariar Kabir et al., 2026. arXiv:2611.00420, arXiv. https://arxiv.org/abs/2611.00420
+  - LLM agent reads attribution graphs; refusal suppression in Qwen3-4B (model from a search snippet).
+  - relevance: medium | group: refusal-circuits | checked: A
+- **Mechanistic Interpretability of LLM Jailbreaks via Internal Attribution Graphs**
+  - Anupam Wagle et al., 2026. arXiv:2607.07903, arXiv. https://arxiv.org/abs/2607.07903
+  - Paired clean/jailbreak attribution graphs over latent features; suppressed and emergent motifs.
+  - relevance: medium | group: refusal-circuits | checked: A
+- **On the Biology of a Large Language Model**
+  - Lindsey et al. (Anthropic), 2025. https://transformer-circuits.pub/2025/attribution-graphs/biology.html
+  - Feature-level harmful-request -> refusal graphs and a jailbreak case (Claude 3.5 Haiku).
+  - relevance: medium | group: refusal-circuits | checked: S
+- **Finding Features Causally Upstream of Refusal**
+  - Daniel Lee, Eric Breck, Andy Arditi, 2025. LessWrong https://www.lesswrong.com/posts/Zwg4q8XTaLXRQofEt
+  - Gradient of the refusal projection ranks upstream SAE latents (Gemma-2-2B); one hop, summed over positions.
+  - relevance: medium | group: refusal-circuits | checked: A
+- **The Struggle Between Continuation and Refusal: A Mechanistic Analysis of the Continuation-Triggered Jailbreak in LLMs**
+  - Yonghong Deng et al., 2026. arXiv:2603.08234, arXiv. https://arxiv.org/abs/2603.08234
+  - Path patching: safety heads vs continuation heads in a continuation jailbreak.
+  - relevance: low | group: refusal-circuits | checked: S
+- **Breaking Refusal in the First Half: A Mechanistic Study of the Prefill Jailbreak**
+  - Alex Kwon, 2026. arXiv:2607.14147, arXiv. https://arxiv.org/abs/2607.14147
+  - Prefill jailbreak; no single direction or component controls refusal.
+  - relevance: low | group: refusal-circuits | checked: A
+- **Universal Refusal Circuits Across LLMs: Cross-Model Transfer via Trajectory Replay and Concept-Basis Reconstruction**
+  - Tony Cristofano, 2026. arXiv:2601.16034, arXiv. https://arxiv.org/abs/2601.16034
+  - Transfers refusal interventions across models ('universal circuits'); not read.
+  - relevance: low | group: refusal-circuits | checked: M
+
+## neuron-level (7)
+
+- **A Single Neuron Is Sufficient to Bypass Safety Alignment in Large Language Models**
+  - Hamid Kazemi et al., 2026. arXiv:2605.08513, arXiv (NeurIPS 2026 poster listed). https://arxiv.org/abs/2605.08513
+  - One MLP neuron gates refusal. Qwen3-8B: L14 #7924, read at the post-instruction newline, harmful -4.41 vs harmless -0.23. Gradient x activation gap. MATCHES our L14 #7924 (-4.29 vs -0.11).
+  - relevance: high | group: neuron-level | checked: A (partial)
+- **Targeted Neuron Modulation via Contrastive Pair Search**
+  - Sam Herring et al., 2026. arXiv:2605.12290, arXiv. https://arxiv.org/abs/2605.12290
+  - Top 0.1% MLP neurons by harmful/benign activation gap; ablation halves refusals; late layers; Llama and Qwen2.5 (no Qwen3). No upstream tracing.
+  - relevance: high | group: neuron-level | checked: A
+- **Language Model Circuits Are Sparse in the Neuron Basis**
+  - Aryaman Arora et al., 2026. arXiv:2601.22594, ICML 2026. https://arxiv.org/abs/2601.22594
+  - Attribution graphs directly on MLP neurons are as sparse as SAE circuits. No refusal case study.
+  - relevance: high | group: neuron-level | checked: A
+- **Refusal lives in a few extreme neurons  [OUR OWN PRIOR POST: author narang99 is this project's git user]**
+  - narang99, priyanshujain, 2026. LessWrong https://www.lesswrong.com/posts/t2xHCNGM2iWaRLnRC
+  - Greedy sparse set of MLP neurons making up the diff-of-means direction, Qwen3-8B and Llama-3.1-8B. Do not count as external work.
+  - relevance: high | group: neuron-level | checked: A
+- **Towards Understanding Safety Alignment: A Mechanistic Perspective from Safety Neurons**
+  - Jianhui Chen et al., 2024. arXiv:2406.14144, NeurIPS 2025. https://arxiv.org/abs/2406.14144
+  - ~5% safety neurons by activation contrasting, validated by patching.
+  - relevance: medium | group: neuron-level | checked: S
+- **ADAG: Automatically Describing Attribution Graphs**
+  - Aryaman Arora et al., 2026. arXiv:2604.07615, arXiv. https://arxiv.org/abs/2604.07615
+  - ADAG: neuron-level attribution graphs with automatic descriptions; code supports Llama and Qwen.
+  - relevance: medium | group: neuron-level | checked: S
+- **Comparing Sparsified MLPs and Transcoders: Many Transcoder Features Are Neurons in Disguise**
+  - Stepan Shabalin et al., 2026. arXiv:2610.24521, NeurIPS workshop. https://arxiv.org/abs/2610.24521
+  - Many late-layer transcoder features are single neurons in disguise.
+  - relevance: low | group: neuron-level | checked: A
+
+## attention-tracing (6)
+
+- **Universal Jailbreak Suffixes Are Strong Attention Hijackers**
+  - Matan Ben-Tov et al., 2025. arXiv:2506.12880, TACL 2026. https://arxiv.org/abs/2506.12880
+  - Decomposes attention contributions to template tokens by source segment (instruction / suffix / template); suffixes hijack them.
+  - relevance: high | group: attention-tracing | checked: S
+- **Finding Interpretable Prompt-Specific Circuits in Language Models**
+  - Gabriel Franco et al., 2026. arXiv:2602.13483, arXiv. https://arxiv.org/abs/2602.13483
+  - ACC++: finds the low-dimensional signals that cause attention on a given token pair; one forward pass, no patching.
+  - relevance: high | group: attention-tracing | checked: A
+- **Information Flow Routes: Automatically Interpreting Language Models at Scale**
+  - Javier Ferrando et al., 2024. arXiv:2403.00824, EMNLP 2024. https://arxiv.org/abs/2403.00824
+  - Top-down graph from a node; splits attention output over source tokens (ALTI decomposition) and thresholds contributions.
+  - relevance: high | group: attention-tracing | checked: S
+- **Tracing Attention Computation Through Feature Interactions**
+  - Kamath et al. (Anthropic), 2025. https://transformer-circuits.pub/2025/attention-qk/index.html
+  - QK attribution: splits an attention score into query-feature x key-feature terms; head loadings split graph edges across heads.
+  - relevance: high | group: attention-tracing | checked: S
+- **Sparse Attention Decomposition Applied to Circuit Tracing**
+  - Gabriel Franco et al., 2024. arXiv:2410.00340, arXiv. https://arxiv.org/abs/2410.00340
+  - SVD of attention heads to find sparse head-to-head communication.
+  - relevance: medium | group: attention-tracing | checked: S
+- **Towards Understanding the Nature of Attention with Low-Rank Sparse Decomposition**
+  - Zhengfu He et al., 2025. arXiv:2504.20938, ICLR 2026. https://arxiv.org/abs/2504.20938
+  - Lorsa: sparse replacement units for attention, usable as graph nodes (Qwen3-1.7B graphs on Neuronpedia).
+  - relevance: medium | group: attention-tracing | checked: S
+
+## positions (5)
+
+- **LLMs Encode Harmfulness and Refusal Separately**
+  - Jiachen Zhao et al., 2025. arXiv:2507.11878, arXiv. https://arxiv.org/abs/2507.11878
+  - Harmfulness is encoded at the last instruction token, refusal at the last post-instruction token; models include Qwen2-7B. The post-instruction position is the last template token, not our token -8. No head analysis; names it as future work.
+  - relevance: high | group: positions | checked: A (partial)
+- **Why Safeguarded Ships Run Aground? Aligned Large Language Models' Safety Mechanisms Tend to Be Anchored in The Template Region**
+  - Chak Tou Leong et al., 2025. arXiv:2502.13946, ACL 2025. https://arxiv.org/abs/2502.13946
+  - Safety mechanisms are anchored in the chat-template tokens.
+  - relevance: high | group: positions | checked: A
+- **How Alignment and Jailbreak Work: Explain LLM Safety through Intermediate Hidden States**
+  - Zhenhong Zhou et al., 2024. arXiv:2406.05644, Findings EMNLP 2024. https://arxiv.org/abs/2406.05644
+  - Early layers already separate unethical inputs; middle layers link this to refusal; layer-wise probes.
+  - relevance: medium | group: positions | checked: S
+- **Safety Layers in Aligned Large Language Models: The Key to LLM Security**
+  - Shen Li et al., 2024. arXiv:2408.17003, ICLR 2025. https://arxiv.org/abs/2408.17003
+  - A contiguous band of middle 'safety layers' separates harmful from normal queries.
+  - relevance: medium | group: positions | checked: S
+- **Where Do Reasoning Models Refuse?**
+  - Kureha Yamaguchi et al., 2025. arXiv:2507.03167, ICML 2025 workshop. https://arxiv.org/abs/2507.03167
+  - In reasoning models, the refusal decision can occur anywhere in the chain of thought. Use of Qwen3-8B unverified (not in the abstract).
+  - relevance: low | group: positions | checked: S
+
+## refusal-directions (7)
+
+- **Refusal in Language Models Is Mediated by a Single Direction**
+  - Andy Arditi et al., 2024. arXiv:2406.11717, NeurIPS 2024. https://arxiv.org/abs/2406.11717
+  - Difference-in-means refusal direction at a post-instruction token. Sec. 5: top-8 heads by DFA onto it (Qwen-1.8B) attend to the harmful instruction; suffixes hijack that attention.
+  - relevance: high | group: refusal-directions | checked: A (partial)
+- **The Geometry of Refusal in Large Language Models: Concept Cones and Representational Independence**
+  - Tom Wollschläger et al., 2025. arXiv:2502.17420, ICML 2025. https://arxiv.org/abs/2502.17420
+  - Gradient-found concept cones: several independent refusal directions.
+  - relevance: medium | group: refusal-directions | checked: S
+- **There Is More to Refusal in Large Language Models than a Single Direction**
+  - Faaiz Joad et al., 2026. arXiv:2602.02132, EMNLP 2026. https://arxiv.org/abs/2602.02132
+  - Many distinct refusal directions; shared SAE core of latents plus style-specific tail.
+  - relevance: low | group: refusal-directions | checked: S
+- **Over-Refusal and Representation Subspaces: A Mechanistic Analysis of Task-Conditioned Refusal in Aligned LLMs**
+  - Utsav Maskey et al., 2026. arXiv:2603.27518, EMNLP 2026. https://arxiv.org/abs/2603.27518
+  - Over-refusal lives in a higher-dimensional, task-dependent subspace.
+  - relevance: low | group: refusal-directions | checked: S
+- **COSMIC: Generalized Refusal Direction Identification in LLM Activations**
+  - Vincent Siu et al., 2025. arXiv:2506.00085, Findings ACL 2025. https://arxiv.org/abs/2506.00085
+  - Picks refusal direction and layer by cosine similarity, without outputs.
+  - relevance: low | group: refusal-directions | checked: S
+- **Steering Language Model Refusal with Sparse Autoencoders**
+  - Kyle O'Brien et al., 2024. arXiv:2411.11296, ICML 2025 workshop. https://arxiv.org/abs/2411.11296
+  - Amplifies SAE refusal features in Phi-3 Mini; costs capability.
+  - relevance: low | group: refusal-directions | checked: S
+- **Understanding Jailbreak Success: A Study of Latent Space Dynamics in Large Language Models**
+  - Sarah Ball et al., 2024. arXiv:2406.09289, EACL 2026. https://arxiv.org/abs/2406.09289
+  - Jailbreak steering vectors in latent space.
+  - relevance: low | group: refusal-directions | checked: S
+
+## safety-components (11)
+
+- **On the Role of Attention Heads in Large Language Model Safety**
+  - Zhenhong Zhou et al., 2024. arXiv:2410.13708, ICLR 2025. https://arxiv.org/abs/2410.13708
+  - Ships/Sahara: scores safety-critical attention heads.
+  - relevance: medium | group: safety-components | checked: S
+- **Safety Alignment Should Be Made More Than Just A Few Attention Heads**
+  - Chao Huang et al., 2025. arXiv:2508.19697, arXiv. https://arxiv.org/abs/2508.19697
+  - Uses the refusal direction to find safety heads; safety concentrates in few.
+  - relevance: medium | group: safety-components | checked: S
+- **Don't Judge an LLM Only by Its Activations: Discovering Suppressed Safety Features via Counterfactual Activation Potential**
+  - Swadesh Swain et al., 2026. arXiv:2610.05541, arXiv (ICLR 2027 submission). https://arxiv.org/abs/2610.05541
+  - Inactive/suppressed transcoder features matter for refusal; Gemma, Qwen, Llama.
+  - relevance: medium | group: safety-components | checked: A
+- **ASGuard: Activation-Scaling Guard to Mitigate Targeted Jailbreaking Attack**
+  - Yein Park et al., 2025. arXiv:2509.25843, ICLR 2026. https://arxiv.org/abs/2509.25843
+  - Finds jailbreak-vulnerable heads (incl. Qwen2.5-7B) and rescales them.
+  - relevance: low | group: safety-components | checked: S
+- **Refusal Falls off a Cliff: How Safety Alignment Fails in Reasoning?**
+  - Qingyu Yin et al., 2025. arXiv:2510.06036, arXiv. https://arxiv.org/abs/2510.06036
+  - Sparse 'refusal suppression heads' in late layers of reasoning models.
+  - relevance: low | group: safety-components | checked: S
+- **Chain-of-Thought Hijacking**
+  - Jianli Zhao et al., 2025. arXiv:2510.26418, arXiv. https://arxiv.org/abs/2510.26418
+  - Long benign reasoning dilutes the refusal signal; attention-head ablation.
+  - relevance: low | group: safety-components | checked: S
+- **Detection Is Cheap, Routing Is Learned: Why Refusal-Based Alignment Evaluation Fails**
+  - Gregory N. Frank, 2026. arXiv:2603.18280, arXiv. https://arxiv.org/abs/2603.18280
+  - Detect -> route -> generate framing on political censorship in Chinese open models.
+  - relevance: low | group: safety-components | checked: A
+- **Any-Depth Alignment: Unlocking Innate Safety Alignment of LLMs to Any-Depth**
+  - Jiawei Zhang et al., 2025. arXiv:2510.18081, arXiv. https://arxiv.org/abs/2510.18081
+  - Safety features reactivate on assistant-header tokens (Gemma-2).
+  - relevance: low | group: safety-components | checked: S
+- **Tool Mediation Alters Refusal Mechanisms in Large Language Models**
+  - Abel Rodríguez et al., 2026. arXiv:2609.35117, arXiv. https://arxiv.org/abs/2609.35117
+  - Tool-mediated inputs raise the refusal threshold; late-MLP neuron contributions along a harm direction.
+  - relevance: low | group: safety-components | checked: A
+- **A Mechanistic Understanding of Alignment Algorithms: A Case Study on DPO and Toxicity**
+  - Andrew Lee et al., 2024. arXiv:2401.01967, ICML 2024. https://arxiv.org/abs/2401.01967
+  - DPO routes around toxic MLP value vectors (toxicity, not refusal).
+  - relevance: low | group: safety-components | checked: S
+- **Overcoming Sparsity Artifacts in Crosscoders to Interpret Chat-Tuning**
+  - Julian Minder et al., 2025. arXiv:2504.02922, NeurIPS 2025. https://arxiv.org/abs/2504.02922
+  - Crosscoder diffing finds chat-specific refusal latents.
+  - relevance: low | group: safety-components | checked: S
+
+## circuit-tracing-methods (9)
+
+- **Circuit Tracing: Revealing Computational Graphs in Language Models**
+  - Ameisen et al. (Anthropic), 2025. https://transformer-circuits.pub/2025/attribution-graphs/methods.html
+  - Attribution graphs over cross-layer transcoders with frozen attention; error nodes.
+  - relevance: high | group: circuit-tracing-methods | checked: S
+- **Towards Automated Circuit Discovery for Mechanistic Interpretability**
+  - Arthur Conmy et al., 2023. arXiv:2304.14997, NeurIPS 2023. https://arxiv.org/abs/2304.14997
+  - ACDC: greedy edge pruning by activation patching.
+  - relevance: medium | group: circuit-tracing-methods | checked: M
+- **Attribution Patching Outperforms Automated Circuit Discovery**
+  - Aaquib Syed et al., 2023. arXiv:2310.10348, NeurIPS 2023 workshop. https://arxiv.org/abs/2310.10348
+  - Edge attribution patching (EAP).
+  - relevance: medium | group: circuit-tracing-methods | checked: S
+- **Have Faith in Faithfulness: Going Beyond Circuit Overlap When Finding Model Mechanisms**
+  - Michael Hanna et al., 2024. arXiv:2403.17806, COLM 2024. https://arxiv.org/abs/2403.17806
+  - EAP-IG and faithfulness evaluation; a baseline for our greedy cutoff.
+  - relevance: medium | group: circuit-tracing-methods | checked: S
+- **Sparse Feature Circuits: Discovering and Editing Interpretable Causal Graphs in Language Models**
+  - Samuel Marks et al., 2024. arXiv:2403.19647, ICLR 2025. https://arxiv.org/abs/2403.19647
+  - Sparse feature circuits: SAE features plus attribution patching.
+  - relevance: medium | group: circuit-tracing-methods | checked: M
+- **Transcoders Find Interpretable LLM Feature Circuits**
+  - Jacob Dunefsky et al., 2024. arXiv:2406.11944, NeurIPS 2024. https://arxiv.org/abs/2406.11944
+  - Transcoders give input-dependent x input-invariant feature circuits, traced backwards from a feature.
+  - relevance: medium | group: circuit-tracing-methods | checked: M
+- **circuit-tracer library and Qwen3 transcoders**
+  - decoderesearch; Hanna & Piotrowski, 2025. https://github.com/decoderesearch/circuit-tracer
+  - Per-layer transcoders listed for Qwen3 up to 14B, incl. 8B: an off-the-shelf attribution-graph baseline.
+  - relevance: medium | group: circuit-tracing-methods | checked: S
+- **AtP*: An efficient and scalable method for localizing LLM behaviour to components**
+  - János Kramár et al., 2024. arXiv:2403.00745, arXiv. https://arxiv.org/abs/2403.00745
+  - AtP*: fixes attribution-patching failure modes (incl. attention saturation).
+  - relevance: low | group: circuit-tracing-methods | checked: M
+- **Localizing Model Behavior with Path Patching**
+  - Nicholas Goldowsky-Dill et al., 2023. arXiv:2304.05969, arXiv. https://arxiv.org/abs/2304.05969
+  - Path patching formalism.
+  - relevance: low | group: circuit-tracing-methods | checked: M

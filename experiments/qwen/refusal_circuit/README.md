@@ -78,7 +78,8 @@ uv run python experiments/qwen/refusal_circuit_report.py   # CPU, writes report.
 | L19 #4093 | 0 / 31 / 441 |
 | L15 #1889 | 0 / 29 / 475 |
 
-- The attention-only pool settles much later at three nodes: 189, 104 and 82.
+- The attention-only pool settles much later than the every-writer pool at two nodes: 104 against 15 (L20 #9706), 82 against 10 (L15 #1889).
+- At the root it settles earlier: 189 against 261.
 - Attention writers ranked before the every-writer cutoff:
   - L21 #9986: 58 of 261. The first is attn L18 #3802, rank 47: harmful -0.85 (WikiText p0.07), harmless +0.26 (p62.0).
   - L19 #4093: 1 of 20, attn L19 #4011 at rank 20: harmful -0.91 (p1.08), harmless +0.13 (p76.9).
