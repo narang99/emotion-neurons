@@ -12,6 +12,8 @@
 #       "direction sparse medians hydra generate" "experiments/llama/refusal"
 #
 # GATED=1 passes your Hugging Face token to the job as a secret. Only a gated model needs it.
+# RESUME=1 makes the job unpack the last out.tgz of <name> into the repo before it runs, so a script that resumes from
+# its saved outputs goes on where an earlier job stopped. The new upload replaces it, so it holds both.
 # Needs: `hf auth login` with a token that can start Jobs; AWS credentials that can write to $S3_BUCKET.
 # The job gets only a presigned upload URL for one object, never the AWS credentials.
 # Outputs: s3://$S3_BUCKET/$S3_PREFIX/<name>/out.tgz. Fetch and unpack them from the repo root with
@@ -26,17 +28,22 @@ prefix=${S3_PREFIX:-emotion-neurons}
 commit=$(git rev-parse HEAD)
 git branch -r --contains "$commit" | grep -q . || { echo "commit $commit is not pushed"; exit 1; }
 
-url=$(uvx --quiet --with boto3 python - "$bucket" "$prefix/$name/out.tgz" <<'PY'
+presign() {
+    uvx --quiet --with boto3 python - "$bucket" "$prefix/$name/out.tgz" "$1" <<'PY'
 import sys, boto3
-bucket, key = sys.argv[1:]
+bucket, key, method = sys.argv[1:]
 region = boto3.client("s3").get_bucket_location(Bucket=bucket)["LocationConstraint"] or "us-east-1"
 s3 = boto3.client("s3", region_name=region)
-print(s3.generate_presigned_url("put_object", Params={"Bucket": bucket, "Key": key}, ExpiresIn=7 * 24 * 3600))
+print(s3.generate_presigned_url(method, Params={"Bucket": bucket, "Key": key}, ExpiresIn=7 * 24 * 3600))
 PY
-)
+}
+url=$(presign put_object)
+download=""
+[ -n "${RESUME:-}" ] && download=$(presign get_object)
 
 echo "commit $commit, outputs to s3://$bucket/$prefix/$name/out.tgz"
-UPLOAD_URL=$url hf jobs run -d --flavor "$flavor" --timeout "$timeout" --secrets UPLOAD_URL ${GATED:+--secrets HF_TOKEN} \
+UPLOAD_URL=$url DOWNLOAD_URL=$download hf jobs run -d --flavor "$flavor" --timeout "$timeout" --secrets UPLOAD_URL \
+    ${RESUME:+--secrets DOWNLOAD_URL} ${GATED:+--secrets HF_TOKEN} \
     -e COMMIT="$commit" -e SCRIPT="$script" -e STEPS="$steps" -e PATHS="$paths" \
     ghcr.io/astral-sh/uv:python3.13-bookworm \
     bash -c 'curl -sfL "https://raw.githubusercontent.com/narang99/emotion-neurons/$COMMIT/scripts/hf_job.sh" -o /tmp/hf_job.sh && bash /tmp/hf_job.sh'

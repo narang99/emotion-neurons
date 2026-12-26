@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs inside a Hugging Face job (started by scripts/launch_hf_job.sh).
-# Clones this repo at $COMMIT, runs $SCRIPT once per step in $STEPS, and after each step uploads $PATHS as one
+# Clones this repo at $COMMIT (and unpacks $DOWNLOAD_URL into it, if set), runs $SCRIPT once per step in $STEPS, and after each step uploads $PATHS as one
 # tarball to $UPLOAD_URL (a presigned S3 PUT URL). It uploads again on exit, so a crash keeps the finished steps.
 set -uo pipefail
 
@@ -19,6 +19,10 @@ git clone -q https://github.com/narang99/emotion-neurons /repo
 cd /repo
 git checkout -q "$COMMIT"
 echo "[job] commit $(git rev-parse HEAD)"
+if [ -n "${DOWNLOAD_URL:-}" ]; then
+    curl -sfL "$DOWNLOAD_URL" -o /tmp/previous.tgz && tar xzf /tmp/previous.tgz -C /repo &&
+        echo "[job] resumed from $(du -h /tmp/previous.tgz | cut -f1) of earlier outputs"
+fi
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 uv sync --frozen -q
 uv run python -c "import torch; assert torch.cuda.is_available(), 'no CUDA'; print('[job] torch', torch.__version__)"
