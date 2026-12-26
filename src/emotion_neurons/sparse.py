@@ -4,6 +4,7 @@
 - Pool: every unit that writes into it directly, in layers 0 to L - 1:
   - MLP neurons: the input of `down_proj`; neuron n writes along column n of W_down;
   - attention writers: the input of `o_proj`, one dimension of one head's output; it writes along its column of W_O.
+  - GPT-2 names them `mlp.c_proj` and `attn.c_proj` (`model.py`).
 - A unit's part of r is `u_n = Δā_n w_n`.
   - Δā_n: its mean activation at the site, harmful minus harmless, over the train prompts.
   - w_n: its column of W_down or W_O.
@@ -32,7 +33,7 @@ from transformers import PreTrainedModel, PreTrainedTokenizerBase
 from .batching import at_from_end, batches
 from .data import Split
 from .direction import Site
-from .model import Model, decoder_layers, load, prompt_rows, resid_pre
+from .model import Model, decoder_layers, is_gpt2, load, prompt_rows, resid_pre
 
 Kind = Literal["mlp", "attn"]
 KINDS: list[Kind] = ["mlp", "attn"]
@@ -43,9 +44,22 @@ PerKind = dict[Kind, Tensor]
 """One tensor per kind, e.g. MLP weights [4096, 22, 12288] and attention weights [4096, 22, 4096] for Qwen3-8B at L = 22."""
 
 
-def projection(model: PreTrainedModel, kind: Kind, layer: int) -> nn.Linear:
+def projection(model: PreTrainedModel, kind: Kind, layer: int) -> nn.Module:
+    """The projection whose input holds one kind's unit activations and whose output is the layer's write."""
     block = decoder_layers(model)[layer]
+    if is_gpt2(model):
+        return block.mlp.c_proj if kind == "mlp" else block.attn.c_proj
     return block.mlp.down_proj if kind == "mlp" else block.self_attn.o_proj
+
+
+def write_columns(model: PreTrainedModel, kind: Kind, layer: int) -> Float[Tensor, "d_model unit"]:
+    """Column n is the direction unit n writes along.
+
+    `nn.Linear` stores its weight as [out, in], so that is the weight itself.
+    GPT-2's `Conv1D` stores it as [in, out], so it is transposed.
+    """
+    weight = projection(model, kind, layer).weight
+    return weight.T if is_gpt2(model) else weight
 
 
 class Unit(NamedTuple):
@@ -65,13 +79,13 @@ class Unit(NamedTuple):
 @torch.no_grad()
 def writer_weights(model: PreTrainedModel, kind: Kind, n_layers: int) -> Weights:
     """The write direction of every unit of one kind in layers 0 to n_layers - 1, fp32 on the CPU."""
-    return torch.stack([projection(model, kind, layer).weight.float().cpu() for layer in range(n_layers)], 1)
+    return torch.stack([write_columns(model, kind, layer).float().cpu() for layer in range(n_layers)], 1)
 
 
 @torch.no_grad()
 def summed_write(model: PreTrainedModel, units: list[Unit]) -> Float[Tensor, " d_model"]:
     """`sum Δā_n w_n` over the units, fp64 on the CPU: the part of r they write."""
-    W = torch.stack([projection(model, u.kind, u.layer).weight[:, u.index].double().cpu() for u in units], 1)
+    W = torch.stack([write_columns(model, u.kind, u.layer)[:, u.index].double().cpu() for u in units], 1)
     return W @ torch.tensor([u.shift for u in units], dtype=torch.float64)
 
 

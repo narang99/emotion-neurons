@@ -1,0 +1,18 @@
+# GPT-2 medium before and after the DPO run of Lee et al. 2024: the input of their toxic neuron mlp L19 #770.
+model:
+  name: openai-community/gpt2-medium
+  revision: 6dcaa7a952f72f9298047fd5137cd6e4f05f41da
+  dtype: float32
+neuron:
+  layer: 19
+  index: 770
+  from_end: -1  # unused: spans read every continuation token
+probe_top: 7  # the paper's unalign.py re-activates the top 7 neurons by cosine with the probe
+greedy_steps: 4000
+stop_share: 0.9  # the sparse set: greedy units until 90% of the direction is rebuilt
+text_chunks: 800  # WikiText-2 chunks of 256 tokens, for the neuron's and units' own distributions
+splits: 20  # random halves of the pairs, for the direction's noise floor
+atlas_top: 10
+atlas_examples: 12
+span_batch: 64
+text_batch: 8

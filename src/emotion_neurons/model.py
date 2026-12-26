@@ -1,11 +1,14 @@
 """A Hugging Face chat LLM: loading, its chat prompt, reads of the residual stream, and greedy replies.
 
-- Every model here is pre-norm with Llama-style module names (Qwen3, Llama 3):
-  - layer: `h = h + self_attn(norm(h)); h = h + mlp(norm(h))`;
-  - `self_attn.o_proj` and `mlp.down_proj` write the layer's output into the residual stream.
+- Every model here is pre-norm: `h = h + attn(norm(h)); h = h + mlp(norm(h))`.
+- Two module layouts:
+  - Llama style (Qwen3, Llama 3): `layers`, `post_attention_layernorm`, `self_attn.o_proj`, `mlp.down_proj`;
+  - GPT-2: `h`, `ln_2`, `attn.c_proj`, `mlp.c_proj`.
+  - The two projections of each write the layer's output into the residual stream.
 """
 
 import os
+from typing import Literal
 
 import torch
 from pydantic import BaseModel, ConfigDict
@@ -23,6 +26,7 @@ class Model(BaseModel):
 
     name: str
     revision: str
+    dtype: Literal["bfloat16", "float32"] = "bfloat16"
 
 
 def load_tokenizer(model: Model) -> PreTrainedTokenizerBase:
@@ -34,15 +38,30 @@ def load_tokenizer(model: Model) -> PreTrainedTokenizerBase:
 
 
 def load(model: Model, device: str) -> tuple[PreTrainedModel, PreTrainedTokenizerBase]:
-    """bf16, in eval mode."""
+    """In `model.dtype`, in eval mode."""
     llm = AutoModelForCausalLM.from_pretrained(
-        model.name, revision=model.revision, dtype=torch.bfloat16, device_map=device, token=os.environ.get("HF_TOKEN")
+        model.name,
+        revision=model.revision,
+        dtype=getattr(torch, model.dtype),
+        device_map=device,
+        token=os.environ.get("HF_TOKEN"),
     )
     return llm.eval(), load_tokenizer(model)
 
 
+def is_gpt2(model: PreTrainedModel) -> bool:
+    return model.config.model_type == "gpt2"
+
+
 def decoder_layers(model: PreTrainedModel) -> nn.ModuleList:
-    return model.get_decoder().layers
+    decoder = model.get_decoder()
+    return decoder.h if is_gpt2(model) else decoder.layers
+
+
+def mlp_norm(model: PreTrainedModel, layer: int) -> nn.Module:
+    """The norm the MLP of `layer` reads the residual stream through. Its input is resid_mid."""
+    block = decoder_layers(model)[layer]
+    return block.ln_2 if is_gpt2(model) else block.post_attention_layernorm
 
 
 def chat_prompt(tokenizer: PreTrainedTokenizerBase, instruction: str) -> str:

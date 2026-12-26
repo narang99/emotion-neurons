@@ -1,9 +1,10 @@
 """What drives one MLP neuron: a direction entering its MLP, the units that write it, and how the neuron reads them.
 
 - Site: resid_mid of layer L, the residual stream after L's attention and before its MLP.
-  - It is the input of `post_attention_layernorm`; the MLP reads `RMSNorm(resid_mid)`.
+  - It is the input of the MLP's norm (`model.mlp_norm`): RMSNorm for Llama-style models, LayerNorm for GPT-2.
 - Target: the mean resid_mid of a high group minus that of a low group. Two kinds of group:
   - prompts: harmful against harmless train prompts, at one template token (`prompt_groups`);
+  - spans: every token of each text from a fixed position on, e.g. the continuations of toxic texts (`span_group`);
   - text bands: WikiText tokens grouped by the neuron's own activation percentile there (`band_groups`).
     - Example: `p99.9` holds every token where the neuron is at its p99.9 or above, `lt3` every token below p3.
 - Pool: every unit that writes into resid_mid of layer L directly:
@@ -12,9 +13,10 @@
   - MLP L is read too, for the neuron's own activation, but writes after the site. Its parts are zero.
 - Greedy: `sparse.greedy` on the target, with parts `Δā_n w_n` as in `sparse.py`.
   - Δā_n: the unit's mean activation, high group minus low group.
-- Curve: v_k is the sum of the top k parts. The neuron's activation on `RMSNorm(v_k)` is what it would do with
+- Curve: v_k is the sum of the top k parts. The neuron's activation on `norm(v_k)` is what it would do with
   v_k as its whole input.
-  - RMSNorm divides out the length of v_k, so only its direction counts.
+  - The norm divides out the length of v_k, so only its direction counts.
+  - LayerNorm also takes out the mean over d_model and adds its bias. GPT-2's neuron also adds its input bias.
   - Example: if v_10 already points where the neuron reads, the curve is flat after k = 10. That is the elbow.
 """
 
@@ -33,7 +35,7 @@ from transformers import PreTrainedModel
 from .batching import at_from_end, batches
 from .data import Split
 from .medians import SKIP_FIRST
-from .model import StopForward, decoder_layers, prompt_rows
+from .model import StopForward, decoder_layers, is_gpt2, mlp_norm, prompt_rows
 from .sparse import KINDS, Kind, PerKind, Ranking, flat_parts, greedy, projection, unit_at, writer_weights
 
 Inputs = Float[Tensor, "n d_model"]
@@ -63,7 +65,10 @@ class NeuronRead:
     up: Float[Tensor, " d_model"]
 
     @classmethod
-    def of(cls, model: PreTrainedModel, site: NeuronSite) -> "NeuronRead":
+    def of(cls, model: PreTrainedModel, site: NeuronSite) -> "NeuronRead | GeluRead":
+        """The read of the model's own MLP: SwiGLU for Llama-style models, GELU for GPT-2."""
+        if is_gpt2(model):
+            return GeluRead.of(model, site)
         block = decoder_layers(model)[site.layer]
         norm, mlp = block.post_attention_layernorm, block.mlp
         return cls(
@@ -79,6 +84,41 @@ class NeuronRead:
     def activation(self, x: Inputs) -> Float[Tensor, " n"]:
         x_hat = self.normed(x.double())
         return F.silu(x_hat @ self.gate) * (x_hat @ self.up)
+
+
+@dataclass(frozen=True)
+class GeluRead:
+    """The weights one GPT-2 neuron reads resid_mid with, in fp64 on the CPU.
+
+    activation(x) = gelu_tanh(w_in · x̂ + b_in), with x̂ = g ⊙ (x - mean(x)) / sqrt(var(x) + eps) + b, the layer's `ln_2`.
+    `w_in` is column n of `mlp.c_fc`, which is a `Conv1D` and so stores [d_model, d_mlp].
+    """
+
+    norm_weight: Float[Tensor, " d_model"]
+    norm_bias: Float[Tensor, " d_model"]
+    eps: float
+    w_in: Float[Tensor, " d_model"]
+    b_in: float
+
+    @classmethod
+    def of(cls, model: PreTrainedModel, site: NeuronSite) -> "GeluRead":
+        norm, fc = mlp_norm(model, site.layer), decoder_layers(model)[site.layer].mlp.c_fc
+        return cls(
+            norm_weight=norm.weight.detach().double().cpu(),
+            norm_bias=norm.bias.detach().double().cpu(),
+            eps=norm.eps,
+            w_in=fc.weight[:, site.index].detach().double().cpu(),
+            b_in=float(fc.bias[site.index].detach()),
+        )
+
+    def normed(self, x: Inputs) -> Inputs:
+        return F.layer_norm(x.double(), x.shape[-1:], self.norm_weight, self.norm_bias, self.eps)
+
+    def preactivation(self, x: Inputs) -> Float[Tensor, " n"]:
+        return self.normed(x) @ self.w_in + self.b_in
+
+    def activation(self, x: Inputs) -> Float[Tensor, " n"]:
+        return F.gelu(self.preactivation(x), approximate="tanh")
 
 
 class Hooked:
@@ -100,13 +140,13 @@ class Hooked:
         raise StopForward
 
     def __enter__(self) -> "Hooked":
-        block = decoder_layers(self.model)[self.site.layer]
-        self.handles = [block.post_attention_layernorm.register_forward_pre_hook(partial(self._store, "resid_mid"))]
+        norm = mlp_norm(self.model, self.site.layer)
+        self.handles = [norm.register_forward_pre_hook(partial(self._store, "resid_mid"))]
         for kind in KINDS:
             for layer in range(self.site.layer + 1):
                 hook = partial(self._store, (kind, layer))
                 self.handles.append(projection(self.model, kind, layer).register_forward_pre_hook(hook))
-        self.handles.append(block.mlp.down_proj.register_forward_pre_hook(self._stop))
+        self.handles.append(projection(self.model, "mlp", self.site.layer).register_forward_pre_hook(self._stop))
         return self
 
     def __exit__(self, *_) -> None:
@@ -179,11 +219,47 @@ def prompt_groups(model, tokenizer, train: Split, site: NeuronSite, batch_size: 
     return harmful, harmless
 
 
+@dataclass(frozen=True)
+class RowSums:
+    """resid_mid summed over each row's counted tokens, and how many there were. Any subset of rows gives its mean."""
+
+    resid_mid: Float[Tensor, "row d_model"]
+    n: Float[Tensor, " row"]
+
+    def mean(self, rows: Tensor) -> Float[Tensor, " d_model"]:
+        return self.resid_mid[rows].sum(0) / self.n[rows].sum()
+
+
+def span_mask(attention_mask: Tensor, first: int) -> Tensor:
+    """The real tokens of each row at position `first` or later."""
+    keep = attention_mask.bool().clone()
+    keep[:, :first] = False
+    return keep
+
+
+@torch.no_grad()
+def span_group(
+    model: PreTrainedModel, name: str, rows: list[list[int]], pad_id: int, site: NeuronSite, first: int, batch_size: int
+) -> tuple[GroupMeans, RowSums]:
+    """The means over every token of every row from position `first` on, and resid_mid summed per row.
+
+    Example: rows of an end-of-text token, a 5-token prompt and a continuation, with first=6, count the continuation only.
+    """
+    sums = Sums(name)
+    per_row, counts = [], []
+    with Hooked(model, site) as hooked:
+        for batch in batches(rows, pad_id, batch_size, model.device):
+            resid_mid, acts = hooked.run(batch)
+            keep = span_mask(batch.attention_mask, first)
+            sums.add(resid_mid, acts, keep)
+            per_row.append((resid_mid.double() * keep[..., None]).sum(1).cpu())
+            counts.append(keep.sum(1).double().cpu())
+    return sums.means(site), RowSums(torch.cat(per_row), torch.cat(counts))
+
+
 def text_mask(attention_mask: Tensor) -> Tensor:
     """The tokens of a text batch that count: real ones, past the first `SKIP_FIRST` of each chunk."""
-    keep = attention_mask.bool().clone()
-    keep[:, :SKIP_FIRST] = False
-    return keep
+    return span_mask(attention_mask, SKIP_FIRST)
 
 
 @torch.no_grad()
@@ -259,7 +335,7 @@ class Curve(BaseModel):
 class Pool:
     """What the greedy search needs from the model, kept after the model is freed."""
 
-    read: NeuronRead
+    read: "NeuronRead | GeluRead"
     W: dict[Kind, Tensor]
 
     @classmethod
