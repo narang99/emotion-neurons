@@ -20,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from jaxtyping import Bool, Float, UInt8
+from jaxtyping import Bool, Float, Int, UInt8
 from pydantic import BaseModel
 from safetensors import safe_open
 from safetensors.torch import save_file
@@ -170,6 +170,20 @@ def zero_scalars(model: PreTrainedModel, path: Path) -> int:
             W[mask] = 0
             n += int(mask.sum())
     return n
+
+
+def mlp_neuron_scalars(path: Path, layer: int, hidden: int, intermediate: int) -> dict[str, Int[Tensor, " neuron"]]:
+    """How many of one layer's selected scalars each MLP neuron holds, per component.
+
+    Neuron n reads along row n of `gate` and of `up`, and writes along column n of `down`.
+    """
+    reads = {c: load_mask(path, (layer, c), torch.Size([intermediate, hidden])).sum(1) for c in ("gate", "up")}
+    return reads | {"down": load_mask(path, (layer, "down"), torch.Size([hidden, intermediate])).sum(0)}
+
+
+def attn_writer_scalars(path: Path, layer: int, hidden: int) -> Int[Tensor, " channel"]:
+    """The same for an attention writer, which writes along its column of `o_proj`. Its reads are not counted."""
+    return load_mask(path, (layer, "o"), torch.Size([hidden, hidden])).sum(0)
 
 
 def matrix_counts(scalars: dict[MatrixKey, int], sizes: dict[MatrixKey, int]) -> list[MatrixCount]:

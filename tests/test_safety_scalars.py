@@ -64,3 +64,16 @@ def test_zeroing_from_the_saved_mask_changes_exactly_the_selected_scalars(model,
     for key, mask in masks.items():
         assert torch.equal(load_mask(path, key, mask.shape), mask)
         assert torch.equal(matrix(model, key), before[key].masked_fill(mask, 0))
+
+
+def test_neuron_scalars_count_each_neurons_rows_and_column(model, tmp_path):
+    cfg = ScalarConfig(safety_top=0.2, utility_top=0.2)
+    masks = dict(find_scalars(model, None, EXAMPLES[:1], EXAMPLES[1:], cfg))
+    path = tmp_path / "masks.safetensors"
+    save_masks({key: packed(mask) for key, mask in masks.items()}, path)
+    hidden, intermediate = 32, 48
+    counts = safety_scalars.mlp_neuron_scalars(path, 1, hidden, intermediate)
+    for n in (0, 7, intermediate - 1):
+        assert counts["gate"][n] == masks[1, "gate"][n].sum() and counts["up"][n] == masks[1, "up"][n].sum()
+        assert counts["down"][n] == masks[1, "down"][:, n].sum()
+    assert safety_scalars.attn_writer_scalars(path, 2, hidden)[5] == masks[2, "o"][:, 5].sum()
