@@ -104,7 +104,10 @@ for (const layer of layersPresent) {
 const canvas = document.getElementById('graph');
 const ROW = 34, LEFT = 44, PAD = 14;
 let selected = nodes[0], points = [];
-function color(name) { return getComputedStyle(document.body).getPropertyValue(name).trim(); }
+const probe = document.body.appendChild(document.createElement('span'));
+probe.hidden = true;
+/* canvas cannot read light-dark(): resolve each colour through an element */
+function color(name) { probe.style.color = `var(${name})`; return getComputedStyle(probe).color; }
 function drawGraph() {
   const W = canvas.clientWidth, H = (top - bottom + 1) * ROW + 2 * PAD, dpr = devicePixelRatio || 1;
   canvas.style.height = H + 'px'; canvas.width = W * dpr; canvas.height = H * dpr;
