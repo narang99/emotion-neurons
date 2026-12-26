@@ -13,7 +13,10 @@ It stops after a node in layer 18 or below.
   - `attn`: attention writers only.
 - Each pool gets its own greedy order, 1000 steps. The target is the whole input in all three.
 - Curve: the node's activation if the summed write of the top k units were its whole input.
-- k at 90%: the first k from which the curve stays at 90% or more of the activation on the whole input.
+- Cutoff (`circuit.settled_at`): the first k where the curve has stopped moving.
+  - The curve is at 90% or more of the activation on the whole input there.
+  - From k to 2k it moves by at most 20% of its value at k.
+  - The window doubles with k because the graph is read in log k. Looking one doubling ahead finds the first plateau.
 - The next node is the first MLP neuron of the `all` order. Attention writers are passed over.
 - Percentiles: each of the top 1000 `all` units, its harmful mean against its own activations on WikiText-2 (800 chunks of 256 tokens).
 - Atlas: `unit_atlas` for the MLP units in the top 40 of each node's `all` order.
@@ -46,12 +49,12 @@ uv run python experiments/qwen/refusal_circuit_report.py   # CPU, writes report.
 
 ### Few units drive the deeper nodes; the root needs hundreds
 
-| node | real mean, harmful / harmless | whole input | top 1 | top 10 | top 1000 | k at 90%: all / mlp / attn |
+| node | real mean, harmful / harmless | whole input | top 1 | top 10 | top 1000 | cutoff: all / mlp / attn |
 |---|---|---|---|---|---|---|
-| L21 #9986 | -7.24 / -0.27 | -17.21 | -2.4 | -10.7 | -19.3 | 239 / 276 / 283 |
-| L20 #9706 | -4.60 / +0.03 | -19.27 | -4.4 | -31.1 | -28.0 | 8 / 8 / 461 |
-| L19 #4093 | +6.44 / -0.02 | +26.31 | +6.4 | +21.0 | +35.7 | 20 / 21 / 134 |
-| L15 #1889 | +4.29 / +0.03 | +34.29 | -1.5 | +61.7 | +49.4 | 6 / 6 / 27 |
+| L21 #9986 | -7.24 / -0.27 | -17.21 | -2.4 | -10.7 | -19.3 | 261 / 234 / 189 |
+| L20 #9706 | -4.60 / +0.03 | -19.27 | -4.4 | -31.1 | -28.0 | 15 / 15 / 104 |
+| L19 #4093 | +6.44 / -0.02 | +26.31 | +6.4 | +21.0 | +35.7 | 20 / 15 / 1 |
+| L15 #1889 | +4.29 / +0.03 | +34.29 | -1.5 | +61.7 | +49.4 | 10 / 10 / 82 |
 
 - Random units stay near zero: at most 0.36, 0.46, 1.85 and 1.47 from zero.
 
@@ -75,8 +78,12 @@ uv run python experiments/qwen/refusal_circuit_report.py   # CPU, writes report.
 | L19 #4093 | 0 / 31 / 441 |
 | L15 #1889 | 0 / 29 / 475 |
 
-- The attention-only pool needs many more units to reach 90%, except at L15 #1889 (27).
-- One exception: at L19 #4093, attn L19 #4011 alone gives +30.3, more than the whole input (+26.3).
+- The attention-only pool settles much later at three nodes: 189, 104 and 82.
+- Attention writers ranked before the every-writer cutoff:
+  - L21 #9986: 58 of 261. The first is attn L18 #3802, rank 47: harmful -0.85 (WikiText p0.07), harmless +0.26 (p62.0).
+  - L19 #4093: 1 of 20, attn L19 #4011 at rank 20: harmful -0.91 (p1.08), harmless +0.13 (p76.9).
+  - L20 #9706 and L15 #1889: none.
+- At L19 #4093, attn L19 #4011 alone gives +30.3, more than the whole input (+26.3). So the attention-only pool settles at k = 1.
   - attn L19 #4011 is also the top attention writer for L21 #9986 and L20 #9706.
 
 ### The top units sit far outside their WikiText range

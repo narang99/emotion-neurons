@@ -2,7 +2,7 @@ from functools import partial
 
 import torch
 
-from emotion_neurons.circuit import POOLS, next_site, unit_percentiles, walk
+from emotion_neurons.circuit import POOLS, next_site, settled_at, unit_percentiles, walk
 from emotion_neurons.neuron_input import NeuronSite, prompt_means
 
 ROWS = [[1, 5, 9, 13, 17], [2, 4, 6], [3, 3, 7, 11], [8, 2, 2, 5, 1]]
@@ -37,3 +37,9 @@ def test_unit_percentiles_count_the_text_below_each_mean(tiny_qwen):
     rows = unit_percentiles(node, units, text)
     high = float(node.high.acts[units[0].kind][units[0].layer, units[0].index])
     assert rows[0].rank == 1 and rows[0].high_percentile == 100 * float((text[units[0][:3]] < high).double().mean())
+
+
+def test_settled_at_finds_the_first_plateau_at_or_past_the_floor():
+    assert settled_at([2, 9, 20, 19, 18, 15], target=10) == 5
+    assert settled_at([-2, -9, -9.1, -9.0], target=-10) == 2
+    assert settled_at([1, 2, 3], target=10) is None

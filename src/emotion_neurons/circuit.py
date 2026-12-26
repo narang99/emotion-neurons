@@ -43,6 +43,32 @@ class Node:
     target: Float[Tensor, " d_model"]
 
 
+SETTLE_FLOOR = 0.9
+SETTLE_TOLERANCE = 0.2
+
+
+def settled_at(curve: list[float], target: float, floor: float = SETTLE_FLOOR, tolerance: float = SETTLE_TOLERANCE) -> int | None:
+    """The first k where the curve has stopped moving, at or near the target's level. None if it never does.
+
+    - Share: the curve divided by the target, so the target's side is positive and the target itself is 1.
+    - Settled at k: the share at k is at least `floor`, and from k to 2k it moves by at most `tolerance` times it.
+    - The window doubles with k because the graph is read in log k: units after the first hundred change little each.
+    - Looking only one doubling ahead finds the first plateau. A later sag, as after an overshoot, does not move it.
+
+    Example, target 10, floor 0.9, tolerance 0.2: curve [2, 9, 20, 19, 18, 15].
+    - k = 2: share 0.9, but k = 2 to 4 spans 0.9 to 2.0. Not settled.
+    - k = 3: share 2.0, k = 3 to 6 spans 1.5 to 2.0, a move of 0.5 against 0.2 * 2.0 = 0.4. Not settled.
+    - k = 4: share 1.9, k = 4 to 6 spans 1.5 to 1.9, a move of 0.4 against 0.38. Not settled.
+    - k = 5: share 1.8, k = 5 to 6 spans 1.5 to 1.8, a move of 0.3 against 0.36. Settled at k = 5.
+    """
+    share = [value / target for value in curve]
+    for k in range(1, len(share) + 1):
+        window = share[k - 1 : 2 * k]
+        if share[k - 1] >= floor and max(window) - min(window) <= tolerance * share[k - 1]:
+            return k
+    return None
+
+
 def next_site(ranking: Ranking, from_end: int) -> NeuronSite:
     """The first MLP neuron of the greedy order, read at the same token."""
     mlp = [unit for unit in ranking.greedy if unit.kind == "mlp"]

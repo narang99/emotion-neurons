@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111,#eceef0);--soft:light-dark(#5b5f66,#a2a7ae);--line:light-dark(#c9ccd1,#33363b);--card:light-dark(#f6f6f7,#1d1f22);--acc:#ff4f00;--attn:light-dark(#1f6fd1,#5aa2ff);--rnd:light-dark(#9a9ea5,#6c7077)}
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111,#eceef0);--soft:light-dark(#5b5f66,#a2a7ae);--line:light-dark(#c9ccd1,#33363b);--card:light-dark(#f6f6f7,#1d1f22);--acc:#ff4f00;--attn:light-dark(#1f6fd1,#5aa2ff);--rnd:light-dark(#9a9ea5,#6c7077);--cut:light-dark(#d1121a,#ff4d55)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
@@ -49,7 +49,7 @@ th{font-weight:500;color:var(--soft)}
 <body>
 <header class="band"><div class="wrap">
 <h1>Refusal circuit: a top-1 walk back from mlp L21 #9986</h1>
-<p class="sub">Qwen3-8B. Each node's input is its mean resid_mid on 128 harmful minus 128 harmless train prompts, at r's token. The next node is the first MLP neuron in the node's greedy order over every writer.</p>
+<p class="sub">Qwen3-8B. Each node's input is its mean resid_mid on 128 harmful minus 128 harmless train prompts, at r's token. The next node is the first MLP neuron in the node's greedy order over every writer. The cutoff is the first k where the curve has reached 90% of the whole input and moves by at most 20% of its value until k doubles.</p>
 <p class="sub">Chain: __CHAIN__</p>
 <div class="chain" id="chain"></div>
 </div></header>
@@ -68,9 +68,11 @@ document.getElementById('chain').innerHTML = D.nodes.map((n, i) => `
   ${i ? '<span class="arrow">←</span>' : ''}
   <a class="step" href="#${id(n)}"><b>${esc(n.name)}</b>
   <span>harmful ${f2(n.actual.harmful)}, harmless ${f2(n.actual.harmless)}</span>
-  <span>whole input ${f2(n.on_target)} · k at 90%: ${n.k_needed.all ?? 'not reached'}</span></a>`).join('');
+  <span>whole input ${f2(n.on_target)} · cutoff k = ${n.cutoff.all ?? 'none'}</span></a>`).join('');
 
-const statRows = n => POOLS.map(([p, label]) => `<tr><td>${label}</td><td class="big">${n.k_needed[p] ?? '<span class="flag">not reached</span>'}</td></tr>`).join('');
+const statRows = n => POOLS.map(([p, label]) => `<tr><td>${label}</td><td class="big">${n.cutoff[p] ?? '<span class="flag">never settles</span>'}</td></tr>`).join('');
+const pct = (m, q) => `${f2(m)} (p${q.toFixed(2)})`;
+const firstAttn = n => { const a = n.first_attn_before_cutoff; return a ? `attn L${a.layer} #${a.index} (head ${Math.floor(a.index / 128)}, dim ${a.index % 128}), rank ${a.rank}: harmful ${pct(a.high_mean, a.high_percentile)}, harmless ${pct(a.low_mean, a.low_percentile)}` : 'none'; };
 
 const hist = (n, k) => {
   const h = n.hist[k];
@@ -90,11 +92,13 @@ document.getElementById('nodes').innerHTML = D.nodes.map((n, i) => `
       <div class="key">${POOLS.map(([, l, c]) => `<span><i style="border-color:${c}"></i>${l}</span>`).join('')}
         <span><i style="border-color:var(--rnd)"></i>random order</span>
         <span><i style="border-top-style:dotted"></i>whole input ${f2(n.on_target)}</span>
-        <span><i style="border-top-style:dashed;border-color:var(--soft)"></i>real means</span></div></div>
+        <span><i style="border-top-style:dashed;border-color:var(--soft)"></i>real means</span>
+        <span><i style="border-color:var(--cut)"></i>cutoff (every writer)</span></div></div>
     <div>
-      <table><tr><th>pool</th><th>k at ${100 * D.reached}% of the whole input</th></tr>${statRows(n)}</table>
+      <table><tr><th>pool</th><th>cutoff k</th></tr>${statRows(n)}</table>
       <table>
         <tr><th>attention writers</th><td>${Object.entries(n.attn_in_top).map(([k, c]) => `${c} in top ${k}`).join(', ')}</td></tr>
+        <tr><th>first attention writer before the cutoff</th><td>${esc(firstAttn(n))}</td></tr>
         <tr><th>top 5</th><td>${n.top5.map(esc).join(', ')}</td></tr>
         <tr><th>next node</th><td>${esc(n.next)}${n.attn_above_next.length ? `<br><span class="flag">below ${n.attn_above_next.length} attention writer(s): ${n.attn_above_next.map(esc).join(', ')}</span>` : ''}</td></tr>
       </table>
@@ -121,6 +125,7 @@ function draw(svg) {
   out += `<text x="${(W + L) / 2}" y="${H - 1}" text-anchor="middle" font-size="12" fill="var(--soft)">k: top units added</text>`;
   out += `<line x1="${L}" x2="${W - R}" y1="${y(n.on_target)}" y2="${y(n.on_target)}" stroke="var(--ink)" stroke-dasharray="2 4" stroke-width="1.5"/>`;
   for (const [g, v] of Object.entries(n.actual)) out += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--soft)" stroke-dasharray="7 5"/><text x="${W - R - 4}" y="${y(v) - 5}" text-anchor="end" font-size="12" fill="var(--soft)">${g} ${f2(v)}</text>`;
+  if (n.cutoff.all) out += `<line x1="${x(n.cutoff.all)}" x2="${x(n.cutoff.all)}" y1="${T}" y2="${H - B}" stroke="var(--cut)" stroke-width="1.5"/><text x="${x(n.cutoff.all) + 4}" y="${H - B - 6}" font-size="12" fill="var(--cut)">k = ${n.cutoff.all}</text>`;
   for (const [vals, c, w] of series.reverse()) out += `<polyline fill="none" stroke="${c}" stroke-width="${w}" points="${vals.map((v, k) => `${x(k + 1).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>`;
   svg.innerHTML = out;
 }
