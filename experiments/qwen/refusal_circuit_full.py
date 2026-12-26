@@ -7,6 +7,10 @@
 - Root: mlp L21 #9986. Groups: r's 128 harmful and 128 harmless train prompts, at r's token.
 - Children: the MLP neurons before a node's cutoff, at most `MAX_CHILDREN`.
 - Resumes: a node whose `curve.json` is in `--runs` is loaded, not traced. Rerun the same command after a crash.
+- `--step` (for `scripts/launch_hf_job.sh`, which uploads the outputs after each step): a node cap for this run.
+  - Steps "500 1000 2000 final" trace up to 500 nodes, upload, go on to 1000 from the saved nodes, and so on.
+  - `final` uses `MAX_NODES`. The post-pass (percentiles, atlas) runs when the walk has ended before its cap,
+    and always on `final` or without `--step`.
 - Writes, in `--runs` (large, not committed): `nodes/L<layer>_<index>/sparse.csv` and `curve.json`.
 - Writes, in `--out` (committed):
   - `circuit.json`: every node with its cutoff, children and first attention writer before the cutoff;
@@ -188,7 +192,9 @@ def main() -> None:
     parser.add_argument("--max-nodes", type=int, default=MAX_NODES)
     parser.add_argument("--out", type=Path, default=OUT)
     parser.add_argument("--runs", type=Path, default=RUNS)
+    parser.add_argument("--step", help="a node cap for this run, e.g. 500, or 'final'")
     args = parser.parse_args()
+    max_nodes = int(args.step) if args.step not in (None, "final") else args.max_nodes
     args.out.mkdir(parents=True, exist_ok=True)
     root = refusal_neuron(1)
 
@@ -205,7 +211,7 @@ def main() -> None:
     tracer = Tracer(model, harmful, harmless, write, args.runs, args.device)
     nodes: list[Traced] = []
     start = time.time()
-    for t in depth_first(root, tracer, MAX_CHILDREN, args.max_nodes):
+    for t in depth_first(root, tracer, MAX_CHILDREN, max_nodes):
         nodes.append(t)
         print(
             f"[node {len(nodes)}] {t.site.name} cutoff {t.cutoff} children {len(t.children)} "
@@ -214,9 +220,13 @@ def main() -> None:
         )
         if len(nodes) % SNAPSHOT_EVERY == 0:
             save_circuit(args.out, nodes, root, done=False)
-    save_circuit(args.out, nodes, root, done=True)
+    complete = len(nodes) < max_nodes
+    save_circuit(args.out, nodes, root, done=complete)
     write_atomically(args.out / "curves.json", json.dumps(curves_record(nodes), separators=(",", ":")) + "\n")
-    print(f"[walk] {len(nodes)} nodes, {tracer.loaded} loaded, {time.time() - start:.0f}s", flush=True)
+    print(f"[walk] {len(nodes)} nodes, {tracer.loaded} loaded, {time.time() - start:.0f}s, complete {complete}", flush=True)
+    if not (complete or args.step in (None, "final")):
+        print("[done] walk capped, post-pass left for a later step", flush=True)
+        return
 
     del write
     model.to(args.device)
