@@ -196,9 +196,12 @@ class Curve(BaseModel):
     cosine_with_target: list[float]
 
 
-def unit_shifts(high: GroupMeans, low: GroupMeans, site: NeuronSite) -> PerKind:
-    """Mean activation, high minus low. MLP L is set to zero, because it writes after the site."""
-    shifts = {kind: high.acts[kind] - low.acts[kind] for kind in KINDS}
+def unit_shifts(high: GroupMeans, low: GroupMeans, site: NeuronSite, pool: list[Kind]) -> PerKind:
+    """Mean activation, high minus low. MLP L is set to zero, because it writes after the site.
+
+    Kinds outside `pool` are set to zero too: their parts are then zero, and greedy never adds them.
+    """
+    shifts = {kind: high.acts[kind] - low.acts[kind] if kind in pool else torch.zeros_like(high.acts[kind]) for kind in KINDS}
     shifts["mlp"][site.layer] = 0
     return shifts
 
@@ -210,11 +213,21 @@ def cumulative_sums(parts: Float[Tensor, "d_model unit"], order: list[int]) -> F
 
 @torch.no_grad()
 def trace(
-    weights: Weights, high: GroupMeans, low: GroupMeans, site: NeuronSite, steps: int, seed: int, device: str
+    weights: Weights,
+    high: GroupMeans,
+    low: GroupMeans,
+    site: NeuronSite,
+    steps: int,
+    seed: int,
+    device: str,
+    pool: list[Kind] = KINDS,
 ) -> tuple[Curve, Ranking, Float[Tensor, " d_model"]]:
-    """The neuron's curve, the units in greedy and random order, and the target."""
+    """The neuron's curve, the units in greedy and random order, and the target.
+
+    `pool` limits the units to some kinds, e.g. `["mlp"]`. The target stays the whole input.
+    """
     target = high.resid_mid - low.resid_mid
-    shifts = unit_shifts(high, low, site)
+    shifts = unit_shifts(high, low, site, pool)
     parts = flat_parts(weights.write, shifts, device)
     order, rebuilt = greedy(parts, target.float().to(device), steps)
     random = torch.randperm(parts.shape[1], generator=torch.Generator().manual_seed(seed))[: len(order)]
