@@ -65,7 +65,7 @@ def draw_layers(ax, runs: dict, kind: str) -> None:
         layers = [u.layer for u in run["ranking"].greedy[:k] if u.kind == kind]
         counts = torch.bincount(torch.tensor(layers, dtype=torch.long), minlength=20)
         ax.bar(torch.arange(len(counts)) + offset, counts, width, color=MODELS[which], label=LABELS[which])
-    ax.set(xlabel="layer", ylabel="units", title=f"{kind.upper()} units in the 90% set")
+    ax.set(xlabel="layer", ylabel="units", title=f"{kind.upper()} units in the 90% set", xticks=range(0, 20, 2))
     ax.legend(fontsize=8)
 
 

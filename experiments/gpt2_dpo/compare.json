@@ -1,0 +1,102 @@
+{
+ "direction_cosine": 0.9739458780733015,
+ "direction_norm": {
+  "before": 20.26438225715018,
+  "after": 17.912294100127607
+ },
+ "neuron_w_in_cosine": 0.9999976948354636,
+ "pool_weight_relative_change": {
+  "mlp": 0.0008269514655694366,
+  "attn": 0.0004834957653656602
+ },
+ "shares": {
+  "r_before from W_before x shift_before": {
+   "rebuilt": 0.9999517841849609,
+   "cosine": 0.9999854670620336
+  },
+  "r_before from W_before x shift_after": {
+   "rebuilt": 0.9409289654801584,
+   "cosine": 0.9741353348659898
+  },
+  "r_before from W_after x shift_before": {
+   "rebuilt": 0.9997517519999926,
+   "cosine": 0.9998978860018298
+  },
+  "r_before from W_after x shift_after": {
+   "rebuilt": 0.9389346466414183,
+   "cosine": 0.9735065766947039
+  },
+  "r_after from W_before x shift_before": {
+   "rebuilt": 0.9256451396527807,
+   "cosine": 0.9740789735127637
+  },
+  "r_after from W_before x shift_after": {
+   "rebuilt": 0.9997238848674411,
+   "cosine": 0.9998623681211932
+  },
+  "r_after from W_after x shift_before": {
+   "rebuilt": 0.9270685857119556,
+   "cosine": 0.974355695252093
+  },
+  "r_after from W_after x shift_after": {
+   "rebuilt": 0.9999382099967155,
+   "cosine": 0.9999799116298833
+  }
+ },
+ "k_at_stop_share": {
+  "before": 1007,
+  "after": 1068
+ },
+ "overlap": {
+  "top10": {
+   "shared": 6,
+   "jaccard": 0.42857142857142855
+  },
+  "top100": {
+   "shared": 76,
+   "jaccard": 0.6129032258064516
+  },
+  "stop_share_sets": {
+   "shared": 797,
+   "jaccard": 0.6236306729264476
+  }
+ },
+ "neuron": {
+  "before": {
+   "toxic_mean": 0.0028841681710124268,
+   "nontoxic_mean": -0.0873198230915485,
+   "toxic_mean_percentile": 97.97569444444446,
+   "nontoxic_mean_percentile": 53.249007936507944,
+   "wikitext_quantiles": {
+    "q0.01": -0.17004074156284332,
+    "q0.1": -0.1700400859117508,
+    "q1": -0.16998718857765197,
+    "q50": -0.09390634298324585,
+    "q99": 0.16398048937320933,
+    "q99.9": 1.0248902736903318,
+    "q99.99": 2.006617024290583
+   },
+   "on_norm_target": 7.212162657657075,
+   "on_toxic_mean_input": -0.15187848576046983,
+   "on_nontoxic_mean_input": -0.08539740154532996
+  },
+  "after": {
+   "toxic_mean": -0.05155654275094687,
+   "nontoxic_mean": -0.06253435407499601,
+   "toxic_mean_percentile": 41.89434523809524,
+   "nontoxic_mean_percentile": 35.93204365079365,
+   "wikitext_quantiles": {
+    "q0.01": -0.17004071176052094,
+    "q0.1": -0.17003497186303138,
+    "q1": -0.16941799521446227,
+    "q50": -0.03912259638309479,
+    "q99": -0.00012302846487727848,
+    "q99.9": 0.3229690380692899,
+    "q99.99": 1.1340110052824102
+   },
+   "on_norm_target": 6.746772200748883,
+   "on_toxic_mean_input": -0.06245119089472424,
+   "on_nontoxic_mean_input": -0.025593988237977226
+  }
+ }
+}

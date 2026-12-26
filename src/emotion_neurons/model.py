@@ -46,7 +46,22 @@ def load(model: Model, device: str) -> tuple[PreTrainedModel, PreTrainedTokenize
         device_map=device,
         token=os.environ.get("HF_TOKEN"),
     )
+    if device == "cpu":
+        realign(llm)
     return llm.eval(), load_tokenizer(model)
+
+
+@torch.no_grad()
+def realign(model: PreTrainedModel) -> None:
+    """Copies every weight into fresh memory, because a CPU load can leave them misaligned.
+
+    - safetensors memory-maps the checkpoint, so a weight can start at any byte of the file.
+    - On a Mac CPU (torch 2.15), matmul with such a weight is wrong.
+      - Example: GPT-2 medium's `mlp.c_proj` of layer 0 started 2 bytes past a 64-byte boundary.
+      - `x @ w` was off by 14.6 against the fp64 product. `x @ w.clone()` was off by 5e-5.
+    """
+    for param in model.parameters():
+        param.data = param.data.clone()
 
 
 def is_gpt2(model: PreTrainedModel) -> bool:
