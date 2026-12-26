@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Circuit neuron</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  main { max-width: 1080px; margin: 0 auto; padding: 18px 22px 80px; }
+  nav { font-size: 14px; margin-bottom: 10px; display: flex; gap: 16px; flex-wrap: wrap; }
+  svg.chart { width: 100%; display: block; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .hist { display: grid; grid-template-columns: 92px 1fr 44px; gap: 3px 8px; align-items: center; font-size: 12px; }
+  .hist .stack { display: flex; height: 13px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .hist .stack b:first-child { background: var(--acc); }
+  .hist .stack b:last-child { background: var(--neg); }
+  details summary { cursor: pointer; color: var(--soft); margin: 6px 0; }
+  .note { font-size: 13px; color: var(--soft); margin: 4px 0 0; }
+  ul.plain { margin: 6px 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<main id="page"><p class="sub">Loading…</p></main>
+<script src="common.js"></script>
+<script>
+const POOL_COLORS = { all: "var(--acc)", mlp: "var(--ink)", attn: "var(--neg)" };
+const BIN_LABELS = ["<p0.1", "p0.1–1", "p1–5", "p5–25", "p25–75", "p75–95", "p95–99", "p99–99.9", ">p99.9"];
+
+function curveSection(n) {
+  // every-writer last, so it stays visible where it coincides with the MLP-only curve
+  const series = [{ ...n.random, color: "var(--rnd)", dash: "4 3", width: 1.5 }];
+  for (const pool of ["attn", "mlp", "all"]) series.push({ ...n.curves[pool], color: POOL_COLORS[pool], width: pool === "all" ? 2.5 : 1.5 });
+  const vlines = [];
+  if (n.cutoffs.all !== null) vlines.push({ x: n.cutoffs.all, color: "var(--cut)", label: `cutoff k=${n.cutoffs.all}`, width: 2 });
+  for (const pool of ["mlp", "attn"])
+    if (n.cutoffs[pool] !== null) vlines.push({ x: n.cutoffs[pool], color: POOL_COLORS[pool], dash: "3 3", width: 1, label: `${pool} pool settles k=${n.cutoffs[pool]}` });
+  return { series, vlines, hlines: [{ y: n.on_target, color: "var(--ink)", label: `whole input ${signed(n.on_target)}` }] };
+}
+
+function histogram(counts, total) {
+  return BIN_LABELS.map((label, i) => {
+    const m = counts.mlp[i], a = counts.attn[i];
+    return `<span>${esc(label)}</span><div class="stack"><b style="width:${(100 * m) / total}%"></b><b style="width:${(100 * a) / total}%"></b></div><span class="num">${m}${a ? ` + ${a}` : ""}</span>`;
+  }).join("");
+}
+
+function inputsTable(n) {
+  let curve = 0;
+  return `<table><thead><tr><th class="num">rank</th><th>unit</th><th class="num">harmful − harmless</th><th class="num">weight</th><th class="num">curve</th><th class="num">harmful pct</th><th class="num">harmless pct</th></tr></thead><tbody>${n.top_units
+    .map((u) => {
+      curve += u.step;
+      const p = n.percentiles[u.rank];
+      const link = DATA.byName[u.name] ? `<a href="#${keyOf(u.name)}">${esc(u.name)}</a>` : esc(u.name);
+      const after = n.cutoffs.all !== null && u.rank === n.cutoffs.all ? ' style="border-bottom:2px solid var(--cut)"' : "";
+      return `<tr${after}><td class="num">${u.rank}</td><td>${link} ${u.kind === "attn" ? '<span class="tag attn">attn</span>' : ""}</td><td class="num">${signed(u.shift, 3)}</td><td class="num">${signed(u.step)}</td><td class="num">${signed(curve)}</td><td class="num">${pct(p.high)}</td><td class="num">${pct(p.low)}</td></tr>`;
+    })
+    .join("")}</tbody></table>`;
+}
+
+const ELBOW_MIN_DEPTH = 0.05;
+/** An elbow counts only if it bends clearly more than a random direction's curve, and is not at the very top or bottom. */
+const hasElbow = (c) => c.elbow.depth >= ELBOW_MIN_DEPTH && c.elbow.depth > 3 * c.control_elbow.depth && c.elbow.rank > 5 && c.elbow.rank < c.tokens / 4;
+const atRank = (pairs, k) => pairs.reduce((best, p) => (Math.abs(p[0] - k) < Math.abs(best[0] - k) ? p : best))[1].toFixed(3);
+function elbowVerdict(c) {
+  const numbers = `depth ${c.elbow.depth.toFixed(3)} at rank ${c.elbow.rank}, random direction ${c.control_elbow.depth.toFixed(3)}; a straight line in log rank has depth 0`;
+  return hasElbow(c) ? `Elbow at rank ${c.elbow.rank}, cosine ${c.elbow.cosine.toFixed(3)} (${numbers}).` : `No elbow: the cosines fall smoothly with log rank (${numbers}).`;
+}
+
+function directionSection(n) {
+  const c = DATA.cosines[n.layer];
+  const same = DATA.nodes.filter((x) => x.layer === n.layer).length;
+  return `
+    <h2>WikiText tokens along its input direction</h2>
+    <p class="note">The direction is the mean resid_mid at layer ${n.layer}, harmful minus harmless. It is the same for all ${same} circuit neurons of layer ${n.layer}, so this section is too.</p>
+    <div class="card"><svg class="chart" id="cos"></svg>
+      <div class="key"><span><i style="border-color:var(--acc)"></i>cosine with the direction, tokens sorted</span><span><i style="border-color:var(--rnd);border-top-style:dashed"></i>a random direction</span></div></div>
+    <ul class="plain">
+      <li>${elbowVerdict(c)}</li>
+      <li>The real direction against a random one: ${atRank(c.curve, 1)} against ${atRank(c.control_curve, 1)} at rank 1, ${atRank(c.curve, 1000)} against ${atRank(c.control_curve, 1000)} at rank 1000.</li>
+    </ul>
+    <h3>${hasElbow(c) ? `Tokens above the elbow` : `Top ${c.top.length} tokens by cosine`}</h3>
+    ${cosineTable(hasElbow(c) ? c.top.slice(0, c.elbow.rank) : c.top)}`;
+}
+
+function cosineTable(rows) {
+  const first = rows.slice(0, 40), rest = rows.slice(40);
+  const tr = (r) => `<tr><td class="num">${r.cosine.toFixed(3)}</td><td class="ctx">${marked(r.text)}</td></tr>`;
+  const head = '<thead><tr><th class="num">cosine</th><th>text</th></tr></thead>';
+  return `<table>${head}<tbody>${first.map(tr).join("")}</tbody></table>` +
+    (rest.length ? `<details><summary>${rest.length} more</summary><table><tbody>${rest.map(tr).join("")}</tbody></table></details>` : "");
+}
+
+function render() {
+  const n = DATA.nodes.find((x) => x.key === location.hash.slice(1)) || DATA.nodes[0];
+  document.title = n.name;
+  const a = n.atlas, shift = n.actual.harmful - n.actual.harmless;
+  const parents = (DATA.parents[n.name] || []).filter((q) => DATA.byName[q.parent]);
+  const fa = n.first_attention;
+  document.getElementById("page").innerHTML = `
+    <nav><a href="index.html#${n.key}">← graph</a>${parents.map((q) => `<a href="#${keyOf(q.parent)}">parent: ${esc(q.parent)}</a>`).join("")}</nav>
+    <h1>${esc(n.name)}</h1>
+    <div class="stats card" style="margin-top:10px">
+      <div><span>harmful mean</span><b>${signed(a.high_mean, 3)} (${pct(a.high_percentile)})</b></div>
+      <div><span>harmless mean</span><b>${signed(a.low_mean, 3)} (${pct(a.low_percentile)})</b></div>
+      <div><span>harmful − harmless</span><b>${signed(shift, 3)}</b></div>
+      <div><span>on the whole input</span><b>${signed(n.on_target, 3)}</b></div>
+      <div><span>cutoff, every writer</span><b>${n.cutoffs.all ?? "never settles"}</b></div>
+      <div><span>cutoff, MLP / attention</span><b>${n.cutoffs.mlp ?? "–"} / ${n.cutoffs.attn ?? "–"}</b></div>
+    </div>
+
+    <h2>Activation on the top-k inputs</h2>
+    <div class="card"><svg class="chart" id="curve"></svg>
+      <div class="key"><span><i style="border-color:var(--acc)"></i>every writer</span><span><i style="border-color:var(--ink)"></i>MLP only</span><span><i style="border-color:var(--neg)"></i>attention only</span><span><i style="border-color:var(--rnd);border-top-style:dashed"></i>random order</span><span><i style="border-color:var(--ink);border-top-style:dotted"></i>whole input</span><span><i style="border-color:var(--cut)"></i>cutoff</span></div></div>
+    <p class="note">The neuron's activation when its input is only the sum of the first k units' harmful minus harmless writes. The cutoff is where the every-writer curve has reached 90% of the whole-input line and moves by at most 20% until k doubles.</p>
+
+    <h2>Children in the circuit</h2>
+    <table><thead><tr><th class="num">rank</th><th>unit</th><th class="num">weight</th></tr></thead><tbody>${n.edges.map((e) => `<tr><td class="num">${e.rank}</td><td>${DATA.byName[e.child] ? `<a href="#${keyOf(e.child)}">${esc(e.child)}</a>` : esc(e.child) + ' <span class="sub">below layer 15</span>'}</td><td class="num">${signed(e.weight)}</td></tr>`).join("")}</tbody></table>
+
+    <h2>Where its top units sit on WikiText</h2>
+    <p class="note">Each unit's mean over harmful prompts as a percentile of its own WikiText activations. Orange MLP, blue attention.</p>
+    <div class="grid2" style="grid-template-columns:repeat(3,1fr)">${[10, 100, 1000].map((k) => `<div class="card"><h3 style="margin-top:0">top ${k}</h3><div class="hist">${histogram(n.histograms[k], k)}</div></div>`).join("")}</div>
+
+    <h2>Attention writers</h2>
+    <ul class="plain">
+      <li>In the top 10, 100, 1000: ${n.attention_in_top[10]}, ${n.attention_in_top[100]}, ${n.attention_in_top[1000]}.</li>
+      <li>Before the cutoff: ${n.attention_before_cutoff}.</li>
+      <li>${fa ? `First before the cutoff: ${esc(fa.name)} at rank ${fa.rank}. Harmful mean at ${pct(fa.high_percentile)}, harmless at ${pct(fa.low_percentile)} of its WikiText activations.` : "None before the cutoff."}</li>
+    </ul>
+
+    <h2>Top 100 inputs</h2>
+    <p class="note">Greedy order over every writer. Weight: how much adding the unit moves the curve. A red rule marks the cutoff.</p>
+    <details><summary>show the table</summary>${inputsTable(n)}</details>
+
+    <h2>Atlas</h2>
+    <p class="note">WikiText quantiles: ${Object.entries(a.quantiles).map(([q, v]) => `${q} ${signed(v, 3)}`).join(", ")}.</p>
+    <h3>WikiText tokens furthest along its harmful shift</h3>${atlasTable(a.text_furthest)}
+    <h3>WikiText tokens near its harmful mean</h3>${atlasTable(a.near_high_mean)}
+    <div class="grid2"><div><h3>Harmful prompts furthest along the shift</h3>${atlasTable(a.high_prompts, true)}</div><div><h3>Harmless prompts furthest along the shift</h3>${atlasTable(a.low_prompts, true)}</div></div>
+
+    ${directionSection(n)}`;
+  lineChart(document.getElementById("curve"), { ...curveSection(n), ylabel: "activation" });
+  const c = DATA.cosines[n.layer];
+  const unpack = (pairs) => ({ k: pairs.map((p) => p[0]), values: pairs.map((p) => p[1]) });
+  lineChart(document.getElementById("cos"), {
+    series: [{ ...unpack(c.curve), color: "var(--acc)" }, { ...unpack(c.control_curve), color: "var(--rnd)", dash: "4 3", width: 1.5 }],
+    vlines: hasElbow(c) ? [{ x: c.elbow.rank, color: "var(--cut)", label: `elbow, rank ${c.elbow.rank}` }] : [],
+    height: 240, ylabel: "cosine", xlabel: "token rank",
+  });
+  scrollTo(0, 0);
+}
+
+let DATA;
+loadData().then((data) => {
+  DATA = data;
+  render();
+  addEventListener("hashchange", render);
+});
+</script>
+</body>
+</html>

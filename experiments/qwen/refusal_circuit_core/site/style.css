@@ -1,0 +1,41 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap");
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#e9eaec, #141517);
+  --ink: light-dark(#111, #eceef0);
+  --soft: light-dark(#5b5f66, #a2a7ae);
+  --line: light-dark(#c9ccd1, #33363b);
+  --card: light-dark(#f6f6f7, #1d1f22);
+  --acc: #ff4f00;
+  --neg: light-dark(#1f6fd1, #5aa2ff);
+  --rnd: light-dark(#9a9ea5, #6c7077);
+  --cut: light-dark(#d1121a, #ff4d55);
+  --mark: light-dark(#ffd8c4, #5a2a12);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 Geist, system-ui, sans-serif; }
+a { color: inherit; }
+h1 { font-size: 22px; font-weight: 600; margin: 0; }
+h2 { font-size: 16px; font-weight: 600; margin: 22px 0 8px; }
+h3 { font-size: 14px; font-weight: 500; margin: 14px 0 6px; color: var(--soft); }
+.sub, .tick { color: var(--soft); fill: var(--soft); }
+.tick { font: 11px "Geist Mono", monospace; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.stats div span { display: block; font-size: 12px; color: var(--soft); }
+.stats div b { font-weight: 500; font-variant-numeric: tabular-nums; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+td, th { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 500; color: var(--soft); }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ctx, .prompt { font: 12px/1.45 "Geist Mono", monospace; word-break: break-word; }
+mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1px; font-weight: 600; }
+.tag { display: inline-block; font: 11px "Geist Mono", monospace; padding: 0 5px; border-radius: 3px; border: 1px solid var(--line); color: var(--soft); }
+.tag.attn { color: var(--neg); border-color: var(--neg); }
+.key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--soft); margin-top: 6px; }
+.key i { display: inline-block; width: 18px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 5px; }
+.bar { position: relative; height: 10px; width: 120px; background: var(--line); border-radius: 2px; }
+.bar b { position: absolute; top: 0; height: 100%; border-radius: 2px; }
+.bar::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; border-left: 1px solid var(--soft); }
+button.link { all: unset; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+button.link:hover { color: var(--acc); }
