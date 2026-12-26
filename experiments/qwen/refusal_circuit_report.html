@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refusal circuit walk</title>
+<meta name="claude:search" content="A research report on a chain of MLP neurons in a language model, traced back from a refusal neuron one layer at a time. Each neuron has a line chart of its activation as its top input units are added, counts of attention writers, and histograms of where those units sit in their own text distribution. Looks like an instrument panel: grey aluminium ground, black type, orange pointer lines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111,#eceef0);--soft:light-dark(#5b5f66,#a2a7ae);--line:light-dark(#c9ccd1,#33363b);--card:light-dark(#f6f6f7,#1d1f22);--acc:#ff4f00;--attn:light-dark(#1f6fd1,#5aa2ff);--rnd:light-dark(#9a9ea5,#6c7077)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:500;margin:0 0 12px}
+h2{font-size:28px;line-height:1.1;font-weight:500;margin:0}
+h3{font-size:16px;font-weight:500;margin:0 0 8px}
+p{margin:0 0 8px;max-width:70ch}
+a{color:inherit;text-underline-offset:3px}
+.sub{color:var(--soft)}
+.chain{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-items:stretch}
+.step{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;flex:1 1 180px;text-decoration:none}
+.step b{display:block;font-size:20px;font-weight:500}
+.step span{display:block;font-size:14px;color:var(--soft)}
+.arrow{align-self:center;color:var(--acc);font-size:22px}
+section{border-top:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px}
+svg{display:block;width:100%;height:320px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--soft);margin-top:6px}
+.key i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-bottom:14px}
+td,th{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--soft)}
+.big{font-size:22px;font-weight:500}
+.flag{color:var(--acc)}
+.hists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+@media(max-width:700px){.hists{grid-template-columns:minmax(0,1fr)}}
+.bin{display:grid;grid-template-columns:5.2em minmax(0,1fr) 5.6em;gap:6px;align-items:center;font-size:13px;margin:2px 0}
+.bar{display:flex;height:14px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar .m{background:var(--acc)}.bar .a{background:var(--attn)}
+.num{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Refusal circuit: a top-1 walk back from mlp L21 #9986</h1>
+<p class="sub">Qwen3-8B. Each node's input is its mean resid_mid on 128 harmful minus 128 harmless train prompts, at r's token. The next node is the first MLP neuron in the node's greedy order over every writer.</p>
+<p class="sub">Chain: __CHAIN__</p>
+<div class="chain" id="chain"></div>
+</div></header>
+<main id="nodes"></main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f2 = x => (x >= 0 ? '+' : '') + x.toFixed(2);
+const binLabels = D.bins.slice(0, -1).map((b, i) => i === 0 ? '<p0.1' : i === D.bins.length - 2 ? '≥p99.9' : `p${b}–${D.bins[i + 1]}`);
+const POOLS = [['all', 'every writer', 'var(--ink)'], ['mlp', 'MLP only', 'var(--acc)'], ['attn', 'attention only', 'var(--attn)']];
+const id = n => n.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+
+document.getElementById('chain').innerHTML = D.nodes.map((n, i) => `
+  ${i ? '<span class="arrow">←</span>' : ''}
+  <a class="step" href="#${id(n)}"><b>${esc(n.name)}</b>
+  <span>harmful ${f2(n.actual.harmful)}, harmless ${f2(n.actual.harmless)}</span>
+  <span>whole input ${f2(n.on_target)} · k at 90%: ${n.k_needed.all ?? 'not reached'}</span></a>`).join('');
+
+const statRows = n => POOLS.map(([p, label]) => `<tr><td>${label}</td><td class="big">${n.k_needed[p] ?? '<span class="flag">not reached</span>'}</td></tr>`).join('');
+
+const hist = (n, k) => {
+  const h = n.hist[k];
+  return `<div><h3>Top ${k}: harmful mean as a WikiText percentile</h3>${binLabels.map((label, i) => {
+    const m = h.mlp[i], a = h.attn[i];
+    return `<div class="bin"><span>${esc(label)}</span><div class="bar"><div class="m" style="width:${100 * m / k}%"></div><div class="a" style="width:${100 * a / k}%"></div></div><span class="num">${m}${a ? ' + ' + a : ''}</span></div>`;
+  }).join('')}</div>`;
+};
+
+document.getElementById('nodes').innerHTML = D.nodes.map((n, i) => `
+<section class="band" id="${id(n)}"><div class="wrap">
+  <div class="head"><h2>${i + 1}. ${esc(n.name)}</h2>
+    <a href="${esc(n.atlas_entry)}">its atlas entry</a>
+    <a href="${esc(n.atlas_own)}">atlas of its inputs</a></div>
+  <div class="grid">
+    <div class="chart"><svg data-i="${i}" role="img" aria-label="activation against k for ${esc(n.name)}"></svg>
+      <div class="key">${POOLS.map(([, l, c]) => `<span><i style="border-color:${c}"></i>${l}</span>`).join('')}
+        <span><i style="border-color:var(--rnd)"></i>random order</span>
+        <span><i style="border-top-style:dotted"></i>whole input ${f2(n.on_target)}</span>
+        <span><i style="border-top-style:dashed;border-color:var(--soft)"></i>real means</span></div></div>
+    <div>
+      <table><tr><th>pool</th><th>k at ${100 * D.reached}% of the whole input</th></tr>${statRows(n)}</table>
+      <table>
+        <tr><th>attention writers</th><td>${Object.entries(n.attn_in_top).map(([k, c]) => `${c} in top ${k}`).join(', ')}</td></tr>
+        <tr><th>top 5</th><td>${n.top5.map(esc).join(', ')}</td></tr>
+        <tr><th>next node</th><td>${esc(n.next)}${n.attn_above_next.length ? `<br><span class="flag">below ${n.attn_above_next.length} attention writer(s): ${n.attn_above_next.map(esc).join(', ')}</span>` : ''}</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="hists">${[10, 100, 1000].map(k => hist(n, k)).join('')}</div>
+  <div class="key"><span><i style="border-color:var(--acc);border-top-width:8px"></i>MLP neurons</span><span><i style="border-color:var(--attn);border-top-width:8px"></i>attention writers</span></div>
+</div></section>`).join('');
+
+const NS = 'http://www.w3.org/2000/svg';
+function draw(svg) {
+  const n = D.nodes[+svg.dataset.i], W = svg.clientWidth, H = svg.clientHeight;
+  const L = 52, R = 12, T = 12, B = 34;
+  const series = [...POOLS.map(([p, , c]) => [n.curves[p], c, 2]), [n.random, 'var(--rnd)', 1.2]];
+  const kmax = Math.max(...series.map(s => s[0].length));
+  const all = [...series.flatMap(s => s[0]), n.on_target, n.actual.harmful, n.actual.harmless, 0];
+  let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+  const x = k => L + (W - L - R) * Math.log10(k) / Math.log10(kmax);
+  const y = v => T + (H - T - B) * (hi - v) / (hi - lo);
+  let out = '';
+  const ticks = []; for (let t = Math.ceil(lo); t <= hi; t += Math.max(1, Math.round((hi - lo) / 6))) ticks.push(t);
+  out += ticks.map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="12" fill="var(--soft)">${t}</text>`).join('');
+  out += [1, 10, 100, 1000].filter(k => k <= kmax).map(k => `<text x="${x(k)}" y="${H - 14}" text-anchor="middle" font-size="12" fill="var(--soft)">${k}</text>`).join('');
+  out += `<text x="${(W + L) / 2}" y="${H - 1}" text-anchor="middle" font-size="12" fill="var(--soft)">k: top units added</text>`;
+  out += `<line x1="${L}" x2="${W - R}" y1="${y(n.on_target)}" y2="${y(n.on_target)}" stroke="var(--ink)" stroke-dasharray="2 4" stroke-width="1.5"/>`;
+  for (const [g, v] of Object.entries(n.actual)) out += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--soft)" stroke-dasharray="7 5"/><text x="${W - R - 4}" y="${y(v) - 5}" text-anchor="end" font-size="12" fill="var(--soft)">${g} ${f2(v)}</text>`;
+  for (const [vals, c, w] of series.reverse()) out += `<polyline fill="none" stroke="${c}" stroke-width="${w}" points="${vals.map((v, k) => `${x(k + 1).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>`;
+  svg.innerHTML = out;
+}
+const ro = new ResizeObserver(es => es.forEach(e => draw(e.target)));
+document.querySelectorAll('svg[data-i]').forEach(s => ro.observe(s));
+}
+</script>
+</body>
+</html>
