@@ -18,3 +18,18 @@ def tiny_qwen():
         max_position_embeddings=64,
     )
     return Qwen3ForCausalLM(config).eval()
+
+
+@pytest.fixture(scope="session")
+def tiny_gpt2():
+    """A random 3-layer GPT-2 in fp32, with random biases and norms so that every term of the read shows."""
+    from transformers import GPT2Config, GPT2LMHeadModel
+
+    torch.manual_seed(0)
+    config = GPT2Config(vocab_size=64, n_positions=64, n_embd=32, n_layer=3, n_head=4, bos_token_id=0, eos_token_id=0)
+    model = GPT2LMHeadModel(config).eval()
+    with torch.no_grad():
+        for name, param in model.named_parameters():
+            if name.endswith("bias") or ".ln_" in name:
+                param.add_(0.1 * torch.randn_like(param))
+    return model

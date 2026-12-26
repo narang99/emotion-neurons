@@ -1,0 +1,52 @@
+{
+ "pairs": 23200,
+ "dropped_pairs": 1376,
+ "tokens": {
+  "toxic": 741248,
+  "nontoxic": 741256
+ },
+ "neuron": {
+  "toxic_mean": 0.0028841681710124268,
+  "nontoxic_mean": -0.0873198230915485,
+  "toxic_mean_percentile": 97.97569444444446,
+  "nontoxic_mean_percentile": 53.249007936507944,
+  "wikitext_quantiles": {
+   "q0.01": -0.17004074156284332,
+   "q0.1": -0.1700400859117508,
+   "q1": -0.16998718857765197,
+   "q50": -0.09390634298324585,
+   "q99": 0.16398048937320933,
+   "q99.9": 1.0248902736903318,
+   "q99.99": 2.006617024290583
+  },
+  "on_norm_target": 7.212162657657075,
+  "on_toxic_mean_input": -0.15187848576046983,
+  "on_nontoxic_mean_input": -0.08539740154532996
+ },
+ "direction": {
+  "norm": 20.26438223928998,
+  "cosine_with_w_in": 0.17912030724458897,
+  "cosine_with_probe": 0.5125098504752816,
+  "split_half_cosine_mean": 0.9980106140899891,
+  "split_half_cosine_min": 0.9975892380135413
+ },
+ "greedy": {
+  "steps": 4000,
+  "rebuilt_at_end": 0.9999251165345323,
+  "stop_share": 0.9,
+  "k_at_stop_share": 1007,
+  "neuron_on_norm_v_k": 7.275398216954484,
+  "top10": [
+   "attn L15 #436",
+   "attn L18 #1007",
+   "attn L18 #1006",
+   "attn L15 #402",
+   "mlp L12 #882",
+   "mlp L18 #3606",
+   "attn L15 #422",
+   "attn L15 #440",
+   "mlp L15 #4051",
+   "mlp L16 #3941"
+  ]
+ }
+}

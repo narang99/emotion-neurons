@@ -43,9 +43,12 @@ def by_projection(keys: list[UnitKey]) -> dict[tuple[Kind, int], list[int]]:
 
 @torch.no_grad()
 def text_activations(
-    model: PreTrainedModel, units: list[Unit], rows: list[list[int]], pad_id: int, batch_size: int
+    model: PreTrainedModel, units: list[Unit], rows: list[list[int]], pad_id: int, batch_size: int, first: int = SKIP_FIRST
 ) -> dict[UnitKey, Float[Tensor, " token"]]:
-    """Each unit's activation at every token of `rows`. Only these units are kept, so one pass serves every layer."""
+    """Each unit's activation at every real token of `rows` from position `first` on, in flat row-major order.
+
+    Only these units are kept, so one pass serves every layer.
+    """
     grouped = by_projection(sorted({key(u) for u in units}))
     seen: dict[tuple[Kind, int], Float[Tensor, "batch seq unit"]] = {}
 
@@ -60,7 +63,7 @@ def text_activations(
             # stops entering the next layer, so every hooked projection has run
             resid_pre(model, last_layer + 1, batch)
             keep = batch.attention_mask.bool()
-            keep[:, :SKIP_FIRST] = False
+            keep[:, :first] = False
             for where, a in seen.items():
                 acts[where].append(a[keep].float().cpu())
     finally:

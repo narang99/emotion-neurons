@@ -14,6 +14,9 @@ The groups can also be prompt sets (harmful against harmless), read at one templ
 The percentiles are still of the WikiText distribution. The atlas then adds the WikiText tokens where the unit is
 furthest along its shift, and the prompts where it is.
 
+The groups can also be spans of text, e.g. the continuations of toxic and of non-toxic texts (`span_atlas_markdown`).
+The atlas then shows the span tokens where the unit is furthest along its shift, again with WikiText percentiles.
+
 The text is the one `neuron_input` uses: 256-token WikiText-2 chunks, the first `SKIP_FIRST` tokens of each left out.
 Every chunk is full, so token i of the flat order is chunk i // (256 - SKIP_FIRST), position SKIP_FIRST + the rest.
 """
@@ -116,7 +119,8 @@ def sample_tokens(tokens: Int[Tensor, " token"], n: int, seed: int) -> list[int]
 def context(acts: TextActs, token: int, decode) -> str:
     """The text around one token, the token itself in [[ ]]. Newlines show as ⏎, pipes are escaped for tables."""
     chunk, pos = acts.position(token)
-    ids = acts.rows[chunk].tolist()
+    ids = acts.rows[chunk]
+    ids = ids.tolist() if isinstance(ids, Tensor) else ids
     clean = lambda ids: decode(ids).replace("\n", "⏎").replace("|", "\\|")  # noqa: E731
     before = clean(ids[max(0, pos - CONTEXT_BEFORE) : pos])
     after = clean(ids[pos + 1 : pos + 1 + CONTEXT_AFTER])
@@ -202,9 +206,17 @@ def reading_lines(r: UnitReading, high_name: str, low_name: str) -> list[str]:
     ]
 
 
-def example_table(acts: TextActs, values: Float[Tensor, " token"], tokens: list[int], decode) -> list[str]:
+def example_table(
+    acts: "TextActs | SpanActs",
+    values: Float[Tensor, " token"],
+    tokens: list[int],
+    decode,
+    against: Float[Tensor, " token"] | None = None,
+) -> list[str]:
+    """`against`: the distribution the percentiles are of. By default `values` itself."""
+    against = values if against is None else against
     rows = [
-        f"| {float(values[t]):+.3f} | p{percentile(values, float(values[t])):.2f} | {context(acts, t, decode)} |" for t in tokens
+        f"| {float(values[t]):+.3f} | p{percentile(against, float(values[t])):.2f} | {context(acts, t, decode)} |" for t in tokens
     ]
     return ["| activation | pct | text |", "|---|---|---|", *rows]
 
@@ -271,4 +283,72 @@ def prompt_atlas_markdown(
         for group in (high, low):
             lines += [f"The {group.name} prompts where it is {side}:", ""]
             lines += [*prompt_table(values, group, group.units[unit], r.shift, examples // 2), ""]
+    return "\n".join(lines), readings
+
+
+@dataclass(frozen=True)
+class SpanActs:
+    """One set of texts, and each unit's activation at every counted token of them, in flat row-major order.
+
+    `where[t]` is (row, position) of flat token t. Rows can differ in length.
+    """
+
+    name: str
+    rows: list[list[int]]
+    where: Int[Tensor, "token 2"]
+    target: Float[Tensor, " token"]
+    units: dict[UnitKey, Float[Tensor, " token"]]
+
+    def position(self, token: int) -> tuple[int, int]:
+        row, pos = self.where[token].tolist()
+        return row, pos
+
+
+def span_positions(rows: list[list[int]], first: int) -> Int[Tensor, "token 2"]:
+    """(row, position) of every token from position `first` on, in the order `medians.text_activations` returns them."""
+    return torch.tensor([(r, p) for r, row in enumerate(rows) for p in range(first, len(row))], dtype=torch.long)
+
+
+def span_atlas_markdown(
+    acts: TextActs, high: SpanActs, low: SpanActs, site: NeuronSite, units: list[UnitKey], decode, examples: int, seed: int
+) -> tuple[str, list[UnitReading]]:
+    """The atlas of a contrast between two sets of text spans. WikiText gives the percentiles and its own examples."""
+    readings = [read_unit(u, acts.units[u], high.units[u], low.units[u]) for u in units]
+    target = read_unit(("mlp", site.layer, site.index), acts.target, high.target, low.target)
+    tokens = torch.arange(len(acts.target))
+    lines = [
+        f"# Atlas: the units that write {target.name}'s {high.name} − {low.name} input",
+        "",
+        f"- Spans: {len(high.target)} {high.name} tokens in {len(high.rows)} texts, {len(low.target)} {low.name} tokens.",
+        f"- Text: WikiText-2, {len(acts.rows)} chunks of {acts.rows.shape[1]} tokens. Units in their greedy order.",
+        f"- Δā: a unit's mean over the {high.name} tokens minus its mean over the {low.name} ones. It scales its part.",
+        "- Percentile: the share of WikiText tokens below the value. p100.00 is at or past the top of WikiText.",
+        "- Examples: the token in [[ ]], with the 15 tokens before it. ⏎ is a newline.",
+        "",
+        "## The target neuron and its units",
+        "",
+        *readings_table([target, *readings]),
+        "",
+        f"The {high.name} tokens where {target.name} is highest:",
+        "",
+        *example_table(
+            high, high.target, furthest_along(high.target, torch.arange(len(high.target)), 1.0, examples), decode, acts.target
+        ),
+        "",
+    ]
+    for unit, r in zip(units, readings, strict=True):
+        values = acts.units[unit]
+        side = "highest" if r.shift > 0 else "lowest"
+        lines += [
+            *reading_lines(r, high.name, low.name),
+            f"The WikiText tokens where it is {side}:",
+            "",
+            *example_table(acts, values, furthest_along(values, tokens, r.shift, examples), decode),
+            "",
+        ]
+        for group in (high, low):
+            group_values = group.units[unit]
+            picked = furthest_along(group_values, torch.arange(len(group_values)), r.shift, examples // 2)
+            lines += [f"The {group.name} tokens where it is {side}:", ""]
+            lines += [*example_table(group, group_values, picked, decode, values), ""]
     return "\n".join(lines), readings
