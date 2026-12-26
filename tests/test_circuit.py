@@ -40,6 +40,7 @@ def test_unit_percentiles_count_the_text_below_each_mean(tiny_qwen):
 
 
 def test_settled_at_finds_the_first_plateau_at_or_past_the_floor():
-    assert settled_at([2, 9, 20, 19, 18, 15], target=10) == 5
+    assert settled_at([2, 9, 20, 19, 18, 15, 16, 17, 16, 16], target=10) == 5
     assert settled_at([-2, -9, -9.1, -9.0], target=-10) == 2
     assert settled_at([1, 2, 3], target=10) is None
+    assert settled_at([1, 1, 1, 9.5, 9.5], target=10) is None  # k = 4 would need k to 8

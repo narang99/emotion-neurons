@@ -20,8 +20,13 @@ cd /repo
 git checkout -q "$COMMIT"
 echo "[job] commit $(git rev-parse HEAD)"
 if [ -n "${DOWNLOAD_URL:-}" ]; then
-    curl -sfL "$DOWNLOAD_URL" -o /tmp/previous.tgz && tar xzf /tmp/previous.tgz -C /repo &&
-        echo "[job] resumed from $(du -h /tmp/previous.tgz | cut -f1) of earlier outputs"
+    # a failed resume must stop the job: starting over would overwrite the earlier outputs on upload
+    if ! { curl -sfL "$DOWNLOAD_URL" -o /tmp/previous.tgz && tar xzf /tmp/previous.tgz -C /repo; }; then
+        echo "[job] resume failed: could not fetch or unpack the earlier outputs"
+        trap - EXIT
+        exit 1
+    fi
+    echo "[job] resumed from $(du -h /tmp/previous.tgz | cut -f1) of earlier outputs"
 fi
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 uv sync --frozen -q

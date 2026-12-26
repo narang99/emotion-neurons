@@ -5,9 +5,11 @@
 - Its children are the MLP neurons ranked before the cutoff, at most `max_children` of them, in rank order.
   - Attention writers stay in the trace but are never children.
   - A node whose curve never settles takes its children from the whole greedy order.
-- Depth first: the top-ranked child of the node just traced goes next. Each neuron is traced once, when first reached.
-  - Example: L21 #9986 has children L20 #9706, L19 #4093, ...; L20 #9706 is traced next, then its own top child, and
-    so on down to layer 0, before L19 #4093 is reached again from the stack (if no deeper node reached it first).
+- Depth first over a stack. Each neuron is pushed once, the first time any node lists it, and traced when popped.
+  - A node pushes its children not yet pushed, top-ranked last, so its top new child is traced next.
+  - A child pushed earlier by another node keeps its place in the stack: being listed again does not move it up.
+  - Example: L21 #9986 pushes L20 #9706, L19 #4093, ...; L20 #9706 is traced next. Its top child is L19 #4093, already
+    pushed, so its top new child, L18 #9835, goes next. L19 #4093 is traced when the stack gets back to it.
 - A layer-0 neuron has no MLP neurons below it, so it is a leaf.
 - All nodes read their input from one pass (`layer_means`): every layer's resid_mid and every unit's mean activation.
 """

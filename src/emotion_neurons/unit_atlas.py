@@ -193,3 +193,38 @@ def atlas_markdown(
     for unit, reading in zip(units, readings, strict=True):
         lines += unit_section(unit, reading, text, high, low, decode, examples, seed)
     return "\n".join(lines) + "\n"
+
+
+def unit_entry(
+    unit: UnitKey, r: Reading, text: TextActs, high: PromptActs, low: PromptActs, decode, examples: int, seed: int
+) -> dict:
+    """`unit_section` as data, for a page that shows the atlas inline. Same picks, same order."""
+    values = text.units[unit]
+
+    def text_examples(tokens: list[int]) -> list[dict]:
+        return [
+            {"activation": float(values[t]), "percentile": percentile(values, float(values[t])), "text": context(text, t, decode)}
+            for t in tokens
+        ]
+
+    def prompt_examples(group: PromptActs) -> list[dict]:
+        acts = group.units[unit]
+        picked = furthest_along(acts, r.shift, examples // 2)
+        return [
+            {"activation": float(acts[i]), "percentile": percentile(values, float(acts[i])), "text": group.prompts[i]}
+            for i in picked
+        ]
+
+    similar = nearest_tokens(values, r.high_mean, SIMILAR_TOKENS)
+    return {
+        "name": r.name,
+        "quantiles": r.quantiles,
+        "high_mean": r.high_mean,
+        "high_percentile": r.high_percentile,
+        "low_mean": r.low_mean,
+        "low_percentile": r.low_percentile,
+        "near_high_mean": text_examples(sample_tokens(similar, examples, seed)),
+        "text_furthest": text_examples(furthest_along(values, r.shift, examples)),
+        "high_prompts": prompt_examples(high),
+        "low_prompts": prompt_examples(low),
+    }
