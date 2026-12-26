@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refusal circuit graph</title>
+<meta name="claude:search" content="A research report showing the circuit of MLP neurons behind one refusal neuron of a language model, traced layer by layer. A clickable graph lays the neurons out by layer with links to the neurons that drive them; selecting one shows its activation curve with a red cutoff line, its inputs and outputs, and where it sits in its own text distribution. Instrument-panel look: grey aluminium ground, black type, orange and blue nodes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111,#eceef0);--soft:light-dark(#5b5f66,#a2a7ae);--line:light-dark(#c9ccd1,#33363b);--card:light-dark(#f6f6f7,#1d1f22);--acc:#ff4f00;--down:light-dark(#1f6fd1,#5aa2ff);--rnd:light-dark(#9a9ea5,#6c7077);--cut:light-dark(#d1121a,#ff4d55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,44px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1400px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:500;margin:0 0 12px}
+h2{font-size:24px;line-height:1.15;font-weight:500;margin:0 0 6px}
+h3{font-size:16px;font-weight:500;margin:18px 0 6px}
+p{margin:0 0 8px;max-width:75ch}
+a{color:inherit;text-underline-offset:3px}
+.sub{color:var(--soft)}
+.figs{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:18px}
+.figs div{display:flex;flex-direction:column}
+.figs b{font-size:30px;font-weight:500;line-height:1.1}
+.figs span{font-size:14px;color:var(--soft)}
+.main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:980px){.main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px}
+canvas{display:block;width:100%;cursor:pointer}
+.panel{position:sticky;top:12px}
+@media(max-width:980px){.panel{position:static}}
+svg{display:block;width:100%;height:240px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;padding:4px 8px 4px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--soft);width:42%}
+.list{display:flex;flex-wrap:wrap;gap:6px}
+.list button{font:inherit;font-size:13px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:32px;cursor:pointer}
+.list button:focus-visible{outline:2px solid var(--acc)}
+.list button.off{opacity:.55;cursor:default}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--soft);margin-top:6px}
+.key i{display:inline-block;width:16px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.dists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:800px){.dists{grid-template-columns:minmax(0,1fr)}}
+.row{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:14px;margin:3px 0}
+.bar{height:14px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar div{height:100%;background:var(--acc)}
+.num{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+section{border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>The refusal circuit behind __ROOT__</h1>
+<p class="sub">Qwen3-8B. Each node's input is its mean resid_mid on 128 harmful minus 128 harmless train prompts, at r's token. Its units are ranked by how much of that input they rebuild, over every writer. The cutoff is the first k where the node's curve has reached 90% of the whole input and moves by at most 20% until k doubles. Its children are the MLP neurons before the cutoff, at most 20. Depth first, each neuron traced once.</p>
+<div class="figs" id="figs"></div>
+</div></header>
+<section class="band"><div class="wrap main">
+  <div class="card"><canvas id="graph" role="img" aria-label="circuit graph by layer"></canvas>
+    <div class="key"><span><span class="dot" style="background:var(--acc)"></span>harmful pushes it up</span><span><span class="dot" style="background:var(--down)"></span>harmful pushes it down</span><span>size: harmful minus harmless mean</span><span><i style="border-color:var(--acc)"></i>to its children</span><span><i style="border-color:var(--ink)"></i>to its parents</span></div></div>
+  <div class="card panel" id="panel"></div>
+</div></section>
+<section class="band"><div class="wrap dists">
+  <div><h2>Units each node needs</h2><p class="sub">The cutoff k of every node.</p><div id="cutoffs"></div></div>
+  <div><h2>Nodes per layer</h2><p class="sub">Neurons of the circuit in each layer.</p><div id="layers"></div></div>
+</div></section>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f2 = x => (x >= 0 ? '+' : '') + x.toFixed(2);
+const nodes = D.nodes;
+const byName = new Map(nodes.map(n => [n.name, n]));
+const parents = new Map(nodes.map(n => [n.name, []]));
+for (const n of nodes) for (const c of n.children) if (parents.has(c.name)) parents.get(c.name).push({ name: n.name, rank: c.rank });
+const shift = n => n.actual.harmful - n.actual.harmless;
+const hashOf = n => `L${n.layer}-${n.index}`;
+const fromHash = h => nodes.find(n => hashOf(n) === h);
+
+const layersPresent = [...new Set(nodes.map(n => n.layer))].sort((a, b) => b - a);
+const top = Math.max(...layersPresent), bottom = Math.min(...layersPresent);
+const cutoffs = nodes.map(n => n.cutoff).filter(c => c != null).sort((a, b) => a - b);
+const median = cutoffs.length ? cutoffs[Math.floor(cutoffs.length / 2)] : null;
+const withAttn = nodes.filter(n => n.first_attention).length;
+const links = nodes.reduce((s, n) => s + n.children.filter(c => byName.has(c.name)).length, 0);
+document.getElementById('figs').innerHTML = [
+  [nodes.length, D.complete ? 'neurons traced' : 'neurons traced so far (partial)'],
+  [links, 'links between them'],
+  [`L${top} to L${bottom}`, 'layers reached'],
+  [median ?? '-', 'median cutoff k'],
+  [`${withAttn}`, 'nodes with an attention writer before the cutoff'],
+].map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+/* layout: one row per layer, nodes ordered by the mean position of their parents */
+const pos = new Map();
+for (const layer of layersPresent) {
+  const row = nodes.filter(n => n.layer === layer);
+  const key = n => { const ps = parents.get(n.name).map(p => pos.get(p.name)).filter(x => x != null); return ps.length ? ps.reduce((a, b) => a + b, 0) / ps.length : n.order / nodes.length; };
+  row.map(n => [n, key(n)]).sort((a, b) => a[1] - b[1]).forEach(([n], i) => pos.set(n.name, (i + 0.5) / row.length));
+}
+
+const canvas = document.getElementById('graph');
+const ROW = 34, LEFT = 44, PAD = 14;
+let selected = nodes[0], points = [];
+function color(name) { return getComputedStyle(document.body).getPropertyValue(name).trim(); }
+function drawGraph() {
+  const W = canvas.clientWidth, H = (top - bottom + 1) * ROW + 2 * PAD, dpr = devicePixelRatio || 1;
+  canvas.style.height = H + 'px'; canvas.width = W * dpr; canvas.height = H * dpr;
+  const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const xy = n => [LEFT + (W - LEFT - PAD) * pos.get(n.name), PAD + (top - n.layer + 0.5) * ROW];
+  const ink = color('--ink'), soft = color('--soft'), line = color('--line'), acc = color('--acc'), down = color('--down');
+  g.font = '12px Geist, system-ui, sans-serif'; g.fillStyle = soft;
+  for (let l = top; l >= bottom; l--) g.fillText(`L${l}`, 4, PAD + (top - l + 0.5) * ROW + 4);
+  g.strokeStyle = line; g.globalAlpha = 0.5; g.lineWidth = 1; g.beginPath();
+  for (const n of nodes) for (const c of n.children) { const m = byName.get(c.name); if (!m) continue; const [x1, y1] = xy(n), [x2, y2] = xy(m); g.moveTo(x1, y1); g.lineTo(x2, y2); }
+  g.stroke(); g.globalAlpha = 1;
+  const edges = (list, col) => { g.strokeStyle = col; g.lineWidth = 1.6; g.beginPath(); for (const [a, b] of list) { const [x1, y1] = xy(a), [x2, y2] = xy(b); g.moveTo(x1, y1); g.lineTo(x2, y2); } g.stroke(); };
+  edges(selected.children.map(c => byName.get(c.name)).filter(Boolean).map(m => [selected, m]), acc);
+  edges(parents.get(selected.name).map(p => [byName.get(p.name), selected]), ink);
+  points = nodes.map(n => { const [x, y] = xy(n), r = 2.5 + Math.min(5, Math.log2(1 + Math.abs(shift(n)))); return [n, x, y, r]; });
+  for (const [n, x, y, r] of points) { g.fillStyle = shift(n) >= 0 ? acc : down; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  const [, sx, sy, sr] = points.find(p => p[0] === selected); g.strokeStyle = ink; g.lineWidth = 2; g.beginPath(); g.arc(sx, sy, sr + 4, 0, 7); g.stroke();
+}
+canvas.addEventListener('click', e => {
+  const b = canvas.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+  let best = null, dist = 14;
+  for (const [n, px, py] of points) { const d = Math.hypot(px - x, py - y); if (d < dist) { dist = d; best = n; } }
+  if (best) location.hash = hashOf(best);
+});
+
+function curveSvg(svg, n) {
+  const W = svg.clientWidth, H = svg.clientHeight, L = 46, R = 10, T = 10, B = 30, c = n.curve;
+  const kmax = c.k[c.k.length - 1];
+  const all = [...c.top, ...c.random, n.on_target, n.actual.harmful, n.actual.harmless, 0];
+  let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
+  const x = k => L + (W - L - R) * Math.log10(k) / Math.log10(kmax), y = v => T + (H - T - B) * (hi - v) / (hi - lo);
+  const step = Math.max(1, Math.round((hi - lo) / 5));
+  let out = '';
+  for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) out += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="12" fill="var(--soft)">${t}</text>`;
+  out += [1, 10, 100, 1000].filter(k => k <= kmax).map(k => `<text x="${x(k)}" y="${H - 12}" text-anchor="middle" font-size="12" fill="var(--soft)">${k}</text>`).join('');
+  out += `<line x1="${L}" x2="${W - R}" y1="${y(n.on_target)}" y2="${y(n.on_target)}" stroke="var(--ink)" stroke-dasharray="2 4" stroke-width="1.5"/>`;
+  for (const [g, v] of Object.entries(n.actual)) out += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--soft)" stroke-dasharray="7 5"/><text x="${L + 4}" y="${y(v) - 4}" font-size="12" fill="var(--soft)">${g} ${f2(v)}</text>`;
+  const poly = (vals, col, w) => `<polyline fill="none" stroke="${col}" stroke-width="${w}" points="${vals.map((v, i) => `${x(c.k[i]).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>`;
+  out += poly(c.random, 'var(--rnd)', 1.2) + poly(c.top, 'var(--ink)', 2);
+  if (n.cutoff) out += `<line x1="${x(n.cutoff)}" x2="${x(n.cutoff)}" y1="${T}" y2="${H - B}" stroke="var(--cut)" stroke-width="1.5"/><text x="${x(n.cutoff) + (x(n.cutoff) > W * 0.8 ? -4 : 4)}" y="${H - B - 6}" text-anchor="${x(n.cutoff) > W * 0.8 ? 'end' : 'start'}" font-size="12" fill="var(--cut)">k = ${n.cutoff}</text>`;
+  svg.innerHTML = out;
+}
+
+const reading = r => r ? `harmful ${f2(r.high_mean)} (p${r.high_percentile.toFixed(2)}), harmless ${f2(r.low_mean)} (p${r.low_percentile.toFixed(2)})` : 'not read';
+function drawPanel() {
+  const n = selected, a = n.first_attention, ps = parents.get(n.name);
+  document.getElementById('panel').innerHTML = `
+    <h2>${esc(n.name)}</h2><p><a href="${esc(n.atlas)}">its atlas entry</a></p>
+    <svg id="curve" role="img" aria-label="activation against k"></svg>
+    <div class="key"><span><i></i>top-k writes</span><span><i style="border-color:var(--rnd)"></i>random order</span><span><i style="border-top-style:dotted"></i>whole input ${f2(n.on_target)}</span><span><i style="border-color:var(--cut)"></i>cutoff</span></div>
+    <table>
+      <tr><th>cutoff k</th><td>${n.cutoff ?? 'never settles'}</td></tr>
+      <tr><th>means, as WikiText percentiles</th><td>${esc(reading(n.reading))}</td></tr>
+      <tr><th>attention writers before the cutoff</th><td>${n.attention_before_cutoff}</td></tr>
+      <tr><th>first attention writer</th><td>${a ? `${esc(a.name)}, rank ${a.rank}: ${esc(reading(a.reading))}` : 'none'}</td></tr>
+    </table>
+    <h3>Children (${n.children.length}), with their rank</h3>
+    <div class="list">${n.children.map(c => `<button data-to="${esc(c.name)}" class="${byName.has(c.name) ? '' : 'off'}">${c.rank} · ${esc(c.name)} (${f2(c.shift)})</button>`).join('') || '<span class="sub">none</span>'}</div>
+    <h3>Parents (${ps.length}), with its rank in each</h3>
+    <div class="list">${ps.map(p => `<button data-to="${esc(p.name)}">${esc(p.name)} · ${p.rank}</button>`).join('') || '<span class="sub">none: the root</span>'}</div>`;
+  curveSvg(document.getElementById('curve'), n);
+}
+document.getElementById('panel').addEventListener('click', e => { const to = e.target.closest('button[data-to]'); if (to && byName.has(to.dataset.to)) location.hash = hashOf(byName.get(to.dataset.to)); });
+
+function select() { selected = fromHash(location.hash.slice(1)) || nodes[0]; drawGraph(); drawPanel(); }
+addEventListener('hashchange', select);
+
+const bins = [[1, 1], [2, 3], [4, 7], [8, 15], [16, 31], [32, 63], [64, 127], [128, 255], [256, 511], [512, 1000]];
+const counts = bins.map(([a, b]) => nodes.filter(n => n.cutoff != null && n.cutoff >= a && n.cutoff <= b).length);
+const never = nodes.filter(n => n.cutoff == null).length;
+const rows = (items, total) => items.map(([label, c]) => `<div class="row"><span>${esc(label)}</span><div class="bar"><div style="width:${100 * c / Math.max(1, total)}%"></div></div><span class="num">${c}</span></div>`).join('');
+const maxCount = Math.max(...counts, never);
+document.getElementById('cutoffs').innerHTML = rows([...bins.map(([a, b], i) => [a === b ? `k = ${a}` : `k ${a}–${b}`, counts[i]]), ['never settles', never]], maxCount);
+const perLayer = layersPresent.map(l => [`L${l}`, nodes.filter(n => n.layer === l).length]);
+document.getElementById('layers').innerHTML = rows(perLayer, Math.max(...perLayer.map(p => p[1])));
+
+const ro = new ResizeObserver(() => { drawGraph(); curveSvg(document.getElementById('curve'), selected); });
+select();
+ro.observe(canvas);
+}
+</script>
+</body>
+</html>
